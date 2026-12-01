@@ -26,7 +26,7 @@ internal fun CacheEntry.hasExpired(): Boolean {
 suspend inline fun <reified T : Any> ICacheManager.repositoryPattern(
     scope: CacheScope,
     config: ICacheConfig,
-    crossinline source: () -> ApiResult<T>
+    crossinline source: suspend () -> ApiResult<T>
 ): ApiResult<T> {
     val executeSourceAndCache = suspend {
         source()
