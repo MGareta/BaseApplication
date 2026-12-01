@@ -7,7 +7,7 @@ export const meta = {
     { title: 'Plan', detail: 'coordinator writes the OpenSpec change and passes G0a' },
     { title: 'Module', detail: 'module agent creates and wires the feature modules, module eval reviews them (G0c)' },
     { title: 'Data', detail: 'data agent, data test loop, data eval (G1)' },
-    { title: 'Presentation', detail: 'ViewModel and view in parallel, analytics, presentation eval (G2)' },
+    { title: 'Presentation', detail: 'ViewModel (with analytics) and view in parallel, presentation eval (G2)' },
     { title: 'Testing', detail: 'feature-integration tests, defect routing, final gate (G3)' },
     { title: 'Archive', detail: 'openspec archive after human approval (G4)' },
   ],
@@ -92,6 +92,17 @@ function byOwner(findings, owner) {
   return findings.filter(f => f.owner === owner)
 }
 
+// Owner labels that one agent handles together (feature-presentation-viewmodel owns [viewmodel] and [analytics]).
+function byOwners(findings, owners) {
+  return findings.filter(f => owners.includes(f.owner))
+}
+
+// A finding owned by 'human' (read-only zone touched, unresolved change request) can't be fixed by an agent: stop at once
+// instead of spending evaluation rounds on it.
+function humanBlockers(findings) {
+  return findings.filter(f => f.owner === 'human' && f.severity === 'CRITICAL')
+}
+
 function fmt(findings) {
   return JSON.stringify(findings, null, 2)
 }
@@ -104,6 +115,7 @@ async function stopForHuman(reason, details) {
 // ---------------- Preflight ----------------
 phase('Preflight')
 const pre = await mechanical('preflight')
+if (!pre) return await stopForHuman('preflight did not return a verdict', pre)
 const blocking = (pre.findings || []).filter(f => f.severity === 'CRITICAL')
 const prereqOnly = blocking.every(f => f.rule === 'PRE-P1' || f.rule === 'PRE-P2')
 const missingPrereqs = blocking.filter(f => f.rule === 'PRE-P1' || f.rule === 'PRE-P2').map(f => f.rule)
@@ -127,7 +139,7 @@ Return ok=true only if G0a passes; summary = what the human must review (capabil
     { label: 'coordinator:plan', agentType: 'feature-coordinator', schema: DONE })
   if (!plan || !plan.ok) return await stopForHuman('planning did not pass G0a', plan)
   const g0a = await mechanical('G0a')
-  if (g0a.verdict !== 'PASS') return await stopForHuman('G0a failed', g0a.findings)
+  if (!g0a || g0a.verdict !== 'PASS') return await stopForHuman('G0a failed', g0a && g0a.findings)
   return {
     change: id, stage, status: 'awaiting-plan-approval', summary: plan.summary,
     next: `Review with: openspec show ${id}  (or openspec view). If approved, create openspec/changes/${id}/.orchestrator/plan-approved, then run this workflow with stage "implement".`,
@@ -149,7 +161,8 @@ then remove .claude/orchestrator-active, and return ok=true with the archive pat
 const start = await agent(
   `${ctx}
 Check that openspec/changes/${id}/.orchestrator/plan-approved exists and "openspec validate ${id} --strict" exits 0. If both hold, write the change id (${id}) into
-.claude/orchestrator-active (this activates the guard hook) and return ok=true; otherwise return ok=false with the reason.`,
+.claude/orchestrator-active (this activates the guard hook). Then run exactly: python3 -I scripts/orchestrator/eval-mechanical.py --change ${id} --feature ${feature} --gate snapshot
+It records the read-only zones that every later gate verifies (rule RO-1). Return ok=true only if both steps succeeded; otherwise return ok=false with the reason.`,
   { label: 'coordinator:start', agentType: 'feature-coordinator', schema: DONE, effort: 'low' })
 if (!start || !start.ok) return await stopForHuman('plan not approved or invalid', start)
 
@@ -162,6 +175,8 @@ for (let round = 1; round <= LIMITS.evalRounds; round++) {
     { label: `module-eval:G0c-${round}`, agentType: 'feature-module-eval', schema: VERDICT })
   if (moduleVerdict && moduleVerdict.verdict === 'PASS') break
   const findings = (moduleVerdict && moduleVerdict.findings) || []
+  const blockers = humanBlockers(findings)
+  if (blockers.length) return await stopForHuman('G0c needs a human decision', blockers)
   const forCoordinator = byOwner(findings, 'coordinator').filter(f => f.severity === 'CRITICAL')
   if (forCoordinator.length) return await stopForHuman('G0c findings need a spec or design change', forCoordinator)
   const forModule = byOwner(findings, 'module')
@@ -208,6 +223,8 @@ for (let round = 1; round <= LIMITS.evalRounds; round++) {
     { label: `data-eval:G1-${round}`, agentType: 'feature-data-eval', schema: VERDICT })
   if (dataVerdict && dataVerdict.verdict === 'PASS') break
   const findings = (dataVerdict && dataVerdict.findings) || []
+  const blockers = humanBlockers(findings)
+  if (blockers.length) return await stopForHuman('G1 needs a human decision', blockers)
   const forData = byOwner(findings, 'data')
   const forTests = byOwner(findings, 'data-test')
   if (forData.length) await agent(`${ctx}\nFix these G1 findings:\n${fmt(forData)}`, { label: `data:fix-eval-${round}`, agentType: 'feature-data' })
@@ -218,22 +235,21 @@ if (!dataVerdict || dataVerdict.verdict !== 'PASS') return await stopForHuman('G
 // Phase 2: presentation
 phase('Presentation')
 await parallel([
-  () => agent(`${ctx}\nImplement the [viewmodel] tasks. ${prereqNote}`, { label: 'viewmodel', agentType: 'feature-presentation-viewmodel', phase: 'Presentation' }),
+  () => agent(`${ctx}\nImplement the [viewmodel] and [analytics] tasks. ${prereqNote}`, { label: 'viewmodel', agentType: 'feature-presentation-viewmodel', phase: 'Presentation' }),
   () => agent(`${ctx}\nImplement the [view] tasks. ${prereqNote}`, { label: 'view', agentType: 'feature-presentation-view', phase: 'Presentation' }),
 ])
-await agent(`${ctx}\nImplement the [analytics] tasks (ViewModel insert-only lease is now yours). ${prereqNote}`, { label: 'analytics', agentType: 'feature-presentation-analytics' })
 let presVerdict = null
 for (let round = 1; round <= LIMITS.evalRounds; round++) {
   presVerdict = await agent(`${ctx}\nEvaluate gate G2 (iteration ${round}) with base ref ${base}. ${prereqNote}`,
     { label: `presentation-eval:G2-${round}`, agentType: 'feature-presentation-eval', schema: VERDICT })
   if (presVerdict && presVerdict.verdict === 'PASS') break
   const findings = (presVerdict && presVerdict.findings) || []
-  const routes = [['viewmodel', 'feature-presentation-viewmodel'], ['view', 'feature-presentation-view'], ['analytics', 'feature-presentation-analytics']]
+  const routes = [[['viewmodel', 'analytics'], 'viewmodel', 'feature-presentation-viewmodel'], [['view'], 'view', 'feature-presentation-view']]
   await parallel(routes
-    .filter(([owner]) => byOwner(findings, owner).length)
-    .map(([owner, type]) => () => agent(`${ctx}\nFix these G2 findings in your owned paths:\n${fmt(byOwner(findings, owner))}`,
-      { label: `${owner}:fix-eval-${round}`, agentType: type, phase: 'Presentation' })))
-  const unrouted = findings.filter(f => !routes.some(([owner]) => owner === f.owner) && f.severity === 'CRITICAL')
+    .filter(([owners]) => byOwners(findings, owners).length)
+    .map(([owners, label, type]) => () => agent(`${ctx}\nFix these G2 findings in your owned paths:\n${fmt(byOwners(findings, owners))}`,
+      { label: `${label}:fix-eval-${round}`, agentType: type, phase: 'Presentation' })))
+  const unrouted = findings.filter(f => !routes.some(([owners]) => owners.includes(f.owner)) && f.severity === 'CRITICAL')
   if (unrouted.length) return await stopForHuman('G2 findings without a presentation owner', unrouted)
 }
 if (!presVerdict || presVerdict.verdict !== 'PASS') return await stopForHuman('G2 failed after max eval rounds', presVerdict)
@@ -247,15 +263,15 @@ for (let round = 1; round <= LIMITS.defectRounds; round++) {
   if (defects && defects.allPassed) break
   const list = (defects && defects.failures) || []
   if (list.some(f => f.layer === 'spec')) return await stopForHuman('testing found a spec problem', list.filter(f => f.layer === 'spec'))
-  const routes = [['data', 'feature-data'], ['viewmodel', 'feature-presentation-viewmodel'], ['view', 'feature-presentation-view'], ['analytics', 'feature-presentation-analytics']]
+  const routes = [[['data'], 'data', 'feature-data'], [['viewmodel', 'analytics'], 'viewmodel', 'feature-presentation-viewmodel'], [['view'], 'view', 'feature-presentation-view']]
   await parallel(routes
-    .filter(([layer]) => list.some(f => f.layer === layer))
-    .map(([layer, type]) => () => agent(`${ctx}\nThe feature-integration tests found these defects in your layer. Fix production code only:\n${fmt(list.filter(f => f.layer === layer))}`,
-      { label: `${layer}:fix-defects-${round}`, agentType: type, phase: 'Testing' })))
+    .filter(([layers]) => list.some(f => layers.includes(f.layer)))
+    .map(([layers, label, type]) => () => agent(`${ctx}\nThe feature-integration tests found these defects in your layer. Fix production code only:\n${fmt(list.filter(f => layers.includes(f.layer)))}`,
+      { label: `${label}:fix-defects-${round}`, agentType: type, phase: 'Testing' })))
 }
 if (!defects || !defects.allPassed) return await stopForHuman('feature tests still failing after max rounds', defects)
 const g3 = await mechanical('G3')
-if (g3.verdict !== 'PASS') return await stopForHuman('G3 failed', g3.findings)
+if (!g3 || g3.verdict !== 'PASS') return await stopForHuman('G3 failed', g3 && g3.findings)
 
 return {
   change: id, stage, status: 'awaiting-archive-approval', prerequisitesMissing: missingPrereqs,
