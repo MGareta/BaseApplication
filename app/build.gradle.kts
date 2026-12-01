@@ -5,5 +5,4 @@ plugins {
 android {}
 
 dependencies {
-    implementation(project(":demo:presentation"))
 }
