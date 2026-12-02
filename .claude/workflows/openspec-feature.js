@@ -83,7 +83,7 @@ function mechanical(gate, extra) {
   const flags = gate === 'preflight' || gate === 'G0a' ? '' : ' --gradle'
   const baseFlag = ['G1', 'G3'].includes(gate) ? ` --base ${base}` : ''
   return agent(
-    `Run exactly: python3 -I scripts/orchestrator/eval-mechanical.py --change ${id} --feature ${feature} --gate ${gate}${flags}${baseFlag}
+    `Run exactly: python3 -I scripts/orchestrator/gates/eval-mechanical.py --change ${id} --feature ${feature} --gate ${gate}${flags}${baseFlag}
 Return the JSON it prints (verdict and findings) unchanged. Don't fix anything. ${extra || ''}`,
     { label: `gate:${gate}`, schema: VERDICT, effort: 'low' })
 }
@@ -161,7 +161,7 @@ then remove .claude/orchestrator-active, and return ok=true with the archive pat
 const start = await agent(
   `${ctx}
 Check that openspec/changes/${id}/.orchestrator/plan-approved exists and "openspec validate ${id} --strict" exits 0. If both hold, write the change id (${id}) into
-.claude/orchestrator-active (this activates the guard hook). Then run exactly: python3 -I scripts/orchestrator/eval-mechanical.py --change ${id} --feature ${feature} --gate snapshot
+.claude/orchestrator-active (this activates the guard hook). Then run exactly: python3 -I scripts/orchestrator/gates/eval-mechanical.py --change ${id} --feature ${feature} --gate snapshot
 It records the read-only zones that every later gate verifies (rule RO-1). Return ok=true only if both steps succeeded; otherwise return ok=false with the reason.`,
   { label: 'coordinator:start', agentType: 'feature-coordinator', schema: DONE, effort: 'low' })
 if (!start || !start.ok) return await stopForHuman('plan not approved or invalid', start)

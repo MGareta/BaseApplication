@@ -19,7 +19,7 @@ What the artifacts can and cannot tell:
   * rounds, first-try pass, findings by rule/severity/owner, spec/core change requests and task
     completion are read exactly from the files;
   * cost, tokens per model, turns, wall time and permission denials come from the `claude -p --output-format json`
-    results that scripts/orchestrator/run.py saves as `.orchestrator/run-result-<stage>.json`; without them (a run that was
+    results that scripts/orchestrator/runner/run.py saves as `.orchestrator/run-result-<stage>.json`; without them (a run that was
     not started by run.py) those fields are null and `verdict_span_seconds` is only the span between the oldest and newest
     verdict file modification times, an approximation.
 """
@@ -130,7 +130,7 @@ def load_run_results(orch_dir, notes):
     """Aggregate the saved `claude -p --output-format json` results of every stage of the run."""
     files = sorted(f for f in os.listdir(orch_dir) if re.fullmatch(r"run-result-[a-z]+\.json", f)) if os.path.isdir(orch_dir) else []
     if not files:
-        notes.append("no run-result-*.json: cost and token use were not recorded (start the run with scripts/orchestrator/run.py)")
+        notes.append("no run-result-*.json: cost and token use were not recorded (start the run with scripts/orchestrator/runner/run.py)")
         return None
     total = {"cost_usd": 0.0, "duration_ms": 0, "duration_api_ms": 0, "turns": 0, "errors": 0}
     models, denials, stages, by_type = {}, [], {}, {}

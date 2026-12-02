@@ -29,11 +29,11 @@ This section supersedes conflicting details in the rest of the document and in t
 | `openspec/config.yaml` | Project context, artifact rules, apply/archive guidance (§3.4) |
 | `docs/orchestrator/allowlist.yaml` | Allowlist v1 (§7.1) |
 | `.openwikiignore` | The wiki is scoped to the core (allow-list ignore file) and regenerated manually with the `openwiki` command |
-| `docs/orchestrator/recipes-deps.yaml`, `scripts/orchestrator/stamp-recipes.py` | The source files each hand-written recipe depends on, with their content hash at review time. The lint reports a recipe whose dependency changed (`STALE-REC`, shown by preflight as `PRE-RECIPE`), and the git hook prints a reminder when a commit touches one. After reviewing the recipe, `stamp-recipes.py` records the new hashes |
-| `scripts/orchestrator/lint-kit.py` | Kit consistency lint, run by `preflight` (finding `PRE-LINT`, CRITICAL on any ERROR). Checks that every rule ID cited resolves in `rubric.md`, `skills:` names and recipe links resolve, recipes have their five sections, core symbols named in recipes still exist, and warns on duplicated code blocks, long lines and restated rule text. `--strict` fails on warnings |
-| `scripts/orchestrator/eval-mechanical.py` | Mechanical gate checks `preflight`, `G0a`, `G0c`, `G1`, `G2`, `G3` (§7.3); standard-library Python; dry-run against a known module fixture reports exactly its known issues |
-| `scripts/orchestrator/guard-paths.sh` + `guard.py` | PreToolUse guard (§10.4), active only while `.claude/orchestrator-active` exists. The shell wrapper fails closed; `guard.py` holds the read-only zones, the per-role ownership map and the Bash rules, and is the single source of the zones for RO-1. Tests: `python3 -I scripts/tests/test_guard.py` |
-| `scripts/orchestrator/run.py` | Unattended launcher: `claude -p` in `dontAsk` mode with a run-scoped permission profile (deny rules generated from the guard's zones, an allow list), `--max-budget-usd` (default 20) and the saved JSON result per stage (`.orchestrator/run-result-<stage>.json`: cost, tokens per model, turns, permission denials) that `scripts/benchmark/collect.py` aggregates |
+| `docs/orchestrator/recipes-deps.yaml`, `scripts/orchestrator/maintenance/stamp-recipes.py` | The source files each hand-written recipe depends on, with their content hash at review time. The lint reports a recipe whose dependency changed (`STALE-REC`, shown by preflight as `PRE-RECIPE`), and the git hook prints a reminder when a commit touches one. After reviewing the recipe, `stamp-recipes.py` records the new hashes |
+| `scripts/orchestrator/maintenance/lint-kit.py` | Kit consistency lint, run by `preflight` (finding `PRE-LINT`, CRITICAL on any ERROR). Checks that every rule ID cited resolves in `rubric.md`, `skills:` names and recipe links resolve, recipes have their five sections, core symbols named in recipes still exist, and warns on duplicated code blocks, long lines and restated rule text. `--strict` fails on warnings |
+| `scripts/orchestrator/gates/eval-mechanical.py` | Mechanical gate checks `preflight`, `G0a`, `G0c`, `G1`, `G2`, `G3` (§7.3); standard-library Python; dry-run against a known module fixture reports exactly its known issues |
+| `scripts/orchestrator/guard/guard-paths.sh` + `scripts/orchestrator/guard/guard.py` | PreToolUse guard (§10.4), active only while `.claude/orchestrator-active` exists. The shell wrapper fails closed; `guard.py` holds the read-only zones, the per-role ownership map and the Bash rules, and is the single source of the zones for RO-1. Tests: `python3 -I scripts/tests/test_guard.py` |
+| `scripts/orchestrator/runner/run.py` | Unattended launcher: `claude -p` in `dontAsk` mode with a run-scoped permission profile (deny rules generated from the guard's zones, an allow list), `--max-budget-usd` (default 20) and the saved JSON result per stage (`.orchestrator/run-result-<stage>.json`: cost, tokens per model, turns, permission denials) that `scripts/benchmark/collect.py` aggregates |
 | `docs/orchestrator/hooks.settings.json` | Hook registration snippet for the guard. It is installed in this repo's `.claude/settings.json`; in another repo, merge it yourself (installing persistent hooks needs your explicit approval) |
 | `.claude/agents/feature-*.md` (10) | Role definitions . Phase 0 is a module team: `feature-module` builds, `feature-module-eval` reviews |
 | `.claude/skills/{wiki-context,eval-mechanical,allowlist-derive,recipes-presentation,recipes-data,recipes-module}/SKILL.md` | Shared routines and recipes (§10.3) |
@@ -497,7 +497,7 @@ openspec show add-<f>-feature --json --deltas-only       # scenario list for TR-
 openspec instructions apply --change add-<f>-feature --json
 
 # Module (G0c, run by the module eval)
-python3 -I scripts/orchestrator/eval-mechanical.py --change add-<f>-feature --feature <f> --gate G0c --gradle   # M-1…M-5 + assemble
+python3 -I scripts/orchestrator/gates/eval-mechanical.py --change add-<f>-feature --feature <f> --gate G0c --gradle   # M-1…M-5 + assemble
 git diff --name-status <base-ref>                                                              # full-change ownership review
 git diff <base-ref> -- settings.gradle.kts app/build.gradle.kts <f>/ core/ gradle/             # input to judged M-6…M-10
 ./gradlew :<f>:data:assembleDebug :<f>:presentation:assembleDebug :app:assembleDebug
@@ -554,7 +554,7 @@ One file per role. The file's frontmatter (`model`, `tools`) and body are author
 
 ### 10.4 Hooks (`.claude/settings.json`)
 
-- **PreToolUse `Edit|Write|MultiEdit|NotebookEdit|Bash`** → `scripts/orchestrator/guard-paths.sh` (wrapper) → `guard.py`: denies the read-only zones (`core/`, `openwiki/`, `openspec/specs/`, `gradle/`, the kit, root build files, repository instruction files) and, per `agent_type`, any path outside the role's ownership globs. Verified: hook input carries `agent_type` inside subagents; the `ORCH_ROLE` fallback is not needed. Any error blocks (fail closed).
+- **PreToolUse `Edit|Write|MultiEdit|NotebookEdit|Bash`** → `scripts/orchestrator/guard/guard-paths.sh` (wrapper) → `scripts/orchestrator/guard/guard.py`: denies the read-only zones (`core/`, `openwiki/`, `openspec/specs/`, `gradle/`, the kit, root build files, repository instruction files) and, per `agent_type`, any path outside the role's ownership globs. Verified: hook input carries `agent_type` inside subagents; the `ORCH_ROLE` fallback is not needed. Any error blocks (fail closed).
 - **Bash rules** (same hook) → deny `openspec archive` unless `.orchestrator/archive-approved` exists; denies `git push`, and denies `./gradlew detekt` outside a worktree.
 - **PostToolUse `Write`** → warns if a new `.kt` file has no `@see openspec … task` reference (TR-1 early feedback).
 

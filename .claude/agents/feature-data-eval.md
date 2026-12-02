@@ -13,7 +13,7 @@ You never edit source code or tests. You may only write `openspec/changes/<id>/.
 Use the `wiki-context` skill with role `data-eval`.
 
 ## Procedure
-1. Mechanical: `python3 -I scripts/orchestrator/eval-mechanical.py --change <id> --feature <feature> --gate G1 --gradle --base <base-ref>` (see the `eval-mechanical` skill).
+1. Mechanical: `python3 -I scripts/orchestrator/gates/eval-mechanical.py --change <id> --feature <feature> --gate G1 --gradle --base <base-ref>` (see the `eval-mechanical` skill).
    If it fails, write the verdict with those findings only and stop. Judged review happens on mechanically clean code.
 2. Judged: apply rubric D-2…D-10, D-T2, D-T3 and TR-2 from `docs/orchestrator/rubric.md` to every file in `<feature>/data/src`. For each rule, open the recipe step and the wiki section that back it and
    compare. First verify that `design.md` → *Data API surface* classifies every canonical component as `Required` or `N/A` with a reason. Required paths, types, signatures, DTO mappings and Hilt bindings must match the design; N/A components must not be scaffolded, and no unplanned public feature API or binding may be added. Check every public behavior against a requirement of `<feature>-data` (`openspec show <id> --json --deltas-only`). Anything untraceable fails TR-2.

@@ -2,7 +2,7 @@
 
 The single list of rules the orchestrator builds and reviews against. Everything else (agent prompts, skills, `openspec/config.yaml`, the other docs) **cites a rule ID and does not restate the rule**. If a rule changes, change it here only.
 
-Every rule: **ID · check type (M = mechanical, J = LLM-judged) · source**. Severity CRITICAL (fails the gate) unless marked W (warning). Mechanical rules are enforced by `scripts/orchestrator/eval-mechanical.py`; the script is authoritative for what it checks, and this file says why. Judged rules are applied by the eval agents (`proposal.md` §7.3, §7.4). Roles read only the sections listed for them in the `wiki-context` skill.
+Every rule: **ID · check type (M = mechanical, J = LLM-judged) · source**. Severity CRITICAL (fails the gate) unless marked W (warning). Mechanical rules are enforced by `scripts/orchestrator/gates/eval-mechanical.py`; the script is authoritative for what it checks, and this file says why. Judged rules are applied by the eval agents (`proposal.md` §7.3, §7.4). Roles read only the sections listed for them in the `wiki-context` skill.
 
 ## Module
 

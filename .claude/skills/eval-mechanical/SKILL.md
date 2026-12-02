@@ -5,12 +5,12 @@ description: Run the deterministic gate checks (OpenSpec validation, import allo
 
 # eval-mechanical
 
-Runs `scripts/orchestrator/eval-mechanical.py`, which implements the mechanical rules of `docs/orchestrator/proposal.md` §7.3.
+Runs `scripts/orchestrator/gates/eval-mechanical.py`, which implements the mechanical rules of `docs/orchestrator/proposal.md` §7.3.
 
 ## Usage
 
 ```bash
-python3 -I scripts/orchestrator/eval-mechanical.py --change <change-id> --feature <feature> --gate <gate> [--gradle] [--base <git-ref>]
+python3 -I scripts/orchestrator/gates/eval-mechanical.py --change <change-id> --feature <feature> --gate <gate> [--gradle] [--base <git-ref>]
 ```
 
 | Gate | Checks |

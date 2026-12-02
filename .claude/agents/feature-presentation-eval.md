@@ -12,7 +12,7 @@ omitClaudeMd: true
 You never edit source code. You may only write `openspec/changes/<id>/.orchestrator/verdicts/**`. Use the `wiki-context` skill with role `presentation-eval`.
 
 ## Procedure
-1. Mechanical: `python3 -I scripts/orchestrator/eval-mechanical.py --change <id> --feature <feature> --gate G2 --gradle` (see the `eval-mechanical` skill). If it fails, write the
+1. Mechanical: `python3 -I scripts/orchestrator/gates/eval-mechanical.py --change <id> --feature <feature> --gate G2 --gradle` (see the `eval-mechanical` skill). If it fails, write the
    verdict with those findings and stop.
 2. Judged: apply VIS-1 (confirm it by `grep -rnE '^(data |sealed |abstract )?(class|object|interface|fun) ' <path>` and checking the app wiring still compiles), VM-2…VM-6, V-2, V-N1, V-N2, V-N4, CN-1, V-K2, V-K5, V-F1, V-I1, L-1, S-1, AN-1…AN-3, AN-5, AN-6 and TR-2 from `docs/orchestrator/rubric.md` to every file in `<feature>/presentation/src/main`.
    Open the recipe step (`recipes-presentation`) and the cited wiki section for each rule and compare.

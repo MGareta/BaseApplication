@@ -13,7 +13,7 @@ permission mode, subagents included). `--permission-mode dontAsk` makes everythi
 prompting, which is the documented setup for unattended runs, and `--max-budget-usd` caps the spend.
 
 Deny rules cover the editing tools and the common shell commands; they do not cover an arbitrary script that writes a file, so
-the guard hook (scripts/orchestrator/guard.py) and the RO-1 content-hash gate stay as the second and third layer.
+the guard hook (scripts/orchestrator/guard/guard.py) and the RO-1 content-hash gate stay as the second and third layer.
 
 The `claude -p --output-format json` result (cost, tokens per model, turns, permission denials) is saved to
 openspec/changes/<id>/.orchestrator/run-result.json and read by scripts/benchmark/collect.py.
@@ -28,15 +28,16 @@ import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
+ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 
-spec = importlib.util.spec_from_file_location("guard", os.path.join(HERE, "guard.py"))
+spec = importlib.util.spec_from_file_location("guard", os.path.join(HERE, "..", "guard", "guard.py"))
 guard = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(guard)
 
 # Allowed on top of the file tools; anything else is denied under dontAsk. Extend from permission_denials in a run result.
 ALLOWED_BASH = [
-    "python3 -I scripts/orchestrator/*", "./gradlew *", "openspec *",
+    "python3 -I scripts/orchestrator/gates/*", "python3 -I scripts/orchestrator/guard/*",
+    "python3 -I scripts/orchestrator/maintenance/*", "python3 -I scripts/orchestrator/runner/*", "./gradlew *", "openspec *",
     "git diff *", "git status*", "git log *", "git show *", "git ls-files*", "git rev-parse *", "git add *", "git commit *",
     "ls *", "cat *", "grep *", "find *", "jq *", "head *", "tail *", "wc *", "echo *", "mkdir *", "rm *", "cd *", "sed -n *", "touch *",
 ]

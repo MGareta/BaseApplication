@@ -15,7 +15,7 @@ import re
 import subprocess
 import sys
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 ROLE_TAGS = ["module", "data", "data-test", "viewmodel", "view", "analytics", "testing"]
 findings = []
 
@@ -156,12 +156,12 @@ def gate_preflight(args):
         src = read(os.path.join(plugins, name))
         if "configureTests()" not in src or "kspTest(" not in src:
             add("PRE-P2", "CRITICAL", f"{rel(plugins)}/{name}", "configureTests() and kspTest(hilt-compiler) missing (prerequisite P2)", "human")
-    lint = os.path.join(ROOT, "scripts/orchestrator/lint-kit.py")
+    lint = os.path.join(ROOT, "scripts/orchestrator/maintenance/lint-kit.py")
     if os.path.exists(lint):
         code, out, _ = run([sys.executable, "-I", lint])
         if code != 0:
             errors = [l for l in out.splitlines() if l.startswith("ERROR")]
-            add("PRE-LINT", "CRITICAL", "scripts/orchestrator/lint-kit.py", f"{len(errors)} kit lint error(s), e.g. {'; '.join(errors[:3])}", "human")
+            add("PRE-LINT", "CRITICAL", "scripts/orchestrator/maintenance/lint-kit.py", f"{len(errors)} kit lint error(s), e.g. {'; '.join(errors[:3])}", "human")
         stale = [l for l in out.splitlines() if "STALE-REC" in l]
         if stale:
             add("PRE-RECIPE", "WARNING", "docs/orchestrator/recipes-deps.yaml", f"{len(stale)} recipe(s) depend on source that changed since they were stamped; review and run stamp-recipes.py. First: {stale[0][:160]}", "human")
@@ -538,7 +538,7 @@ def _load_guard():
     """The zone list lives in guard.py so the hook and this gate can never disagree. Loaded by path: `python3 -I` does not
     put this script's directory on sys.path."""
     import importlib.util
-    spec = importlib.util.spec_from_file_location("guard", os.path.join(os.path.dirname(os.path.abspath(__file__)), "guard.py"))
+    spec = importlib.util.spec_from_file_location("guard", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "guard", "guard.py"))
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module

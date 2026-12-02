@@ -52,7 +52,7 @@ RECIPE_SECTIONS = ["Use when", "Steps", "Snippet", "Rules", "Reference"]
 def repo_root():
     here = os.path.dirname(os.path.abspath(__file__))
     out = subprocess.run(["git", "rev-parse", "--show-toplevel"], cwd=here, capture_output=True, text=True)
-    return out.stdout.strip() or os.path.abspath(os.path.join(here, "..", ".."))
+    return out.stdout.strip() or os.path.abspath(os.path.join(here, "..", "..", ".."))
 
 
 class Lint:
@@ -339,13 +339,13 @@ def hook_mode(lint, files):
     hit = sorted(r for r, fs in deps.items() if any(f in fs for f in files))
     if hit:
         shown = ", ".join(hit[:4]) + (" …" if len(hit) > 4 else "")
-        print(f"recipes: {len(hit)} recipe(s) depend on source this change touched ({shown}). Review them, then run scripts/orchestrator/stamp-recipes.py")
+        print(f"recipes: {len(hit)} recipe(s) depend on source this change touched ({shown}). Review them, then run scripts/orchestrator/maintenance/stamp-recipes.py")
 
 
 def check_structure_sync(lint):
     """STRUCT-1: the presentation tree documented in the recipe index and the directories S-1 enforces must agree."""
     skill = os.path.join(lint.root, ".claude/skills/recipes-presentation/SKILL.md")
-    script = os.path.join(lint.root, "scripts/orchestrator/eval-mechanical.py")
+    script = os.path.join(lint.root, "scripts/orchestrator/gates/eval-mechanical.py")
     if not (os.path.isfile(skill) and os.path.isfile(script)):
         return
     text = open(skill, encoding="utf-8").read()
@@ -457,7 +457,7 @@ def main():
     recipe_dirs = [d for d in kit_skill_dirs if os.path.basename(d).startswith("recipes-")]
     skill_md = [f for d in kit_skill_dirs for f in glob.glob(os.path.join(d, "**/*.md"), recursive=True)]
     docs = lint.files("docs/orchestrator/*.md")
-    scripts = lint.files("scripts/orchestrator/eval-mechanical.py")
+    scripts = lint.files("scripts/orchestrator/gates/eval-mechanical.py")
     kit_scope = agent_files + sorted(skill_md) + docs
     machine_scope = agent_files + sorted(skill_md)  # read by agents: stricter checks
 

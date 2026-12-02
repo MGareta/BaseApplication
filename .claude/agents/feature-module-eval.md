@@ -13,7 +13,7 @@ You never edit build files, manifests or source code. You may only write `opensp
 Use the `wiki-context` skill with role `module-eval`.
 
 ## Procedure
-1. Mechanical: `python3 -I scripts/orchestrator/eval-mechanical.py --change <id> --feature <feature> --gate G0c --gradle` (see the `eval-mechanical` skill).
+1. Mechanical: `python3 -I scripts/orchestrator/gates/eval-mechanical.py --change <id> --feature <feature> --gate G0c --gradle` (see the `eval-mechanical` skill).
    It covers M-1…M-5 (M-3 warns if `:<feature>:presentation` declares `project(":common:navigation")` itself: the plugin provides it) and the assemble of both modules and `:app`. If it fails, write the verdict with those findings only and stop. Judged review happens on mechanically clean modules.
 2. Judged: apply rubric M-6…M-10 and TR-2 (module scope) from `docs/orchestrator/rubric.md`. For each rule, open the `recipes-module` step and the cited `openwiki/core-dependencies/*` section and compare
    them with the actual files. Check the complete change with `git diff --name-status <base-ref>` for ownership violations, then inspect relevant files with `git diff <base-ref> -- settings.gradle.kts app/build.gradle.kts <feature>/ core/ common/ gradle/`; any change under `common/` by the module agent is an ownership violation.

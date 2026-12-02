@@ -310,7 +310,7 @@
   <div class="bands">
     <div class="band"><b>Escalation.</b> Any loop over its limit, a spec-attributed failure, a core-change request, or a failed preflight stops the run and returns to the human.
       Progress is kept in the checked <code>tasks.md</code> boxes and <code>.orchestrator/verdicts/</code>.</div>
-    <div class="band"><b>Guardrails.</b> PreToolUse hook (<code>scripts/orchestrator/guard-paths.sh</code>) blocks edits to <code>core/**</code>, <code>openwiki/**</code>, <code>openspec/specs/**</code>,
+    <div class="band"><b>Guardrails.</b> PreToolUse hook (<code>scripts/orchestrator/guard/guard-paths.sh</code>) blocks edits to <code>core/**</code>, <code>openwiki/**</code>, <code>openspec/specs/**</code>,
       <code>git push</code>, and <code>openspec archive</code> without approval, but only while a run is active.</div>
   </div>
 
@@ -331,7 +331,7 @@
     p: ['Presentation team', '--series-4'], t: ['Testing team', '--series-5'], h: ['Human approval', '--human'],
   }
   const STEPS = {
-    preflight: { wiki: 'docs/orchestrator/allowlist.yaml (derived from openwiki)', phase: 'Preflight', team: 'c', name: 'Preflight', def: 'scripts/orchestrator/eval-mechanical.py --gate preflight',
+    preflight: { wiki: 'docs/orchestrator/allowlist.yaml (derived from openwiki)', phase: 'Preflight', team: 'c', name: 'Preflight', def: 'scripts/orchestrator/gates/eval-mechanical.py --gate preflight',
       out: 'Stops unless OpenSpec 1.15.x; PRE-P1/PRE-P2 allowed with allowMissingPrerequisites', gate: 'preflight' },
     plan: { wiki: 'quickstart + dependency-visibility, navigation3; recipes-* skills', phase: 'Plan', team: 'c', name: 'feature-coordinator', def: '.claude/agents/feature-coordinator.md',
       out: 'openspec/changes/add-<f>-feature/{proposal,design,tasks}.md + specs/<f>-{module,data,presentation,analytics}', gate: 'G0a: validate --strict, tags, Req/Scn' },

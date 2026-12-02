@@ -1,4 +1,4 @@
-"""Unit tests for scripts/orchestrator/guard.py and its shell wrapper. Run: python3 -I scripts/tests/test_guard.py"""
+"""Unit tests for scripts/orchestrator/guard/guard.py and its shell wrapper. Run: python3 -I scripts/tests/test_guard.py"""
 import importlib.util
 import json
 import os
@@ -9,7 +9,7 @@ import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SCRIPTS = os.path.join(HERE, "..", "orchestrator")
-spec = importlib.util.spec_from_file_location("guard", os.path.join(SCRIPTS, "guard.py"))
+spec = importlib.util.spec_from_file_location("guard", os.path.join(SCRIPTS, "guard", "guard.py"))
 guard = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(guard)
 
@@ -65,7 +65,7 @@ class GuardTests(unittest.TestCase):
 
     # ---- read-only zones, whoever asks
     def test_zones_blocked_for_everyone(self):
-        for p in ("core/data/X.kt", "openwiki/index.md", ".claude/agents/a.md", "scripts/orchestrator/guard.py", "scripts/benchmark/collect.py",
+        for p in ("core/data/X.kt", "openwiki/index.md", ".claude/agents/a.md", "scripts/orchestrator/guard/guard.py", "scripts/benchmark/collect.py",
                   ".openwikiignore", "AGENTS.md", ".github/workflows/x.yml", "docs/orchestrator/rubric.md", "build.gradle.kts",
                   "openspec/config.yaml", "openspec/specs/x/spec.md", "gradle/wrapper/x"):
             for role in (None, "feature-data", "feature-coordinator", "general-purpose"):
@@ -150,13 +150,13 @@ class GuardTests(unittest.TestCase):
     def test_bash_global_rules(self):
         for cmd in ("git push origin main", "git checkout -- core/data", "git restore core", "git reset --hard", "git clean -fd",
                     "cp /tmp/x core/data/Y.kt", "mv core/data/A.kt /tmp/a", "rm -rf core/data", "sed -i 's/a/b/' core/data/A.kt",
-                    "echo x > core/data/A.kt", "echo x >> scripts/orchestrator/guard.py", "tee .openwikiignore < /tmp/x",
+                    "echo x > core/data/A.kt", "echo x >> scripts/orchestrator/guard/guard.py", "tee .openwikiignore < /tmp/x",
                     "cd orders && cp /tmp/x ../core/data/A.kt", "openspec archive add-orders-feature --yes"):
             self.blocked(bash_call(self.root, cmd))
 
     def test_bash_reading_a_zone_is_fine(self):
         for cmd in ("cp core/data/A.kt /tmp/a", "cat core/data/A.kt", "grep -r foo core", "git diff -- core", "ls openwiki",
-                    "echo x > /dev/null", "./gradlew :orders:data:test 2>&1", "git status", "python3 -I scripts/orchestrator/lint-kit.py"):
+                    "echo x > /dev/null", "./gradlew :orders:data:test 2>&1", "git status", "python3 -I scripts/orchestrator/maintenance/lint-kit.py"):
             self.allowed(bash_call(self.root, cmd))
 
     def test_archive_allowed_with_approval(self):
@@ -166,7 +166,7 @@ class GuardTests(unittest.TestCase):
 
     def test_evaluators_get_a_read_only_bash(self):
         r = "feature-presentation-eval"
-        for cmd in ("python3 -I scripts/orchestrator/eval-mechanical.py --change x --feature orders --gate G2 --gradle",
+        for cmd in ("python3 -I scripts/orchestrator/gates/eval-mechanical.py --change x --feature orders --gate G2 --gradle",
                     "./gradlew :orders:presentation:compileDebugKotlin", "git diff --name-status HEAD -- orders", "git diff HEAD | grep -c foo",
                     "grep -rnE 'class' orders/presentation", "openspec show add-orders-feature --json", "cat a | jq .x", "ls orders && cd orders && pwd"):
             self.allowed(bash_call(self.root, cmd, r))
@@ -186,7 +186,7 @@ class WrapperTests(unittest.TestCase):
     def run_wrapper(self, root, stdin, env_extra=None):
         env = dict(os.environ, CLAUDE_PROJECT_DIR=root)
         env.update(env_extra or {})
-        return subprocess.run(["bash", os.path.join(SCRIPTS, "guard-paths.sh")], input=stdin, capture_output=True, text=True, env=env)
+        return subprocess.run(["bash", os.path.join(SCRIPTS, "guard", "guard-paths.sh")], input=stdin, capture_output=True, text=True, env=env)
 
     def test_exit_codes(self):
         root = make_project()
@@ -209,7 +209,7 @@ class WrapperTests(unittest.TestCase):
         root = make_project()
         bindir = tempfile.mkdtemp()
         os.symlink(subprocess.run(["which", "bash"], capture_output=True, text=True).stdout.strip(), os.path.join(bindir, "bash"))
-        r = subprocess.run([os.path.join(bindir, "bash"), os.path.join(SCRIPTS, "guard-paths.sh")], input="{}", capture_output=True, text=True,
+        r = subprocess.run([os.path.join(bindir, "bash"), os.path.join(SCRIPTS, "guard", "guard-paths.sh")], input="{}", capture_output=True, text=True,
                            env={"PATH": bindir, "CLAUDE_PROJECT_DIR": root})
         self.assertEqual(r.returncode, 2)
         self.assertIn("python3 is required", r.stderr)

@@ -320,10 +320,10 @@ How to write the rules for a new codebase:
 
 ## 9. Step 7: The mechanical gate script
 
-[`scripts/orchestrator/eval-mechanical.py`](../../scripts/orchestrator/eval-mechanical.py) uses only the Python standard library:
+[`scripts/orchestrator/gates/eval-mechanical.py`](../../scripts/orchestrator/gates/eval-mechanical.py) uses only the Python standard library:
 
 ```text
-python3 -I scripts/orchestrator/eval-mechanical.py --change <id> --feature <f> --gate <preflight|G0a|G0c|G1|G2|G3> [--gradle] [--base <git-ref>]
+python3 -I scripts/orchestrator/gates/eval-mechanical.py --change <id> --feature <f> --gate <preflight|G0a|G0c|G1|G2|G3> [--gradle] [--base <git-ref>]
 ```
 
 It prints a verdict JSON (`verdict`, `findings[]` with `rule`, `severity`, `location`, `evidence`, `owner`) and exits 1 on any CRITICAL. Port it by replacing
@@ -373,7 +373,7 @@ Keep each recipe under 500 lines with the critical steps first, because only the
 
 ## 11. Step 9: Guardrail hook
 
-[`scripts/orchestrator/guard-paths.sh`](../../scripts/orchestrator/guard-paths.sh) is a `PreToolUse` hook. It's active only while
+[`scripts/orchestrator/guard/guard-paths.sh`](../../scripts/orchestrator/guard/guard-paths.sh) is a `PreToolUse` hook. It's active only while
 `.claude/orchestrator-active` exists (the workflow creates it at the start of `implement` and removes it after archive), so normal development is unaffected.
 It blocks (exit 2, message to the agent):
 - edits to core modules, the wiki, `openspec/specs/`, `openspec/config.yaml`, root build files, the orchestrator's own files and repository-specific protected sample-module paths (guardrails, not implementation baselines);
@@ -388,13 +388,13 @@ Register it in `.claude/settings.json`:
   "hooks": {
     "PreToolUse": [{
       "matcher": "Edit|Write|MultiEdit|NotebookEdit|Bash",
-      "hooks": [{ "type": "command", "command": "\"$CLAUDE_PROJECT_DIR\"/scripts/orchestrator/guard-paths.sh", "statusMessage": "Orchestrator guard" }]
+      "hooks": [{ "type": "command", "command": "\"$CLAUDE_PROJECT_DIR\"/scripts/orchestrator/guard/guard-paths.sh", "statusMessage": "Orchestrator guard" }]
     }]
   }
 }
 ```
 
-The wrapper only starts `python3 -I scripts/orchestrator/guard.py` (it blocks if python3 is missing); the rules live in `guard.py`: `READONLY_ZONES`, `ROLE_PATHS` (what each `agent_type` may edit) and the Bash checks. Port it by editing those lists: iOS `Packages/Core*/*`, `*.xcodeproj/*`, `Tuist/*`, `Package.resolved`; Flutter `packages/core_*/*`,
+The wrapper only starts `python3 -I scripts/orchestrator/guard/guard.py` (it blocks if python3 is missing); the rules live in `guard.py`: `READONLY_ZONES`, `ROLE_PATHS` (what each `agent_type` may edit) and the Bash checks. Port it by editing those lists: iOS `Packages/Core*/*`, `*.xcodeproj/*`, `Tuist/*`, `Package.resolved`; Flutter `packages/core_*/*`,
 the root `pubspec.yaml`, `pubspec.lock`, `melos.yaml`, `analysis_options.yaml`.
 
 Prove it works: create the marker, try a blocked command (for example `openspec archive zz-probe --yes`), confirm the block message, remove the marker.
@@ -403,7 +403,7 @@ Per-role ownership is enforced at write time through `agent_type` (builders writ
 
 ### Unattended runs
 
-`python3 -I scripts/orchestrator/run.py --feature <f> --stage plan --request "..."` (then `implement --base-ref <sha>`, `archive`) starts the workflow headless with `--permission-mode dontAsk`, a run-scoped permission profile passed with `--settings` (deny rules for the read-only zones, applied to subagents too, and only for this launch) and `--max-budget-usd` (default 20). Each stage's JSON result is saved under `.orchestrator/run-result-<stage>.json`; extend the allow list in `run.py` from the permission denials it prints. `--dry-run` shows the command and rules.
+`python3 -I scripts/orchestrator/runner/run.py --feature <f> --stage plan --request "..."` (then `implement --base-ref <sha>`, `archive`) starts the workflow headless with `--permission-mode dontAsk`, a run-scoped permission profile passed with `--settings` (deny rules for the read-only zones, applied to subagents too, and only for this launch) and `--max-budget-usd` (default 20). Each stage's JSON result is saved under `.orchestrator/run-result-<stage>.json`; extend the allow list in `run.py` from the permission denials it prints. `--dry-run` shows the command and rules.
 
 ---
 
@@ -504,10 +504,10 @@ OpenSpec upgrade → re-run the probe change (Step 3) → update pinned version 
 | `docs/orchestrator/proposal.md` | Full design: roles, gates, rubric, ownership, fix loops, templates |
 | `docs/orchestrator/allowlist.yaml` | Import allowlist derived from the wiki |
 | `docs/orchestrator/pipeline.html` | Visual overview of the pipeline |
-| `docs/orchestrator/recipes-deps.yaml`, `scripts/orchestrator/stamp-recipes.py` | Recipe drift detection: dependency files with their review-time hashes, and the tool that re-stamps them after a human review | 
-| `scripts/orchestrator/lint-kit.py` | Consistency lint of the kit itself (rule IDs, skill and recipe links, recipe format, core symbols, duplication); also runs in `preflight` |
-| `scripts/orchestrator/eval-mechanical.py` | Mechanical gate checks |
-| `scripts/orchestrator/guard-paths.sh` + `.claude/settings.json` | Guardrail hook |
+| `docs/orchestrator/recipes-deps.yaml`, `scripts/orchestrator/maintenance/stamp-recipes.py` | Recipe drift detection: dependency files with their review-time hashes, and the tool that re-stamps them after a human review |
+| `scripts/orchestrator/maintenance/lint-kit.py` | Consistency lint of the kit itself (rule IDs, skill and recipe links, recipe format, core symbols, duplication); also runs in `preflight` |
+| `scripts/orchestrator/gates/eval-mechanical.py` | Mechanical gate checks |
+| `scripts/orchestrator/guard/guard-paths.sh` + `.claude/settings.json` | Guardrail hook |
 | `.claude/agents/feature-*.md` | Role definitions |
 | `.claude/skills/{wiki-context,eval-mechanical,allowlist-derive,recipes-presentation,recipes-data,recipes-module}/` | Shared routines |
 | `.claude/workflows/openspec-feature.js` | Orchestration workflow |

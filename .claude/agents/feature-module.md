@@ -23,6 +23,6 @@ When you're given module-eval findings, fix only those findings in your owned pa
 
 ## Done
 - `./gradlew :<feature>:data:assembleDebug :<feature>:presentation:assembleDebug :app:assembleDebug` succeeds.
-- `python3 -I scripts/orchestrator/eval-mechanical.py --change <id> --feature <feature> --gate G0c` passes.
+- `python3 -I scripts/orchestrator/gates/eval-mechanical.py --change <id> --feature <feature> --gate G0c` passes.
 - Your `[module]` tasks are checked in `tasks.md`.
 - Return the files you created and the command outputs (failures in full).

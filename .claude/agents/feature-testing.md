@@ -20,6 +20,6 @@ You implement only the `[testing]` tasks. Use the `wiki-context` skill with role
 
 ## Final checks
 1. `./gradlew :<feature>:data:testDebugUnitTest :<feature>:presentation:testDebugUnitTest`.
-2. `python3 -I scripts/orchestrator/eval-mechanical.py --change <id> --feature <feature> --gate G3 --gradle --base <base-ref>`.
+2. `python3 -I scripts/orchestrator/gates/eval-mechanical.py --change <id> --feature <feature> --gate G3 --gradle --base <base-ref>`.
 3. Return each defect as `{"test", "scenario", "failure", "layer": "data|viewmodel|view|analytics|test|spec", "reason"}`. The coordinator routes production fixes to the owning agent.
    Never fix production code yourself, and never weaken or delete tests.
