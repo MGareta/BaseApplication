@@ -244,7 +244,7 @@ The repository ships with an optional workflow in which Claude Code agents deliv
 
 - [`openwiki/`](openwiki/index.md): a generated, searchable index of the codebase. Start at [`openwiki/quickstart.md`](openwiki/quickstart.md) to find the right page for networking, caching, navigation, forms, theming, testing and more. A scheduled GitHub Actions workflow refreshes it; do not edit generated pages by hand.
 - [`openspec/`](openspec): spec-driven changes (`add-<feature>-feature`) with requirements, scenarios, design and role-tagged tasks.
-- [`docs/orchestrator/`](docs/orchestrator): the pipeline design ([`proposal.md`](docs/orchestrator/proposal.md)), a step-by-step [`setup-guide.md`](docs/orchestrator/setup-guide.md) and an interactive [`pipeline.html`](docs/orchestrator/pipeline.html) overview.
+- [`docs/orchestrator/`](docs/orchestrator): the pipeline design ([`proposal.md`](docs/orchestrator/proposal.md)), the single list of build and review rules in [`rubric.md`](docs/orchestrator/rubric.md), hand-written how-to recipes as skills in [`.claude/skills/recipes-*`](.claude/skills), a step-by-step [`setup-guide.md`](docs/orchestrator/setup-guide.md) and an interactive [`pipeline.html`](docs/orchestrator/pipeline.html) overview.
 
 The pipeline runs through the gates below. Each team has a builder agent and a read-only evaluator, and a human approves the plan and the final result.
 
@@ -252,7 +252,7 @@ The pipeline runs through the gates below. Each team has a builder agent and a r
 |---|---|---|
 | 0 | Module | `feature-module`, `feature-module-eval` |
 | 1 | Data | `feature-data`, `feature-data-test`, `feature-data-eval` |
-| 2 | Presentation | `feature-presentation-viewmodel`, `feature-presentation-view`, `feature-presentation-analytics`, `feature-presentation-eval` |
+| 2 | Presentation | `feature-presentation-viewmodel` (includes analytics), `feature-presentation-view`, `feature-presentation-eval` |
 | 3 | Testing | `feature-testing` |
 
 Using these tools is optional: the project builds and runs without them.
