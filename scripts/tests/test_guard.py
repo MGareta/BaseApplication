@@ -66,7 +66,7 @@ class GuardTests(unittest.TestCase):
     # ---- read-only zones, whoever asks
     def test_zones_blocked_for_everyone(self):
         for p in ("core/data/X.kt", "openwiki/index.md", ".claude/agents/a.md", "scripts/orchestrator/guard/guard.py", "scripts/benchmark/collect.py",
-                  ".openwikiignore", "AGENTS.md", ".github/workflows/x.yml", "docs/orchestrator/rubric.md", "build.gradle.kts",
+                  ".openwikiignore", "AGENTS.md", ".github/workflows/x.yml", "docs/orchestrator/reference/rubric.md", "build.gradle.kts",
                   "openspec/config.yaml", "openspec/specs/x/spec.md", "gradle/wrapper/x"):
             for role in (None, "feature-data", "feature-coordinator", "general-purpose"):
                 self.blocked(write_call(self.root, p, role))

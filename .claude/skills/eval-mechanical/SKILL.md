@@ -5,7 +5,7 @@ description: Run the deterministic gate checks (OpenSpec validation, import allo
 
 # eval-mechanical
 
-Runs `scripts/orchestrator/gates/eval-mechanical.py`, which implements the mechanical rules of `docs/orchestrator/proposal.md` §7.3.
+Runs `scripts/orchestrator/gates/eval-mechanical.py`, which implements the mechanical rules of `docs/orchestrator/reference/proposal.md` §7.3.
 
 ## Usage
 
@@ -31,4 +31,4 @@ python3 -I scripts/orchestrator/gates/eval-mechanical.py --change <change-id> --
 
 ## After running
 
-Mechanical PASS is necessary but not sufficient: eval agents then apply the judged rules of `docs/orchestrator/rubric.md` to the files that passed.
+Mechanical PASS is necessary but not sufficient: eval agents then apply the judged rules of `docs/orchestrator/reference/rubric.md` to the files that passed.

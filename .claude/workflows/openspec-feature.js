@@ -1,6 +1,6 @@
 export const meta = {
   name: 'openspec-feature',
-  description: 'OpenSpec-driven feature delivery: plan, module, data, presentation, testing, archive (docs/orchestrator/proposal.md)',
+  description: 'OpenSpec-driven feature delivery: plan, module, data, presentation, testing, archive (docs/orchestrator/reference/proposal.md)',
   whenToUse: 'Deliver a new feature as :<feature>:data + :<feature>:presentation through OpenSpec. Run with stage "plan", approve, then "implement", then "archive".',
   phases: [
     { title: 'Preflight', detail: 'OpenSpec version, prerequisites P1/P2, allowlist freshness' },
@@ -77,7 +77,7 @@ const DONE = {
 }
 
 const ctx = `OpenSpec change: ${id}. Feature: ${feature}. Modules: :${feature}:data (com.${feature}.data), :${feature}:presentation (com.${feature}.presentation).
-Design: docs/orchestrator/proposal.md. Run state: openspec/changes/${id}/.orchestrator/.`
+Design: docs/orchestrator/reference/proposal.md. Run state: openspec/changes/${id}/.orchestrator/.`
 
 function mechanical(gate, extra) {
   const flags = gate === 'preflight' || gate === 'G0a' ? '' : ' --gradle'

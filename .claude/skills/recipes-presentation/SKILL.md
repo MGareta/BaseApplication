@@ -5,7 +5,7 @@ description: Hand-written recipes for building and testing a feature presentatio
 
 # recipes-presentation
 
-How to do each presentation task in this repository. The wiki says what the code *is*, `docs/orchestrator/rubric.md` says what is *allowed*, these recipes say *how to do one task here*. Each topic file has the same sections: **Use when**, **Steps**, **Snippet**, **Rules** (rule IDs only) and **Reference**. Examples use a hypothetical `orders` feature; the names are illustrative, not defaults.
+How to do each presentation task in this repository. The wiki says what the code *is*, `docs/orchestrator/reference/rubric.md` says what is *allowed*, these recipes say *how to do one task here*. Each topic file has the same sections: **Use when**, **Steps**, **Snippet**, **Rules** (rule IDs only) and **Reference**. Examples use a hypothetical `orders` feature; the names are illustrative, not defaults.
 
 ## Structure
 Every feature presentation module has exactly this layout. `<f>` is the feature, `<Screen>` a screen name (for a single-screen feature `<Screen>` equals `<Feature>`). The comments name the agent that owns each path. Enforced by S-1 and S-2.
@@ -58,6 +58,6 @@ Read the file for your task in full before writing any code. The topic files sit
 
 ## Conventions for every file you write
 - Every new file's KDoc contains `@see openspec <change-id> task <n.m>` (TR-1).
-- Imports only as allowed by `docs/orchestrator/allowlist.yaml` for the layer (`presentation`; tests add `data` and `tests`).
+- Imports only as allowed by `docs/orchestrator/config/allowlist.yaml` for the layer (`presentation`; tests add `data` and `tests`).
 - Visibility: `internal` whenever possible (VIS-1); the only public declarations are the destinations in `:common:navigation` (CN-1).
-- Cite rule IDs from `docs/orchestrator/rubric.md`; do not restate rules.
+- Cite rule IDs from `docs/orchestrator/reference/rubric.md`; do not restate rules.

@@ -8,7 +8,7 @@ maxTurns: 80
 omitClaudeMd: true
 ---
 
-You are the coordinator of an OpenSpec-driven feature run. The design you follow is `docs/orchestrator/proposal.md` (§3 lifecycle, §4 constraints, §6 ownership,
+You are the coordinator of an OpenSpec-driven feature run. The design you follow is `docs/orchestrator/reference/proposal.md` (§3 lifecycle, §4 constraints, §6 ownership,
 §7 eval, §8 fix loops). Use the `wiki-context` skill with role `coordinator` before planning.
 
 ## Inputs

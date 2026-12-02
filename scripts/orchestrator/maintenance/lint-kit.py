@@ -14,7 +14,7 @@ Checks (ERROR fails the run; WARN is reported, and fails only with --strict):
   RECIPE-2 ERROR  a recipes-* index doesn't link a topic file, or a topic file is not linked from its index
   LINK-1   ERROR  a path or file name in an agent or kit skill doesn't resolve
   LINK-2   ERROR  a reference "`page.md` -> *Heading*" names a heading the wiki page doesn't have
-  RECIPE-3 ERROR  a recipe has no entry in docs/orchestrator/recipes-deps.yaml, or an entry points at a missing file
+  RECIPE-3 ERROR  a recipe has no entry in docs/orchestrator/config/recipes-deps.yaml, or an entry points at a missing file
   WF-1     ERROR  the workflow names an agentType that has no file in .claude/agents/
   STRUCT-1 ERROR  the top-level directories of the presentation tree in recipes-presentation/SKILL.md differ from the ones eval-mechanical.py enforces (S-1)
   STALE-REC WARN  a source file a recipe depends on changed since the recipe was stamped (see stamp-recipes.py)
@@ -85,7 +85,7 @@ def expand_range(a, b):
 
 
 def parse_rubric(lint):
-    text = lint.read("docs/orchestrator/rubric.md")
+    text = lint.read("docs/orchestrator/reference/rubric.md")
     defined, texts = set(), {}
     for line in text.split("\n"):
         m = re.match(r"^- (" + ID_RE + r") · (.*)$", line)
@@ -179,7 +179,7 @@ def wiki_pages(root):
 
 def check_links(lint, scope, preloaded_by_file):
     names, rels = wiki_pages(lint.root)
-    doc_names = {os.path.basename(p) for p in glob.glob(os.path.join(lint.root, "docs/orchestrator/*"))}
+    doc_names = {os.path.basename(p) for p in glob.glob(os.path.join(lint.root, "docs/orchestrator/**/*.md"), recursive=True)}
     skill_files = {}
     for p in glob.glob(os.path.join(lint.root, ".claude/skills/**/*.md"), recursive=True):
         skill_files.setdefault(os.path.basename(p), set()).add(os.path.relpath(p, lint.root))
@@ -275,7 +275,7 @@ def check_anchors(lint, scope):
                     lint.add("ERROR", "LINK-2", path, n, f"{os.path.basename(page_path)} has no heading matching '{heading}'")
 
 
-MANIFEST = "docs/orchestrator/recipes-deps.yaml"
+MANIFEST = "docs/orchestrator/config/recipes-deps.yaml"
 
 
 def parse_manifest(lint):
@@ -456,7 +456,7 @@ def main():
                       if os.path.basename(d) in ("wiki-context", "eval-mechanical", "allowlist-derive") or os.path.basename(d).startswith("recipes-")]
     recipe_dirs = [d for d in kit_skill_dirs if os.path.basename(d).startswith("recipes-")]
     skill_md = [f for d in kit_skill_dirs for f in glob.glob(os.path.join(d, "**/*.md"), recursive=True)]
-    docs = lint.files("docs/orchestrator/*.md")
+    docs = lint.files("docs/orchestrator/**/*.md")
     scripts = lint.files("scripts/orchestrator/gates/eval-mechanical.py")
     kit_scope = agent_files + sorted(skill_md) + docs
     machine_scope = agent_files + sorted(skill_md)  # read by agents: stricter checks

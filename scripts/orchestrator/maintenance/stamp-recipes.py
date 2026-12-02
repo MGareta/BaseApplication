@@ -5,7 +5,7 @@ Usage:
   stamp-recipes.py [recipe ...]     stamp the named recipes (e.g. recipes-data/feature-data.md), or all when none is given
   stamp-recipes.py --status         list recipes whose dependencies changed since they were stamped
 
-Reads and rewrites docs/orchestrator/recipes-deps.yaml (see its header). Only the hashes change; comments, order
+Reads and rewrites docs/orchestrator/config/recipes-deps.yaml (see its header). Only the hashes change; comments, order
 and the dependency lists are kept. Stamp a recipe only after reading it against the changed source: a stamp
 asserts that the recipe still matches. Standard library only. Run with `python3 -I`.
 """
@@ -17,7 +17,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = subprocess.run(["git", "rev-parse", "--show-toplevel"], cwd=HERE, capture_output=True, text=True).stdout.strip()
-MANIFEST = os.path.join(ROOT, "docs/orchestrator/recipes-deps.yaml")
+MANIFEST = os.path.join(ROOT, "docs/orchestrator/config/recipes-deps.yaml")
 
 
 def file_hash(rel):

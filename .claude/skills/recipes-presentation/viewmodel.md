@@ -92,7 +92,7 @@ val orders: Flow<PagingData<OrderUi>> = withUseCaseScopePaging<Int, Order>(
 `PagingComponent` is unusable (V-K4); the screen uses `collectAsLazyPagingItems()` from `androidx.paging.compose` (`screen-ui.md`).
 
 ## Rules
-VIS-1, L-1, S-1, VM-1…VM-6, V-K5 (`docs/orchestrator/rubric.md`).
+VIS-1, L-1, S-1, VM-1…VM-6, V-K5 (`docs/orchestrator/reference/rubric.md`).
 
 ## Reference
 `openwiki/core-presentation/base-architecture.md`, `coroutines.md`, `forms.md` (if forms), `core-dependencies/dependency-visibility.md`.

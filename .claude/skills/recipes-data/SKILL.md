@@ -5,7 +5,7 @@ description: Hand-written recipes for building and testing the data layer of a f
 
 # recipes-data
 
-How to do each data-layer task in this repository. The wiki says what the code *is*, `docs/orchestrator/rubric.md` says what is *allowed*, these recipes say *how to do one task here*. Each topic file has the same sections: **Use when**, **Steps**, **Snippet**, **Rules** (rule IDs only) and **Reference**. Examples use a hypothetical `orders` feature; the names are illustrative, not defaults.
+How to do each data-layer task in this repository. The wiki says what the code *is*, `docs/orchestrator/reference/rubric.md` says what is *allowed*, these recipes say *how to do one task here*. Each topic file has the same sections: **Use when**, **Steps**, **Snippet**, **Rules** (rule IDs only) and **Reference**. Examples use a hypothetical `orders` feature; the names are illustrative, not defaults.
 
 ## Structure
 A feature data module has these paths, and **every one of them is optional**: the approved `design.md` → *Data API surface* applicability table decides which exist. Implement every component marked `Required` at its planned path, do not create one marked `N/A`, and never add empty or placeholder files. If the design omits a needed component or marks a required one `N/A`, stop and request a spec change. Another feature's layout is never a baseline. Owned by the data agent unless noted.
@@ -39,6 +39,6 @@ Read the topic file for your task in full before writing data code. The topic fi
 
 ## Conventions for every file you write
 - Every new file's KDoc contains `@see openspec <change-id> task <n.m>` (TR-1). Public classes also need KDoc for Detekt.
-- Imports only as allowed by `docs/orchestrator/allowlist.yaml` for the layer (`data`; tests add `tests`). No DataStore, Firebase or presentation imports in `src/main`; no MockWebServer, Truth or Mockito in tests.
+- Imports only as allowed by `docs/orchestrator/config/allowlist.yaml` for the layer (`data`; tests add `tests`). No DataStore, Firebase or presentation imports in `src/main`; no MockWebServer, Truth or Mockito in tests.
 - Visibility: `internal` whenever possible (D-10 in `src/main`, TR-6 in tests).
-- Cite rule IDs from `docs/orchestrator/rubric.md`; do not restate rules.
+- Cite rule IDs from `docs/orchestrator/reference/rubric.md`; do not restate rules.

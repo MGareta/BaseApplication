@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PreToolUse guard for orchestrated feature runs (docs/orchestrator/proposal.md section 10.4).
+"""PreToolUse guard for orchestrated feature runs (docs/orchestrator/reference/proposal.md section 10.4).
 
 Active only while `.claude/orchestrator-active` exists (it holds the OpenSpec change id). Reads the hook JSON on stdin.
 Exit 0 allows the tool call; exit 2 blocks it and shows stderr to the agent. Any internal error blocks (fail closed).

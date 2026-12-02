@@ -27,14 +27,13 @@ This section supersedes conflicting details in the rest of the document and in t
 | File | Purpose |
 |---|---|
 | `openspec/config.yaml` | Project context, artifact rules, apply/archive guidance (§3.4) |
-| `docs/orchestrator/allowlist.yaml` | Allowlist v1 (§7.1) |
+| `docs/orchestrator/config/allowlist.yaml` | Allowlist v1 (§7.1) |
 | `.openwikiignore` | The wiki is scoped to the core (allow-list ignore file) and regenerated manually with the `openwiki` command |
-| `docs/orchestrator/recipes-deps.yaml`, `scripts/orchestrator/maintenance/stamp-recipes.py` | The source files each hand-written recipe depends on, with their content hash at review time. The lint reports a recipe whose dependency changed (`STALE-REC`, shown by preflight as `PRE-RECIPE`), and the git hook prints a reminder when a commit touches one. After reviewing the recipe, `stamp-recipes.py` records the new hashes |
+| `docs/orchestrator/config/recipes-deps.yaml`, `scripts/orchestrator/maintenance/stamp-recipes.py` | The source files each hand-written recipe depends on, with their content hash at review time. The lint reports a recipe whose dependency changed (`STALE-REC`, shown by preflight as `PRE-RECIPE`), and the git hook prints a reminder when a commit touches one. After reviewing the recipe, `stamp-recipes.py` records the new hashes |
 | `scripts/orchestrator/maintenance/lint-kit.py` | Kit consistency lint, run by `preflight` (finding `PRE-LINT`, CRITICAL on any ERROR). Checks that every rule ID cited resolves in `rubric.md`, `skills:` names and recipe links resolve, recipes have their five sections, core symbols named in recipes still exist, and warns on duplicated code blocks, long lines and restated rule text. `--strict` fails on warnings |
 | `scripts/orchestrator/gates/eval-mechanical.py` | Mechanical gate checks `preflight`, `G0a`, `G0c`, `G1`, `G2`, `G3` (§7.3); standard-library Python; dry-run against a known module fixture reports exactly its known issues |
 | `scripts/orchestrator/guard/guard-paths.sh` + `scripts/orchestrator/guard/guard.py` | PreToolUse guard (§10.4), active only while `.claude/orchestrator-active` exists. The shell wrapper fails closed; `guard.py` holds the read-only zones, the per-role ownership map and the Bash rules, and is the single source of the zones for RO-1. Tests: `python3 -I scripts/tests/test_guard.py` |
 | `scripts/orchestrator/runner/run.py` | Unattended launcher: `claude -p` in `dontAsk` mode with a run-scoped permission profile (deny rules generated from the guard's zones, an allow list), `--max-budget-usd` (default 20) and the saved JSON result per stage (`.orchestrator/run-result-<stage>.json`: cost, tokens per model, turns, permission denials) that `scripts/benchmark/collect.py` aggregates |
-| `docs/orchestrator/hooks.settings.json` | Hook registration snippet for the guard. It is installed in this repo's `.claude/settings.json`; in another repo, merge it yourself (installing persistent hooks needs your explicit approval) |
 | `.claude/agents/feature-*.md` (10) | Role definitions . Phase 0 is a module team: `feature-module` builds, `feature-module-eval` reviews |
 | `.claude/skills/{wiki-context,eval-mechanical,allowlist-derive,recipes-presentation,recipes-data,recipes-module}/SKILL.md` | Shared routines and recipes (§10.3) |
 | `.claude/workflows/openspec-feature.js` | Orchestration . Stages `plan` → human creates `.orchestrator/plan-approved` → `implement` → human creates `.orchestrator/archive-approved` → `archive` |
@@ -239,7 +238,7 @@ context: |
   Only technology documented in the wiki and already exposed by the convention plugins may be used. No new Gradle dependencies.
   Read-only: core/**, core/dependencies/**, openwiki/**, openspec/specs/**.
   Results: ApiResult (data) and UiResult (presentation). Navigation: com.core.presentation.navigation3 only (never ...navigation legacy).
-  Known core limitations and mandatory workarounds: docs/orchestrator/proposal.md §4 constraint table.
+  Known core limitations and mandatory workarounds: docs/orchestrator/reference/proposal.md §4 constraint table.
 rules:
   proposal:
     - Include a "Platform dependencies" section (permissions, activity results, session, bottom-nav tab, forms, paging) and mark each as supported or blocked.
@@ -400,7 +399,7 @@ All handoffs live in `design.md` (an OpenSpec artifact, versioned with the chang
 
 ## 7. Eval design
 
-### 7.1 Allowlist (`docs/orchestrator/allowlist.yaml`)
+### 7.1 Allowlist (`docs/orchestrator/config/allowlist.yaml`)
 
 **Derivation (repeatable):** (1) read `openwiki/core-dependencies/dependency-visibility.md` (*Compile-time visibility*) and `version-catalog.md` → the libraries visible per module type;
 (2) map each library to its Kotlin package roots; (3) read the "Type reference"/"Usage" sections of `core-data/*` and `core-presentation/*` → permitted base classes,
@@ -545,7 +544,7 @@ One file per role. The file's frontmatter (`model`, `tools`) and body are author
 | Skill | Purpose |
 |---|---|
 | `wiki-context` | Given a role, loads `openwiki/quickstart.md` + the role's page list (in the skill) with `openwiki_read`/Read, and returns the "Gotchas" sections first |
-| `allowlist-derive` | Regenerates `docs/orchestrator/allowlist.yaml` (§7.1) and stamps `source_wiki_update` |
+| `allowlist-derive` | Regenerates `docs/orchestrator/config/allowlist.yaml` (§7.1) and stamps `source_wiki_update` |
 | `eval-mechanical` | Runs the mechanical checks of §7.3 for a gate and emits partial verdict JSON |
 | `recipes-presentation` | Hand-written orchestrator procedure for the presentation layer (layout, ownership, what each design section requires; how a core API is called lives in the wiki's *Usage examples*, where it is regenerated with the source): an index plus topic files (`viewmodel`, `navigation`, `screen-ui`, `forms`, `analytics`, `testing`), each with Use when / Steps / Snippet / Rules / Reference. Preloaded by the viewmodel, view, testing and presentation eval agents through the `skills:` frontmatter field; the agent reads the topic file for its task |
 | `recipes-data` | Same format for the data layer: `feature-data` (API service, DTOs, models, manager, Hilt modules, and when a core service may be used) and `testing`. Preloaded by the data, data-test and data eval agents |
@@ -855,7 +854,7 @@ Integration: OrdersListFeatureTest, OrderDetailFeatureTest, OrdersFilterFeatureT
 
 ## Appendix D: Allowlist
 
-See §7.1 (draft `docs/orchestrator/allowlist.yaml`).
+See §7.1 and the current source file `docs/orchestrator/config/allowlist.yaml`.
 
 ## Appendix E: Eval rubric
 

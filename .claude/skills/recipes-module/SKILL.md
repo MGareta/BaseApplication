@@ -5,7 +5,7 @@ description: Hand-written recipe for creating and wiring the :<feature>:data and
 
 # recipes-module
 
-How to create a feature's two Gradle modules in this repository. The wiki says what the build *is* (`openwiki/core-dependencies`), `docs/orchestrator/rubric.md` says what is *allowed*, this recipe says *how to do the task here*. The example uses a hypothetical `orders` feature; the names are illustrative, not defaults. Do not copy another feature's module layout.
+How to create a feature's two Gradle modules in this repository. The wiki says what the build *is* (`openwiki/core-dependencies`), `docs/orchestrator/reference/rubric.md` says what is *allowed*, this recipe says *how to do the task here*. The example uses a hypothetical `orders` feature; the names are illustrative, not defaults. Do not copy another feature's module layout.
 
 ## Use when
 A `[module]` task (Phase 0). The `<feature>-module` spec is binding.

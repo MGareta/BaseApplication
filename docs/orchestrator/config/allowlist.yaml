@@ -1,5 +1,5 @@
 # Technology allowlist for orchestrated feature work.
-# Derived from openwiki/ by the allowlist-derive skill (method: docs/orchestrator/proposal.md §7.1).
+# Derived from openwiki/ by the allowlist-derive skill (method: docs/orchestrator/reference/proposal.md §7.1).
 # Consumed by scripts/orchestrator/gates/eval-mechanical.py (import checks) and by the eval agents (judged rules).
 # Prefix matching: an import is allowed when it starts with one of the listed prefixes.
 # <feature> is substituted at check time.

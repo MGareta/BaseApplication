@@ -4,9 +4,9 @@
 Usage:
   eval-mechanical.py --change add-orders-feature --feature orders --gate G1 [--gradle] [--base <git-ref>]
 
-Gates: preflight, G0a, G0c, G1, G2, G3; snapshot (record the read-only zones at the start of a run); RO (check them alone; G0c, G1, G2 and G3 also run RO-1 and REQ-1) (docs/orchestrator/proposal.md §3.3, §7.3, docs/orchestrator/rubric.md).
+Gates: preflight, G0a, G0c, G1, G2, G3; snapshot (record the read-only zones at the start of a run); RO (check them alone; G0c, G1, G2 and G3 also run RO-1 and REQ-1) (docs/orchestrator/reference/proposal.md §3.3, §7.3, docs/orchestrator/reference/rubric.md).
 Prints a verdict JSON on stdout; exit 0 when there are no CRITICAL findings, 1 otherwise.
-Standard library only (no PyYAML): reads the simple list structure of docs/orchestrator/allowlist.yaml.
+Standard library only (no PyYAML): reads the simple list structure of docs/orchestrator/config/allowlist.yaml.
 """
 import argparse
 import json
@@ -41,7 +41,7 @@ def read(path):
 # ---------- allowlist (YAML subset: top-level section -> key -> list of strings) ----------
 def load_allowlist():
     data, section, key = {}, None, None
-    for raw in read(os.path.join(ROOT, "docs/orchestrator/allowlist.yaml")).splitlines():
+    for raw in read(os.path.join(ROOT, "docs/orchestrator/config/allowlist.yaml")).splitlines():
         line = raw.split(" #")[0].rstrip() if not raw.lstrip().startswith("- pattern") else raw.rstrip()
         if not line.strip() or line.lstrip().startswith("#"):
             continue
@@ -164,14 +164,14 @@ def gate_preflight(args):
             add("PRE-LINT", "CRITICAL", "scripts/orchestrator/maintenance/lint-kit.py", f"{len(errors)} kit lint error(s), e.g. {'; '.join(errors[:3])}", "human")
         stale = [l for l in out.splitlines() if "STALE-REC" in l]
         if stale:
-            add("PRE-RECIPE", "WARNING", "docs/orchestrator/recipes-deps.yaml", f"{len(stale)} recipe(s) depend on source that changed since they were stamped; review and run stamp-recipes.py. First: {stale[0][:160]}", "human")
+            add("PRE-RECIPE", "WARNING", "docs/orchestrator/config/recipes-deps.yaml", f"{len(stale)} recipe(s) depend on source that changed since they were stamped; review and run stamp-recipes.py. First: {stale[0][:160]}", "human")
     stamp_file = os.path.join(ROOT, "openwiki/.last-update.json")
     if os.path.exists(stamp_file):
         updated = json.loads(read(stamp_file)).get("updatedAt", "")[:10]
-        text = read(os.path.join(ROOT, "docs/orchestrator/allowlist.yaml"))
+        text = read(os.path.join(ROOT, "docs/orchestrator/config/allowlist.yaml"))
         match = re.search(r'source_wiki_update:\s*"([^"]+)"', text)
         if match and updated and match.group(1) < updated:
-            add("PRE-AL", "WARNING", "docs/orchestrator/allowlist.yaml", f"allowlist derived from wiki {match.group(1)}, wiki updated {updated}; run allowlist-derive", "coordinator")
+            add("PRE-AL", "WARNING", "docs/orchestrator/config/allowlist.yaml", f"allowlist derived from wiki {match.group(1)}, wiki updated {updated}; run allowlist-derive", "coordinator")
 
 
 def gate_g0a(args):

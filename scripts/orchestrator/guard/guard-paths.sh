@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# PreToolUse guard for orchestrated feature runs (docs/orchestrator/proposal.md section 10.4).
+# PreToolUse guard for orchestrated feature runs (docs/orchestrator/reference/proposal.md section 10.4).
 # Thin wrapper: the logic lives in guard.py (role-aware, unit-tested). Active only while .claude/orchestrator-active exists.
 # Exit 2 blocks the tool call; any other non-zero exit would NOT block, so every failure path here exits 2 (fail closed).
 set -u

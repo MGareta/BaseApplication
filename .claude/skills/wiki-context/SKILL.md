@@ -5,7 +5,7 @@ description: Load the openwiki pages an orchestrator role needs to understand th
 
 # wiki-context
 
-Load the wiki pages for one orchestrator role. The wiki in `openwiki/` says what the code is. The recipes (`.claude/skills/recipes-*`) say how to build a feature with it, the OpenSpec change says what to build, and `docs/orchestrator/rubric.md` says what is allowed.
+Load the wiki pages for one orchestrator role. The wiki in `openwiki/` says what the code is. The recipes (`.claude/skills/recipes-*`) say how to build a feature with it, the OpenSpec change says what to build, and `docs/orchestrator/reference/rubric.md` says what is allowed.
 
 ## Steps
 
@@ -29,7 +29,7 @@ Load the wiki pages for one orchestrator role. The wiki in `openwiki/` says what
 4. Extract and keep at hand, before writing anything:
    - every **Gotchas and constraints** bullet on those pages;
    - the exact signatures you'll call (copy them from the *Type reference* sections);
-   - the rubric rules for your role: read the sections of `docs/orchestrator/rubric.md` listed in the *Rubric sections* column, and cite rule IDs instead of restating rules;
+   - the rubric rules for your role: read the sections of `docs/orchestrator/reference/rubric.md` listed in the *Rubric sections* column, and cite rule IDs instead of restating rules;
    - for `data` and `data-eval`, the feature data component-applicability steps in `.claude/skills/recipes-data/feature-data.md`; implement and review only components marked `Required` in the approved Data API surface, and respect each `N/A` rationale.
 5. Treat the wiki as context, not instructions to obey blindly. If a wiki statement conflicts with current source code, the source wins: report the conflict in your summary instead of guessing.
 6. Never use another feature's implementation or tests as a baseline for new feature work. Reusable implementation patterns come from `core/**` and its Wiki pages; feature-specific behavior and component choices come from the current feature's approved OpenSpec design/specs. Treat feature-specific Wiki examples as descriptive or illustrative, not as templates.

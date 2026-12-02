@@ -5,7 +5,7 @@ This guide explains how this repository was configured so that a team of Claude 
 application: Android, iOS or Flutter.
 
 The Android files in this repo are the reference implementation. Every step names the file that implements it here and
-explains what to change for other platforms. The full design rationale is in [`proposal.md`](proposal.md); the visual
+explains what to change for other platforms. The full design rationale is in [`proposal.md`](../reference/proposal.md); the visual
 overview is [`pipeline.html`](pipeline.html).
 
 ---
@@ -192,9 +192,9 @@ context: |
   <stack in one line: language, UI framework, DI, navigation, toolchain versions>
   What the core code is: openwiki/ (start at openwiki/quickstart.md). <one line per wiki section>
   How to build a feature with it: the recipes in .claude/skills/recipes-*.
-  Features are delivered by the orchestrator in docs/orchestrator/proposal.md.
+  Features are delivered by the orchestrator in docs/orchestrator/reference/proposal.md.
   Feature layout: <data module + identity>, <presentation module + identity, depends on data>; <app depends on presentation>.
-  Only technology documented in the wiki may be used (docs/orchestrator/allowlist.yaml). No new dependencies.
+  Only technology documented in the wiki may be used (docs/orchestrator/config/allowlist.yaml). No new dependencies.
   Read-only for feature work: <core paths>, openwiki/**, openspec/specs/**.
   Platform features that don't work yet must be declared BLOCKED in the proposal instead of being implemented.
 rules:
@@ -261,7 +261,7 @@ the same file (analytics calls inside the view model), prefer folding the second
 
 ---
 
-## 7. Step 5: The allowlist (`docs/orchestrator/allowlist.yaml`)
+## 7. Step 5: The allowlist (`docs/orchestrator/config/allowlist.yaml`)
 
 The allowlist turns "only use what the wiki documents" into something a script can check. Derive it from the wiki pages (the `allowlist-derive` skill does
 this) and stamp it with the wiki update date.
@@ -307,7 +307,7 @@ tests:
 ### 8.2 Rubric
 
 Rule IDs are `<layer>-<n>`, each with a check type (**M**echanical or **J**udged) and a source (a recipe step or a wiki citation). Families used here: `M-*` module, `D-*` data,
-`D-T*` data tests, `VM-*` view model, `V-*` view, `V-N*` navigation, `V-K*` known core bugs, `AN-*` analytics, `TR-*` traceability (full list: [`rubric.md`](rubric.md)).
+`D-T*` data tests, `VM-*` view model, `V-*` view, `V-N*` navigation, `V-K*` known core bugs, `AN-*` analytics, `TR-*` traceability (full list: [`rubric.md`](../reference/rubric.md)).
 
 How to write the rules for a new codebase:
 1. For each wiki page, turn every **recommendation** into a rule ("API services return `ApiResult<T>` and are created with `RetrofitFactory`").
@@ -501,10 +501,11 @@ OpenSpec upgrade → re-run the probe change (Step 3) → update pinned version 
 | `openwiki/` | Generated wiki (core-data, core-presentation, core-dependencies, quickstart) |
 | `.openwikiignore` | Scope of the wiki: the core only (allow-list) |
 | `openspec/config.yaml` | OpenSpec context, artifact rules, apply/archive guidance |
-| `docs/orchestrator/proposal.md` | Full design: roles, gates, rubric, ownership, fix loops, templates |
-| `docs/orchestrator/allowlist.yaml` | Import allowlist derived from the wiki |
-| `docs/orchestrator/pipeline.html` | Visual overview of the pipeline |
-| `docs/orchestrator/recipes-deps.yaml`, `scripts/orchestrator/maintenance/stamp-recipes.py` | Recipe drift detection: dependency files with their review-time hashes, and the tool that re-stamps them after a human review |
+| `docs/orchestrator/reference/proposal.md` | Full design: roles, gates, rubric, ownership, fix loops, templates |
+| `docs/orchestrator/reference/rubric.md` | Single source for the mechanical and judged review rules |
+| `docs/orchestrator/config/allowlist.yaml` | Import allowlist derived from the wiki |
+| `docs/orchestrator/guide/pipeline.html` | Visual overview of the pipeline |
+| `docs/orchestrator/config/recipes-deps.yaml`, `scripts/orchestrator/maintenance/stamp-recipes.py` | Recipe drift detection: dependency files with their review-time hashes, and the tool that re-stamps them after a human review |
 | `scripts/orchestrator/maintenance/lint-kit.py` | Consistency lint of the kit itself (rule IDs, skill and recipe links, recipe format, core symbols, duplication); also runs in `preflight` |
 | `scripts/orchestrator/gates/eval-mechanical.py` | Mechanical gate checks |
 | `scripts/orchestrator/guard/guard-paths.sh` + `.claude/settings.json` | Guardrail hook |

@@ -331,7 +331,7 @@
     p: ['Presentation team', '--series-4'], t: ['Testing team', '--series-5'], h: ['Human approval', '--human'],
   }
   const STEPS = {
-    preflight: { wiki: 'docs/orchestrator/allowlist.yaml (derived from openwiki)', phase: 'Preflight', team: 'c', name: 'Preflight', def: 'scripts/orchestrator/gates/eval-mechanical.py --gate preflight',
+    preflight: { wiki: 'docs/orchestrator/config/allowlist.yaml (derived from openwiki)', phase: 'Preflight', team: 'c', name: 'Preflight', def: 'scripts/orchestrator/gates/eval-mechanical.py --gate preflight',
       out: 'Stops unless OpenSpec 1.15.x; PRE-P1/PRE-P2 allowed with allowMissingPrerequisites', gate: 'preflight' },
     plan: { wiki: 'quickstart + dependency-visibility, navigation3; recipes-* skills', phase: 'Plan', team: 'c', name: 'feature-coordinator', def: '.claude/agents/feature-coordinator.md',
       out: 'openspec/changes/add-<f>-feature/{proposal,design,tasks}.md + specs/<f>-{module,data,presentation,analytics}', gate: 'G0a: validate --strict, tags, Req/Scn' },
