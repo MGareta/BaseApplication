@@ -1,0 +1,31 @@
+# OpenWiki documents what the core is, not who uses it.
+#
+# Allow-list: ignore every top-level entry, then re-include the core infrastructure.
+# The re-includes have no trailing slash on purpose: a directory-only rule leaves the folder itself
+# ignored when it is tested as a plain path, and OpenWiki then cannot write openwiki/.
+# Feature modules (any <feature>/ folder), the orchestrator kit (.claude, docs, scripts),
+# specs (openspec) and CI (.github) are therefore never read, and a new feature is
+# excluded automatically without editing this file.
+#
+# Careful when adding a rule: if existing wiki Claims cite a path you start ignoring, `openwiki_begin`
+# fails with an opaque error. Rewrite those pages first (retracting the Claims) with the rule absent,
+# then add it. Verify by running openwiki afterwards.
+/*
+!/app
+!/core
+!/common
+!/config
+!/gradle
+!/openwiki
+!/AGENTS.md
+!/CLAUDE.md
+!/*.kts
+!/gradle.properties
+
+# Inside :common:navigation the per-feature destinations are feature code, not core
+/common/navigation/src/main/java/com/common/navigation/destination/
+
+# Build output and local noise inside the re-included trees
+**/build/
+**/.gradle/
+**/.DS_Store
