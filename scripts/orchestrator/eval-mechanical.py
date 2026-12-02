@@ -4,7 +4,7 @@
 Usage:
   eval-mechanical.py --change add-orders-feature --feature orders --gate G1 [--gradle] [--base <git-ref>]
 
-Gates: preflight, G0a, G0c, G1, G2, G3 (docs/orchestrator/proposal.md §3.3, §7.2, §7.3).
+Gates: preflight, G0a, G0c, G1, G2, G3; snapshot (record the read-only zones at the start of a run); RO (check them alone; G0c, G1, G2 and G3 also run RO-1 and REQ-1) (docs/orchestrator/proposal.md §3.3, §7.3, docs/orchestrator/rubric.md).
 Prints a verdict JSON on stdout; exit 0 when there are no CRITICAL findings, 1 otherwise.
 Standard library only (no PyYAML): reads the simple list structure of docs/orchestrator/allowlist.yaml.
 """
@@ -156,6 +156,15 @@ def gate_preflight(args):
         src = read(os.path.join(plugins, name))
         if "configureTests()" not in src or "kspTest(" not in src:
             add("PRE-P2", "CRITICAL", f"{rel(plugins)}/{name}", "configureTests() and kspTest(hilt-compiler) missing (prerequisite P2)", "human")
+    lint = os.path.join(ROOT, "scripts/orchestrator/lint-kit.py")
+    if os.path.exists(lint):
+        code, out, _ = run([sys.executable, "-I", lint])
+        if code != 0:
+            errors = [l for l in out.splitlines() if l.startswith("ERROR")]
+            add("PRE-LINT", "CRITICAL", "scripts/orchestrator/lint-kit.py", f"{len(errors)} kit lint error(s), e.g. {'; '.join(errors[:3])}", "human")
+        stale = [l for l in out.splitlines() if "STALE-REC" in l]
+        if stale:
+            add("PRE-RECIPE", "WARNING", "docs/orchestrator/recipes-deps.yaml", f"{len(stale)} recipe(s) depend on source that changed since they were stamped; review and run stamp-recipes.py. First: {stale[0][:160]}", "human")
     stamp_file = os.path.join(ROOT, "openwiki/.last-update.json")
     if os.path.exists(stamp_file):
         updated = json.loads(read(stamp_file)).get("updatedAt", "")[:10]
@@ -285,7 +294,7 @@ def gate_g1(args):
 
 
 def check_presentation_structure(f, main):
-    """S-1: src/main layout of docs/orchestrator/proposal.md section 6.1.1 (mirrors login/presentation)."""
+    """S-1: src/main layout of the Structure in .claude/skills/recipes-presentation/SKILL.md (checked against it by lint-kit STRUCT-1)."""
     base = os.path.join(ROOT, f, "presentation/src/main/java/com", f, "presentation")
     cap = f[:1].upper() + f[1:]
     owners = {"viewModel": "viewmodel", "model": "view", "navigation": "view", "view": "view", "di": "view", "analytics": "analytics"}
@@ -520,15 +529,92 @@ def gradle(args, tasks, rule, owner):
         add(rule, "CRITICAL", " ".join(tasks), f"Gradle failed:\n{tail}", owner)
 
 
+# ---------- read-only zones (RO-1) ----------
+# Paths a feature run may never change. The hook (guard-paths.sh) blocks the obvious writes; this gate is the
+# deterministic backstop: the start of a run records a content hash of every file in these zones, and every later
+# gate fails if any of them was added, changed or deleted, however it happened (an editor tool, cp, rm, a script).
+# Hashing, not `git diff`, so uncommitted work that existed before the run is not mistaken for an agent edit.
+def _load_guard():
+    """The zone list lives in guard.py so the hook and this gate can never disagree. Loaded by path: `python3 -I` does not
+    put this script's directory on sys.path."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("guard", os.path.join(os.path.dirname(os.path.abspath(__file__)), "guard.py"))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+_guard = _load_guard()
+READONLY_ZONES = _guard.READONLY_ZONES
+READONLY_IGNORED = _guard.READONLY_EXEMPT
+
+
+def readonly_files():
+    out = subprocess.run(["git", "ls-files", "-co", "--exclude-standard"], cwd=ROOT, capture_output=True, text=True).stdout
+    return sorted(p for p in out.splitlines()
+                  if p.startswith(READONLY_ZONES) and not p.endswith(READONLY_IGNORED) and os.path.isfile(os.path.join(ROOT, p)))
+
+
+def readonly_hashes():
+    import hashlib
+    return {p: hashlib.sha256(open(os.path.join(ROOT, p), "rb").read()).hexdigest()[:16] for p in readonly_files()}
+
+
+def snapshot_path(change):
+    return os.path.join(ROOT, "openspec/changes", change, ".orchestrator", "readonly.json")
+
+
+def gate_snapshot(args):
+    path = snapshot_path(args.change)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    hashes = readonly_hashes()
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump({"change": args.change, "files": hashes}, f, indent=0, sort_keys=True)
+    print(f"snapshot: recorded {len(hashes)} read-only file(s) in {rel(path)}", file=sys.stderr)
+
+
+def check_requests(args):
+    """REQ-1: a builder that needs a spec or core change writes openspec/changes/<id>/.orchestrator/requests/<kind>-change-<n>.md and
+    stops. Nothing else in the pipeline reads that folder, so an unresolved request is a CRITICAL finding that stops the run and
+    returns it to a human. The human renames the file to resolved-<name>.md once it has been handled."""
+    folder = os.path.join(ROOT, "openspec/changes", args.change, ".orchestrator", "requests")
+    if not os.path.isdir(folder):
+        return
+    for name in sorted(os.listdir(folder)):
+        if name.endswith(".md") and not name.startswith("resolved-"):
+            add("REQ-1", "CRITICAL", rel(os.path.join(folder, name)),
+                "unresolved change request: a human must decide it, then rename the file to resolved-<name>.md", "human")
+
+
+def check_readonly(args):
+    path = snapshot_path(args.change)
+    if not os.path.exists(path):
+        add("RO-1", "WARNING", rel(path), "no read-only snapshot: the run did not record one at start, so read-only zones are not verified", "coordinator")
+        return
+    before = json.load(open(path, encoding="utf-8")).get("files", {})
+    now = readonly_hashes()
+    for p in sorted(set(before) | set(now)):
+        if p not in now:
+            add("RO-1", "CRITICAL", p, "deleted in a read-only zone", "human")
+        elif p not in before:
+            add("RO-1", "CRITICAL", p, "added in a read-only zone", "human")
+        elif before[p] != now[p]:
+            add("RO-1", "CRITICAL", p, "modified in a read-only zone", "human")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--change", required=True)
     parser.add_argument("--feature", required=True)
-    parser.add_argument("--gate", required=True, choices=["preflight", "G0a", "G0c", "G1", "G2", "G3"])
+    parser.add_argument("--gate", required=True, choices=["preflight", "G0a", "G0c", "G1", "G2", "G3", "snapshot", "RO"])
     parser.add_argument("--gradle", action="store_true", help="also run the gate's Gradle tasks")
     parser.add_argument("--base", help="git ref of the previous gate commit for test-weakening checks")
     args = parser.parse_args()
-    {"preflight": gate_preflight, "G0a": gate_g0a, "G0c": gate_g0c, "G1": gate_g1, "G2": gate_g2, "G3": gate_g3}[args.gate](args)
+    {"preflight": gate_preflight, "G0a": gate_g0a, "G0c": gate_g0c, "G1": gate_g1, "G2": gate_g2, "G3": gate_g3,
+     "snapshot": gate_snapshot, "RO": check_readonly}[args.gate](args)
+    if args.gate in ("G0c", "G1", "G2", "G3"):
+        check_readonly(args)
+        check_requests(args)
     critical = [x for x in findings if x["severity"] == "CRITICAL"]
     print(json.dumps({"gate": args.gate, "change": args.change, "verdict": "FAIL" if critical else "PASS",
                       "mechanical": True, "findings": findings}, indent=2))

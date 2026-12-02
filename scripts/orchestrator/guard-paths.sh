@@ -1,49 +1,17 @@
 #!/usr/bin/env bash
-# PreToolUse guard for orchestrated feature runs (docs/orchestrator/proposal.md §10.4).
-# Active only while .claude/orchestrator-active exists (it contains the OpenSpec change id).
-# Exit 2 blocks the tool call and shows stderr to the agent; exit 0 allows it.
-set -euo pipefail
-
+# PreToolUse guard for orchestrated feature runs (docs/orchestrator/proposal.md section 10.4).
+# Thin wrapper: the logic lives in guard.py (role-aware, unit-tested). Active only while .claude/orchestrator-active exists.
+# Exit 2 blocks the tool call; any other non-zero exit would NOT block, so every failure path here exits 2 (fail closed).
+set -u
 root="${CLAUDE_PROJECT_DIR:-$(pwd)}"
-marker="$root/.claude/orchestrator-active"
-[ -f "$marker" ] || exit 0
-
-change_id="$(tr -d '[:space:]' < "$marker")"
-input="$(cat)"
-tool="$(printf '%s' "$input" | jq -r '.tool_name // empty')"
-
-block() {
-  echo "orchestrator guard: $1 (run: $change_id). If this change is required, write openspec/changes/$change_id/.orchestrator/requests/core-change-<n>.md and stop." >&2
+[ -f "$root/.claude/orchestrator-active" ] || exit 0
+if ! command -v python3 >/dev/null 2>&1; then
+  echo "orchestrator guard: python3 is required while a run is active; blocking every tool call until it is installed or .claude/orchestrator-active is removed" >&2
   exit 2
-}
-
-case "$tool" in
-  Edit|Write|MultiEdit|NotebookEdit)
-    path="$(printf '%s' "$input" | jq -r '.tool_input.file_path // .tool_input.notebook_path // empty')"
-    [ -n "$path" ] || exit 0
-    case "$path" in /*) rel="${path#"$root"/}" ;; *) rel="$path" ;; esac
-    case "$rel" in
-      core/*)                      block "core modules and core/dependencies are read-only" ;;
-      openwiki/*)                  block "openwiki/ is generated and read-only" ;;
-      openspec/specs/*)            block "openspec/specs/ is only changed by 'openspec archive'" ;;
-      openspec/config.yaml)        block "openspec/config.yaml is maintained by humans" ;;
-      gradle/*|build.gradle.kts|gradle.properties) block "root build configuration is read-only" ;;
-      .claude/*|docs/orchestrator/*|scripts/orchestrator/*) block "orchestrator configuration is read-only during a run" ;;
-      demo/*)                      block "demo modules are not part of feature runs" ;;
-    esac
-    ;;
-  Bash)
-    cmd="$(printf '%s' "$input" | jq -r '.tool_input.command // empty')"
-    if printf '%s' "$cmd" | grep -Eq '(^|[;&|[:space:]])openspec[[:space:]]+archive([[:space:]]|$)'; then
-      [ -f "$root/openspec/changes/$change_id/.orchestrator/archive-approved" ] \
-        || block "openspec archive needs human approval (.orchestrator/archive-approved missing)"
-    fi
-    if printf '%s' "$cmd" | grep -Eq 'git[[:space:]]+push'; then
-      block "git push is not allowed during a run"
-    fi
-    if printf '%s' "$cmd" | grep -Eq '(sed[[:space:]]+-i|>[[:space:]]*|tee[[:space:]]+)[^|;&]*(core/|openwiki/|openspec/specs/)'; then
-      block "shell writes to read-only zones are not allowed"
-    fi
-    ;;
+fi
+CLAUDE_PROJECT_DIR="$root" python3 -I "$(dirname "$0")/guard.py"
+rc=$?
+case "$rc" in
+  0|2) exit "$rc" ;;
+  *) echo "orchestrator guard crashed (exit $rc); blocking. If no run is active, delete .claude/orchestrator-active" >&2; exit 2 ;;
 esac
-exit 0
