@@ -1,0 +1,74 @@
+# Source files each hand-written recipe depends on, with the content hash they had when the recipe was last reviewed.
+# A recipe whose dependency changed is reported as stale (STALE-REC) by scripts/orchestrator/lint-kit.py.
+# After reviewing a recipe against the changed source, run: python3 -I scripts/orchestrator/stamp-recipes.py [recipe ...]
+# To add a dependency, add a line with the hash "unstamped" and run the stamp script.
+# Format: "<skill>/<file>:" followed by indented "<repo path>: <hash>" lines.
+
+recipes-presentation/viewmodel.md:
+  core/presentation/src/main/java/com/core/presentation/base/viewmodel/BaseViewModel.kt: 9be0be2febc7
+  core/presentation/src/main/java/com/core/presentation/base/viewmodel/IBaseContract.kt: dbf7e3527e70
+  core/presentation/src/main/java/com/core/presentation/coroutines/CoroutinesUseCaseRunner.kt: 0fbcdc147672
+  core/presentation/src/main/java/com/core/presentation/base/model/UiResult.kt: e16b08ff98ee
+
+recipes-presentation/navigation.md:
+  core/presentation/src/main/java/com/core/presentation/navigation3/model/entry/type/INavigationEntryDialog.kt: 2cf3a1c5af53
+  core/presentation/src/main/java/com/core/presentation/navigation3/model/entry/type/INavigationEntryBottomSheet.kt: a078157c855b
+  core/presentation/src/main/java/com/core/presentation/navigation3/model/graph/type/INavigationGraphBottomNavBar.kt: 8d8b8da7a1e9
+  core/presentation/src/main/java/com/core/presentation/navigation3/model/entry/INavigationEntry.kt: ac5e6d8fd090
+  core/presentation/src/main/java/com/core/presentation/navigation3/model/graph/INavigationGraph.kt: b0f9496463b6
+  core/presentation/src/main/java/com/core/presentation/navigation3/model/destination/INavigationDestination.kt: 2fbee79b1e09
+  core/presentation/src/main/java/com/core/presentation/navigation3/manager/INavigationGraphManager.kt: 6e2bf3fcc521
+  core/presentation/src/main/java/com/core/presentation/navigation3/di/NavigationModule.kt: 96da206cdde3
+  core/dependencies/src/main/java/com/core/dependencies/plugins/FeaturePresentationPlugin.kt: 127d6e6a0872
+
+recipes-presentation/screen-ui.md:
+  core/presentation/src/main/java/com/core/presentation/ui/theme/Theme.kt: a0ada0376e48
+  core/presentation/src/main/java/com/core/presentation/ui/components/bottomnavbar/scrollconnection/BottomNavBarScrollConnection.kt: 7c5878b340ed
+
+recipes-presentation/forms.md:
+  core/presentation/src/main/java/com/core/presentation/ui/components/form/fields/BaseFieldState.kt: b4260bb8a3e8
+  core/presentation/src/main/java/com/core/presentation/ui/components/form/fields/input/TextFieldState.kt: 88d69ec430e8
+  core/presentation/src/main/java/com/core/presentation/ui/components/form/FormState.kt: 75eceaa65a5a
+  core/presentation/src/main/java/com/core/presentation/ui/components/form/validators/Validators.kt: 9d2b96eae74c
+
+recipes-presentation/analytics.md:
+  core/data/src/main/java/com/core/data/analytics/manager/IAnalyticsManager.kt: 5156f51ba6f7
+  core/data/src/main/java/com/core/data/analytics/frameworks/firebase/model/BaseFirebaseTrackEvent.kt: 0092d0a4099e
+  core/data/src/main/java/com/core/data/analytics/frameworks/firebase/model/BaseFirebaseTrackView.kt: 1600e8509e7c
+  core/data/src/main/java/com/core/data/analytics/model/AnalyticsFramework.kt: 498e9b34f00b
+  core/data/src/main/java/com/core/data/analytics/di/AnalyticsModule.kt: 224b7221977a
+
+recipes-presentation/testing.md:
+  core/presentation/src/testFixtures/java/com/core/presentation/BaseTest.kt: aebb3f6a3ad9
+  core/data/src/testFixtures/java/com/core/data/BaseTest.kt: a3634776707c
+  core/presentation/src/main/java/com/core/presentation/navigation3/factory/INavigationGraphFactory.kt: 144ebf710dcb
+  core/data/src/main/java/com/core/data/analytics/di/AnalyticsModule.kt: 224b7221977a
+  core/dependencies/src/main/java/com/core/dependencies/plugins/FeaturePresentationPlugin.kt: 127d6e6a0872
+
+recipes-data/feature-data.md:
+  core/data/src/main/java/com/core/data/cache/utils/Extensions.kt: 1fc6e6579e8f
+  core/data/src/main/java/com/core/data/network/di/factory/RetrofitFactory.kt: 7d53dd8efbf9
+  core/data/src/main/java/com/core/data/network/di/builder/RetrofitBuilder.kt: 362892bf64c6
+  core/data/src/main/java/com/core/data/environment/manager/IEnvironmentManager.kt: 0b05a4eabb26
+  core/data/src/main/java/com/core/data/network/model/ApiResult.kt: ded5d4c2332d
+  core/data/src/main/java/com/core/data/cache/manager/ICacheManager.kt: 2d1e1b98dddb
+  core/dependencies/src/main/java/com/core/dependencies/plugins/FeatureDataPlugin.kt: 202e97b7f64a
+
+recipes-data/services.md:
+  core/data/src/main/java/com/core/data/security/manager/ISecurityManager.kt: 86f64b3fccf7
+  core/data/src/main/java/com/core/data/session/manager/ISessionManager.kt: eff9ff27f92b
+  core/data/src/main/java/com/core/data/permission/manager/IPermissionManager.kt: 00805c6fcbe2
+  core/data/src/main/java/com/core/data/activityResult/manager/IActivityResultManager.kt: eeb702dc0c02
+  core/data/src/main/java/com/core/data/download/manager/IDownloadManager.kt: 9c5fa0d72b5a
+  core/data/src/main/java/com/core/data/file/manager/IFileManager.kt: 81261eeaf69d
+  core/data/src/main/java/com/core/data/notifications/manager/INotificationsManager.kt: 957406032937
+
+recipes-data/testing.md:
+  core/data/src/testFixtures/java/com/core/data/BaseTest.kt: a3634776707c
+  core/dependencies/src/main/java/com/core/dependencies/plugins/FeatureDataPlugin.kt: 202e97b7f64a
+
+recipes-module/SKILL.md:
+  core/dependencies/src/main/java/com/core/dependencies/plugins/FeatureDataPlugin.kt: 202e97b7f64a
+  core/dependencies/src/main/java/com/core/dependencies/plugins/FeaturePresentationPlugin.kt: 127d6e6a0872
+  core/dependencies/src/main/java/com/core/dependencies/plugins/AppPlugin.kt: b192c2702f94
+  core/dependencies/gradle/libs.versions.toml: 5d8321469ebc
