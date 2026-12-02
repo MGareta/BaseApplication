@@ -1,10 +1,10 @@
 # Technology allowlist for orchestrated feature work.
 # Derived from openwiki/ by the allowlist-derive skill (method: docs/orchestrator/proposal.md §7.1).
-# Consumed by scripts/orchestrator/eval-mechanical.sh (import checks) and by the eval agents (judged rules).
+# Consumed by scripts/orchestrator/eval-mechanical.py (import checks) and by the eval agents (judged rules).
 # Prefix matching: an import is allowed when it starts with one of the listed prefixes.
 # <feature> is substituted at check time.
 
-source_wiki_update: "2026-11-16"
+source_wiki_update: "2026-12-01"
 sources:
   - openwiki/core-dependencies/dependency-visibility.md#compile-time-visibility-main-source-set
   - openwiki/core-dependencies/version-catalog.md
@@ -48,7 +48,7 @@ data:                                   # :<feature>:data src/main
                 "@GET", "@POST", "@PUT", "@PATCH", "@DELETE", "@Path", "@Query", "@Body", "@Header", "@HeaderMap", "@Url"]
   hilt_components: ["SingletonComponent"]
 
-common_navigation:                      # common/navigation/src/main/.../destination/<feature>/ (rule CN-1; convention from proposal §6.1.1, not derived from the wiki)
+common_navigation:                      # common/navigation/src/main/.../destination/<feature>/ (rule CN-1; convention from the presentation *Structure* in recipes-presentation, not derived from the wiki)
   imports_allowed:
     - "com.core.presentation.navigation3.model.destination."
     - "kotlinx.serialization."

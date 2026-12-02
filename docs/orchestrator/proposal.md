@@ -28,33 +28,33 @@ This section supersedes conflicting details in the rest of the document and in t
 |---|---|
 | `openspec/config.yaml` | Project context, artifact rules, apply/archive guidance (§3.4) |
 | `docs/orchestrator/allowlist.yaml` | Allowlist v1 (§7.1) |
+| `.openwikiignore` | The wiki is scoped to the core (allow-list ignore file) and regenerated manually with the `openwiki` command |
+| `docs/orchestrator/recipes-deps.yaml`, `scripts/orchestrator/stamp-recipes.py` | The source files each hand-written recipe depends on, with their content hash at review time. The lint reports a recipe whose dependency changed (`STALE-REC`, shown by preflight as `PRE-RECIPE`), and the git hook prints a reminder when a commit touches one. After reviewing the recipe, `stamp-recipes.py` records the new hashes |
+| `scripts/orchestrator/lint-kit.py` | Kit consistency lint, run by `preflight` (finding `PRE-LINT`, CRITICAL on any ERROR). Checks that every rule ID cited resolves in `rubric.md`, `skills:` names and recipe links resolve, recipes have their five sections, core symbols named in recipes still exist, and warns on duplicated code blocks, long lines and restated rule text. `--strict` fails on warnings |
 | `scripts/orchestrator/eval-mechanical.py` | Mechanical gate checks `preflight`, `G0a`, `G0c`, `G1`, `G2`, `G3` (§7.3); standard-library Python; dry-run against a known module fixture reports exactly its known issues |
-| `scripts/orchestrator/guard-paths.sh` | PreToolUse guard (§10.4), active only while `.claude/orchestrator-active` exists |
-| `docs/orchestrator/hooks.settings.json` | Hook registration snippet. **Not installed**: merge it into `.claude/settings.json` yourself (installing persistent hooks needs your explicit approval) |
-| `.claude/agents/feature-*.md` (11) | Role definitions (supersede Appendix A). Phase 0 is a module team: `feature-module` builds, `feature-module-eval` reviews |
-| `.claude/skills/{wiki-context,eval-mechanical,allowlist-derive}/SKILL.md` | Shared routines (§10.3) |
-| `.claude/workflows/openspec-feature.js` | Orchestration (supersedes Appendix B). Stages `plan` → human creates `.orchestrator/plan-approved` → `implement` → human creates `.orchestrator/archive-approved` → `archive` |
+| `scripts/orchestrator/guard-paths.sh` + `guard.py` | PreToolUse guard (§10.4), active only while `.claude/orchestrator-active` exists. The shell wrapper fails closed; `guard.py` holds the read-only zones, the per-role ownership map and the Bash rules, and is the single source of the zones for RO-1. Tests: `python3 -I scripts/tests/test_guard.py` |
+| `scripts/orchestrator/run.py` | Unattended launcher: `claude -p` in `dontAsk` mode with a run-scoped permission profile (deny rules generated from the guard's zones, an allow list), `--max-budget-usd` (default 20) and the saved JSON result per stage (`.orchestrator/run-result-<stage>.json`: cost, tokens per model, turns, permission denials) that `scripts/benchmark/collect.py` aggregates |
+| `docs/orchestrator/hooks.settings.json` | Hook registration snippet for the guard. It is installed in this repo's `.claude/settings.json`; in another repo, merge it yourself (installing persistent hooks needs your explicit approval) |
+| `.claude/agents/feature-*.md` (10) | Role definitions . Phase 0 is a module team: `feature-module` builds, `feature-module-eval` reviews |
+| `.claude/skills/{wiki-context,eval-mechanical,allowlist-derive,recipes-presentation,recipes-data,recipes-module}/SKILL.md` | Shared routines and recipes (§10.3) |
+| `.claude/workflows/openspec-feature.js` | Orchestration . Stages `plan` → human creates `.orchestrator/plan-approved` → `implement` → human creates `.orchestrator/archive-approved` → `archive` |
 
 **Design adjustments made while implementing**
-- **Role leases:** hooks can't see which subagent is running, so per-role path enforcement is done after the fact by the eval agents (ownership in §6.1, TR-3, AN-4). The hook only
-  enforces the global read-only zones and the archive approval.
+- **Role leases:** hook input carries `agent_type` inside a subagent (verified), so `guard.py` enforces per-role ownership at write time (§6.1): each builder edits only its own paths plus `tasks.md` and requests, each evaluator writes only its verdict files and gets a read-only Bash allowlist. The eval agents still check ownership after the fact (TR-3). Besides the ownership map the hook enforces the global read-only zones, the archive approval and destructive git, and it parses Bash for the obvious writes (path tricks, symlinks and `cd` targets are resolved). The read-only zones are therefore also verified by a deterministic gate: the start of a run records a content hash of every file in them (`eval-mechanical --gate snapshot`) and every gate re-checks it (RO-1), so a `cp`, `rm` or script that bypasses the hook still fails the run.
 - **Phase 0 is a team** (module agent + module eval), like the data team. The module agent builds and wires the modules; the read-only module eval runs the
   mechanical G0c checks (M-1…M-5) and then the judged rules M-6…M-10 against `openwiki/core-dependencies`. Its findings go back to the module agent for up to 3 rounds;
   a finding owned by `coordinator` (the spec asks for something the wiki forbids) stops the run.
 - **Approvals** are marker files: `openspec/changes/<id>/.orchestrator/plan-approved` and `.orchestrator/archive-approved`.
-- **Prerequisites P1/P2 are deferred** (owner: human). `preflight` reports them as `PRE-P1`/`PRE-P2`, and the workflow stops unless it's run with `allowMissingPrerequisites: true`.
-  With them missing:
-  - the data and testing agents use the documented "construct the impl directly" test pattern (MockK + `runTest`, no Hilt or Robolectric);
-  - ViewModels are still written as `@HiltViewModel`, which compiles but **fails at runtime** when opened through Navigation3 until P1 lands;
-  - the Hilt registration test is skipped and reported.
+- **Prerequisites P1 to P3 are satisfied** in the current core (`preflight` reports no `PRE-P1` or `PRE-P2`). `preflight` still checks them, and `allowMissingPrerequisites` must stay `false` (its default), so that a regression of any of them stops the run instead of being waved through. P4 to P6 are still open.
+  If one of them ever regressed and the flag were set, the agents fall back to the patterns in the recipes: the data and testing agents construct the implementation directly (MockK and `runTest`, no Hilt or Robolectric), ViewModels stay `@HiltViewModel` but fail at runtime when opened through Navigation3 until P1 is restored, and the Hilt registration test is skipped and reported.
 
 **How to run**
 ```text
-Workflow openspec-feature  args: {"feature": "<feature>", "stage": "plan", "request": "<feature request>", "allowMissingPrerequisites": true}
+Workflow openspec-feature  args: {"feature": "<feature>", "stage": "plan", "request": "<feature request>"}
 # review: openspec show add-<feature>-feature ; then: touch openspec/changes/add-<feature>-feature/.orchestrator/plan-approved
-Workflow openspec-feature  args: {"feature": "<feature>", "stage": "implement", "allowMissingPrerequisites": true, "baseRef": "<git sha before implement>"}
+Workflow openspec-feature  args: {"feature": "<feature>", "stage": "implement", "baseRef": "<git sha before implement>"}
 # review the feature; then: touch openspec/changes/add-<feature>-feature/.orchestrator/archive-approved
-Workflow openspec-feature  args: {"feature": "<feature>", "stage": "archive", "allowMissingPrerequisites": true}
+Workflow openspec-feature  args: {"feature": "<feature>", "stage": "archive"}
 ```
 
 ---
@@ -71,12 +71,12 @@ and every file, test and finding is traceable to a requirement/scenario and a wi
 |---|---|---|
 | 0 | Module team (module agent → module eval) | `:<feature>:data` + `:<feature>:presentation` Gradle modules, wired into `settings.gradle.kts` and `:app`, reviewed against `openwiki/core-dependencies` |
 | 1 | Data team (data → data test → data eval) | Retrofit API, DTOs/models, `I<Feature>Manager`/`<Feature>ManagerImpl`, Hilt modules, scenario-mapped unit tests |
-| 2 | Presentation team (ViewModel ∥ view → analytics → presentation eval) | Contract, ViewModel, UI models, screens, Navigation3 destinations/entries/graph, Hilt navigation module, analytics views/events and tracking |
+| 2 | Presentation team (ViewModel + analytics ∥ view → presentation eval) | Contract, ViewModel, UI models, screens, Navigation3 destinations/entries/graph, Hilt navigation module, analytics views/events and tracking |
 | 3 | Testing team | Feature-level integration ("end-to-end") tests on the JVM, then `openspec archive` |
 
-Two rules make "strictly follow the wiki" enforceable rather than aspirational: (1) **read-only zones** (`core/**`, `core/dependencies/**`, `openwiki/**`,
-`openspec/specs/**`) guarded by Claude Code hooks, and (2) **eval agents** that combine mechanical checks (build, `openspec validate --strict`, an import/dependency
-**allowlist** derived from the wiki, Detekt) with an LLM-judged rubric in which every rule cites a wiki page.
+Two rules make "build as the recipes prescribe, on the core as the wiki describes it" enforceable rather than aspirational: (1) **read-only zones** (`core/**`, `core/dependencies/**`, `openwiki/**`,
+`openspec/specs/**`) guarded by Claude Code hooks and verified by a content-hash gate (RO-1), and (2) **eval agents** that combine mechanical checks (build, `openspec validate --strict`, an import/dependency
+**allowlist** derived from the wiki, Detekt) with an LLM-judged rubric in which every rule cites a recipe step or a wiki page.
 
 **Before the first run**, three human-approved prerequisites are required (§2). The most important is a small core fix so Navigation3 can create Hilt ViewModels.
 Without it, no feature ViewModel can receive its manager or `IAnalyticsManager`.
@@ -101,6 +101,8 @@ handful of **skills** (wiki loading, eval checks), and **PreToolUse hooks** for 
 
 ### 2.2 Build and core prerequisites (ranked; each requires human approval)
 
+**Status:** P1, P2 and P3 are done (verified by `preflight`). P4, P5 and P6 are open.
+
 These are the only changes this design asks for outside a feature module. Agents never make them on their own (§4, read-only zones).
 
 | # | Change | Why | Where | Blocking? |
@@ -108,7 +110,7 @@ These are the only changes this design asks for outside a feature module. Agents
 | **P1** | Make Navigation3 entries create ViewModels with a Hilt factory: have `NavigationGraphViewModelStoreOwner` also implement `HasDefaultViewModelProviderFactory`, returning `HiltViewModelFactory(activity, activity.defaultViewModelProviderFactory)` (or use `hiltViewModel(viewModelStoreOwner = …)` in `NavigationGraphFactoryImpl.register`). | Today `register()` calls `viewModel(modelClass)` under an owner with no factory, so `@HiltViewModel` classes with constructor parameters can't be created (`openwiki/core-presentation/navigation3.md` → *Gotchas*; `base-architecture.md` → *Gotchas*). Every feature ViewModel needs its manager and `IAnalyticsManager`. | `core/presentation/.../navigation3/model/entry/decorators/viewModel/*`, `factory/NavigationGraphFactoryImpl.kt` | **Yes** (Phase 2 can't pass without it) |
 | **P2** | In `FeatureDataPlugin` and `FeaturePresentationPlugin`: call `configureTests()` and add `kspTest(hilt-compiler)`. | Feature unit tests need Robolectric resources/`--add-opens` and Hilt test codegen (`openwiki/core-dependencies/dependency-visibility.md` → *Unit-test visibility*, *Gaps and fixes* 4–5). | `core/dependencies/.../plugins/Feature*Plugin.kt` | **Yes** (Phases 1 and 3) |
 | **P3** | Share `BaseTest`: move `core/data/src/test/.../BaseTest.kt` to `core/data/src/testFixtures/...` (Kotlin test fixtures are already enabled via `android.experimental.enableTestFixturesKotlinSupport`). | Feature modules receive `testFixtures(project(":core:data"))` but get no shared base class (`core-dependencies/plugin-feature-data.md` → *Gotchas*). | `core/data` | No. Without it, test agents copy the documented `BaseTest` pattern into each module (allowed, see rubric D-T3). |
-| P4 | Add Compose UI test artifacts (`ui-test-junit4`, `ui-test-manifest`) to the catalog and `FeaturePresentationPlugin`. | Enables tier-2 screen tests (`core-presentation/testing.md`, `core-dependencies/recipes.md` §8). | `core/dependencies` | No (tier 2 is optional) |
+| P4 | Add Compose UI test artifacts (`ui-test-junit4`, `ui-test-manifest`) to the catalog and `FeaturePresentationPlugin`. | Enables tier-2 screen tests (`core-presentation/testing.md`, `core-dependencies/extensions.md`). | `core/dependencies` | No (tier 2 is optional) |
 | P5 | Fix core bugs that features may hit: Checkbox/Toggle default `onValueChange`, date-field error display, `CurrencyType.Symbol` in `AmountFieldComponent`. | Removes the need for view-agent workarounds (`core-presentation/form-fields.md`). | `core/presentation` | No (workaround rules V-K1…K5 exist) |
 | P6 | Wire bottom-nav `onTabSelected` and implement `MainActivity` session hooks. | App-level gaps (`core-presentation/app-and-activity.md`). | `core/presentation`, `app` | No (features that need them are blocked at planning, §3.5) |
 
@@ -192,14 +194,12 @@ flowchart TD
     D2 --> DE[data eval agent]
     DE -->|findings| D1
     DE --> G1{G1 data gate}
-    G1 --> P1[ViewModel agent]
+    G1 --> P1[ViewModel + analytics agent]
     G1 --> P2[view agent]
-    P1 --> A[analytics agent]
-    P2 --> A
-    A --> PE[presentation eval agent]
+    P1 --> PE[presentation eval agent]
+    P2 --> PE
     PE -->|findings| P1
     PE -->|findings| P2
-    PE -->|findings| A
     PE --> G2{G2 presentation gate}
     G2 --> T[Phase 3: testing team]
     T -->|defect| D1
@@ -220,8 +220,8 @@ flowchart TD
 | G4 | G3 | Human approval → `openspec archive <id> --yes` |
 
 **Parallelism:** Phases are sequential. Inside Phase 2, the ViewModel agent and the view agent run **in parallel** because the contract (state/event/effect types and
-UI models) is fixed in `design.md` §"Presentation contract" during planning and they own disjoint files (§5). The analytics agent runs **after** both because it adds calls to the
-ViewModel (sequential edit lease, §5). The data test agent starts after the data agent's first pass (it needs the real interfaces), then the two loop.
+UI models) is fixed in `design.md` §"Presentation contract" during planning and they own disjoint files (§5). Analytics belongs to the ViewModel agent, which writes the analytics scaffold and the tracking calls in the ViewModel it owns, so no
+edit lease is needed. The data test agent starts after the data agent's first pass (it needs the real interfaces), then the two loop.
 
 ### 3.4 Project context (`openspec/config.yaml`)
 
@@ -232,8 +232,8 @@ ViewModel (sequential edit lease, §5). The data test agent starts after the dat
 schema: spec-driven
 context: |
   Android app, Kotlin 2.4, Jetpack Compose, Hilt, Navigation3, single-activity (BaseActivity).
-  Source of truth for HOW to build: openwiki/ (read openwiki/quickstart.md first, then the pages listed in tasks).
-  Data layer rules: openwiki/core-data/*.md. Presentation rules: openwiki/core-presentation/*.md. Build rules: openwiki/core-dependencies/*.md.
+  What the core code is: openwiki/ (read openwiki/quickstart.md first, then the pages listed in tasks). How to build a feature with it: the recipes in .claude/skills/recipes-*.
+  Data layer: openwiki/core-data/*.md. Presentation: openwiki/core-presentation/*.md. Build: openwiki/core-dependencies/*.md.
   Feature layout: :<feature>:data (plugin feature.data, namespace com.<feature>.data) and
   :<feature>:presentation (plugin feature.presentation, namespace com.<feature>.presentation).
   Only technology documented in the wiki and already exposed by the convention plugins may be used. No new Gradle dependencies.
@@ -281,10 +281,10 @@ derived artifact. Regenerate it whenever `openwiki/.last-update.json` changes (a
 
 ### 3.6 Spec changes during implementation
 
-1. Any agent that finds the spec wrong, ambiguous or unimplementable within its constraints **stops** and writes `.orchestrator/requests/spec-change-<n>.md`
+1. Any agent that finds the spec wrong, ambiguous or unimplementable within its constraints **stops** and writes `.orchestrator/requests/spec-change-<n>.md` (or `core-change-<n>.md` for a core change). Nothing in the workflow reads that folder, so every gate checks it deterministically (REQ-1): an unresolved request stops the run and returns it to a human, who renames it to `resolved-<name>.md` once handled
    (task id, requirement, problem, evidence, proposed delta).
 2. The coordinator evaluates it. For a **clarification without scope change** (for example a field name), it updates `design.md`/spec delta via `/opsx:update <id>` or a direct edit,
-   runs `openspec validate <id> --strict`, and notes it in the run log. For a **scope change** (new/removed requirement or behavior), it pauses the run and asks the human (re-approval of G0b).
+   runs `openspec validate <id> --strict`, and notes it in the run log. For a **scope change** (new/removed requirement or behavior), it does not decide: a subagent cannot ask the user, so it records its recommendation in `.orchestrator/decisions.md` and stops, and the human decides (re-approval of G0b).
 3. Affected unchecked tasks are rewritten. Already-checked tasks that are invalidated are **unchecked** with a note, and their owner re-runs.
 4. No agent may "fix" a spec by implementing something different and noting it afterwards. The eval rubric treats untraceable behavior as a FAIL (rule TR-2).
 
@@ -297,10 +297,10 @@ derived artifact. Regenerate it whenever `openwiki/.last-update.json` changes (a
 | 1 | Feature presentation can't see core/data types (`core-dependencies/dependency-visibility.md`) | Module agent | `:<feature>:presentation` gets `implementation(project(":<feature>:data"))`. Rubric M-3. |
 | 2 | Default namespace `com.base.application` (`core-dependencies/config.md`) | Module agent | `android { namespace = "com.<feature>.data" }` / `"com.<feature>.presentation"`. Rubric M-2. |
 | 3 | Hilt/Navigation3 reachability (`core-dependencies/plugin-app.md`) | Module agent | `app/build.gradle.kts`: `implementation(project(":<feature>:presentation"))` (data comes transitively at runtime). Rubric M-4. |
-| 4 | Analytics lives in `:core:data` (`core-data/analytics.md`) | Analytics agent; checked by **presentation eval** | Scaffold in `com.<feature>.presentation.analytics`: `<Feature>Analytics` (injectable class wrapping `IAnalyticsManager`, one `track<Name>` method per map entry), `events/<Name>Event` (extends `BaseFirebaseTrackEvent`) and `views/<Name>View` (extends `BaseFirebaseTrackView`); visible through the data dependency. The ViewModel injects only `<Feature>Analytics` and calls its `track*` methods; only `<Feature>Analytics` calls `analyticsManager.trackView/trackEvent(AnalyticsFramework.FIREBASE, …)`. Governed by `core-data/analytics.md` (types, FIREBASE pairing rule) + `core-presentation/base-architecture.md` (where calls go). `initialize()` isn't the feature's job (app-level, flagged). |
+| 4 | Analytics lives in `:core:data` (`core-data/analytics.md`) | ViewModel agent (`[analytics]` tasks); checked by **presentation eval** | Scaffold in `com.<feature>.presentation.analytics`: `<Feature>Analytics` (injectable class wrapping `IAnalyticsManager`, one `track<Name>` method per map entry), `events/<Name>Event` (extends `BaseFirebaseTrackEvent`) and `views/<Name>View` (extends `BaseFirebaseTrackView`); visible through the data dependency. The ViewModel injects only `<Feature>Analytics` and calls its `track*` methods; only `<Feature>Analytics` calls `analyticsManager.trackView/trackEvent(AnalyticsFramework.FIREBASE, …)`. Governed by `core-data/analytics.md` (types, FIREBASE pairing rule) + `core-presentation/base-architecture.md` (where calls go). `initialize()` isn't the feature's job (app-level, flagged). |
 | 4b | Layering presentation → data | Everyone; checked by **presentation eval** | The ViewModel is the only presentation type that calls the data layer, and only through `I<Feature>Manager`; the API service, DTOs and `ManagerImpl` stay behind it. The one exception is `<Feature>Analytics` → `IAnalyticsManager`. Rubric L-1 (allowlist `presentation`). |
 | 5 | Navigation3 ViewModel factory; `loadInitData()` not called (`core-presentation/navigation3.md`) | Human (P1); ViewModel and view agents | P1 is **blocking**. After P1: ViewModels are `@HiltViewModel` with `@Inject constructor(...)`. The **view agent** calls `LaunchedEffect(Unit) { viewModel.loadInitData() }` in every `Render`. Rubric V-N3. ViewModels must not read subclass properties in `setInitialState()` (rubric VM-4). |
-| 6 | Known component bugs (`core-presentation/form-fields.md`, `components-layout.md`, `forms.md`) | View agent; checked by presentation eval | Rules V-K1…K5 (§7.2): explicit `onValueChange` for Checkbox/Toggle; date fields need a separate error text from state; no `CurrencyType.Symbol` in `AmountFieldComponent`; no `PagingComponent`/`ContainerComponent` (commented out); `Validators.Required` first. |
+| 6 | Known component bugs (`core-presentation/form-fields.md`, `components-layout.md`, `forms.md`) | View agent; checked by presentation eval | Rules V-K1…K5 ([`rubric.md`](rubric.md)): explicit `onValueChange` for Checkbox/Toggle; date fields need a separate error text from state; no `CurrencyType.Symbol` in `AmountFieldComponent`; no `PagingComponent`/`ContainerComponent` (commented out); `Validators.Required` first. |
 | 7 | Test infrastructure gaps (`core-dependencies/dependency-visibility.md`, `core-presentation/testing.md`) | Human (P2–P4); testing team | "End-to-end" is defined as **JVM feature-integration tests** (§4.1). Device/UI E2E is out of scope until P4 plus an instrumented setup exist. |
 | 8 | App-level limitations: session hooks `TODO()`, `BaseActivity` not a `FragmentActivity` (no permissions or activity results), bottom-nav tabs not wired (`core-presentation/app-and-activity.md`, `core-data/permission.md`) | Coordinator at planning | Flagged in `proposal.md` → *Platform dependencies*. Requirements that depend on them are `BLOCKED` (human decides at G0b). A feature graph may implement `INavigationGraphBottomNavBar` only with a note that tab taps are inert until P6. |
 | 9 | Read-only zones | All; enforced by hooks | `core/**`, `core/dependencies/**`, `openwiki/**`, `openspec/specs/**` blocked for Edit/Write. The module agent may additionally touch `settings.gradle.kts` and `app/build.gradle.kts`. Escalation: write `.orchestrator/requests/core-change-<n>.md`; the coordinator pauses and asks the human. |
@@ -309,7 +309,7 @@ derived artifact. Regenerate it whenever `openwiki/.last-update.json` changes (a
 
 There's no instrumented-test infrastructure and no Compose UI test artifacts. A true on-device E2E isn't possible without new dependencies. The testing team delivers:
 
-- **Tier 1 (mandatory): feature-integration tests** in `:<feature>:presentation/src/test`, `@HiltAndroidTest` + Robolectric (requires P2), wiring the **real** ViewModel → a **mocked `I<Feature>Manager`** provided by a `@TestInstallIn` module replacing the feature's manager Hilt module (`<Feature>Module`) in `src/test/.../presentation/di/` (pattern of `DownloadNetworkModuleTest`, `core-data/testing.md`, and the feature data tests in `login/data/src/test/.../di/`). Presentation tests depend only on the manager surface of `data-api-surface.json`; the API service, DTOs, `<Feature>ManagerImpl` and cache are covered by the data tests. The tests assert
+- **Tier 1 (mandatory): feature-integration tests** in `:<feature>:presentation/src/test`, `@HiltAndroidTest` + Robolectric (requires P2), wiring the **real** ViewModel → a **mocked `I<Feature>Manager`** provided by a `@TestInstallIn` module replacing the feature's manager Hilt module (`<Feature>Module`) in `src/test/.../presentation/di/` (pattern of `DownloadNetworkModuleTest`, `core-data/testing.md`). Presentation tests depend only on the manager surface of `data-api-surface.json`; the API service, DTOs, `<Feature>ManagerImpl` and cache are covered by the data tests. The tests assert
   `viewState` transitions, effects, `INavigationGraphManager.backStack` changes, and `IAnalyticsManager` calls (a `mockk(relaxed = true)` provided by a `@TestInstallIn` module replacing `AnalyticsModule`; presentation tests never use `@UninstallModules`/`@BindValue`). They also include a **registration test**: the
   feature graph and its entries are present in `INavigationGraphFactory.navigationGraphsWithDestinations`.
 - **Tier 2 (only if P4 is approved):** Robolectric Compose UI tests of the screens inside `Theme { }`, driving them through the entry `Render`.
@@ -319,24 +319,25 @@ There's no instrumented-test infrastructure and no Compose UI test artifacts. A 
 
 ## 5. Agent roster
 
-Common to all implementation agents: they load `openwiki/quickstart.md` plus the pages listed below with the `wiki-context` skill (§10), run
+Common to all implementation agents: they load `openwiki/quickstart.md` plus the pages listed for their role in the `wiki-context` skill (§10.3), run
 `openspec instructions apply --change <id> --json` to get the context/guidance and their tasks, implement only tasks with their tag, check them off, and finish with
-a summary listing tasks done, files, wiki citations and open issues. Forbidden for all: edits outside owned paths, new Gradle dependencies, editing `openspec/specs/**`,
+a summary listing tasks done, files, recipe and wiki citations and open issues. Forbidden for all: edits outside owned paths, new Gradle dependencies, editing `openspec/specs/**`,
 deleting or skipping tests, checking tasks they don't own, and touching other features.
 
-| Agent | Purpose | OpenSpec interaction | Inputs (wiki) | Outputs (owned paths) | Tools | Done when |
-|---|---|---|---|---|---|---|
-| **Coordinator** | Plan, gate, route, archive | `new change`, `status`, `instructions <artifact>`, `validate --strict`, `/opsx:update`, `/opsx:verify`, `archive --yes` | `quickstart.md`, all `recipes.md`, `dependency-visibility.md` | `openspec/changes/<id>/**` (planning artifacts, `.orchestrator/**`) | Read, Grep, Glob, Write/Edit (change folder only), Bash (openspec, gradle read-only tasks), Agent, AskUserQuestion | G4 archived, or run escalated |
-| **Module (0.1)** | Create and wire modules | `instructions apply`; checks off `[module]` tasks; owns fixes for module-eval findings | `core-dependencies/recipes.md` §1–2, `plugin-feature-data.md`, `plugin-feature-presentation.md`, `config.md`, `dependency-visibility.md` | `<feature>/data/{build.gradle.kts,.gitignore,consumer-rules.pro,proguard-rules.pro,src/main/AndroidManifest.xml}`, same for `presentation`, `settings.gradle.kts` (append includes), `app/build.gradle.kts` (append dependency) | Read, Write, Edit, Bash (gradle) | G0c |
-| **Module eval (0.2)** | Strict `core-dependencies` wiki compliance of Phase 0 | `show --json --deltas-only`; mechanical G0c + judged review | `core-dependencies/recipes.md` §1–2, `plugin-feature-*.md`, `config.md`, `dependency-visibility.md`, `overview.md`, `version-catalog.md`, rubric M-*/TR-2 | `.orchestrator/verdicts/module-eval-<n>.json` | Read, Grep, Glob, Bash (read-only gradle, git diff, check scripts) | verdict written |
-| **Data (1.1)** | API, DTOs, models, manager, repository, DI | `[data]` tasks; owns fixes for failing tests and data-eval findings | `core-data/overview.md`, `network.md`, `cache.md`, `environment.md`, `security.md` (if needed), `recipes.md` §1–2, `core-dependencies/plugin-feature-data.md` | `<feature>/data/src/main/java/com/<feature>/data/**` | Read, Write, Edit, Grep, Bash (gradle compile/test) | its tasks checked; data module compiles; zero open findings assigned to it |
-| **Data test (1.2)** | Scenario-mapped unit tests | `[data-test]` tasks | `core-data/testing.md`, the pages of the code under test | `<feature>/data/src/test/**` | Read, Write, Edit, Bash (gradle test) | every `<feature>-data` scenario covered; failures reported with attribution |
-| **Data eval (1.3)** | Strict wiki compliance of Phase 1 | runs `/opsx:verify` (scoped) + checks | `core-data/*`, allowlist, rubric D-*/TR-* | `.orchestrator/verdicts/data-eval-<n>.json` | Read, Grep, Glob, Bash (read-only gradle, check scripts) | verdict written |
-| **ViewModel (2.1)** | Contract, ViewModel, UI models/mappers | `[viewmodel]` tasks | `core-presentation/base-architecture.md`, `coroutines.md`, `forms.md` (if forms), `core-dependencies/dependency-visibility.md` | `.../presentation/viewModel/**`, `.../presentation/model/ui/**` | Read, Write, Edit, Bash (compile) | compiles against the data API surface; contract matches `design.md` |
-| **View (2.2)** | Screens, destinations, entries, graph, Hilt navigation module | `[view]` tasks | `core-presentation/navigation3.md`, `app-and-activity.md`, `theme.md`, `theme-tokens.md`, `components-*.md`, `form-fields.md`, `ui-utils.md`, `recipes.md` | `.../presentation/view/**`, `.../presentation/navigation/**`, `.../presentation/di/**`, and `common/navigation/src/main/java/com/common/navigation/destination/<f>/**` (shared module, only that folder) | Read, Write, Edit, Bash (compile) | compiles; registration matches `design.md` → *Navigation* |
-| **Analytics (2.3)** | Views, events and tracking calls | `[analytics]` tasks; sequential edit lease on ViewModel files | `core-data/analytics.md`, `core-presentation/base-architecture.md` | `.../presentation/analytics/**` + **lease**: insert-only edits in `.../viewModel/*ViewModel.kt` (tracking calls and the constructor parameter) | Read, Write, Edit, Bash (compile) | every event/view in `design.md` → *Analytics map* exists and is called |
-| **Presentation eval (2.4)** | Strict wiki compliance of Phase 2 (incl. analytics) | `/opsx:verify` (scoped) + checks | `core-presentation/*`, `core-data/analytics.md`, allowlist, rubric VM-*/V-*/AN-*/TR-* | `.orchestrator/verdicts/presentation-eval-<n>.json` | Read, Grep, Glob, Bash (read-only) | verdict written |
-| **Testing team (3)** | Feature-integration tests + final verify | `[testing]` tasks; runs `/opsx:verify <id>` | `core-data/testing.md`, `core-presentation/testing.md`, `navigation3.md`, `analytics.md` | `<feature>/presentation/src/test/**` (and `<feature>/data/src/test/**` only for shared fakes under `.../fake/`) | Read, Write, Edit, Bash (gradle test) | G3 |
+| Agent | Purpose | OpenSpec interaction | Done when |
+| --- | --- | --- | --- |
+| **Coordinator** | Plan, gate, route, archive | `new change`, `status`, `instructions <artifact>`, `validate --strict`, `/opsx:update`, `/opsx:verify`, `archive --yes` | G4 archived, or run escalated |
+| **Module (0.1)** | Create and wire modules | `instructions apply`; checks off `[module]` tasks; owns fixes for module-eval findings | G0c |
+| **Module eval (0.2)** | Strict `core-dependencies` wiki compliance of Phase 0 | `show --json --deltas-only`; mechanical G0c + judged review | verdict written |
+| **Data (1.1)** | API, DTOs, models, manager, repository, DI | `[data]` tasks; owns fixes for failing tests and data-eval findings | its tasks checked; data module compiles; zero open findings assigned to it |
+| **Data test (1.2)** | Scenario-mapped unit tests | `[data-test]` tasks | every `<feature>-data` scenario covered; failures reported with attribution |
+| **Data eval (1.3)** | Strict wiki compliance of Phase 1 | runs `/opsx:verify` (scoped) + checks | verdict written |
+| **ViewModel (2.1)** | Contract, ViewModel, UI models/mappers, analytics views/events and tracking calls | `[viewmodel]` and `[analytics]` tasks | compiles against the data API surface; contract matches `design.md`; every *Analytics map* entry exists and is called once |
+| **View (2.2)** | Screens, destinations, entries, graph, Hilt navigation module | `[view]` tasks | compiles; registration matches `design.md` → *Navigation* |
+| **Presentation eval (2.4)** | Strict wiki compliance of Phase 2 (incl. analytics) | `/opsx:verify` (scoped) + checks | verdict written |
+| **Testing team (3)** | Feature-integration tests + final verify | `[testing]` tasks; runs `/opsx:verify <id>` | G3 |
+
+Not repeated here, because each has one home: **wiki pages** per role in the `wiki-context` skill, **owned paths and outputs** in §6.1 and §6.2, **rules** in [`rubric.md`](rubric.md), **tools and model** in each agent's frontmatter.
 
 The testing team is **one agent** in v1. Splitting it (integration vs. UI) only pays off once P4 enables tier 2.
 
@@ -352,59 +353,21 @@ The testing team is **one agent** in v1. Splitting it (integration vs. UI) only 
 | `<f>/data/build.gradle.kts`, `<f>/presentation/build.gradle.kts`, manifests, `.pro`, `.gitignore` | module | module eval reads only |
 | `data/api/**`, `data/model/**`, `data/manager/**`, `data/repository/**`, `data/di/**` | data | — |
 | `<f>/data/src/test/**` | data-test | testing may add `fake/**` |
-| `presentation/viewModel/**`, `presentation/model/ui/**` | viewmodel | analytics: insert-only lease after viewmodel is done |
+| `presentation/viewModel/**`, `presentation/model/ui/**`, `presentation/analytics/**` | viewmodel (also owns the `[analytics]` tasks) | none |
 | `presentation/view/**`, `presentation/navigation/**`, `presentation/di/**` | view | — |
-| `common/navigation/src/main/java/com/common/navigation/destination/<f>/**` (the feature's `<Screen>ScreenNavDestination.kt` files, §6.1.1) | view | no other agent edits this folder; the `:common:navigation` build files are base infrastructure, read-only for feature runs |
+| `common/navigation/src/main/java/com/common/navigation/destination/<f>/**` (the feature's `<Screen>ScreenNavDestination.kt` files, see the presentation *Structure*) | view | no other agent edits this folder; the `:common:navigation` build files are base infrastructure, read-only for feature runs |
 | `presentation/analytics/**` (`<Feature>Analytics.kt`, `events/`, `views/`) | analytics | — |
 | `<f>/presentation/src/test/**` | testing | — |
 | `openspec/changes/<id>/**` (except `tasks.md` checkboxes) | coordinator | agents tick only their own checkboxes |
 | `.orchestrator/verdicts/**` | eval agents | — |
 
-### 6.1.1 Canonical presentation structure (rubrics S-1, S-2)
+### 6.1.1 Canonical structure (rubrics S-1, S-2, D-10)
 
-Every feature presentation module has exactly the layout of `:login:presentation` (the reference implementation for presentation; the data layout stays design-driven):
+The canonical trees, the naming rules and the test layout live in one place each, in the index of the recipe skill the agents preload: `.claude/skills/recipes-presentation/SKILL.md` → *Structure* (fixed presentation layout, enforced by `eval-mechanical` as S-1 and S-2) and `.claude/skills/recipes-data/SKILL.md` → *Structure* (data layout, where every component is optional and `design.md` → *Data API surface* decides which exist). They are not repeated here, so there is nothing to keep in sync. `eval-mechanical` and the `lint-kit` check STRUCT-1 keep the presentation tree and the enforced directories consistent.
 
-```
-<f>/presentation/src/main/java/com/<f>/presentation/
-├── analytics/
-│   ├── <Feature>Analytics.kt
-│   ├── events/<Name>Event.kt
-│   └── views/<Name>View.kt
-├── di/<Feature>NavigationModule.kt
-├── model/
-│   └── ui/<Screen>UiModel.kt       # one data class per screen (+ optional item models/mappers)
-├── navigation/
-│   ├── <Feature>NavGraph.kt
-│   └── <Screen>Entry.kt            # one per destination
-├── view/
-│   ├── <Screen>Screen.kt           # one per entry, always in the root of view/
-│   └── components/                 # optional: custom or complex composables
-└── viewModel/
-    ├── <Feature>Contract.kt        # exactly one per feature
-    └── <Feature>ViewModel.kt       # exactly one per feature
-<f>/presentation/src/test/java/com/<f>/presentation/
-├── <Screen>FeatureTest.kt          # exactly one per screen (as many as navigation entries): that screen's presentation + analytics scenarios
-├── <Feature>NavigationRegistrationTest.kt
-└── di/<ReplacedModule>Test.kt      # @TestInstallIn modules only (rubric TR-4/TR-5)
-```
-
-- Directory names are fixed (`viewModel` is camelCase). `view/components/` is the only optional directory; every other directory exists in every feature. No `.kt` file sits at the package root or in a directory not listed.
-- File names carry their role suffix (`*Contract`, `*ViewModel`, `*Screen`, `*UiModel`, `*Entry`, `*NavGraph`, `*ScreenNavDestination` (shared module), `*Event`, `*View`, `*FeatureTest`, `*ModuleTest`).
-- **One ViewModel and one Contract per feature, always** (`<Feature>Contract.kt`, `<Feature>ViewModel.kt`), whether the feature has one screen or many. Every entry of the feature uses that ViewModel.
-- **One screen = one destination = one entry = one `<Screen>UiModel`:** `navigation/<Screen>Entry.kt`, `view/<Screen>Screen.kt`, `model/ui/<Screen>UiModel.kt` and the shared-module `<Screen>ScreenNavDestination.kt` (see below) share the `<Screen>` name
-  (for a single-screen feature `<Screen>` equals `<Feature>`). The number of `*Screen.kt` files in the root of `view/` equals the number of `*Entry.kt` files and of `*ScreenNavDestination.kt` files the feature owns in the shared module.
-- **Destinations live in the shared module `:common:navigation`** (namespace `com.common.navigation`, plugin `feature.presentation`, depends only on `:core:presentation`), not in the feature:
-  `common/navigation/src/main/java/com/common/navigation/destination/<f>/<Screen>ScreenNavDestination.kt`, package `com.common.navigation.destination.<f>`. Each is a **public** `@Serializable` `data object`/`data class` extending `INavigationDestination()` (`com.core.presentation.navigation3.model.destination`) with KDoc `@see openspec <change-id> task <n.m>`.
-  The module cannot depend on features, so arguments are primitives/IDs or types from `core`/`:common:navigation`. the `feature.presentation` plugin (`FeaturePresentationPlugin`) adds `implementation(project(":common:navigation"))` to every module that applies it (skipping `:common:navigation` itself), so feature build files do not declare it (`AppPlugin` adds it to `:app` too); entries, graph, navigation module and screens stay `internal` and import the destination from `com.common.navigation.destination.<f>`.
-  Navigating to another feature = import that feature's `<Screen>ScreenNavDestination` and call `navigator.get().goToDestination(...)`; no other cross-feature import is allowed. The feature has no `model/destination/` directory.
 - **Design decision: why destinations are centralised.** Features stay decoupled (feature A reaches feature B by a destination, never by depending on B's presentation module) and `core` stays generic (it holds the `INavigationDestination` base, not any feature's screens). Trade-offs: every screen is reachable by every feature; each new screen edits two modules (the feature and `:common:navigation`, the latter only in its `destination/<f>/` folder); and `:common:navigation` must stay pure (destinations only, no feature dependency, no logic), enforced by CN-1.
-- **Screen state:** `<Screen>UiModel` is a `data class` holding everything that screen shows (form fields, loading flag, messages, lists). `<Feature>Contract.UiState` is a `data class` with one property per screen
-  (`val <screen>: <Screen>UiModel = <Screen>UiModel()`); the ViewModel updates it with `setState { copy(<screen> = <screen>.copy(...)) }`. The stateless `<Screen>Screen` takes its `<Screen>UiModel` (not the whole `UiState`) and `onEvent`;
-  the entry passes `state.<screen>`. One `Event` and one `Effect` hierarchy serves all screens.
-- `view/` root contains only `*Screen.kt`; extra composables (custom or complex components) go in `view/components/`.
-- Tests: `<Feature>NavigationRegistrationTest` is mandatory; there is **exactly one `<Screen>FeatureTest.kt` per screen** (a feature with 5 screens has 5, named after the entries; for a single-screen feature `<Screen>` equals `<Feature>`), holding the presentation and analytics scenarios of that screen, driven through the feature's single ViewModel; the `di/` test modules follow TR-4/TR-5. No other test directory exists (no `fake/`, no fixtures).
 
-Reusable structure follows the relevant `core/**` contracts and `openwiki/core-dependencies` recipes. Feature-owned path categories are `viewModel/`, `view/`, `navigation/`, `model/`, `di/`, `api/`, `manager/`, and `repository/`; they are not a requirement to create every directory. The current change's approved `design.md` → *Data API surface* component-applicability table determines which feature-specific components and paths exist. For the data layer another feature's layout is never a baseline; the presentation layout is the fixed one above.
+Reusable structure follows the relevant `core/**` contracts and the recipes. A feature's data layout is never copied from another feature.
 `.orchestrator/leases.json` records which role currently holds which path globs. The PreToolUse hook (§10.4) enforces it.
 
 ### 6.2 Handoff artifacts
@@ -478,85 +441,13 @@ gradle:
 
 ### 7.2 Rubric
 
-Every rule: **ID · check type (M = mechanical, J = LLM-judged) · source**. Severity CRITICAL (fails the gate) unless marked W (warning).
-
-**Module (module eval, G0c)**
-- M-1 · M · feature build files apply only `coreLibs.plugins.feature.data` / `feature.presentation` (`core-dependencies/plugin-feature-*.md`)
-- M-2 · M · unique `namespace = "com.<f>.data"` / `"com.<f>.presentation"` (`core-dependencies/config.md` → *Gotchas*)
-- M-3 · M · `<f>/presentation/build.gradle.kts` declares `implementation(project(":<f>:data"))` (`dependency-visibility.md` → *Gaps and fixes* 1)
-- M-4 · M · `app/build.gradle.kts` depends on `:<f>:presentation`, and both modules are included in `settings.gradle.kts` (`core-dependencies/recipes.md` §1–2)
-- M-5 · M · no external dependency added anywhere (dependency diff of `:app:dependencies --configuration debugRuntimeClasspath` before/after, minus project modules)
-- M-6 · J · build files have exactly the recipe shape (`plugins { alias(...) }`, `android { namespace }`, `dependencies {}`); SDK levels, Java/Kotlin targets, build features and test options come from the convention plugin and are never set in the feature (`core-dependencies/recipes.md` §1–2, `config.md`, `plugin-feature-*.md`)
-- M-7 · J · visibility edges are exactly `:app` → `:<f>:presentation` and `:<f>:presentation` → `:<f>:data`, both `implementation` (never `api`); no `:app` → `:<f>:data`, no data → presentation edge (`dependency-visibility.md` → *Gaps and fixes* 1, 3; `recipes.md` §1 step 4)
-- M-8 · J · `settings.gradle.kts` and `app/build.gradle.kts` edits are append-only: existing includes and dependencies are untouched and keep their order (§6.1; `core-dependencies/recipes.md` §2 step 5)
-- M-9 · J · module support files follow `core-dependencies/recipes.md` §1–2 (empty manifest, `.gitignore`, `.pro` files); no Kotlin sources are added in the module-only phase, and no edits are made under `core/**`, `gradle/**` or paths outside the current change's ownership
-- M-10 · J (W) · wiki gotchas that need a core change (PRE-P2: no `kspTest`/Robolectric; the Compose BoM gap) are reported with a citation, never worked around in the feature build files (`plugin-feature-data.md`, `plugin-feature-presentation.md`, `version-catalog.md` → *Gotchas*)
-
-**Data (data eval)**
-- D-1 · M · imports ⊆ `allowlist.data.imports_allowed`
-- D-2 · J · for each API service marked `Required` in `design.md` → *Data API surface*, the Retrofit interface has `suspend` methods returning `ApiResult<T>` and its service is provided through `RetrofitFactory.create().build(kClass, environment = env.environment, interceptors)` in a `@Singleton` provider (`core-data/network.md` → *Declaring a feature API service*); if the API is `N/A`, no feature API service or network binding is added
-- D-3 · J · for each manager marked `Required`, implement `I<Feature>Manager` + `<Feature>ManagerImpl` and bind the interface from the planned `@Module @InstallIn(SingletonComponent::class)` object with `@Singleton @Provides` (`core-data/overview.md` → *Architecture conventions*); if the manager is `N/A`, no manager placeholder or binding is added
-- D-4 · J · all public manager results are `ApiResult`; `NoContent` is compared with `is` (`core-data/network.md` → *Gotchas*)
-- D-5 · J · each required request/response DTO is `@Serializable`; each data-bearing response DTO is mapped to the planned plain app-facing model and never exposed through the manager. Omit DTOs for absent payloads and models for void/no-content-only outcomes. Cached values are `@Serializable` classes, with lists wrapped (`core-data/cache.md` → *Gotchas*)
-- D-6 · J · cache and repository layers match `design.md` → *Cache policy* and the component-applicability table; a repository is added only when the design requires a separate data-source/cache boundary. `repositoryPattern` is used only with non-suspend sources, otherwise use the manual pattern from `core-data/recipes.md` §2
-- D-7 · J · no use of `CipherType.RSA` without a key (`core-data/security.md` → *Gotchas*, shared alias)
-- D-10 · M · visibility: in `<f>/data/src/main` only `I<Feature>Manager`, `model/` classes (not `model/dto/`) and the `<Feature>Module` object (replaced by presentation tests) are public; API service, DTOs, `ManagerImpl`, other Hilt modules (e.g. `<Feature>NetworkModule`) and everything else are `internal`, and the `@Provides` functions of the public `<Feature>Module` are `internal` (enforces L-1 at compile time)
-- D-8 · M · no new Detekt findings in the feature module compared with an empty module: `./gradlew :<f>:data:detekt` on a disposable worktree (W only, because the strict config also flags documented patterns; `core-dependencies/code-quality.md`)
-- D-9 · J · `design.md` → *Data API surface* classifies every canonical component (API service, network module, request/response DTOs, app-facing models, manager pair, manager module, repository/cache) as `Required` with planned paths/types/signatures or `N/A` with a reason; all required components match the source, N/A components are absent, and no unplanned public feature API or Hilt binding is added (internal helpers may be added when needed)
-- D-T1 · M · every `<f>-data` scenario has ≥1 test with `Scn:` (§3.5)
-- D-T2 · J · tests use the documented patterns (`@HiltAndroidTest`, `@UninstallModules` + `@BindValue`, `@TestInstallIn`, MockK) (`core-data/testing.md` → *Replacing dependencies*)
-- D-T3 · J · without P3, a local `BaseTest` copy is identical in behavior to `core-data/testing.md` → *BaseTest*
-- D-T4 · M · no test was deleted, `@Ignore`d or weakened between iterations (git diff of `src/test`)
-
-**ViewModel (presentation eval)**
-- VM-1 · M · imports ⊆ allowlist; no forbidden imports
-- VM-2 · J · `<Feature>Contract` with `ViewState`/`ViewEvent`/`ViewEffect`; ViewModel extends `BaseViewModel<…>`, is `@HiltViewModel`, state is changed only through `setState` (`core-presentation/base-architecture.md`)
-- VM-3 · J · data calls use `withUseCaseScope`/`withUseCaseScopeLazily`, and blocks don't throw (`core-presentation/coroutines.md` → *Exception caveat*)
-- VM-4 · J · `setInitialState()` returns constants or constructor-derived values only (`base-architecture.md` → *Gotchas*)
-- VM-5 · J · the contract equals `design.md` → *Presentation contract*
-- VIS-1 · M · visibility: in `<f>/presentation/src/main` every class, object, interface, function and Hilt module is `internal` (entry, nav graph, `<Feature>NavigationModule`, contract, ViewModel, UI models, screens, analytics classes, events, views); `:app` consumes the feature only through the `@IntoMap` bindings typed with the public core types `INavigationGraph`/`INavigationEntry`, so nothing needs to be public; the only exemption is the destinations, which are public by design because they live outside `<f>/presentation/src/main`, in `:common:navigation` (rule CN-1); widening a type only to make code compile is a finding
-- L-1 · M · layering: presentation reaches data only via ViewModel → `I<Feature>Manager` (+ `data.model` domain types); no `*ApiService`, `data.model.dto`, `data.di`, `*ManagerImpl` in `src/main`; `IAnalyticsManager`/`AnalyticsFramework` only in `analytics/` (§4, row 4)
-- S-1 · M · presentation `src/main` matches §6.1.1: fixed directories, role-suffixed names, exactly one `<Feature>Contract`/`<Feature>ViewModel`, `<Screen>Entry` / `<Screen>Screen` / `<Screen>UiModel` in the feature and `<Screen>ScreenNavDestination.kt` in `common/navigation/.../destination/<f>/` match one to one, no `model/destination/` directory, a `<Screen>UiModel` per screen referenced by `UiState`, no stray files
-- S-2 · M · presentation `src/test` matches §6.1.1: exactly one `<Screen>FeatureTest.kt` per navigation entry, `<Feature>NavigationRegistrationTest.kt`, `di/*ModuleTest.kt` only
-- VM-6 · M · every `BaseFieldState` subclass is a property of a `<Screen>UiModel` in `model/ui/` (kept by `<Feature>Contract.UiState`); ViewModels declare no field and no `FormState` (`core-presentation/forms.md`, `form-fields.md`)
-
-**View (presentation eval)**
-- V-1 · M · no hard-coded colours (`Color(0x…)`, `Color.Red`, …) or `MaterialTheme.colorScheme`; colours come from `LocalPalette`, spacing from `LocalDimensions`, text from `LocalTypographies` (`core-presentation/theme.md`, `theme-tokens.md`)
-- V-2 · J · UI uses design-system components where one exists (`components-*.md`, `form-fields.md`)
-- V-N1 · J · destinations live in `:common:navigation` (`com.common.navigation.destination.<f>`), are named `<Screen>ScreenNavDestination`, and are `@Serializable` `data object`/`data class` extending navigation3 `INavigationDestination` with primitive/ID (or core/shared-module) arguments only (`navigation3.md`)
-- V-N2 · J · entries extend `INavigationEntry`/`INavigationEntryDialog`/`INavigationEntryBottomSheet` with `@Inject constructor(override val navigator: dagger.Lazy<INavigationGraphManager>)`; the graph and entry set are bound with the same `@ClassKey` in an `ActivityRetainedComponent` module (`navigation3.md` → *Feature registration*)
-- V-N3 · M · every `Render` calls `viewModel.loadInitData()` in a `LaunchedEffect` and collects `effect` in exactly one place (`base-architecture.md`, `navigation3.md`)
-- V-N4 · J · a `<Screen>ScreenNavDestination` is used by exactly one entry of its own feature (other features only navigate to it via `goToDestination`); the launcher graph only if the spec says so, with an `object` first entry (`navigation3.md` → *Gotchas*)
-- CN-1 · M · every file in `common/navigation/.../destination/<f>/` is named `*ScreenNavDestination.kt`, declares a public `@Serializable` class/object extending `INavigationDestination()`, carries the `@see openspec` KDoc, and imports only `com.core.presentation.navigation3.model.destination.` and `kotlinx.serialization.` (nothing from any feature) (§6.1.1)
-- V-K1 · M · every `CheckboxComponent`/`ToggleComponent` call passes `onValueChange` (`form-fields.md`)
-- V-K2 · J · date fields show validation errors through separate UI (`form-fields.md`)
-- V-K3 · M · `AmountFieldComponent` isn't used with `CurrencyType.Symbol` (`form-fields.md`)
-- V-K4 · M · no reference to `PagingComponent`/`ContainerComponent`/list `Loading`/`Error` (`components-layout.md`)
-- V-F1 · M · the screen builds `FormState` from its `<Screen>UiModel` fields inside `remember(<fields>)`, validates before emitting the submit event, and entries/screens don't take fields as separate parameters (`forms.md`)
-- V-K5 · J · `Validators.Required` comes first in every `TextFieldState` validator list (`forms.md` → *Crash gotcha*)
-- V-I1 · J · screens in bottom-nav graphs use `nestedScroll(LocalBottomNavBarScrollConnection.current)` + `bottomNavBarPadding()`; edge-to-edge insets are handled (`components-navigation.md`, `app-and-activity.md`)
-
-**Analytics (presentation eval)**
-- AN-1 · J · views extend `BaseFirebaseTrackView`, events extend `BaseFirebaseTrackEvent`, and every call uses `AnalyticsFramework.FIREBASE` with these types (`core-data/analytics.md` → *Gotchas*)
-- AN-2 · J · bundle values are `bundleOf`-compatible (`analytics.md` → *Type reference*)
-- AN-3 · M · every entry of `design.md` → *Analytics map* has a class and a call site; no extra events
-- AN-4 · M · analytics edits to the ViewModel are insert-only (diff contains no deletions outside the constructor line)
-- AN-5 · M · scaffold: `analytics/<Feature>Analytics.kt` exists, event classes live in `analytics/events/`, view classes in `analytics/views/`, and `<Feature>Analytics` has one method per map entry
-- AN-6 · M · ViewModels depend on `<Feature>Analytics` only: no `IAnalyticsManager`, `AnalyticsFramework` or event/view class in `viewModel/**`
-
-**Traceability (all evals)**
-- TR-1 · M · scenario coverage and file → task references (§3.5)
-- TR-2 · J · no behavior implemented without a requirement (compare public API and UI flows to the spec; for the module eval, the build files against `<f>-module`)
-- TR-6 · M · test visibility: in `<f>/data/src/test` and `<f>/presentation/src/test` every `@TestInstallIn` module object and every helper/fake/fixture declaration is `internal`; only JUnit test classes (and shared `abstract` base classes) are public
-- TR-5 · M · presentation tests reference only the `I<Feature>Manager` surface and its domain models: no `<Feature>ApiService`, `.dto.` types, `<Feature>NetworkModule` or `<Feature>ManagerImpl` in `<f>/presentation/src/test`
-- TR-4 · M · presentation tests replace Hilt bindings only through `@TestInstallIn` modules in `src/test/.../presentation/di/`; no `@UninstallModules` or `@BindValue` in `<f>/presentation/src/test`
-- TR-3 · M · `openspec validate <id> --strict` exit 0; only owned task checkboxes changed by each role (git diff of `tasks.md`)
+The rubric is in [`rubric.md`](rubric.md) (rule IDs M-*, D-*, D-T*, VM-*, VIS-1, L-1, S-*, V-*, V-N*, V-K*, V-F1, V-I1, CN-1, AN-*, TR-*). It is the only place a rule is defined; agents and skills cite the ID.
 
 ### 7.3 Mechanical vs. judged
 
 | Mechanical (script/skill `eval-mechanical`, deterministic, runs first) | Judged (eval agent) |
 |---|---|
-| Gradle assemble/compile/test, module build-file checks (M-1…M-4), shared-destination folder check (CN-1), `openspec validate --strict --json`, `openspec status --json`, import scan vs. allowlist, forbidden-symbol grep (V-1, V-K1, V-K3, V-K4), visibility scan (VIS-1, TR-6; D-10 for data main), dependency diff (M-5), scenario coverage (TR-1), diff-shape checks (D-T4, AN-4, TR-3), Detekt delta (W) | architecture conformance (D-2…D-7, VM-2…VM-5, V-2, V-N1/N2/N4, V-K2/K5, AN-1/AN-2, TR-2), using the wiki section cited by each rule, `/opsx:verify` output (completeness/correctness/coherence) as input |
+| Gradle assemble/compile/test, module build-file checks (M-1…M-4), shared-destination folder check (CN-1), `openspec validate --strict --json`, `openspec status --json`, import scan vs. allowlist, forbidden-symbol grep (V-1, V-K1, V-K3, V-K4), visibility scan (VIS-1, TR-6; D-10 for data main), dependency diff (M-5), scenario coverage (TR-1), diff-shape checks (D-T4, TR-3), Detekt delta (W) | architecture conformance (D-2…D-7, VM-2…VM-5, V-2, V-N1/N2/N4, V-K2/K5, AN-1/AN-2, TR-2), using the wiki section cited by each rule, `/opsx:verify` output (completeness/correctness/coherence) as input |
 
 The judged pass only runs if the mechanical pass has no CRITICAL findings, which saves tokens.
 
@@ -642,42 +533,29 @@ existing code base already violates several strict rules.
 | B. Coordinator subagent orchestrating via the Agent tool | flexible and conversational | non-deterministic gate enforcement; context grows with every phase; harder to resume |
 
 Cost/runtime estimate per feature (pilot sizing, to be measured): ~11–15 agent invocations on the happy path (coordinator plan, module, module-eval, data, data-test, data-eval,
-ViewModel ∥ view, analytics, presentation-eval, testing, verify), plus fix loops. Use high-reasoning models for planning and evaluation, and faster models for well-scoped code tasks.
+ViewModel (with analytics) ∥ view, presentation-eval, testing, verify), plus fix loops. Use high-reasoning models for planning and evaluation, and faster models for well-scoped code tasks.
 OpenSpec itself recommends high-reasoning models for planning and implementation.
 
 ### 10.2 Subagents (`.claude/agents/*.md`)
 
-| File | `model` | `tools` |
-|---|---|---|
-| `feature-coordinator.md` | opus | Read, Grep, Glob, Write, Edit, Bash, Agent, AskUserQuestion |
-| `feature-module.md` | sonnet | Read, Write, Edit, Bash |
-| `feature-module-eval.md` | opus | Read, Grep, Glob, Bash |
-| `feature-data.md` | sonnet | Read, Grep, Glob, Write, Edit, Bash |
-| `feature-data-test.md` | sonnet | Read, Grep, Glob, Write, Edit, Bash |
-| `feature-data-eval.md` | opus | Read, Grep, Glob, Bash |
-| `feature-presentation-viewmodel.md` | sonnet | Read, Grep, Glob, Write, Edit, Bash |
-| `feature-presentation-view.md` | sonnet | Read, Grep, Glob, Write, Edit, Bash |
-| `feature-presentation-analytics.md` | sonnet | Read, Grep, Glob, Write, Edit, Bash |
-| `feature-presentation-eval.md` | opus | Read, Grep, Glob, Bash |
-| `feature-testing.md` | sonnet | Read, Grep, Glob, Write, Edit, Bash |
-
-Drafts are in Appendix A.
+One file per role. The file's frontmatter (`model`, `tools`) and body are authoritative; this document doesn't repeat them. Planning, evaluation and judgment roles use a high-reasoning model, scoped code-writing roles a faster one. Eval agents have no Write/Edit access to source.
 
 ### 10.3 Skills (`.claude/skills/`)
 
 | Skill | Purpose |
 |---|---|
-| `wiki-context` | Given a role, loads `openwiki/quickstart.md` + the role's page list (§5) with `openwiki_read`/Read, and returns the "Gotchas" sections first |
+| `wiki-context` | Given a role, loads `openwiki/quickstart.md` + the role's page list (in the skill) with `openwiki_read`/Read, and returns the "Gotchas" sections first |
 | `allowlist-derive` | Regenerates `docs/orchestrator/allowlist.yaml` (§7.1) and stamps `source_wiki_update` |
 | `eval-mechanical` | Runs the mechanical checks of §7.3 for a gate and emits partial verdict JSON |
+| `recipes-presentation` | Hand-written orchestrator procedure for the presentation layer (layout, ownership, what each design section requires; how a core API is called lives in the wiki's *Usage examples*, where it is regenerated with the source): an index plus topic files (`viewmodel`, `navigation`, `screen-ui`, `forms`, `analytics`, `testing`), each with Use when / Steps / Snippet / Rules / Reference. Preloaded by the viewmodel, view, testing and presentation eval agents through the `skills:` frontmatter field; the agent reads the topic file for its task |
+| `recipes-data` | Same format for the data layer: `feature-data` (API service, DTOs, models, manager, Hilt modules, and when a core service may be used) and `testing`. Preloaded by the data, data-test and data eval agents |
+| `recipes-module` | Same format for the module scaffold: build files, manifests, settings and app wiring (a single `SKILL.md`, no topic files). Preloaded by the module and module eval agents |
 | `openspec-*` (installed by OpenSpec) | Apply/verify/archive workflows. The exact skill names are recorded after `openspec init` (§2.1); the workflow calls the CLI directly so it doesn't depend on them |
 
 ### 10.4 Hooks (`.claude/settings.json`)
 
-- **PreToolUse `Edit|Write|NotebookEdit`** → `scripts/orchestrator/guard-paths.sh`: denies paths under `core/`, `openwiki/`, `openspec/specs/`, and `core/dependencies/gradle/libs.versions.toml`.
-  When `.orchestrator/leases.json` exists, it also denies paths outside the current lease holder's globs. The hook reads the lease for the running role from the env var `ORCH_ROLE`,
-  set by the workflow per agent. Whether hooks can see the subagent identity directly is **to be verified**; the env var is the fallback.
-- **PreToolUse `Bash`** → denies `openspec archive` unless `.orchestrator/leases.json` has `"archiveApprovedBy"`; denies `git push`, and denies `./gradlew detekt` outside a worktree.
+- **PreToolUse `Edit|Write|MultiEdit|NotebookEdit|Bash`** → `scripts/orchestrator/guard-paths.sh` (wrapper) → `guard.py`: denies the read-only zones (`core/`, `openwiki/`, `openspec/specs/`, `gradle/`, the kit, root build files, repository instruction files) and, per `agent_type`, any path outside the role's ownership globs. Verified: hook input carries `agent_type` inside subagents; the `ORCH_ROLE` fallback is not needed. Any error blocks (fail closed).
+- **Bash rules** (same hook) → deny `openspec archive` unless `.orchestrator/archive-approved` exists; denies `git push`, and denies `./gradlew detekt` outside a worktree.
 - **PostToolUse `Write`** → warns if a new `.kt` file has no `@see openspec … task` reference (TR-1 early feedback).
 
 ### 10.5 Worktrees
@@ -706,7 +584,7 @@ Within a run, agents share the worktree: ownership is disjoint (§6.1), so paral
 
 1. **Approve and land P1–P3**, install OpenSpec, write `openspec/config.yaml`, the subagents, skills and hooks (one PR).
 2. **Pilot feature:** select a small feature from an approved request, avoiding known gaps (such as forms, paging or bottom-nav) where practical. Derive its components and scenarios from its own approved OpenSpec design; Appendix C is an artifact-format illustration, not a required pilot scope or architecture.
-3. **Metrics** (per run, in `.orchestrator/metrics.json`): gate pass rate on first try; iterations per loop; eval findings by rule ID and category; spec-change requests (count and scope); tokens and wall time per phase; human interventions.
+3. **Metrics** (per run; collected by `scripts/benchmark/collect.py` into `scripts/benchmark/results.jsonl`, comparable only within the same fixture; the pipeline records no tokens or wall time, so those two stay unmeasured): gate pass rate on first try; iterations per loop; eval findings by rule ID and category; spec-change requests (count and scope); tokens and wall time per phase; human interventions.
 4. **Iterate:** after the pilot, tighten rules that produced false positives, add mechanical checks for frequent judged findings, and consider a **custom OpenSpec schema** (`openspec schema fork spec-driven`) with a dedicated `contracts` artifact if `design.md` gets overloaded.
 5. **Second feature** with a form (exercising V-K rules) and the expanded P4 tier 2 if approved.
 
@@ -720,7 +598,7 @@ Within a run, agents share the worktree: ownership is disjoint (§6.1), so paral
 | Module agent scope | Who edits `settings.gradle.kts` / `app/build.gradle.kts` | Module agent, append-only, Phase 0 only |
 | Module team | Phase 0 was a single agent checked only mechanically | Module team: the module agent builds, the module eval (0.2) enforces `openwiki/core-dependencies` (M-6…M-10) before Phase 1 starts |
 | Analytics placement | Requested in presentation, but the APIs live in `:core:data` | Classes and calls live in `:<f>:presentation`; governed by `core-data/analytics.md`; checked by the presentation eval |
-| Analytics vs. ViewModel ownership | Both need the ViewModel file | ViewModel agent owns it; analytics gets a sequential insert-only lease (AN-4) |
+| Analytics vs. ViewModel ownership | Both need the ViewModel file | The ViewModel agent owns both the ViewModel and the analytics files, so no lease is needed |
 | "DI" for the view agent | Ambiguous between ViewModel DI and navigation DI | View agent owns the Hilt **navigation** module; ViewModel injection is via `@HiltViewModel` (needs P1) |
 | Fix ownership | "Data agent must fix to make the test pass" could encourage gaming tests | The data agent fixes production code; a test changes only on an eval ruling; deleting or weakening tests is forbidden (D-T4) |
 | "Strictly the wiki" | The wiki documents bugs and workarounds too | Rules follow wiki *recommendations*; documented bugs become explicit rules (V-K*) |
@@ -732,206 +610,10 @@ Within a run, agents share the worktree: ownership is disjoint (§6.1), so paral
 
 ---
 
-## Appendix A: Draft agent definitions
+## Appendix A and B: removed
 
-> Frontmatter fields follow Claude Code subagent files (`name`, `description`, `tools`, `model`). Prompts are condensed. Each agent also receives the role's task list
-> from `openspec instructions apply --change <id> --json` at runtime.
-
-```markdown
----
-name: feature-coordinator
-description: Plans and coordinates an OpenSpec feature change across module, data, presentation and testing agents. Use to start or resume a feature run.
-tools: Read, Grep, Glob, Write, Edit, Bash, Agent, AskUserQuestion
-model: opus
----
-You own one OpenSpec change `add-<feature>-feature`. You never write Kotlin.
-1. Read openwiki/quickstart.md, docs/orchestrator/proposal.md §3–§8, openspec/config.yaml.
-2. Plan: `openspec new change <id> --json`; loop `openspec status --change <id> --json` and `openspec instructions <artifact> --change <id> --json`;
-   write proposal.md, specs/<feature>-{module,data,presentation,analytics}/spec.md, design.md (all required sections), tasks.md (role tags + Req:/Scn:).
-3. Gate G0a: `openspec validate <id> --strict --json` must exit 0. Then ask the human to approve (G0b). Record the approval in .orchestrator/leases.json.
-4. Never edit core/**, core/dependencies/**, openwiki/**, openspec/specs/**. Route spec-change and core-change requests per proposal §3.6/§4.
-5. Archive only after explicit human approval: `openspec archive <id> --yes`.
-```
-
-```markdown
----
-name: feature-module
-description: Creates and wires the :<feature>:data and :<feature>:presentation Gradle modules for an OpenSpec change.
-tools: Read, Write, Edit, Bash
-model: sonnet
----
-Implement only tasks tagged [module]. Follow openwiki/core-dependencies/recipes.md §1–2 exactly.
-Create <feature>/data and <feature>/presentation with build.gradle.kts applying coreLibs.plugins.feature.data / feature.presentation,
-android { namespace = "com.<feature>.data|presentation" }, an empty src/main/AndroidManifest.xml, .gitignore, consumer-rules.pro, proguard-rules.pro as specified by openwiki/core-dependencies/recipes.md §1–2.
-Presentation: implementation(project(":<feature>:data")). Append include(...) lines to settings.gradle.kts and implementation(project(":<feature>:presentation")) to app/build.gradle.kts.
-Never add external dependencies. Verify with ./gradlew :<feature>:data:assembleDebug :<feature>:presentation:assembleDebug :app:assembleDebug. Check off your tasks.
-Fix module-eval findings in your owned paths only.
-```
-
-```markdown
----
-name: feature-module-eval
-description: Read-only evaluator for gate G0c. Verifies the module agent followed the core-dependencies wiki.
-tools: Read, Grep, Glob, Bash
-model: opus
----
-Run eval-mechanical --gate G0c --gradle; stop on CRITICAL. Then judge M-6…M-10 and TR-2 against openwiki/core-dependencies (recipes §1–2, plugin-feature-*, config,
-dependency-visibility, version-catalog), citing a wiki section per finding. Write .orchestrator/verdicts/module-eval-<n>.json (PASS only with zero CRITICAL).
-```
-
-```markdown
----
-name: feature-data
-description: Implements the data layer (Retrofit API, DTOs, models, manager, repository, Hilt modules) of a feature module and fixes data test failures.
-tools: Read, Grep, Glob, Write, Edit, Bash
-model: sonnet
----
-Implement only [data] tasks; write only under <feature>/data/src/main/java/com/<feature>/data/{api,model,manager,repository,di}.
-Rules (cite the wiki section in your summary): openwiki/core-data/network.md (suspend fun ... : ApiResult<T>; RetrofitFactory provider),
-overview.md (I<Feature>Manager + <Feature>ManagerImpl, @Module @InstallIn(SingletonComponent::class) object, @Singleton @Provides),
-cache.md (@Serializable values, wrap lists; follow design.md "Cache policy"), recipes.md §1–2.
-Only imports in docs/orchestrator/allowlist.yaml `data`. Add `@see openspec <id> task <n.m>` KDoc to each new file.
-When the coordinator routes a failing test to you: change production code until that test passes; never edit tests.
-If a task needs anything outside these rules, stop and write .orchestrator/requests/spec-change-<n>.md.
-```
-
-```markdown
----
-name: feature-data-test
-description: Writes and runs scenario-mapped unit tests for a feature data module following the core-data testing wiki.
-tools: Read, Grep, Glob, Write, Edit, Bash
-model: sonnet
----
-Implement only [data-test] tasks; write only under <feature>/data/src/test.
-Follow openwiki/core-data/testing.md: BaseTest pattern (Robolectric + HiltTestApplication + HiltAndroidRule), @HiltAndroidTest,
-@UninstallModules + @BindValue mocks or @TestInstallIn replacements, MockK, test { } helper. One or more tests per `<feature>-data` scenario;
-name tests after the scenario and add KDoc `Scn: <capability>/<scenario>`.
-Visibility (TR-6): `@TestInstallIn` modules and any helper/fake are `internal`; only JUnit test classes stay public.
-Run ./gradlew :<feature>:data:testDebugUnitTest. For each failure, report {test, scenario, failure output, attribution: code|test|spec} to the coordinator.
-Never weaken, @Ignore or delete a test; change a test only if the data eval rules attribution=test.
-```
-
-```markdown
----
-name: feature-data-eval
-description: Read-only evaluator that verifies the feature data team strictly followed the core-data wiki and OpenSpec change.
-tools: Read, Grep, Glob, Bash
-model: opus
----
-You never edit source. Run the eval-mechanical skill for gate G1, then judge rules D-*, D-T*, TR-* from docs/orchestrator/proposal.md §7.2,
-using `/opsx:verify <id>` output and the cited wiki sections. Every finding must include rule, severity, wiki anchor, requirement, file:line, evidence, owner.
-Generate .orchestrator/handoff/data-api-surface.json from the real public API. Write .orchestrator/verdicts/data-eval-<n>.json (PASS only with zero CRITICAL).
-Also rule on disputed test attributions (code vs test vs spec).
-```
-
-```markdown
----
-name: feature-presentation-viewmodel
-description: Implements the feature contract, @HiltViewModel ViewModel and UI models in the feature presentation module.
-tools: Read, Grep, Glob, Write, Edit, Bash
-model: sonnet
----
-Implement only [viewmodel] tasks; write only under .../presentation/{viewModel,model/ui}.
-Follow openwiki/core-presentation/base-architecture.md and coroutines.md: <Feature>Contract (ViewState/ViewEvent/ViewEffect; form BaseFieldState fields live in per-screen UiModels kept by UiState), BaseViewModel,
-setState only, setInitialState returns constants, withUseCaseScope / withUseCaseScopeLazily with non-throwing blocks, UiResult mapping.
-Inject managers from .orchestrator/handoff/data-api-surface.json only. The contract must equal design.md "Presentation contract".
-Visibility (VIS-1): every declaration is `internal`. Leave analytics calls to the analytics agent. Verify with ./gradlew :<feature>:presentation:compileDebugKotlin.
-```
-
-```markdown
----
-name: feature-presentation-view
-description: Implements Compose screens, Navigation3 destinations, entries, graph and the Hilt navigation module for a feature.
-tools: Read, Grep, Glob, Write, Edit, Bash
-model: sonnet
----
-Implement only [view] tasks; write only under .../presentation/{view,navigation,di} and common/navigation/src/main/java/com/common/navigation/destination/<feature>/ (the destinations; no other folder of :common:navigation).
-Follow openwiki/core-presentation/navigation3.md (destinations: public @Serializable data object/data class `<Screen>ScreenNavDestination : INavigationDestination()` in :common:navigation with `@see openspec <change-id> task <n.m>` KDoc, importing only core navigation3 destination and kotlinx.serialization; entries import them from com.common.navigation.destination.<feature>; entries with
-@Inject constructor(override val navigator: dagger.Lazy<INavigationGraphManager>); graph + entry Set bound with the same @ClassKey in an
-@InstallIn(ActivityRetainedComponent::class) module), theme.md/theme-tokens.md (only LocalPalette/LocalDimensions/LocalTypographies), components-*.md, form-fields.md.
-Every Render: collect viewState with collectAsStateWithLifecycle, call LaunchedEffect(Unit){ viewModel.loadInitData() }, collect effect once.
-Visibility (VIS-1): entries, graph, navigation module and screens are all `internal` (the destinations are the public exception, CN-1); `:app` only sees the `@IntoMap` bindings typed with public `INavigationGraph`/`INavigationEntry`. Mandatory workarounds: V-K1..K5 in proposal §7.2. Never import com.core.presentation.navigation.* (legacy).
-```
-
-```markdown
----
-name: feature-presentation-analytics
-description: Adds analytics views/events and tracking calls for a feature using IAnalyticsManager.
-tools: Read, Grep, Glob, Write, Edit, Bash
-model: sonnet
----
-Implement only [analytics] tasks. Under .../presentation/analytics create `<Feature>Analytics` (injectable class wrapping IAnalyticsManager, one track<Name> method per map entry),
-events/<Name>Event extending BaseFirebaseTrackEvent and views/<Name>View extending BaseFirebaseTrackView (openwiki/core-data/analytics.md). With the ViewModel lease:
-insert-only edits to add `private val analytics: <Feature>Analytics` to the constructor and `analytics.track<Name>(...)` at the hooks in design.md "Analytics map". Never inject IAnalyticsManager in a ViewModel. Do not change other logic.
-Visibility (VIS-1): `<Feature>Analytics`, events and views are `internal`. Values must be bundleOf-compatible. Every map entry must exist exactly once.
-```
-
-```markdown
----
-name: feature-presentation-eval
-description: Read-only evaluator for the feature presentation team (ViewModel, view, navigation, analytics) against the core-presentation wiki and the OpenSpec change.
-tools: Read, Grep, Glob, Bash
-model: opus
----
-You never edit source. Run eval-mechanical for gate G2, then judge VM-*, V-*, AN-*, TR-* (proposal §7.2) with wiki citations and `/opsx:verify <id>` input.
-Diff the injected types against .orchestrator/handoff/data-api-surface.json. Write .orchestrator/verdicts/presentation-eval-<n>.json with owner per finding.
-```
-
-```markdown
----
-name: feature-testing
-description: Writes and runs JVM feature-integration tests across data and presentation for an OpenSpec change, then runs the final verification.
-tools: Read, Grep, Glob, Write, Edit, Bash
-model: sonnet
----
-Implement only [testing] tasks under <feature>/presentation/src/test (shared fakes may go under <feature>/data/src/test/.../fake).
-Tier 1 (proposal §4.1): @HiltAndroidTest + Robolectric; real ViewModel → mocked I<Feature>Manager via @TestInstallIn(replaces = [<Feature>Module::class]) (never the API service/DTOs);
-mockk IAnalyticsManager (verify calls) and, if DISK_CACHE, an identity ISecurityManager, each provided by a @TestInstallIn module under src/test/.../presentation/di/ (never @UninstallModules/@BindValue). Assert viewState, effects, INavigationGraphManager.backStack,
-and that the feature graph and entries are registered. One test per presentation/analytics scenario (Scn: KDoc).
-Visibility (TR-6): `@TestInstallIn` modules and any helper are `internal`; only JUnit test classes stay public.
-Run all feature tests and `/opsx:verify <id>`; report defects with the failing layer so the coordinator can route them.
-```
-
-## Appendix B: Draft orchestration (Workflow script outline)
-
-```js
-export const meta = {
-  name: 'openspec-feature',
-  description: 'OpenSpec-driven feature delivery: plan, module, data, presentation, testing, archive',
-  phases: [{ title: 'Plan' }, { title: 'Module' }, { title: 'Data' }, { title: 'Presentation' }, { title: 'Testing' }],
-}
-const id = `add-${args.feature}-feature`
-// Pre-flight: OpenSpec 1.15.x present, P1/P2 landed, allowlist fresh, clean worktree on feature/<id>
-phase('Plan')
-await agent(`Plan change ${id} from: ${args.request}. Run openspec new change, status, instructions, write artifacts, then openspec validate ${id} --strict --json.`,
-            { label: 'coordinator:plan', agentType: 'feature-coordinator' })
-// STOP: workflow returns; human runs `openspec show ${id}`, approves; workflow is resumed with args.approved = true
-phase('Module')
-await agent(`Implement [module] tasks of ${id}.`, { agentType: 'feature-module' })
-for (let i = 0; i < 3; i++) {                       // module team: eval → module fixes
-  const v = await agent(`Evaluate G0c for ${id}.`, { agentType: 'feature-module-eval', schema: VERDICT })
-  if (v.verdict === 'PASS') break
-  await agent(`Fix G0c findings: ${v.findings}`, { agentType: 'feature-module' })
-}
-phase('Data')
-for (let i = 0; i < 3; i++) {
-  await agent(`Implement/fix [data] tasks of ${id}. Findings: ${dataFindings}`, { agentType: 'feature-data' })
-  await testLoop()                                  // feature-data-test ↔ feature-data, max 3/test, 8/phase
-  const v = await agent(`Evaluate G1 for ${id}.`, { agentType: 'feature-data-eval', schema: VERDICT })
-  if (v.verdict === 'PASS') break; dataFindings = v.findings
-}
-phase('Presentation')
-await parallel([
-  () => agent(`Implement [viewmodel] tasks of ${id}.`, { agentType: 'feature-presentation-viewmodel' }),
-  () => agent(`Implement [view] tasks of ${id}.`, { agentType: 'feature-presentation-view' }),
-])
-await agent(`Implement [analytics] tasks of ${id}.`, { agentType: 'feature-presentation-analytics' })   // ViewModel lease
-await evalLoop('feature-presentation-eval', 'G2', 3)
-phase('Testing')
-await agent(`Implement [testing] tasks of ${id}; run all feature tests and /opsx:verify ${id}.`, { agentType: 'feature-testing' })
-await gate('G3')
-// STOP: human approves archive → `openspec archive ${id} --yes`
-```
+The draft agent definitions and the draft workflow were superseded copies of the real files and drifted from them. Read the real ones instead:
+agents in `.claude/agents/feature-*.md`, orchestration in `.claude/workflows/openspec-feature.js`.
 
 ## Appendix C: OpenSpec templates and a filled-in example
 
@@ -1123,7 +805,7 @@ The app SHALL track order_selected with order_id when an order is tapped, and or
 Only `Required` components are created. Every `N/A` entry includes its reason so the data agent and evaluator can distinguish deliberate omissions from missing work.
 ## Cache policy
 getOrders(null): MEMORY_CACHE, TimeToLiveCacheConfig(key = "orders_all", duration = 5.minutes, bypassCache = forceRefresh); filtered calls are not cached; detail not cached.
-Manual pattern (core-data/recipes.md §2), because the source is a suspend Retrofit call.
+Manual pattern (recipes-data cache topic), because the source is a suspend Retrofit call.
 ## Presentation contract
 OrdersContract.UiState(ordersList: OrdersListUiModel, orderDetail: OrderDetailUiModel, ordersFilter: OrdersFilterUiModel)  (one OrdersViewModel for the feature)
 OrdersListUiModel(isLoading, orders: List<OrderUi>, error: String?, selectedStatus: OrderStatus?); OrderDetailUiModel(isLoading, detail: OrderDetailUi?, error: String?); OrdersFilterUiModel(selectedStatus: OrderStatus?)
@@ -1177,7 +859,7 @@ See §7.1 (draft `docs/orchestrator/allowlist.yaml`).
 
 ## Appendix E: Eval rubric
 
-See §7.2 (rule IDs M-*, D-*, D-T*, VM-*, V-*, V-N*, V-K*, V-I1, AN-*, TR-*).
+See [`rubric.md`](rubric.md) (rule IDs M-*, D-*, D-T*, VM-*, V-*, V-N*, V-K*, V-I1, AN-*, TR-*).
 
 ## Sources
 

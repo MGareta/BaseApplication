@@ -12,11 +12,12 @@ overview is [`pipeline.html`](pipeline.html).
 
 ## 1. The idea in one page
 
-Three sources of truth, each with one job:
+Four sources of truth, each with one job:
 
 | Source | Answers | Lives in | Who writes it |
 |---|---|---|---|
-| **Wiki** (OpenWiki) | HOW to build anything in this codebase: architecture, base classes, recipes, gotchas | `openwiki/` | Generated from source, refreshed on a schedule. Never hand-edited |
+| **Wiki** (OpenWiki) | WHAT the code is: architecture, base classes, types, data flow, constraints and gotchas, and short usage examples | `openwiki/` | Generated from source, regenerated on demand. Never hand-edited |
+| **Recipes** (skills) | HOW to build a feature with the core here: layout, ownership, what each design section requires | `.claude/skills/recipes-*/` | Hand-written, with source-drift detection |
 | **Spec** (OpenSpec) | WHAT to build for one feature: requirements, WHEN/THEN scenarios, design contracts, role-tagged tasks | `openspec/changes/<id>/` | A coordinator agent, approved by a human |
 | **Orchestrator** | WHO does what, in which order, and what "done" means | `.claude/` + `docs/orchestrator/` + `scripts/orchestrator/` | You, once per project |
 
@@ -27,18 +28,18 @@ feature request
   → coordinator writes an OpenSpec change ─ G0a (validate) ─ G0b (human approves plan)
   → Phase 0  module team    (module agent → module eval)                         ─ G0c
   → Phase 1  data team      (data agent ⇄ data test agent → data eval)          ─ G1
-  → Phase 2  presentation   (viewmodel ∥ view → analytics → presentation eval)  ─ G2
+  → Phase 2  presentation   (viewmodel + analytics ∥ view → presentation eval)  ─ G2
   → Phase 3  testing team   (feature-integration tests, defects routed back)     ─ G3
   → human approves (G4) → openspec archive
 ```
 
-Two mechanisms make "follow the wiki strictly" enforceable instead of a wish:
+Two mechanisms make "build as the recipes prescribe, on the core as the wiki describes it" enforceable instead of a wish:
 
-1. **Read-only zones** guarded by a Claude Code hook: agents can't edit core modules, the wiki, the accepted specs or the orchestrator itself.
+1. **Read-only zones** guarded by a Claude Code hook and verified by a content-hash gate (RO-1): agents can't edit core modules, the wiki, the accepted specs or the orchestrator itself.
 2. **Eval agents** at every gate: a deterministic script runs first (build, imports against an allowlist derived from the wiki,
-   scenario coverage), then a read-only reviewer applies a rubric in which every rule cites a wiki section.
+   scenario coverage), then a read-only reviewer applies a rubric in which every rule cites a recipe step or a wiki section.
 
-Each team has the same shape: a **builder** agent that writes code, and a **read-only eval** agent that reviews it against the wiki for that layer.
+Each team has the same shape: a **builder** agent that writes code, and a **read-only eval** agent that reviews it against the recipes and the wiki for that layer.
 Findings go back to the builder in a bounded loop (3 rounds). Anything beyond a limit stops and returns to a human.
 
 ---
@@ -94,7 +95,7 @@ Rules that carry over to every platform:
 
 ## 4. Step 2: Generate the wiki with OpenWiki
 
-The wiki is the rulebook for every agent. It has to be **exhaustive**: an agent only follows rules it can read.
+The wiki is the reference for what the code is, and the recipes and every agent build on it. It has to be **exhaustive**: an agent can only rely on, and cite, what it can read.
 
 ### 4.1 One wiki section per core module
 
@@ -107,13 +108,13 @@ It is mandatory that the wiki covers every package and every class of the module
 Agents will use the wiki to build features, so detail is the key requirement.
 
 Each page must include:
-- Responsibility and ownership of the package; how features consume it.
+- Responsibility and ownership of the package, and its public surface. Nothing feature-specific.
 - Type reference: every public type with its exact signatures, parameters, defaults and return types.
 - Mechanisms and data flow, with a diagram where useful.
 - DI wiring: which bindings exist, their scopes, and how a feature obtains them.
 - "Gotchas and constraints": known bugs, unsafe defaults, missing pieces, and the mandatory workaround for each.
-- Recipes: copy-paste steps for the common feature tasks (e.g. declare an API service, cache a value, add a screen).
-- Testing: how to test code that uses this package, with the existing test base classes.
+- A short "Usage examples" section where the page describes an API you call (feature-neutral code, regenerated with the source), and no `recipes.md` pages or task checklists. What only your process adds (layout, ownership, what a design must declare) lives in the recipe skills (Step 8).
+- Testing: the existing test base classes and fixtures of this package.
 Add a quickstart page with a task-routing map ("to do X, read page Y") and a "Known pitfalls to check before building" list.
 Afterwards, verify that every source file of the module is referenced by at least one page.
 ```
@@ -125,12 +126,32 @@ Platform notes:
   `get_it`/Riverpod registrations, `go_router` routes, and the `Result`/`Either` types.
 - Always cover **build configuration** as its own section (Gradle plugins, `Package.swift`, `pubspec.yaml`/melos). The module team is evaluated against it.
 
-### 4.2 Keep it fresh and read-only
+### 4.2 Keep it core-only, current and read-only
 
-- Schedule regeneration. This repo uses `.github/workflows/openwiki-update.yml`; OpenWiki's claim validation keeps pages tied to source lines.
-- Never hand-edit generated pages. Fix the source or its doc comments and let OpenWiki regenerate.
+The wiki answers **what the core is and how its API is called**: facts, constraints and short usage examples, all regenerated from source. What only your process adds lives in the recipe skills (Step 8), rules live in the rubric, and what to build lives in the spec. Keep API facts, signatures and constants out of the recipes: a hand-written copy cannot update itself, so it silently goes stale when the core changes. A wiki that also describes features or tooling goes stale with every feature and anchors agents on one feature's code.
+
+- **Scope it with `.openwikiignore`** (repo root, gitignore-style, last match wins, `!` re-includes). Use an allow-list, so new features are excluded without editing the file:
+  ```text
+  /*
+  !/app/
+  !/core/
+  !/common/
+  !/config/
+  !/gradle/
+  !/openwiki/
+  !/AGENTS.md
+  !/*.kts
+  /common/navigation/src/main/java/com/common/navigation/destination/   # per-feature code inside a shared module
+  **/build/
+  ```
+  This hides every feature module, the orchestrator kit (`.claude`, `docs`, `scripts`), specs and CI from the generator. OpenWiki's own file backend hard-denies reads and writes of ignored paths; when the generator runs as a host agent, its skill tells it to honour the file.
+- **Two gotchas when you add or change ignore rules.** (1) Write the re-includes without a trailing slash (`!/core`, not `!/core/`): a directory-only rule leaves the folder itself ignored when it is tested as a plain path. (2) If existing wiki Claims cite a path you start ignoring, `openwiki_begin` fails with an opaque error (`OpenWiki MCP operation failed`). Introduce the rule in two steps: run an update with the rule absent that rewrites the affected pages and retracts those Claims, then add the rule.
+- **Steer the run.** `openwiki --update` takes a message; give it the same steering each time: core facts and feature-neutral usage examples only, no feature or tooling mentions, no recipes pages or task checklists. OpenWiki keeps no instruction setting between runs, so keep that text in a note of your own and pass it every time.
+- **Never hand-edit generated pages.** Fix the source or the policy and regenerate.
+- **Know when it is stale.** Compare `openwiki/.last-update.json` (`gitHead`) with `git diff <gitHead> --stat -- core app common config gradle`.
+- **After every regeneration,** re-derive the allowlist (Step 5); the preflight check flags it as stale otherwise.
+- **Updates are manual.** This repository has no CI workflow, no git hook and no wiki scripts. After a change to the core, run `openwiki --update` from a terminal and review `git diff openwiki`. Do not run the generator from a hook: it is an LLM run that rewrites dozens of pages, costs tokens and varies between runs. Without a provider key, the update can be run as a host agent through the OpenWiki skill and MCP lifecycle, which processes the queued pages one at a time.
 - Add a short "OpenWiki" section to `AGENTS.md`/`CLAUDE.md` telling agents to read the wiki only when needed (see this repo's `AGENTS.md`).
-- After every regeneration, re-derive the allowlist (Step 5). The preflight check flags it as stale otherwise.
 
 ---
 
@@ -169,7 +190,8 @@ This is the most important configuration file: its `context` is injected into ev
 schema: spec-driven
 context: |
   <stack in one line: language, UI framework, DI, navigation, toolchain versions>
-  HOW to build anything is defined by openwiki/ (start at openwiki/quickstart.md). <one line per wiki section>
+  What the core code is: openwiki/ (start at openwiki/quickstart.md). <one line per wiki section>
+  How to build a feature with it: the recipes in .claude/skills/recipes-*.
   Features are delivered by the orchestrator in docs/orchestrator/proposal.md.
   Feature layout: <data module + identity>, <presentation module + identity, depends on data>; <app depends on presentation>.
   Only technology documented in the wiki may be used (docs/orchestrator/allowlist.yaml). No new dependencies.
@@ -178,10 +200,10 @@ context: |
 rules:
   proposal: [sections Why / What Changes / Impact / Platform dependencies / Out of scope / Analytics, ...]
   specs:    [capabilities are exactly <f>-module, <f>-data, <f>-presentation, <f>-analytics; one SHALL per requirement; testable WHEN/THEN scenarios]
-  design:   [sections Data API surface, Cache policy, Presentation contract, Navigation, Analytics map, Test plan; cite the wiki for every decision]
+  design:   [sections Data API surface, Cache policy, Presentation contract, Navigation, Analytics map, Test plan; cite the wiki for what the core provides and the recipes for how it is built]
   tasks:    [sections 0. Module / 1. Data / 2. Presentation / 3. Testing; one role tag per line; "Req: <capability>/<Requirement>"; test tasks add "Scn: <Scenario>"]
 operations:
-  apply:   { guidance: [only your role's tasks; read your wiki pages first; add "@see openspec <id> task <n.m>" to new files; stop and file a spec-change request if blocked] }
+  apply:   { guidance: [only your role's tasks; read your wiki pages first; add "@see openspec <id> task <n.m>" to new files; stop and file a spec-change request if blocked; the gates report an unresolved request as REQ-1 and stop the run] }
   archive: { guidance: [archive only when .orchestrator/archive-approved exists] }
 ```
 
@@ -199,7 +221,7 @@ traceability checkable by a script: every task maps to a requirement, and every 
 | Plan | Coordinator | `feature-coordinator` (writes the OpenSpec artifacts, never code) | script gate G0a + human G0b | quickstart + all recipes |
 | 0 | Module | `feature-module` | `feature-module-eval` (G0c) | build configuration (`core-dependencies`) |
 | 1 | Data | `feature-data`, `feature-data-test` | `feature-data-eval` (G1) | core data |
-| 2 | Presentation | `feature-presentation-viewmodel` ∥ `feature-presentation-view`, then `feature-presentation-analytics` | `feature-presentation-eval` (G2) | core presentation (+ analytics) |
+| 2 | Presentation | `feature-presentation-viewmodel` (incl. analytics) ∥ `feature-presentation-view` | `feature-presentation-eval` (G2) | core presentation (+ analytics) |
 | 3 | Testing | `feature-testing` | script gate G3 + human G4 | testing pages of both core modules |
 
 Platform names for the presentation builders: **Android** ViewModel + Compose screen; **iOS** `ObservableObject`/`@Observable` view model + SwiftUI view;
@@ -228,14 +250,14 @@ You implement only the `[<role>]` tasks. Use the `wiki-context` skill with role 
 <the narrowest build/test command that proves it; the gate script command; tasks checked; what to return>
 ```
 
-Eval agents add a **Procedure** (1. run the mechanical gate and stop on CRITICAL; 2. apply the judged rubric rules, opening the cited wiki section for each;
+Eval agents add a **Procedure** (1. run the mechanical gate and stop on CRITICAL; 2. apply the judged rubric rules, opening the recipe step and the cited wiki section for each;
 3. check traceability against the spec) and a **Verdict** JSON format with `rule`, `severity`, `wiki`, `requirement`, `location`, `evidence`, `owner`, `fix_hint`.
-A finding without a wiki citation isn't a finding.
+A finding without a citation (a recipe step and/or a wiki section) isn't a finding.
 
 ### 6.3 Ownership map
 
 Write a table of path → owner (proposal §6.1). Builders in the same phase must own **disjoint** paths so they can run in parallel. Where two roles need
-the same file (analytics calls inside the view model), give the second one a **sequential, insert-only lease** and let the eval check the diff shape.
+the same file (analytics calls inside the view model), prefer folding the second role into the first agent, as the ViewModel agent here also writes analytics. Use a **sequential, insert-only lease** only when the roles can't be merged, and let the eval check the diff shape.
 
 ---
 
@@ -284,8 +306,8 @@ tests:
 
 ### 8.2 Rubric
 
-Rule IDs are `<layer>-<n>`, each with a check type (**M**echanical or **J**udged) and a wiki citation. Families used here: `M-*` module, `D-*` data,
-`D-T*` data tests, `VM-*` view model, `V-*` view, `V-N*` navigation, `V-K*` known core bugs, `AN-*` analytics, `TR-*` traceability (full list: proposal §7.2).
+Rule IDs are `<layer>-<n>`, each with a check type (**M**echanical or **J**udged) and a source (a recipe step or a wiki citation). Families used here: `M-*` module, `D-*` data,
+`D-T*` data tests, `VM-*` view model, `V-*` view, `V-N*` navigation, `V-K*` known core bugs, `AN-*` analytics, `TR-*` traceability (full list: [`rubric.md`](rubric.md)).
 
 How to write the rules for a new codebase:
 1. For each wiki page, turn every **recommendation** into a rule ("API services return `ApiResult<T>` and are created with `RetrofitFactory`").
@@ -331,8 +353,21 @@ Dry-run the script against a known existing module fixture and confirm it report
 | `wiki-context` | Maps each role to the wiki pages it must read in full, then extracts the gotchas, exact signatures and that role's rubric rules | Rewrite the role → pages table |
 | `eval-mechanical` | Documents how to run the gate script and read its verdict | Change the command examples |
 | `allowlist-derive` | Regenerates the allowlist from the wiki and stamps the date | Change the import syntax |
+| `recipes-<domain>` | Hand-written orchestrator procedure per layer (layout, ownership, what the design must declare): a short index plus one topic file per task. How a core API is called is not copied here; it lives in the wiki's *Usage examples*, which regenerate with the source. Agents preload the index with the `skills:` frontmatter field and read the topic file their task needs | Rewrite the snippets for your UI framework |
 
-Skills keep agent prompts short: every agent starts with "use `wiki-context` with role X" instead of embedding page lists.
+Skills keep agent prompts short: every agent starts with "use `wiki-context` with role X" instead of embedding page lists. Put a procedure in a skill when it is **conditional** (only some features need it) or **shared** by several roles, so it has one home and is loaded on demand; keep always-needed role rules in the agent.
+
+**Recipe format.** A recipe is a hand-written how-to, packaged as a skill topic file. The wiki says what the code *is*, the rubric says what is *allowed*, the recipe says *how to do one task here*. Every recipe has the same five sections, and nothing else:
+
+| Section | Holds |
+|---|---|
+| **Use when** | the task and the design input that triggers it (a spec requirement or a `design.md` section) |
+| **Steps** | the ordered procedure, with the repo-specific deltas the code and wiki don't show |
+| **Snippet** | one canonical example, using a neutral hypothetical feature (e.g. `orders`), never a real feature of the repo |
+| **Rules** | rubric IDs only, never the rule text |
+| **Reference** | wiki pages for the facts behind the steps |
+
+Keep each recipe under 500 lines with the critical steps first, because only the first part of a skill survives context compaction. Hard rules that must always hold belong in the rubric and the mechanical gate, not in a recipe.
 
 ---
 
@@ -359,13 +394,16 @@ Register it in `.claude/settings.json`:
 }
 ```
 
-Port it by editing the `case "$rel" in` list: iOS `Packages/Core*/*`, `*.xcodeproj/*`, `Tuist/*`, `Package.resolved`; Flutter `packages/core_*/*`,
+The wrapper only starts `python3 -I scripts/orchestrator/guard.py` (it blocks if python3 is missing); the rules live in `guard.py`: `READONLY_ZONES`, `ROLE_PATHS` (what each `agent_type` may edit) and the Bash checks. Port it by editing those lists: iOS `Packages/Core*/*`, `*.xcodeproj/*`, `Tuist/*`, `Package.resolved`; Flutter `packages/core_*/*`,
 the root `pubspec.yaml`, `pubspec.lock`, `melos.yaml`, `analysis_options.yaml`.
 
 Prove it works: create the marker, try a blocked command (for example `openspec archive zz-probe --yes`), confirm the block message, remove the marker.
 
-Limitation: hooks can't tell which subagent is running, so **per-role** path ownership is checked after the fact by the eval agents (diff against the ownership map);
-the hook only enforces the global read-only zones.
+Per-role ownership is enforced at write time through `agent_type` (builders write only their own paths, evaluators only verdict files and run read-only commands); the eval agents still diff against the ownership map afterwards. The hook cannot parse arbitrary interpreters (`python -c`), so RO-1 (content hashes of the read-only zones) is the backstop. Test the rules with `python3 -I scripts/tests/test_guard.py`.
+
+### Unattended runs
+
+`python3 -I scripts/orchestrator/run.py --feature <f> --stage plan --request "..."` (then `implement --base-ref <sha>`, `archive`) starts the workflow headless with `--permission-mode dontAsk`, a run-scoped permission profile passed with `--settings` (deny rules for the read-only zones, applied to subagents too, and only for this launch) and `--max-budget-usd` (default 20). Each stage's JSON result is saved under `.orchestrator/run-result-<stage>.json`; extend the allow list in `run.py` from the permission denials it prints. `--dry-run` shows the command and rules.
 
 ---
 
@@ -446,12 +484,12 @@ OpenSpec upgrade → re-run the probe change (Step 3) → update pinned version 
 - [ ] Base-framework prerequisites audited and either fixed or detectable by preflight
 - [ ] Wiki generated per core module + quickstart, coverage verified, scheduled refresh in place (Step 2)
 - [ ] OpenSpec installed, version pinned, probe change passed, `openspec/config.yaml` written (Step 3)
-- [ ] Agent files for coordinator, module + module eval, data + data test + data eval, viewmodel + view + analytics + presentation eval, testing (Step 4)
+- [ ] Agent files for coordinator, module + module eval, data + data test + data eval, viewmodel (incl. analytics) + view + presentation eval, testing (Step 4)
 - [ ] Ownership map with disjoint paths and leases
 - [ ] Allowlist derived and stamped (Step 5)
-- [ ] Gates and rubric written with wiki citations (Step 6)
+- [ ] Gates and rubric written with recipe and wiki citations (Step 6)
 - [ ] Mechanical gate script ported and dry-run against an existing module (Step 7)
-- [ ] Skills `wiki-context`, `eval-mechanical`, `allowlist-derive` (Step 8)
+- [ ] Skills `wiki-context`, `eval-mechanical`, `allowlist-derive`, plus recipe skills for conditional or shared procedures (Step 8)
 - [ ] Guard hook registered and proven (Step 9)
 - [ ] Workflow script syntax-checked (Step 10)
 - [ ] Pilot feature run end to end, metrics recorded (Step 11)
@@ -461,13 +499,15 @@ OpenSpec upgrade → re-run the probe change (Step 3) → update pinned version 
 | File | Role |
 |---|---|
 | `openwiki/` | Generated wiki (core-data, core-presentation, core-dependencies, quickstart) |
-| `.github/workflows/openwiki-update.yml` | Scheduled wiki refresh |
+| `.openwikiignore` | Scope of the wiki: the core only (allow-list) |
 | `openspec/config.yaml` | OpenSpec context, artifact rules, apply/archive guidance |
 | `docs/orchestrator/proposal.md` | Full design: roles, gates, rubric, ownership, fix loops, templates |
 | `docs/orchestrator/allowlist.yaml` | Import allowlist derived from the wiki |
 | `docs/orchestrator/pipeline.html` | Visual overview of the pipeline |
+| `docs/orchestrator/recipes-deps.yaml`, `scripts/orchestrator/stamp-recipes.py` | Recipe drift detection: dependency files with their review-time hashes, and the tool that re-stamps them after a human review | 
+| `scripts/orchestrator/lint-kit.py` | Consistency lint of the kit itself (rule IDs, skill and recipe links, recipe format, core symbols, duplication); also runs in `preflight` |
 | `scripts/orchestrator/eval-mechanical.py` | Mechanical gate checks |
 | `scripts/orchestrator/guard-paths.sh` + `.claude/settings.json` | Guardrail hook |
 | `.claude/agents/feature-*.md` | Role definitions |
-| `.claude/skills/{wiki-context,eval-mechanical,allowlist-derive}/` | Shared routines |
+| `.claude/skills/{wiki-context,eval-mechanical,allowlist-derive,recipes-presentation,recipes-data,recipes-module}/` | Shared routines |
 | `.claude/workflows/openspec-feature.js` | Orchestration workflow |

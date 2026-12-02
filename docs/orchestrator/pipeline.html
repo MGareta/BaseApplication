@@ -183,7 +183,7 @@
         <!-- Plan -->
         <section class="phase" aria-label="Plan">
           <div class="phase-title">Preflight + Plan</div>
-          <div class="wiki">wiki <code>quickstart</code><code>*/recipes</code></div>
+          <div class="wiki">wiki <code>quickstart</code><code>recipes-* skills</code></div>
           <div class="node" tabindex="0" style="--c: var(--series-1)" data-tip="preflight">
             <span class="team">Coordinator · gate script</span><span class="name">Preflight</span>
             <span class="what">OpenSpec 1.15.x, P1/P2, allowlist freshness</span>
@@ -261,7 +261,7 @@
             <div class="parallel">
               <div class="node" tabindex="0" style="--c: var(--series-4)" data-tip="viewmodel">
                 <span class="team">Presentation</span><span class="name">feature-presentation-viewmodel</span>
-                <span class="what">contract, ViewModel, UI models</span>
+                <span class="what">contract, ViewModel, UI models, analytics</span>
               </div>
               <div class="node" tabindex="0" style="--c: var(--series-4)" data-tip="view">
                 <span class="team">Presentation</span><span class="name">feature-presentation-view</span>
@@ -269,15 +269,11 @@
               </div>
             </div>
           </div>
-          <div class="node" tabindex="0" style="--c: var(--series-4)" data-tip="analytics">
-            <span class="team">Presentation</span><span class="name">feature-presentation-analytics</span>
-            <span class="what">views/events · insert-only ViewModel lease</span>
-          </div>
           <div class="node" tabindex="0" style="--c: var(--series-4)" data-tip="preseval">
             <span class="team">Presentation · read-only</span><span class="name">feature-presentation-eval</span>
             <span class="what">rubric VM-*, V-*, AN-*</span>
           </div>
-          <span class="loop">findings → viewmodel / view / analytics · ≤ 3 rounds</span>
+          <span class="loop">findings → viewmodel / view · ≤ 3 rounds</span>
           <div class="gate"><span><b>G2</b> imports · forbidden symbols · compile + :app</span></div>
         </section>
         <div class="arrow" aria-hidden="true">→</div>
@@ -337,12 +333,12 @@
   const STEPS = {
     preflight: { wiki: 'docs/orchestrator/allowlist.yaml (derived from openwiki)', phase: 'Preflight', team: 'c', name: 'Preflight', def: 'scripts/orchestrator/eval-mechanical.py --gate preflight',
       out: 'Stops unless OpenSpec 1.15.x; PRE-P1/PRE-P2 allowed with allowMissingPrerequisites', gate: 'preflight' },
-    plan: { wiki: 'quickstart + core-*/recipes, dependency-visibility, navigation3', phase: 'Plan', team: 'c', name: 'feature-coordinator', def: '.claude/agents/feature-coordinator.md',
+    plan: { wiki: 'quickstart + dependency-visibility, navigation3; recipes-* skills', phase: 'Plan', team: 'c', name: 'feature-coordinator', def: '.claude/agents/feature-coordinator.md',
       out: 'openspec/changes/add-<f>-feature/{proposal,design,tasks}.md + specs/<f>-{module,data,presentation,analytics}', gate: 'G0a: validate --strict, tags, Req/Scn' },
     g0b: { phase: 'Review', team: 'h', name: 'G0b plan review', def: 'openspec show <id> / openspec view',
       out: '.orchestrator/plan-approved', gate: 'Scope changes return here' },
     module: { phase: '0 Module', team: 'm', name: 'Gradle configuration', def: '.claude/agents/feature-module.md',
-      wiki: 'openwiki/core-dependencies: recipes, plugin-feature-data, plugin-feature-presentation, config',
+      wiki: 'openwiki/core-dependencies: plugin-feature-data, plugin-feature-presentation, config; recipes-module',
       out: '<f>/{data,presentation}/build.gradle.kts (namespace com.<f>.data / com.<f>.presentation), manifests, include(":<f>:data", ":<f>:presentation") in settings.gradle.kts',
       gate: 'Built by feature-module; reviewed at G0c' },
     visibility: { phase: '0 Module', team: 'm', name: 'Module visibility', def: '.claude/agents/feature-module.md',
@@ -350,21 +346,19 @@
       out: 'app/build.gradle.kts: implementation(project(":<f>:presentation")) · <f>/presentation: implementation(project(":<f>:data")), which also exposes core:data types (ApiResult) and puts data Hilt bindings on the app classpath',
       gate: 'G0c wiring checks (M-3, M-4, M-7)' },
     moduleeval: { phase: '0 Module', team: 'm', name: 'feature-module-eval', def: '.claude/agents/feature-module-eval.md',
-      wiki: 'openwiki/core-dependencies: recipes, plugin-feature-*, config, dependency-visibility, overview, version-catalog',
+      wiki: 'openwiki/core-dependencies: plugin-feature-*, config, dependency-visibility, overview, version-catalog',
       out: 'verdicts/module-eval-<n>.json (mechanical M-1…M-5, judged M-6…M-10, TR-2)',
       gate: 'G0c · findings → module agent · ≤ 3 eval rounds' },
-    data: { wiki: 'openwiki/core-data: overview, network, cache, environment, recipes', phase: '1 Data', team: 'd', name: 'feature-data', def: '.claude/agents/feature-data.md',
+    data: { wiki: 'openwiki/core-data: overview, network, cache, environment; recipes-data', phase: '1 Data', team: 'd', name: 'feature-data', def: '.claude/agents/feature-data.md',
       out: 'com.<f>.data.{api,model,manager,repository,di}', gate: 'Fixes failing tests (code) and G1 findings' },
     datatest: { wiki: 'openwiki/core-data/testing', phase: '1 Data', team: 'd', name: 'feature-data-test', def: '.claude/agents/feature-data-test.md',
       out: '<f>/data/src/test (Scn: per scenario)', gate: 'Test ↔ fix loop ≤ 8; attribution code/test/spec' },
     dataeval: { wiki: 'openwiki/core-data (rubric D-*)', phase: '1 Data', team: 'd', name: 'feature-data-eval', def: '.claude/agents/feature-data-eval.md',
       out: 'verdicts/data-eval-<n>.json, handoff/data-api-surface.json', gate: 'G1 · ≤ 3 eval rounds' },
-    viewmodel: { wiki: 'openwiki/core-presentation: base-architecture, coroutines, forms', phase: '2 Presentation', team: 'p', name: 'feature-presentation-viewmodel', def: '.claude/agents/feature-presentation-viewmodel.md',
-      out: 'presentation/{viewModel,model/ui}', gate: 'Parallel with view; contract from design.md' },
+    viewmodel: { wiki: 'openwiki/core-presentation: base-architecture, coroutines, forms + core-data/analytics', phase: '2 Presentation', team: 'p', name: 'feature-presentation-viewmodel', def: '.claude/agents/feature-presentation-viewmodel.md',
+      out: 'presentation/{viewModel,model/ui,analytics}', gate: 'Parallel with view; contract from design.md; AN-1…AN-3, AN-5, AN-6' },
     view: { wiki: 'openwiki/core-presentation: navigation3, theme, components-*, form-fields', phase: '2 Presentation', team: 'p', name: 'feature-presentation-view', def: '.claude/agents/feature-presentation-view.md',
       out: 'presentation/{view,navigation,di} + common/navigation/.../destination/<feature>/', gate: 'Parallel with ViewModel; V-K known-bug rules' },
-    analytics: { wiki: 'openwiki/core-data/analytics + core-presentation/base-architecture', phase: '2 Presentation', team: 'p', name: 'feature-presentation-analytics', def: '.claude/agents/feature-presentation-analytics.md',
-      out: 'presentation/analytics + insert-only ViewModel calls', gate: 'AN-1…AN-4' },
     preseval: { wiki: 'openwiki/core-presentation + core-data/analytics', phase: '2 Presentation', team: 'p', name: 'feature-presentation-eval', def: '.claude/agents/feature-presentation-eval.md',
       out: 'verdicts/presentation-eval-<n>.json', gate: 'G2 · ≤ 3 eval rounds' },
     testing: { wiki: 'core-data/testing, core-presentation/testing, navigation3', phase: '3 Testing', team: 't', name: 'feature-testing', def: '.claude/agents/feature-testing.md',
