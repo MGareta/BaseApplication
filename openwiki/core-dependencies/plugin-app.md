@@ -8,10 +8,10 @@ sources:
     resource: repo://app/build.gradle.kts
   - id: openwiki-source-6e98d638297776b5f81f559d
     resource: repo://core/dependencies/src/main/java/com/core/dependencies/plugins/AppPlugin.kt
-generated: { by: "claude-code", at: "2026-11-02T14:42:55.956Z" }
+generated: { by: "claude-code", at: "2026-12-01T16:59:09.432Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-11-02T14:42:55.956Z
+    at: 2026-12-01T16:59:09.432Z
 ---
 
 # Plugin: `app` (`com.core.dependencies.plugins.AppPlugin`)
@@ -47,18 +47,18 @@ app/build.gradle.kts
    | Configuration | Dependency |
    |---|---|
    | `implementation` | `project(":core:presentation")` |
-   | `implementation` | `project(":common:navigation")` (shared destinations, so `:app` can navigate to e.g. `LoginScreenNavDestination`) |
+   | `implementation` | `project(":common:navigation")` (shared destinations, so `:app` can navigate to any feature's `<Screen>ScreenNavDestination`) |
    | `ksp` | `kotlin-metadata-jvm` (Kotlin 2.4.21), `hilt-android-compiler` (2.60.1) |
    | `implementation` | `hilt-android` (2.60.1) |
    | `detektPlugins` | `detekt-rules-ktlint-wrapper` |
 
-`app/build.gradle.kts` adds `implementation(project(":demo:presentation"))` and `implementation(project(":login:presentation"))`, plus an empty `android {}`. No namespace override, so it stays `com.base.application`.
+`app/build.gradle.kts` currently has only the plugin, an empty `android {}` and an empty `dependencies {}` block; a feature adds `implementation(project(":<feature>:presentation"))` to it. No namespace override, so it stays `com.base.application`.
 
 ## Visibility consequences
 
 - `:app` sees core/presentation and its `api` libraries (Compose, Material3, Navigation3, Paging, …), and the destinations in `:common:navigation` (`com.common.navigation.destination.<feature>`). It **doesn't** see core/data (`IEnvironmentManager`, `ApiResult`) because core:presentation
   uses `implementation`. To configure the environment in `App.onCreate`, add `implementation(project(":core:data"))`.
-- Hilt aggregates `@Module`/`@InstallIn` from every module on the runtime classpath, so feature modules must be reachable from `:app` (`:demo:data` currently isn't).
+- Hilt aggregates `@Module`/`@InstallIn` from every module on the runtime classpath, so feature modules must be reachable from `:app`, directly or through a presentation module that depends on them.
 - No test dependencies or `kspTest` are configured for the app.
 
 ## Example
@@ -72,7 +72,6 @@ plugins {
 android {}
 
 dependencies {
-    implementation(project(":demo:presentation"))
     implementation(project(":orders:presentation"))   // each feature presentation module
     implementation(project(":orders:data"))           // make data modules' Hilt bindings reachable if not already transitive
 }
@@ -91,4 +90,3 @@ dependencies {
 - [Config](config.md)
 - [Extensions](extensions.md)
 - [CoreApp and BaseActivity](../core-presentation/app-and-activity.md)
-- [Recipes](recipes.md)

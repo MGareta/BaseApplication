@@ -3,9 +3,6 @@ type: package reference
 title: Notifications
 description: Reference for com.core.data.notifications. Covers INotificationsManager, which requests and checks the POST_NOTIFICATIONS runtime permission and removes an active status-bar notification by tag. It doesn't build or post notifications.
 tags: [core-data, notifications, permissions, android13, hilt]
-verified:
-  - by: openwiki/0.7.2
-    at: 2026-10-26T12:11:14.549Z
 sources:
   - id: openwiki-source-88057a5a73564d986040902f
     resource: repo://core/data/src/main/java/com/core/data/notifications/di/NotificationsModule.kt
@@ -15,7 +12,10 @@ sources:
     resource: repo://core/data/src/main/java/com/core/data/notifications/manager/NotificationsManagerImpl.kt
   - id: openwiki-source-a27913dd056707ae98e83b40
     resource: repo://core/data/src/test/java/com/core/data/notifications/NotificationsManagerTest.kt
-generated: { by: "claude-code", at: "2026-10-26T12:11:14.549Z" }
+generated: { by: "claude-code", at: "2026-11-26T08:15:51.057Z" }
+verified:
+  - by: openwiki/0.7.2
+    at: 2026-11-26T08:15:51.057Z
 ---
 
 # Notifications (`com.core.data.notifications`)
@@ -134,5 +134,4 @@ check `areDeviceNotificationsEnabled()` first, create channels (API 26+, which i
 
 - [Permissions](permission.md)
 - [Activity results](activity-result.md)
-- [Recipes](recipes.md)
 - [Testing](testing.md)

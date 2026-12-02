@@ -3,9 +3,6 @@ type: package reference
 title: ActivityProvider
 description: Reference for com.core.data.utils.ActivityProvider. Covers the process-wide object that registers ActivityLifecycleCallbacks, exposes the application context, and tracks the most recent FragmentActivity as currentActivity and activityFlow. Includes its init contract, lifecycle filtering, and the managers that depend on it.
 tags: [core-data, activity, lifecycle, utils, context]
-verified:
-  - by: openwiki/0.7.2
-    at: 2026-10-26T12:11:14.549Z
 sources:
   - id: openwiki-source-03fcc4056003dc2f567db8f7
     resource: repo://app/src/main/java/com/baseapplication/App.kt
@@ -17,7 +14,10 @@ sources:
     resource: repo://core/presentation/src/main/java/com/core/presentation/base/activity/BaseActivity.kt
   - id: openwiki-source-7a8a9bf9712d2c5d9bff4f29
     resource: repo://core/presentation/src/main/java/com/core/presentation/CoreApp.kt
-generated: { by: "claude-code", at: "2026-10-26T12:11:14.549Z" }
+generated: { by: "claude-code", at: "2026-11-26T08:15:51.057Z" }
+verified:
+  - by: openwiki/0.7.2
+    at: 2026-11-26T08:15:51.057Z
 ---
 
 # ActivityProvider (`com.core.data.utils`)
@@ -125,4 +125,4 @@ ActivityProvider.activityFlow.first()   // suspends until a live FragmentActivit
 
 ## Related pages
 
-- [Activity results](activity-result.md) · [Permissions](permission.md) · [Overview](overview.md) · [Recipes](recipes.md)
+- [Activity results](activity-result.md) · [Permissions](permission.md) · [Overview](overview.md)

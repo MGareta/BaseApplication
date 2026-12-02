@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:c9af254a04c4964e5a4a39bb281ce9d3af32558435cbee577ed3469e81aefe3f",
+  "pageVersion": "sha256:7320d7cb0df9782afebc4eedf9a4e6c486e3622deb08604b6d7448dbe402c30b",
   "claims": [
     {
       "id": "claim_3b860ea09af540dc900889a4f19f4e0a",
@@ -95,54 +95,26 @@
       ]
     },
     {
-      "id": "claim_b9d5c1a0ee7a48ebab588a891b7483b6",
-      "statement": "Feature-specific Wiki examples are illustrative, not templates; feature-specific structure is determined by the approved design while reusable patterns come from core modules.",
+      "id": "claim_a1d321aae3ff494d818012b63386859b",
+      "statement": "INavigationEntry resolves its destination and ViewModel classes by reflection over its generic type arguments, and the core factory only consumes @IntoMap maps typed with the public INavigationGraph and Set<INavigationEntry<INavigationDestination, ViewModel>>, so a feature's entry, graph and navigation module classes can be internal.",
       "evidence": [
         {
-          "resource": "repo://.claude/skills/wiki-context/SKILL.md#L36-L36",
-          "version": "repo-lines-v1:sha256:e9b7966b80c558daae834894d017ce2f1548fcb9132387e7a5fd695d1d31096c:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTliNzk2NmI4MGM1NThkYWFlODM0ODk0ZDAxN2NlMmYxNTQ4ZmNiOTEzMjM4N2U3YTVmZDY5NWQxZDMxMDk2YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTliNzk2NmI4MGM1NThkYWFlODM0ODk0ZDAxN2NlMmYxNTQ4ZmNiOTEzMjM4N2U3YTVmZDY5NWQxZDMxMDk2YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjc0YTdkZjM2OTg0ODQ0NWE1MjE5ZWEwNjYzMDdjNWE3MGJkNmJjNDU0MDgyZWI0ZDc5ZGU1N2Q3NjAwNWJhYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTU2MDJmZDA0MGJlYzExYThmYTdiMDUwNzliMGRmYjJhZTQzMDJmMDY3MmViMjIwNzFjZTVkYmQwNjBhM2VjMSJ9"
-        }
-      ]
-    },
-    {
-      "id": "claim_a1d321aae3ff494d818012b63386859b",
-      "statement": "Feature navigation types (destination, entry, graph, navigation module) are internal: :app only receives the @IntoMap bindings typed with the public INavigationGraph and Set<INavigationEntry<INavigationDestination, ViewModel>>, and INavigationEntry resolves its destination and ViewModel classes by reflection over generic type arguments, which works for internal classes.",
-      "evidence": [
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/navigation3/di/NavigationModule.kt#L24-L32",
+          "version": "repo-lines-v1:sha256:0121237d8f8a6746f1652f34e8d21c99f26e5447dd770b559199843cbb3f322b:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTAwM2NkOTg5YzZiODM5NmJkYWExM2M1MzE0MDc0MWJmNDc0NzEyZGNkMjhlOGUzYjE2Yjg4NDI2ZGMwOTgxOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzBjMWYxODhmMTQyZWQ3YTgyNDY4MGIyMDcxNzJjNTUxOWJjNjE0YTQ4ZmRhN2NmMTY3ZWRiOGRkZjc5OTU2YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjlmYjUyZWY5YzU3M2MzYTAzY2IyNDhlOTQxZWZhNDZmNzgwMmJlZDg4NGUyMTlhOWM1NzE3ZmE5ZDg2ZDAyOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTNlOTlkMmRmNGIzYjRhMWE4NzgyZDBjZjI3NWQwNGIxZGMxM2ZiZDBhYTE4YTk1NTRkNGQwMzM4Yjg5Y2YzNyJ9"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/navigation3/factory/NavigationGraphFactoryImpl.kt#L62-L75",
+          "version": "repo-lines-v1:sha256:89a2842064dcd5932b855f57a0338546e6b62cc1d6f84aa8b6dcace60efa06b3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc4NjVmZWY1OTZkNTRjOTFhNWFkYzFkYjdmMjFmYzdiNWQxNzAyZDZkODdkNWYyZGRiYzNhZDI3YTM4MmYxNTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczN2M3ZmU0MWVkZDk3YzdjZTkyOGM4ZTM2N2Q0MTEzZTYxYTFkODk3NDdhYjcyNWU0ZTA4YjE5NWViNmVkMzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM4NTQ1Nzg3N2RmMDgxMWQ1YTViN2ZjODg0MDM1YmY1MzI4MzI5OGVjZWUzMDFjOTgyZDFkNDEzMTM2N2VhYTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVlMmI5ZTIxZmRjODZmYzJjMmVlNDQ3MjE4NWQ2NzY0NjdiZGQxY2JmMmUyNGI0ZGM2NDRhYjFhYmIzMzI1NDcifQ"
+        },
         {
           "resource": "repo://core/presentation/src/main/java/com/core/presentation/navigation3/model/entry/INavigationEntry.kt#L108-L125",
           "version": "repo-lines-v1:sha256:0637c88440622c53fe01075b6bf7c05108749f4a0af2919fa59d6e3001283a7f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyYzE0YmFkNzMyNzAwM2RiNTEyYTgyYWRiZGFkM2Q2NmRhNTE4ZDUyNGE5Y2ZjYThjZTQ5NDQ3ZDBjNzY0NjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MjJjNDJjZDE5YzZkMDNkODA4YzQ1MjcyMDU1MjgyNWI3ZWExYzViNDkxYjIxODUxMWNhYzc0MTVjZjlkOWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlkOTE0ZjgyYWNlNDM3OTUwM2U0N2IyYmFiYTNlODY2MTUzOGRlNTJmNWVhNmRhZjM2MzYzODNkNjkwYzlhZTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNmZGJjMzg2M2M5NzZiMjdiNjE0ZTI5ZDU1MWE5NzUxMTYwM2Q0MzZkOTFiYjM3M2YwMDAyOTcxMzllOTllZDUifQ"
-        },
-        {
-          "resource": "repo://login/presentation/src/main/java/com/login/presentation/di/LoginNavigationModule.kt#L21-L38",
-          "version": "repo-lines-v1:sha256:5c257b9ae27eb0f72a7c61310f26aabed0d26111096716e5853b09897fa3546a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5NTVmNTFkN2UyOTIxN2MxMTk0NmJhMDA4NWNlYTVkYmZlOTAxZmE3MWU2ZmM5NjIxN2JlN2Q3OTllYTkzZjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZmMTk1ZTRkZjMwNmZiNmU1YTA0ZjJjMWFhODMxODlmMjA4MjU4ZWVjY2E5MzA0M2E0ODVlYzVjNTQyNzUxNGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
-        },
-        {
-          "resource": "repo://login/presentation/src/main/java/com/login/presentation/navigation/LoginEntry.kt#L22-L24",
-          "version": "repo-lines-v1:sha256:41e94cdf1fc221a8fe00b625985c7644e02726f91133d584c6b881119d87e98f:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWUwZTBlNTI0MTJhODY2MmIxZmVjNTY4OWJkZGM0ZWY2ZmM0OWFkNzAzYjUyYjdlNDc5NWI3OWI1OGVmYzk1MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzMwNWQ0NzEzMTUxMTU3NmI4OTAxYjcwOTEyYWExYmYyNWVjZTFmOTNkNmU1NzI2NzdiYzAwNGY4M2Y4YjllNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNkMTU5ZmM0MTU3OTA0MjJiMTYzZjFlMzc0N2JlZDFjNWY1ZjIxZDJkMWRmYmY0ZjY2MmY4ODQ2YmFhNjhkMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjAxY2QxMjA3NGVlZDk1ZWE0ZGJkY2RjNDdjMzI5OGFjMWQzYjVmM2I2ZDcyNWNhMzIyYWZjZWQwNWRmYWM2YyJ9"
-        },
-        {
-          "resource": "repo://login/presentation/src/main/java/com/login/presentation/navigation/LoginNavGraph.kt#L11-L11",
-          "version": "repo-lines-v1:sha256:8d6d13a11dfde714dae78a576eacf0ab60ae8b39323e4b54cfaeaafe4c634915:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGQ2ZDEzYTExZGZkZTcxNGRhZTc4YTU3NmVhY2YwYWI2MGFlOGIzOTMyM2U0YjU0Y2ZhZWFhZmU0YzYzNDkxNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGQ2ZDEzYTExZGZkZTcxNGRhZTc4YTU3NmVhY2YwYWI2MGFlOGIzOTMyM2U0YjU0Y2ZhZWFhZmU0YzYzNDkxNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmYxOTVlNGRmMzA2ZmI2ZTVhMDRmMmMxYWE4MzE4OWYyMDgyNThlZWNjYTkzMDQzYTQ4NWVjNWM1NDI3NTE0ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
-        }
-      ]
-    },
-    {
-      "id": "claim_af5a9e54d53e4241b99e560af4e315c0",
-      "statement": "The Navigation3 registration examples declare destinations, graph, entries and the navigation module as internal, matching the login feature's declarations.",
-      "evidence": [
-        {
-          "resource": "repo://login/presentation/src/main/java/com/login/presentation/di/LoginNavigationModule.kt#L21-L23",
-          "version": "repo-lines-v1:sha256:071c46d8240e24ee1f36a757dd79e844dc383eba630ebe93166fa7b200b51d4c:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTk1NWY1MWQ3ZTI5MjE3YzExOTQ2YmEwMDg1Y2VhNWRiZmU5MDFmYTcxZTZmYzk2MjE3YmU3ZDc5OWVhOTNmMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjhlNDgwYzg3NDFiNTJkODNlYmNlYmQwNjcxYmQwMWI0ZTFkZGU0MjIxNjYzMDcyOTc5MTQ4ZTk5YWYxYmZjNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmYxOTVlNGRmMzA2ZmI2ZTVhMDRmMmMxYWE4MzE4OWYyMDgyNThlZWNjYTkzMDQzYTQ4NWVjNWM1NDI3NTE0ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGMzZTA0N2MyMThkMWYxZWNjNTc3ZDE3NTFkMzIzODU1NThkYmM3NmNiOGVkYzIyZjAyZDA1ZjhkMTZiNGNlZSJ9"
-        },
-        {
-          "resource": "repo://login/presentation/src/main/java/com/login/presentation/model/destination/LoginDestination.kt#L11-L12",
-          "version": "repo-lines-v1:sha256:4758824a76358c4dc5bfd2b22de786270be669b813d1fa8b0703a226cd89a02e:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzJmODI0YjUwMmUwZmYwMTE4ODU4OWQzN2Q5MjBiODFhMjI4ZjkyOTQ2ZmRkMGNjNjE0ZjE0MDJhYjg3MWQwYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDA2NzRkYTZlMjBlZmNmNWE3N2RiYTM1ODIyOTQyOTA2MzFkODgxMjg5M2ExZjQ1ZGM5ZWQ0MjliOGU2MDQzNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmYxOTVlNGRmMzA2ZmI2ZTVhMDRmMmMxYWE4MzE4OWYyMDgyNThlZWNjYTkzMDQzYTQ4NWVjNWM1NDI3NTE0ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-11-16T11:21:00.506Z"
+    "at": "2026-11-25T16:13:15.899Z"
   }
 }

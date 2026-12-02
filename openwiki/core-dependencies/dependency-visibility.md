@@ -24,10 +24,10 @@ sources:
     resource: repo://core/presentation/src/main/java/com/core/presentation/coroutines/CoroutinesUseCaseRunner.kt
   - id: openwiki-source-7e3d591f8636cbc331831be8
     resource: repo://core/presentation/src/testFixtures/java/com/core/presentation/BaseTest.kt
-generated: { by: "claude-code", at: "2026-11-02T14:42:55.956Z" }
+generated: { by: "claude-code", at: "2026-12-01T16:59:09.432Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-11-02T14:42:55.956Z
+    at: 2026-12-01T16:59:09.432Z
 ---
 
 # Dependency visibility matrix
@@ -46,7 +46,7 @@ test fixtures' `testFixturesApi` dependencies and anything added with `testImple
 | `core.presentation` | kotlinx-serialization-json, compose foundation, ui-tooling-preview, material3, lifecycle-viewmodel-compose, navigation-ui-ktx, hilt-navigation-compose, navigation3-runtime, navigation3-ui, paging-compose, browser | **project(":core:data")**, kotlin-reflect, compose BoM (platform), hilt-android | `debugImplementation`: ui-tooling. `ksp`: kotlin-metadata, hilt-compiler. `testFixturesApi`: test-unit bundle and `project(":core:data")`. `kspTest`: hilt-compiler |
 | `feature.data` | **project(":core:data")** | hilt-android | `ksp`: kotlin-metadata, hilt-compiler. `testImplementation`: `testFixtures(project(":core:data"))`; `kspTest`: hilt-compiler; `configureTests()` |
 | `feature.presentation` (also used by `:common:navigation`) | none | **project(":core:presentation")**, **project(":common:navigation")** (skipped for `:common:navigation` itself to avoid a self-dependency), hilt-android | `ksp`: kotlin-metadata, hilt-compiler. `testImplementation`: `testFixtures(project(":core:presentation"))`; `kspTest`: hilt-compiler; `configureTests()` |
-| `app` | none | **project(":core:presentation")**, hilt-android | `ksp`: kotlin-metadata, hilt-compiler. The app module also adds `implementation(project(":demo:presentation"))` and `implementation(project(":login:presentation"))` |
+| `app` | none | **project(":core:presentation")**, **project(":common:navigation")**, hilt-android | `ksp`: kotlin-metadata, hilt-compiler. The app module's own `build.gradle.kts` adds `implementation(project(":<feature>:presentation"))` for each feature |
 
 Retrofit's own published dependencies include OkHttp, so `okhttp3.*` types (`OkHttpClient`, `Interceptor`, `ResponseBody`) are typically visible wherever retrofit is.
 
@@ -88,9 +88,9 @@ No module gets Compose UI test artifacts (`ui-test-junit4`, `ui-test-manifest`) 
    - in `CorePresentationPlugin`: change `implementation(project(":core:data"))` to `api(...)`.
 2. **`:app` can't see core/data** (for example to set `IEnvironmentManager.environment` in `App.onCreate`). Add `implementation(project(":core:data"))` to `app/build.gradle.kts`,
    or make core:presentation `api` core:data.
-3. **`:app` doesn't depend on `:demo:data`** (only `:demo:presentation`). Hilt aggregates bindings from all modules on the app's runtime classpath, so data modules must be
+3. **`:app` doesn't depend on feature data modules directly** (its own build file declares no feature modules at present; a feature adds only its presentation module). Hilt aggregates bindings from all modules on the app's runtime classpath, so data modules must be
    reachable from `:app`, either directly or through a presentation module that depends on them.
-4. **Destinations live in `:common:navigation`.** The `feature.presentation` plugin adds `implementation(project(":common:navigation"))` to every feature presentation module (`:demo:presentation`, `:login:presentation`, ...; feature build files do not declare it), skipping `:common:navigation` itself because it would otherwise depend on itself (circular task dependency), so features can import `com.common.navigation.destination.<feature>.<Screen>ScreenNavDestination`, including other features' destinations for cross-feature navigation, without depending on the other feature. `:common:navigation` applies `feature.presentation`, so it sees only `:core:presentation` (and its `api` libraries) and cannot depend on features; destination arguments are therefore primitives/IDs or `core`/`:common:navigation` types. Keep it pure: destination classes only. `CorePresentationPlugin` does not add it (`:core:presentation` would become circular with `:common:navigation`). `AppPlugin` adds the same dependency to `:app`, so it can reference a destination directly.
+4. **Destinations live in `:common:navigation`.** The `feature.presentation` plugin adds `implementation(project(":common:navigation"))` to every feature presentation module (`:<feature>:presentation`; feature build files do not declare it), skipping `:common:navigation` itself because it would otherwise depend on itself (circular task dependency), so features can import `com.common.navigation.destination.<feature>.<Screen>ScreenNavDestination`, including other features' destinations for cross-feature navigation, without depending on the other feature. `:common:navigation` applies `feature.presentation`, so it sees only `:core:presentation` (and its `api` libraries) and cannot depend on features; destination arguments are therefore primitives/IDs or `core`/`:common:navigation` types. Keep it pure: destination classes only. `CorePresentationPlugin` does not add it (`:core:presentation` would become circular with `:common:navigation`). `AppPlugin` adds the same dependency to `:app`, so it can reference a destination directly.
 5. **Feature-module test setup:** both feature plugins call `configureTests()` and add Hilt test code generation with `kspTest(hilt-compiler)`. Feature-data tests receive `com.core.data.BaseTest` through `testFixtures(":core:data")`; feature-presentation tests receive `com.core.presentation.BaseTest` through `testFixtures(":core:presentation")`.
 6. **Firebase/DataStore in features:** they're `implementation` in core:data. Add them in the feature module if you need the APIs directly.
 

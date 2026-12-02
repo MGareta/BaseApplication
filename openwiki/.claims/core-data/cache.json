@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:22768d3d8aaf8a9d181483b10f796a584269b725c4d1365827c0e3d06d801bed",
+  "pageVersion": "sha256:4d4f80af3aeac757a7ee9487d38cecca99dafe527beefb6cd29376b26f385f34",
   "claims": [
     {
       "id": "claim_52a83143b7e04f2890b46bc92ae0f805",
@@ -62,7 +62,7 @@
       "evidence": [
         {
           "resource": "repo://core/data/src/main/java/com/core/data/cache/utils/Extensions.kt#L26-L59",
-          "version": "repo-lines-v1:sha256:c55a941919f02f9c71eec1069927b61b03bd41af1a64d6fc7d9daee5f0591a6b:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2Njk2NTEyMjFiZDM5YTNhY2VjZTJhYTJmYWY4YTI5YTg1MTI3Y2RiOTFlZjQ1ODZiZWU1OWUxOTJiOGVkOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFhZGMwMjc4NzQ5OTM1NDU0NGRjMmI2M2QxM2I0YmNjYmE5YjEwNTQ0YmYzMGVjMzM1MTNkNWE2NjcyMTcwZTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "version": "repo-lines-v1:sha256:20e1ce6157dca415ce705d4fbf0360ce31dec4abd7956acd79aa9cb147beca28:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2Njk2NTEyMjFiZDM5YTNhY2VjZTJhYTJmYWY4YTI5YTg1MTI3Y2RiOTFlZjQ1ODZiZWU1OWUxOTJiOGVkOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFhZGMwMjc4NzQ5OTM1NDU0NGRjMmI2M2QxM2I0YmNjYmE5YjEwNTQ0YmYzMGVjMzM1MTNkNWE2NjcyMTcwZTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -85,10 +85,20 @@
           "version": "repo-file-v1:sha256:377b37407cc3e38ea75fd7c8878fa8a94f5684ec8357a850fa37038d2c4c8882"
         }
       ]
+    },
+    {
+      "id": "claim_5f6b1095124044a3af2ef5f6a77e217c",
+      "statement": "repositoryPattern takes its source as a suspend lambda (crossinline suspend () -> ApiResult<T>) invoked inside an internal suspend lambda, so a suspend API call can be passed directly.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/cache/utils/Extensions.kt#L26-L40",
+          "version": "repo-lines-v1:sha256:71056c49445e499f84cc0d616f4abf0beb00ff904234318e131dddde33942c32:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2Njk2NTEyMjFiZDM5YTNhY2VjZTJhYTJmYWY4YTI5YTg1MTI3Y2RiOTFlZjQ1ODZiZWU1OWUxOTJiOGVkOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFhZGMwMjc4NzQ5OTM1NDU0NGRjMmI2M2QxM2I0YmNjYmE5YjEwNTQ0YmYzMGVjMzM1MTNkNWE2NjcyMTcwZTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjExNzg4N2Q5MzQwN2NiNDYwNWMyZjhmYzY4ODYwZGNhYjljMjYxMjdiMDRmOGRlODQ5NTQyNmZmYWM0NjFjMDgifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-10-26T12:11:14.549Z"
+    "at": "2026-12-01T16:59:09.432Z"
   }
 }

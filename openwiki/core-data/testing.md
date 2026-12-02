@@ -22,18 +22,10 @@ sources:
     resource: repo://core/data/src/testFixtures/java/com/core/data/BaseTest.kt
   - id: openwiki-source-bbb0f73ef5c40bd97bd940fa
     resource: repo://core/dependencies/src/main/java/com/core/dependencies/utils/Extensions.kt
-  - id: openwiki-source-2c1925fd404a066ae2ee0e8f
-    resource: repo://login/data/src/test/java/com/login/data/di/LoginNetworkModuleTest.kt
-  - id: openwiki-source-fe3d415ac856524c0fa6a9ec
-    resource: repo://login/data/src/test/java/com/login/data/di/SessionModuleTest.kt
-  - id: openwiki-source-49754ac1510e463ce60bc60d
-    resource: repo://login/data/src/test/java/com/login/data/manager/LoginManagerTest.kt
-  - id: openwiki-source-5f1294fe084f0032a88a82c9
-    resource: repo://scripts/orchestrator/eval-mechanical.py
-generated: { by: "claude-code", at: "2026-11-16T11:13:17.657Z" }
+generated: { by: "claude-code", at: "2026-11-25T16:13:15.899Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-11-16T11:13:17.657Z
+    at: 2026-11-25T16:13:15.899Z
 ---
 
 # Testing core/data
@@ -98,8 +90,6 @@ Three patterns are used:
 | `@UninstallModules(X::class)` + `@BindValue @JvmField val dep: IDep = mockk()` | `CacheManagerTest` (SecurityModule), `PermissionManagerTest` (ActivityResultModule), `NotificationsManagerTest` (PermissionModule), `SSLPinningTest` (EnvironmentModule) | Per-test-class replacement of one module's bindings with a mock. |
 | `@TestInstallIn(components = [SingletonComponent::class], replaces = [X::class])` module in `src/test` | `AnalyticsFrameworkModuleTest`, `DownloadNetworkModuleTest` | Global replacement for **all** tests in the module (Firebase and network are never real in tests). |
 | Construct the impl directly | `SecurityManagerTest` builds `SecurityManagerImpl(mapOf(AES to mockk()))` | Unit-level checks without Hilt. |
-
-**Visibility in feature tests.** In feature modules (`:login:data`, `:login:presentation`) every `@TestInstallIn` replacement module and test helper is an `internal object`/declaration, because Kotlin test sources see the module's `internal` types and a public module providing an `internal` type such as `LoginApiService` would not compile. Only JUnit test classes (and shared `abstract` bases) stay public; a field of an `internal` type is marked `@Inject internal lateinit var`. Examples: `LoginNetworkModuleTest`, `SessionModuleTest`, `LoginManagerTest`.
 
 Robolectric helpers in use: `shadowOf(context as Application).grantPermissions(...)`, `Robolectric.buildActivity(...).setup()`,
 `shadowOf(getMainLooper()).idleFor(Duration)` (session timer), and `@Config(sdk = [...])` per class or method.
@@ -184,4 +174,4 @@ Checklist:
 
 ## Related pages
 
-- [Overview](overview.md) (build setup) · [Network](network.md) · [Recipes](recipes.md)
+- [Overview](overview.md) (build setup) · [Network](network.md)

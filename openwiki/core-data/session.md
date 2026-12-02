@@ -3,9 +3,6 @@ type: package reference
 title: Session management
 description: Reference for com.core.data.session. Covers ISessionManager, which holds the logged-in user/token in the memory cache, tracks Active/Inactive state, and runs an inactivity CountDownTimer that emits Warning and TimeOut SessionCommands through a conflated channel, plus how core/presentation's BaseActivity consumes them.
 tags: [core-data, session, authentication, timeout, coroutines, hilt]
-verified:
-  - by: openwiki/0.7.2
-    at: 2026-10-26T12:11:14.549Z
 sources:
   - id: openwiki-source-18cc41ac67eeca6a221490bb
     resource: repo://core/data/src/main/java/com/core/data/session/di/SessionModule.kt
@@ -15,7 +12,10 @@ sources:
     resource: repo://core/data/src/main/java/com/core/data/session/utils/Constants.kt
   - id: openwiki-source-a8f6f071ebaabf16a777b580
     resource: repo://core/presentation/src/main/java/com/core/presentation/base/activity/BaseActivity.kt
-generated: { by: "claude-code", at: "2026-10-26T12:11:14.549Z" }
+generated: { by: "claude-code", at: "2026-11-26T08:15:51.057Z" }
+verified:
+  - by: openwiki/0.7.2
+    at: 2026-11-26T08:15:51.057Z
 ---
 
 # Session (`com.core.data.session`)
@@ -30,7 +30,7 @@ generated: { by: "claude-code", at: "2026-10-26T12:11:14.549Z" }
 - `getCurrentSession()` returns the stored `SessionData` (for example to add the token to requests).
 
 It's in-memory only: the session doesn't survive process death. Persist refresh tokens yourself (for example AES-encrypted in the disk cache)
-if you need auto-login.
+if you need automatic sign-in.
 
 ## Package layout
 
@@ -55,7 +55,7 @@ com/core/data/session/
 `BaseActivity` (core/presentation) injects it as `dagger.Lazy<ISessionManager>`. Features usually inject `ISessionManager` directly:
 
 ```kotlin
-class LoginUseCase @Inject constructor(
+class SignInUseCase @Inject constructor(
     private val authRepository: AuthRepository,
     private val sessionManager: ISessionManager,
 )
@@ -111,7 +111,7 @@ sequenceDiagram
     participant SM as SessionManagerImpl
     participant T as CountDownTimer
     participant C as ICacheManager (MEMORY)
-    UI->>SM: startSession(user, token) (via login use case)
+    UI->>SM: startSession(user, token) (via a sign-in use case)
     SM->>T: start (5s)
     SM->>C: cacheData(SESSION_CACHE_KEY, SessionData)
     UI->>SM: restartSessionTimeout() on every onUserInteraction
@@ -131,8 +131,8 @@ sequenceDiagram
 ## Usage examples
 
 ```kotlin
-// Login
-authRepository.login(email, password).onSuccess { dto ->
+// Sign in
+authRepository.signIn(email, password).onSuccess { dto ->
     sessionManager.startSession(user = dto.userId, token = dto.accessToken)
 }
 
@@ -148,7 +148,7 @@ class AuthInterceptor @Inject constructor(private val sessionManager: ISessionMa
 }
 
 // Guard
-if (sessionManager.sessionState == SessionState.Inactive) navigateToLogin()
+if (sessionManager.sessionState == SessionState.Inactive) navigateToSignIn()
 ```
 
 ## Extension guide
@@ -178,4 +178,4 @@ if (sessionManager.sessionState == SessionState.Inactive) navigateToLogin()
 
 ## Related pages
 
-- [Cache](cache.md) (`MEMORY_CACHE`) · [Recipes](recipes.md) · [Overview](overview.md) (presentation integration) · [Testing](testing.md)
+- [Cache](cache.md) (`MEMORY_CACHE`) · [Overview](overview.md) (presentation integration) · [Testing](testing.md)

@@ -3,9 +3,6 @@ type: api reference
 title: Coroutines use case runner
 description: Reference for CoroutinesUseCaseRunner, the interface BaseViewModel implements to run use cases. Covers withUseCaseScope for fire-and-forget parallel blocks with loading and error callbacks, withUseCaseScopeLazily for turning an ApiResult call into a StateFlow of UiResult, and withUseCaseScopePaging for building a Paging 3 flow from PagingResponse pages. Also covers the zipWithPreviousCount flow helper.
 tags: [core-presentation, coroutines, viewmodel, paging, apiresult, uiresult]
-verified:
-  - by: openwiki/0.7.2
-    at: 2026-10-26T15:48:49.783Z
 sources:
   - id: openwiki-source-2605241fb6d0ff529d3cf13d
     resource: repo://core/presentation/src/main/java/com/core/presentation/base/viewmodel/BaseViewModel.kt
@@ -15,7 +12,10 @@ sources:
     resource: repo://core/presentation/src/main/java/com/core/presentation/coroutines/Utils.kt
   - id: openwiki-source-0cf78a6d6374c91a5eb8c322
     resource: repo://core/presentation/src/main/java/com/core/presentation/navigation/model/utils/navigator/bottomSheet/BottomSheetHost.kt
-generated: { by: "claude-code", at: "2026-10-26T15:48:49.783Z" }
+generated: { by: "claude-code", at: "2026-11-25T16:13:15.899Z" }
+verified:
+  - by: openwiki/0.7.2
+    at: 2026-11-25T16:13:15.899Z
 ---
 
 # Coroutines use case runner (`com.core.presentation.coroutines`)
@@ -181,4 +181,3 @@ dismiss animation runs (see [navigation-legacy](navigation-legacy.md)).
 - [Base architecture](base-architecture.md)
 - [core-data network (`ApiResult`)](../core-data/network.md)
 - [Lists and paging](components-layout.md)
-- [Recipes](recipes.md)

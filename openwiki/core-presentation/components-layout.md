@@ -5,7 +5,7 @@ description: Reference for core/presentation's layout components. Covers BottomS
 tags: [core-presentation, compose, components, bottom-sheet, grid, paging, layout]
 verified:
   - by: openwiki/0.7.2
-    at: 2026-10-26T15:48:49.783Z
+    at: 2026-11-25T16:41:06.702Z
 sources:
   - id: openwiki-source-f9dc87a14feb4e6505487f30
     resource: repo://core/presentation/src/main/java/com/core/presentation/ui/components/bottomsheet/BottomSheetComponent.kt
@@ -21,7 +21,7 @@ sources:
     resource: repo://core/presentation/src/main/java/com/core/presentation/ui/components/list/PagingComponent.kt
   - id: openwiki-source-cd09fa6f1e214213be3f3210
     resource: repo://core/presentation/src/main/java/com/core/presentation/ui/components/list/utils/Extensions.kt
-generated: { by: "claude-code", at: "2026-10-26T15:48:49.783Z" }
+generated: { by: "claude-code", at: "2026-11-25T16:41:06.702Z" }
 ---
 
 # Components: container, bottom sheet, lists and paging
@@ -44,7 +44,7 @@ ui/components/
 
 `ContainerComponent.kt`, `PagingComponent.kt` and `list/utils/Extensions.kt` are fully commented out, including their `package` lines, so
 they **don't compile and can't be used**. These three files currently have uncommitted modifications in the working tree.
-They're documented below so agents know what existed and what would be needed to restore them.
+They're documented below so readers know what existed and what would be needed to restore them.
 
 ---
 

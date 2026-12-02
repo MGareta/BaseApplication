@@ -5,7 +5,7 @@ description: How com.core.data.activityResult turns AndroidX ActivityResultContr
 tags: [core-data, activity-result, coroutines, android, hilt]
 verified:
   - by: openwiki/0.7.2
-    at: 2026-10-26T15:48:49.783Z
+    at: 2026-11-26T08:15:51.057Z
 sources:
   - id: openwiki-source-e38439f5bc06bf873d6444ad
     resource: repo://app/src/main/java/com/baseapplication/MainActivity.kt
@@ -21,7 +21,7 @@ sources:
     resource: repo://core/data/src/test/java/com/core/data/activityResult/ActivityResultTest.kt
   - id: openwiki-source-a8f6f071ebaabf16a777b580
     resource: repo://core/presentation/src/main/java/com/core/presentation/base/activity/BaseActivity.kt
-generated: { by: "claude-code", at: "2026-10-26T15:48:49.783Z" }
+generated: { by: "claude-code", at: "2026-11-26T08:15:51.057Z" }
 ---
 
 # Activity results (`com.core.data.activityResult`)
@@ -238,6 +238,5 @@ val created: Uri? = activityResultManager.createDocument(fileName = "report.pdf"
 
 - [ActivityProvider](utils.md): source of `currentActivity` / `activityFlow`.
 - [Permissions](permission.md): built on `requestPermission(s)`.
-- [Recipes](recipes.md): launching for results in features.
 - [Testing](testing.md)
 - [CoreApp and BaseActivity](../core-presentation/app-and-activity.md): the host activity type.

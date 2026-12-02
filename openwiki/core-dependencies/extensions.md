@@ -3,15 +3,25 @@ type: build reference
 title: Build helper extensions
 description: Reference for every function in com.core.dependencies.utils/Extensions.kt. Covers the coreLibs catalog accessor, both defaultConfiguration overloads, configureDetekt, configureBuildTypes, configurePackaging, configureTests, and the DependencyHandler configuration shortcuts, with the exact values they set, their side effects and which convention plugins call them.
 tags: [core-dependencies, gradle, kotlin-dsl, android-gradle-plugin, extensions]
-verified:
-  - by: openwiki/0.7.2
-    at: 2026-10-26T16:41:29.588Z
 sources:
+  - id: openwiki-source-4a1624a1ef947742c273fc18
+    resource: repo://core/dependencies/gradle/libs.versions.toml
   - id: openwiki-source-ca878af941a44f593f84eec4
     resource: repo://core/dependencies/src/main/java/com/core/dependencies/plugins/CoreDataPlugin.kt
+  - id: openwiki-source-b93e89ddcc6bb7ffc877b9e1
+    resource: repo://core/dependencies/src/main/java/com/core/dependencies/plugins/CorePresentationPlugin.kt
+  - id: openwiki-source-ebbe359b8fc397d0e2f617b5
+    resource: repo://core/dependencies/src/main/java/com/core/dependencies/plugins/FeatureDataPlugin.kt
+  - id: openwiki-source-1f78a6fb10e2b39879415b1c
+    resource: repo://core/dependencies/src/main/java/com/core/dependencies/plugins/FeaturePresentationPlugin.kt
   - id: openwiki-source-bbb0f73ef5c40bd97bd940fa
     resource: repo://core/dependencies/src/main/java/com/core/dependencies/utils/Extensions.kt
-generated: { by: "claude-code", at: "2026-10-26T16:41:29.588Z" }
+  - id: openwiki-source-b68c69ba290f0fee793ec69b
+    resource: repo://gradle.properties
+generated: { by: "claude-code", at: "2026-11-26T08:15:51.057Z" }
+verified:
+  - by: openwiki/0.7.2
+    at: 2026-11-26T08:15:51.057Z
 ---
 
 # Build helper extensions (`com.core.dependencies.utils/Extensions.kt`)
@@ -109,6 +119,32 @@ sequenceDiagram
     P->>P: configureDetekt()
     P->>D: api / implementation / ksp / test* / detektPlugins
 ```
+
+## Usage examples
+
+**What a feature module's tests get.** A module that applies `feature.data` or `feature.presentation` needs no test setup of its own. The plugin calls `configureTests()` (Android resources on, plus the `--add-opens` JVM arguments the Robolectric unit tests need), adds the matching core test fixtures as `testImplementation`, and runs Hilt's compiler on test sources with `kspTest`:
+
+```kotlin
+// inside FeatureDataPlugin.apply; FeaturePresentationPlugin is the same with ":core:presentation"
+configureTests()
+dependencies {
+    testImplementation(dependencyNotation = testFixtures(notation = project(projectPath = ":core:data")))
+    kspTest(dependencyNotation = hiltCompilerDependency)
+}
+```
+
+The fixtures come from the core plugins: `core.data` and `core.presentation` publish `testFixturesApi(testUnitBundle)` and run `kspTest`, and `core.presentation` also exposes the `:core:data` fixtures with `testFixturesApi(project(":core:data"))`. Kotlin sources in test fixtures need `android.experimental.enableTestFixturesKotlinSupport=true` in `gradle.properties`.
+
+**Adding Compose UI test artifacts (not configured today).** The catalog has no `ui-test-junit4` or `ui-test-manifest` entry and no plugin adds them. To add them, declare the two artifacts in `libs.versions.toml` (BoM-managed, so without a version), then add them from the presentation plugins with the existing helpers, where `debugApi` adds a `debugImplementation` dependency:
+
+```kotlin
+dependencies {
+    testImplementation(dependencyNotation = uiTestJunit4)   // androidx.compose.ui:ui-test-junit4
+    debugApi(dependencyNotation = uiTestManifest)           // androidx.compose.ui:ui-test-manifest
+}
+```
+
+**Instrumented tests (not configured today).** `Extensions.kt` has no `androidTestImplementation` helper and no module sets a `testInstrumentationRunner`, so instrumented tests would need both added first.
 
 ## Extension guide
 

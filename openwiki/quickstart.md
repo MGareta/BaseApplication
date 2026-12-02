@@ -1,7 +1,7 @@
 ---
 type: quickstart
 title: Quickstart
-description: Task-routing map for agents building features in BaseApplication. Gives a short orientation of the Gradle modules and tells you which core/data or core/presentation wiki page to read for networking, caching, security, session, permissions, files, analytics, screens, navigation, components, forms, theming and testing.
+description: Task-routing map over the BaseApplication core wiki. Gives a short orientation of the Gradle modules and tells you which core/data or core/presentation wiki page to read for networking, caching, security, session, permissions, files, analytics, screens, navigation, components, forms, theming and testing.
 tags: [quickstart, routing, core-data, core-presentation, architecture]
 sources:
   - id: openwiki-source-03fcc4056003dc2f567db8f7
@@ -22,26 +22,18 @@ sources:
     resource: repo://core/dependencies/src/main/java/com/core/dependencies/plugins/FeaturePresentationPlugin.kt
   - id: openwiki-source-bbb0f73ef5c40bd97bd940fa
     resource: repo://core/dependencies/src/main/java/com/core/dependencies/utils/Extensions.kt
+  - id: openwiki-source-5f31cbb6e624fb9b0eb9aadc
+    resource: repo://core/presentation/src/main/java/com/core/presentation/navigation3/di/NavigationModule.kt
   - id: openwiki-source-f96123c650a78c26f62af83d
     resource: repo://core/presentation/src/main/java/com/core/presentation/navigation3/factory/NavigationGraphFactoryImpl.kt
   - id: openwiki-source-e8b13a3752a96095685bba51
     resource: repo://core/presentation/src/main/java/com/core/presentation/navigation3/model/entry/decorators/viewModel/NavigationGraphViewModelStoreOwner.kt
-  - id: openwiki-source-5ad5829264c75ebc25f88ee6
-    resource: repo://demo/data/build.gradle.kts
-  - id: openwiki-source-823d791cada9047e35d0e367
-    resource: repo://demo/presentation/build.gradle.kts
-  - id: openwiki-source-dc2f4215d060ab5729f6cb69
-    resource: repo://demo/presentation/src/main/java/com/demo/presentation/di/DemoScreenModule.kt
-  - id: openwiki-source-18004d7f627db083d489bc78
-    resource: repo://login/data/build.gradle.kts
-  - id: openwiki-source-06e0b2c5eb0f49f9782454e5
-    resource: repo://login/presentation/build.gradle.kts
   - id: openwiki-source-e620d7484b72a53c7fa812cd
     resource: repo://settings.gradle.kts
-generated: { by: "claude-code", at: "2026-11-09T17:58:52.508Z" }
+generated: { by: "claude-code", at: "2026-12-01T16:59:09.432Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-11-09T17:58:52.508Z
+    at: 2026-12-01T16:59:09.432Z
 ---
 
 # Quickstart
@@ -57,22 +49,22 @@ verified:
 | `:core:presentation` | Compose UI base: `CoreApp`, `BaseActivity`, MVI `BaseViewModel`, Navigation3 integration, design system and components. Depends on `:core:data`. Documented under `core-presentation/`. |
 | `core/dependencies` | Included build with convention plugins (`core.data`, `core.presentation`, `feature.data`, `feature.presentation`, `app`) and the `coreLibs` version catalog. |
 | `:common:navigation` | Shared module holding every feature's public Navigation3 destination (`com.common.navigation.destination.<feature>.<Screen>ScreenNavDestination`). Applies `feature.presentation`, depends only on `:core:presentation`, and contains destination classes only (no logic). Features and `:app` import destinations from it to navigate. See [navigation3](core-presentation/navigation3.md#where-destinations-live). |
-| `:demo:data`, `:demo:presentation` | Sample feature modules (`:demo:data` currently has no main sources); both declare explicit namespaces. |
-| `:login:data`, `:login:presentation` | Login feature modules; both declare explicit namespaces, and `:login:presentation` depends on `:login:data`. |
+| `:<feature>:data`, `:<feature>:presentation` | Feature modules that consume the core (one data and one presentation module per feature); none is included at present. Each declares its own namespace. This wiki documents the core, not the features. |
 
 Feature data modules apply the `feature.data` plugin, which adds `api(project(":core:data"))` and the core:data test fixtures for JVM tests. Inject the core
 `I*Manager` interfaces with Hilt. Every core manager is a `@Singleton` in `SingletonComponent`.
 Feature presentation modules apply `feature.presentation` (`implementation(project(":core:presentation"))`), receive the core:presentation test fixtures, and contribute Navigation3 graphs and entries
-in `ActivityRetainedComponent`; their destinations live in `:common:navigation` and the `feature.presentation` plugin adds `implementation(project(":common:navigation"))` to every feature presentation module, and `AppPlugin` adds it to `:app`. Core and feature convention plugins configure JVM tests and Hilt test code generation; see [build recipes](core-dependencies/recipes.md#8-enable-tests-for-a-module-type).
+in `ActivityRetainedComponent`; their destinations live in `:common:navigation` and the `feature.presentation` plugin adds `implementation(project(":common:navigation"))` to every feature presentation module, and `AppPlugin` adds it to `:app`. Core and feature convention plugins configure JVM tests and Hilt test code generation.
 
 ## Where to read for each task
+
+Pages that describe an API you call end with a short **Usage examples** section.
 
 ### Building screens (core/presentation)
 
 | I need to... | Read |
 |---|---|
 | Understand the UI module, its conventions, build and dependencies | [core-presentation/overview](core-presentation/overview.md) |
-| Build a new screen end to end (destination, contract, ViewModel, entry, graph, Hilt) | [core-presentation/recipes](core-presentation/recipes.md) |
 | Navigate, add dialogs or bottom-sheet destinations, share ViewModels in a flow | [core-presentation/navigation3](core-presentation/navigation3.md) |
 | Understand the host activity, edge-to-edge, bottom nav and session hooks | [core-presentation/app-and-activity](core-presentation/app-and-activity.md) |
 | Write a ViewModel (state, events, effects, `UiResult`) | [core-presentation/base-architecture](core-presentation/base-architecture.md) |
@@ -92,13 +84,15 @@ in `ActivityRetainedComponent`; their destinations live in `:common:navigation` 
 | I need to... | Read |
 |---|---|
 | Understand the included build, plugins and module graph | [core-dependencies/overview](core-dependencies/overview.md) |
-| Create a new feature data or presentation module, add a library, add a plugin | [core-dependencies/recipes](core-dependencies/recipes.md) |
+| Add or upgrade a library, add a catalog plugin or a bundle | [core-dependencies/version-catalog](core-dependencies/version-catalog.md) (Usage examples) |
+| Create a convention plugin, or verify the build with Gradle commands | [core-dependencies/overview](core-dependencies/overview.md) (Usage examples) |
+| Enable tests for a module type (Robolectric fixtures, Compose UI tests) | [core-dependencies/extensions](core-dependencies/extensions.md) (Usage examples) |
 | Fix "unresolved reference" / missing classes between modules | [core-dependencies/dependency-visibility](core-dependencies/dependency-visibility.md) |
 | Look up a library version, coordinates or who uses it | [core-dependencies/version-catalog](core-dependencies/version-catalog.md) |
 | See exactly what a module-type plugin configures | [plugin-app](core-dependencies/plugin-app.md), [plugin-core-data](core-dependencies/plugin-core-data.md), [plugin-core-presentation](core-dependencies/plugin-core-presentation.md), [plugin-feature-data](core-dependencies/plugin-feature-data.md), [plugin-feature-presentation](core-dependencies/plugin-feature-presentation.md) |
 | Change SDK levels, JVM, application id or version | [core-dependencies/config](core-dependencies/config.md) |
 | Understand shared build helpers (build types, packaging, tests) | [core-dependencies/extensions](core-dependencies/extensions.md) |
-| Run or tune Detekt / the OpenWiki workflow | [core-dependencies/code-quality](core-dependencies/code-quality.md) |
+| Run or tune Detekt | [core-dependencies/code-quality](core-dependencies/code-quality.md) |
 
 ### Data and platform services (core/data)
 
@@ -117,7 +111,6 @@ in `ActivityRetainedComponent`; their destinations live in `:common:navigation` 
 | Download a remote file | [core-data/download](core-data/download.md) |
 | Track screens or events, add an analytics SDK | [core-data/analytics](core-data/analytics.md) |
 | Notification permission or dismiss a notification | [core-data/notifications](core-data/notifications.md) |
-| See working examples for common data-layer operations | [core-data/recipes](core-data/recipes.md) |
 | Write unit tests (Robolectric + Hilt + MockK) | [core-data/testing](core-data/testing.md) |
 
 ## Known pitfalls to check before building
@@ -137,10 +130,10 @@ in `ActivityRetainedComponent`; their destinations live in `:common:navigation` 
 10. `ContainerComponent`, `PagingComponent` and the list Loading/Error helpers are commented out ([components-layout](core-presentation/components-layout.md)).
 11. `Theme` forces `fontScale = 1f`, which ignores the user's font size ([theme](core-presentation/theme.md)).
 12. Import from `com.core.presentation.navigation3`, not the legacy `com.core.presentation.navigation` (same type names).
-13. **Set a unique `android { namespace = "..." }` in every new library module.** Convention plugins default namespaces to `com.base.application`; current `:demo:*` and `:login:*` feature modules override it with unique values
+13. **Set a unique `android { namespace = "..." }` in every new library module.** Convention plugins default namespaces to `com.base.application`; feature modules are expected to override it with unique values
     ([config](core-dependencies/config.md), [dependency visibility](core-dependencies/dependency-visibility.md)).
 14. Feature presentation modules and `:app` can't see core/data types (`ApiResult`, managers) unless they depend on a feature data module or core:data
     ([dependency-visibility](core-dependencies/dependency-visibility.md)).
-15. Core and feature convention plugins configure Robolectric JVM tests and Hilt `kspTest` processing; feature data and presentation tests receive their respective shared BaseTest fixtures. Compose UI test artifacts (`ui-test-junit4`/`ui-test-manifest`) are not configured by these plugins ([recipes](core-dependencies/recipes.md#8-enable-tests-for-a-module-type), [core-presentation testing](core-presentation/testing.md)).
+15. Core and feature convention plugins configure Robolectric JVM tests and Hilt `kspTest` processing; feature data and presentation tests receive their respective shared BaseTest fixtures. Compose UI test artifacts (`ui-test-junit4`/`ui-test-manifest`) are not configured by these plugins ([core-presentation testing](core-presentation/testing.md)).
 16. Release builds are signed with the debug key, minified, and have no keep rules. The Crashlytics and Google Services plugins aren't applied ([plugin-app](core-dependencies/plugin-app.md)).
 17. Detekt runs with `autoCorrect = true` (it rewrites sources) on a 2.0 alpha with strict rules ([code-quality](core-dependencies/code-quality.md)).

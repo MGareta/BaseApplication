@@ -4,26 +4,24 @@ title: core/dependencies overview (build logic)
 description: How BaseApplication's build is organized. Covers the core/dependencies included build that provides five convention plugins and the shared coreLibs version catalog, how the root settings and build scripts consume it, the plugin-to-module map and module graph, gradle.properties and the wrapper version, repository rules, and the leftover files in the included build.
 tags: [core-dependencies, gradle, build-logic, convention-plugins, included-build, version-catalog]
 sources:
-  - id: openwiki-source-3bfcb28142050978edf94754
-    resource: repo://app/build.gradle.kts
   - id: openwiki-source-2a9daaac1604f238ef4c63fb
     resource: repo://build.gradle.kts
   - id: openwiki-source-e109b62d9d6821d541faa04b
     resource: repo://core/dependencies/build.gradle.kts
+  - id: openwiki-source-4a1624a1ef947742c273fc18
+    resource: repo://core/dependencies/gradle/libs.versions.toml
   - id: openwiki-source-72c53c8f511c24f8f149440f
     resource: repo://core/dependencies/settings.gradle.kts
   - id: openwiki-source-b68c69ba290f0fee793ec69b
     resource: repo://gradle.properties
   - id: openwiki-source-9ccd932b426a80129c387139
     resource: repo://gradle/wrapper/gradle-wrapper.properties
-  - id: openwiki-source-06e0b2c5eb0f49f9782454e5
-    resource: repo://login/presentation/build.gradle.kts
   - id: openwiki-source-e620d7484b72a53c7fa812cd
     resource: repo://settings.gradle.kts
-generated: { by: "claude-code", at: "2026-11-02T14:42:55.956Z" }
+generated: { by: "claude-code", at: "2026-12-01T16:59:09.432Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-11-02T14:42:55.956Z
+    at: 2026-12-01T16:59:09.432Z
 ---
 
 # core/dependencies overview (build logic)
@@ -57,8 +55,8 @@ core/dependencies/
 | `app` | `coreLibs.plugins.app` | `com.core.dependencies.plugins.AppPlugin` | `:app` | [plugin-app](plugin-app.md) |
 | `core.data` | `coreLibs.plugins.core.data` | `CoreDataPlugin` | `:core:data` | [plugin-core-data](plugin-core-data.md) |
 | `core.presentation` | `coreLibs.plugins.core.presentation` | `CorePresentationPlugin` | `:core:presentation` | [plugin-core-presentation](plugin-core-presentation.md) |
-| `feature.data` | `coreLibs.plugins.feature.data` | `FeatureDataPlugin` | `:demo:data`, `:login:data` (and new feature data modules) | [plugin-feature-data](plugin-feature-data.md) |
-| `feature.presentation` | `coreLibs.plugins.feature.presentation` | `FeaturePresentationPlugin` | `:common:navigation`, `:demo:presentation`, `:login:presentation` (and new feature presentation modules); adds `:core:presentation` and, except for `:common:navigation` itself, `:common:navigation` | [plugin-feature-presentation](plugin-feature-presentation.md) |
+| `feature.data` | `coreLibs.plugins.feature.data` | `FeatureDataPlugin` | every `:<feature>:data` module | [plugin-feature-data](plugin-feature-data.md) |
+| `feature.presentation` | `coreLibs.plugins.feature.presentation` | `FeaturePresentationPlugin` | `:common:navigation` and every `:<feature>:presentation` module; adds `:core:presentation` and, except for `:common:navigation` itself, `:common:navigation` | [plugin-feature-presentation](plugin-feature-presentation.md) |
 
 The catalog's `[plugins]` declares these ids with `version = "unspecified"` so modules can use `alias(...)`. The ids are resolved from the included build through `pluginManagement`.
 
@@ -83,7 +81,7 @@ The catalog's `[plugins]` declares these ids with `version = "unspecified"` so m
 - `pluginManagement { includeBuild("core/dependencies"); repositories { google { content { com.android.*, com.google.*, androidx.* } }; mavenCentral(); gradlePluginPortal() } }`
 - `dependencyResolutionManagement { repositoriesMode = FAIL_ON_PROJECT_REPOS; repositories { google(); mavenCentral() }; versionCatalogs { create("coreLibs") { from(files("core/dependencies/gradle/libs.versions.toml")) } } }`.
   **Modules can't declare their own repositories**, so add any new repository here.
-- `rootProject.name = "BaseApplication"`, with `include(":app", ":core:data", ":core:presentation", ":common:navigation", ":demo:presentation", ":demo:data", ":login:data", ":login:presentation")`.
+- `rootProject.name = "BaseApplication"`, with `include(":app", ":core:data", ":core:presentation", ":common:navigation")` and nothing else at present; a feature module is added with one `include(":<feature>:data")` and one `include(":<feature>:presentation")`.
 
 **Root `build.gradle.kts`** declares, with `apply false`, `android.application`, `android.library`, `kotlin.compose`, `kotlin.serializable`, `google.ksp`, `google.hilt`, `google.crashlytics`,
 `dokka` and `detekt`. This puts the plugin artifacts (with versions) on the build classpath once so the convention plugins can apply them by id.
@@ -100,14 +98,12 @@ The catalog's `[plugins]` declares these ids with `version = "unspecified"` so m
 
 | Module | `build.gradle.kts` |
 |---|---|
-| `:app` | `alias(coreLibs.plugins.app)`, `android {}`, implementations of `:demo:presentation` and `:login:presentation` |
+| `:app` | `alias(coreLibs.plugins.app)`, `android {}`, an empty `dependencies {}` block (a feature adds an `implementation` of its presentation module) |
 | `:core:data` | `alias(coreLibs.plugins.core.data)`, `namespace = "com.core.data"`, `testInstrumentationRunner = "com.core.data.DefaultTestRunner"` (class doesn't exist) |
 | `:core:presentation` | `alias(coreLibs.plugins.core.presentation)`, `namespace = "com.core.presentation"` |
 | `:common:navigation` | `alias(coreLibs.plugins.feature.presentation)`, `namespace = "com.common.navigation"`, no project dependencies beyond what the plugin adds (`:core:presentation`) |
-| `:demo:data` | `alias(coreLibs.plugins.feature.data)`, `namespace = "com.demo.data"` |
-| `:demo:presentation` | `alias(coreLibs.plugins.feature.presentation)`, `namespace = "com.demo.presentation"` (`:common:navigation` dependency comes from the plugin) |
-| `:login:data` | `alias(coreLibs.plugins.feature.data)`, `namespace = "com.login.data"` |
-| `:login:presentation` | `alias(coreLibs.plugins.feature.presentation)`, `namespace = "com.login.presentation"`, implementation of `:login:data` (`:common:navigation` dependency comes from the plugin) |
+| `:<feature>:data` | `alias(coreLibs.plugins.feature.data)`, `namespace = "com.<feature>.data"` |
+| `:<feature>:presentation` | `alias(coreLibs.plugins.feature.presentation)`, `namespace = "com.<feature>.presentation"`, implementation of `:<feature>:data` (the `:common:navigation` dependency comes from the plugin) |
 
 ## Module graph
 
@@ -116,19 +112,16 @@ The catalog's `[plugins]` declares these ids with `version = "unspecified"` so m
 flowchart BT
     data[":core:data<br/>core.data"]
     pres[":core:presentation<br/>core.presentation"] -->|implementation| data
-    ddata[":demo:data<br/>feature.data"] -->|api| data
-    ldata[":login:data<br/>feature.data"] -->|api| data
+    fdata["feature data module<br/>feature.data"] -->|api| data
     nav[":common:navigation<br/>feature.presentation"] -->|implementation| pres
-    dpres[":demo:presentation<br/>feature.presentation"] -->|implementation| pres
-    dpres -->|implementation| nav
-    lpres -->|implementation| nav
-    lpres[":login:presentation<br/>feature.presentation"] -->|implementation| pres
-    lpres -->|implementation| ldata
+    fpres["feature presentation module<br/>feature.presentation"] -->|implementation| pres
+    fpres -->|implementation| nav
+    fpres -->|implementation| fdata
     app[":app<br/>app"] -->|implementation| pres
-    app -->|implementation| dpres
-    app -->|implementation| lpres
+    app -->|implementation| nav
+    app -->|implementation| fpres
 ```
-`:demo:data` isn't depended on by anything. See [dependency-visibility](dependency-visibility.md) for what each module can see.
+See [dependency-visibility](dependency-visibility.md) for what each module can see.
 
 ## Plugin application flow
 
@@ -143,6 +136,43 @@ sequenceDiagram
     R->>R: declare third-party plugins apply false
     M->>IB: alias(coreLibs.plugins.feature.presentation) -> FeaturePresentationPlugin.apply
     IB->>M: apply android/kotlin/ksp/hilt/detekt, configure android, add dependencies
+```
+
+## Usage examples
+
+**Registering a new convention plugin.** A plugin is a class in `core/dependencies/src/main/java/com/core/dependencies/plugins/`, registered in the included build, given a catalog alias, and applied by alias. `validatePlugins` runs with `enableStricterValidation` and `failOnWarning`, so a plugin class that triggers a validation warning fails the build.
+
+```kotlin
+// core/dependencies/build.gradle.kts
+gradlePlugin {
+    plugins {
+        register("featureDomain") {
+            id = "feature.domain"
+            implementationClass = "com.core.dependencies.plugins.FeatureDomainPlugin"
+        }
+    }
+}
+```
+
+```toml
+# core/dependencies/gradle/libs.versions.toml, [plugins]
+feature-domain = { id = "feature.domain", version = "unspecified" }
+```
+
+```kotlin
+// a module's build.gradle.kts
+plugins { alias(coreLibs.plugins.feature.domain) }
+```
+
+**Verifying the build.** These commands exercise the configuration, the plugin validation, a full build, a module's unit tests, static analysis and a module's resolved dependencies:
+
+```bash
+./gradlew help                                                      # plugins resolve, catalog is valid
+./gradlew :core:dependencies:validatePlugins                        # may need: ./gradlew -p core/dependencies validatePlugins
+./gradlew assembleDebug                                             # every module
+./gradlew :core:data:testDebugUnitTest                              # one module's unit tests
+./gradlew detekt                                                    # static analysis (autoCorrect rewrites files)
+./gradlew :app:dependencies --configuration debugCompileClasspath   # inspect visibility
 ```
 
 ## Gotchas and constraints
@@ -162,6 +192,5 @@ sequenceDiagram
 - [Config](config.md)
 - [Extensions](extensions.md)
 - [Code quality](code-quality.md)
-- [Recipes](recipes.md)
 - [core-data overview](../core-data/overview.md)
 - [core-presentation overview](../core-presentation/overview.md)

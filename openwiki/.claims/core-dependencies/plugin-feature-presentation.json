@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:8efa68f866912619062aca05b6fd5d9add7923b9d5a3ec994a80f1f6fff4daf8",
+  "pageVersion": "sha256:c5a4ce0ae36f6154705a14880e0ba6d4fc7f6a391bc46ed99e425ea530a4cef7",
   "claims": [
     {
       "id": "claim_19e885b0b5f64e2d9969af4c57abc2c3",
@@ -18,17 +18,17 @@
     },
     {
       "id": "claim_91c694d2d7e645768282f3a028099800",
-      "statement": "FeaturePresentationPlugin adds core:presentation and Hilt as implementation dependencies, main/test Hilt KSP processors, core:presentation test fixtures, and the ktlint and libraries Detekt rules.",
+      "statement": "FeaturePresentationPlugin adds core:presentation and Hilt as implementation dependencies, adds :common:navigation as an implementation dependency to every module except :common:navigation itself, adds main/test Hilt KSP processors and the core:presentation test fixtures, and applies the ktlint and libraries Detekt rules.",
       "evidence": [
         {
-          "resource": "repo://core/dependencies/src/main/java/com/core/dependencies/plugins/FeaturePresentationPlugin.kt#L58-L78",
-          "version": "repo-lines-v1:sha256:982654476be0577d899fd83c1e83297b62d7c868c5b0af0a9dc7bdec396c25ff:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxYjk5ZmE0MjJmNTc1MTk0MDUzM2MyNTE2OTdkMjNkOTZjMGMzMzE5OGQ1YjM4YjEyMmYxMzE2ZTczYTk5ZWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MjJjNDJjZDE5YzZkMDNkODA4YzQ1MjcyMDU1MjgyNWI3ZWExYzViNDkxYjIxODUxMWNhYzc0MTVjZjlkOWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU0NTFkZDc2NGVlOTIzMDY1NDI0YTIwMGY5ZjFkNWMwMTdiYmNlNmU4ZDA1OGM0NWM2YzkxNGUwYzExMWFlODQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI0YTM2NWE5MGVjMTFlOTA0MzI3NTJjZjkzNzZlYzVlZDM2YjgwYmE1ZThlNjg1NGZjZjk4OTcwZDMwNDQ0NjkifQ"
+          "resource": "repo://core/dependencies/src/main/java/com/core/dependencies/plugins/FeaturePresentationPlugin.kt#L58-L82",
+          "version": "repo-lines-v1:sha256:3580afcdf38741eebffaac623fa1bc76594c4f1bac3a108dfada08bef85fe0f8:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxYjk5ZmE0MjJmNTc1MTk0MDUzM2MyNTE2OTdkMjNkOTZjMGMzMzE5OGQ1YjM4YjEyMmYxMzE2ZTczYTk5ZWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEwNjNjNDRlNDE3NDgzZDJhNWRlZjA1ODAzY2Y3NDI5NzdjNDZmYTI4NGE0YTJjNGNhMjhmN2JkODVhNTlkMWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU0NTFkZDc2NGVlOTIzMDY1NDI0YTIwMGY5ZjFkNWMwMTdiYmNlNmU4ZDA1OGM0NWM2YzkxNGUwYzExMWFlODQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJmM2UzN2Y2NzljZDY2NzAyYjcxZjNmOThkN2IyYjYyZTAwMGEzM2FkYjQ4OTE1NDdjNjZhOTJkNDEyNGIxNzkifQ"
         }
       ]
     },
     {
       "id": "claim_c23a2ecc6dfc43f7a0e0bd5e7afd5abf",
-      "statement": "FeaturePresentationPlugin supplies com.base.application as the default namespace, but :demo:presentation and :login:presentation override it with com.demo.presentation and com.login.presentation.",
+      "statement": "FeaturePresentationPlugin supplies com.base.application as the default namespace; a feature presentation module that sets its own android namespace overrides it, and one that omits it inherits the default.",
       "evidence": [
         {
           "resource": "repo://core/dependencies/src/main/java/com/core/dependencies/plugins/FeaturePresentationPlugin.kt#L45-L53",
@@ -37,14 +37,6 @@
         {
           "resource": "repo://core/dependencies/src/main/java/com/core/dependencies/utils/Extensions.kt#L52-L77",
           "version": "repo-lines-v1:sha256:d69cbd1cfcf4dec317a2f3bd732c29c9b6d337886c51870272d768602e9bd99f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVmYzFmMDc5ZWRhYTlhZjFjYzg1YmZiOWNhYTk3MTBmM2I0MDJjMTU1ZGEwZGI5YzI3Njc0OTYwYzU3ZTA3MjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZmOTJmMzFjMjEwN2U0NTY3ZjM0ZGYxMzU4ODY4OTViNGU1OWY4MmNlZWQ0NmRmMjBjOTZlNzlkYzc5YWZiNjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM2ZDMzNDQzMTQ3OGJiMDQ1Yjk5YTU5NWRmZmU5MGMxMjBkMmJiODMzNzNlNzRiM2Q1NzczYWM3N2VkMmU5NzkifQ"
-        },
-        {
-          "resource": "repo://demo/presentation/build.gradle.kts#L1-L7",
-          "version": "repo-lines-v1:sha256:e1421d27bac35336aa48ab1d1b234c7c7b5082b297723b283e05796006a24c60:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDQwNDAxMDMxNWJkYmIwZmVhMGZkNmZmMDIxNGQ4YmM5MjFjZTI4MzZkMWNjNmJjYjg4NDlmMzU3NmNmNWE2NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmUxZGI2OTYwNTJkYzNiNzQ2MDI2Njk5ZGM0NmIzNGU2MTA3ODJlOGI4OTJjNjRjNzdkOWI0ZDhkODc5NDgyZCJ9"
-        },
-        {
-          "resource": "repo://login/presentation/build.gradle.kts#L1-L7",
-          "version": "repo-lines-v1:sha256:8e6911b94f02d6ece71327b14d66dbc602d0c66ce7e88f9f78f27cf7a63c6539:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDQwNDAxMDMxNWJkYmIwZmVhMGZkNmZmMDIxNGQ4YmM5MjFjZTI4MzZkMWNjNmJjYjg4NDlmMzU3NmNmNWE2NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTZmYjVlZWRiY2YxZWMzMDFiNGIxNWM4ZWNmMWIxNmYwZmVjZWRhNjdkNzE3Mjk5OTBjN2IwYWZlZDZiZmE0NCJ9"
         }
       ]
     },
@@ -53,7 +45,7 @@
       "statement": "Feature-presentation tests receive the shared com.core.presentation.BaseTest through FeaturePresentationPlugin's core:presentation test-fixture dependency.",
       "evidence": [
         {
-          "resource": "repo://core/dependencies/src/main/java/com/core/dependencies/plugins/FeaturePresentationPlugin.kt#L69-L73",
+          "resource": "repo://core/dependencies/src/main/java/com/core/dependencies/plugins/FeaturePresentationPlugin.kt#L74-L78",
           "version": "repo-lines-v1:sha256:5953ca496037fbaa0090557aefc9d9628472b19824daff5142d649c72f288f82:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjk4MjQ3MWE0OTkxMDBkMDdiZTJlZDIwZWIxMTM3ZmZhZTkxZGIzMDc5NWMxNzRjN2YwZDJiMjcwZGUxNjJkZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODIwZDgwNmFhZDYxZDE0YmQ1MjYyM2MxZmQ4YWVkNTE1ZGViZmU0YzVjNmMxZDM4YTkxZDE4ZmI0ZGM4YWIxMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOThkNTMzZjY5MzJhMTliZDNhOWU0YWFiNDc4ZjNhMzNkMDY2MTI4ZDFkMzFiMTFhZjYzMjI4NTlhZmM1ODE2ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTkxOGIyYzE2MzM0ZmI1N2JiMzZjMDNhZjAzZWExMTU2YWEyOTg4MmYzNjU3MmI3ZDJkMzBiMzQyOGM3YzdiZCJ9"
         },
         {
@@ -65,6 +57,6 @@
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-11-02T14:42:55.956Z"
+    "at": "2026-11-25T16:13:15.899Z"
   }
 }

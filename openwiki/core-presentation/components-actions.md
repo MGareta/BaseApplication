@@ -3,9 +3,6 @@ type: component reference
 title: "Components: buttons, badge, alert, amount"
 description: Reference for core/presentation's action and feedback components. Covers BlockButtonComponent, HyperlinkButtonComponent, IconButtonComponent, BadgeComponent, AlertComponent and AmountComponent, with every parameter, every style/size/family variant and the theme tokens each maps to, plus accessibility behaviour and known issues.
 tags: [core-presentation, compose, components, buttons, alert, badge, amount, design-system]
-verified:
-  - by: openwiki/0.7.2
-    at: 2026-10-26T15:48:49.783Z
 sources:
   - id: openwiki-source-119b18e790c339454c1153f0
     resource: repo://core/presentation/src/main/java/com/core/presentation/ui/components/alert/AlertComponent.kt
@@ -31,7 +28,10 @@ sources:
     resource: repo://core/presentation/src/main/java/com/core/presentation/ui/utils/AccessibilityUtils.kt
   - id: openwiki-source-9c083d2620d164d5dad2dd79
     resource: repo://core/presentation/src/main/java/com/core/presentation/ui/utils/Extensions.kt
-generated: { by: "claude-code", at: "2026-10-26T15:48:49.783Z" }
+generated: { by: "claude-code", at: "2026-11-26T08:15:51.057Z" }
+verified:
+  - by: openwiki/0.7.2
+    at: 2026-11-26T08:15:51.057Z
 ---
 
 # Components: buttons, badge, alert, amount

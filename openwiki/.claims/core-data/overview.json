@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:5bde49800f26a32f07953049fe612d3350c4ef39c13f44cdbb7a5da3973e6588",
+  "pageVersion": "sha256:1d893ef5e022135bc7632dff0b2f55edad680273e6f18c1ea89a83b610caa872",
   "claims": [
     {
       "id": "claim_bcefed3445044ecb98cce24d1b3abd14",
@@ -49,7 +49,7 @@
       "statement": "Feature data modules depend on core:data as an api dependency plus its test fixtures, while core:presentation depends on it as an implementation dependency.",
       "evidence": [
         {
-          "resource": "repo://core/dependencies/src/main/java/com/core/dependencies/plugins/CorePresentationPlugin.kt#L74-L76",
+          "resource": "repo://core/dependencies/src/main/java/com/core/dependencies/plugins/CorePresentationPlugin.kt#L76-L78",
           "version": "repo-lines-v1:sha256:c6d60f390897160a0a27b8e113848304486ddc691ef6040cb3a95e576c044a3a:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzFiOTlmYTQyMmY1NzUxOTQwNTMzYzI1MTY5N2QyM2Q5NmMwYzMzMTk4ZDViMzhiMTIyZjEzMTZlNzNhOTllZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTQ1MWRkNzY0ZWU5MjMwNjU0MjRhMjAwZjlmMWQ1YzAxN2JiY2U2ZThkMDU4YzQ1YzZjOTE0ZTBjMTExYWU4NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDkzOTA2MWU4NmIyMDlkMzU4MmE5NWRmZmZkZWVjMWQ3ODBlODllMTkzOTI2ZTUwZTBhYmMwNzA4Mzg4NWMwNiJ9"
         },
         {
@@ -137,6 +137,6 @@
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-11-02T14:42:55.956Z"
+    "at": "2026-11-25T16:13:15.899Z"
   }
 }

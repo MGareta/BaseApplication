@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:af4543b394a7b424655c6c9c80744a4a1c31e8c9d666538934a142a2968cb4b0",
+  "pageVersion": "sha256:795d90d11de291fc790d2cca383055726ba35231e7b148e7a62c532ac8858e6e",
   "claims": [
     {
       "id": "claim_cacb9a77525a44a8b71f3e3c0c2d46d0",
@@ -24,11 +24,11 @@
     },
     {
       "id": "claim_7bf46f4a8d554713a734cdaffdde620e",
-      "statement": "The root settings include core/dependencies via pluginManagement, enforce FAIL_ON_PROJECT_REPOS with google and mavenCentral, create the coreLibs catalog from core/dependencies/gradle/libs.versions.toml, and include app, core:data, core:presentation, demo:presentation, demo:data, login:data and login:presentation.",
+      "statement": "The root settings include core/dependencies via pluginManagement, enforce FAIL_ON_PROJECT_REPOS with google and mavenCentral, create the coreLibs catalog from core/dependencies/gradle/libs.versions.toml, and currently include only app, core:data, core:presentation and common:navigation; a feature module is added with one data and one presentation include.",
       "evidence": [
         {
           "resource": "repo://settings.gradle.kts",
-          "version": "repo-file-v1:sha256:d758495e1bc889f335e183a07bf2e846668843af852ce1ccb1f0090656902284"
+          "version": "repo-file-v1:sha256:0a3e1f797c4be1c4d2531ee8b93dbef7289fac8d06bd00c9147af375375eb8b1"
         }
       ]
     },
@@ -67,22 +67,26 @@
       ]
     },
     {
-      "id": "claim_586d38560703477fa2f7558871b638ac",
-      "statement": "The app includes demo:presentation and login:presentation, and login:presentation depends on login:data, connecting the login data and presentation modules to the app graph.",
+      "id": "claim_66724672926340d1a1de9cf6899c5eeb",
+      "statement": "A convention plugin is registered in core/dependencies/build.gradle.kts through gradlePlugin { plugins { register(...) } }, given a catalog alias with version unspecified, and applied by alias; validatePlugins runs with stricter validation and fails on warnings.",
       "evidence": [
         {
-          "resource": "repo://app/build.gradle.kts#L7-L10",
-          "version": "repo-lines-v1:sha256:e605827dcc8c59aa06fd8d383d19bc3eb486f6bd146ccac0dc47614543a7aa15:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2JhMzE0NWFlZTBkYTA1OTI0ZDNhZDBiMWVlYjRhZGU3NzYxYjY2N2Q4YTk2MTQ2ZGVlZjM5YWJkMWNlNDhjYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzQ3ODlkOWIyZDNjNzJlMTY1NWNhMzcyZGI5NjU4ZDQzMTliYWU3NTYzNjliYmMzMDQzZjU4MWVmN2I2Y2M2NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+          "resource": "repo://core/dependencies/build.gradle.kts#L20-L26",
+          "version": "repo-lines-v1:sha256:15bd84cab9a4a50c72654a61bd3c793ed5002de633e1f3fbf15182241e75e647:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGU2ZTRjMjM3YTEyNzQyNDg4MzU4ZDhlMzcwZTdlY2JjYTFjODA1NDAzMDIwY2UwMThhNzQ4ZjJlYzVhODdiZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmI3ZjI2YjBmN2JiMWFlNGY0ZWM5NjViYTJkMDY5MTkwOTk4MjI4ZjI5MDYwOThlMTAyYjU5NzQ1NzMzMDc2MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTllNzYzNTVjZjExOTk0ODBjM2Y5OTgzNmIxNDg2Yzg0MWQ4OTFmYWFkOTA0YzYwOGUwOTMwMjJkMzc1N2FlZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2IwZmE5ODk1MDRjNTM4OWExYTIxMjgwMjNhNWIwNzAyZWMwYzFhYTg3NTkzNzcyM2QxODZjZDE0NTYzOGY5MyJ9"
         },
         {
-          "resource": "repo://login/presentation/build.gradle.kts#L1-L11",
-          "version": "repo-lines-v1:sha256:bc29b6067a82bd6cad8e5136ecef64619f28afec85c7f1dc815c2085c58651b9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ0MDQwMTAzMTViZGJiMGZlYTBmZDZmZjAyMTRkOGJjOTIxY2UyODM2ZDFjYzZiY2I4ODQ5ZjM1NzZjZjVhNjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://core/dependencies/build.gradle.kts#L40-L62",
+          "version": "repo-lines-v1:sha256:a375910beb9ab3bf4d7097ebd397377ac3ab569e9af1a4b177093d6e5662d92d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE0ZjUyYWM1MDE0NjRjOTE5MDkzMzYyMTRiNTkwZmY2MzE4NmE3MDExYzM3NDQ1M2ZjZjczMjg5MWZkYjVmZDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI1N2FkMjJkNzU0OGM4MDM5ZGUyNjI4ODkwNjgyNzAwNGI1ZWU0NGNlYzc0OGI4NzI0YTEyY2MyZmM0YzZmMDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM3OTRkMDJhODEyMTk0NGQxNzZkMjY1ZTliYjljYzU5ZjZhYjg5MGJjYWRmOGFlZmRlYmRiYmI0ZjJlYTg0NDQifQ"
+        },
+        {
+          "resource": "repo://core/dependencies/gradle/libs.versions.toml",
+          "version": "repo-file-v1:sha256:5d8321469ebc8ab8747015b187ab263ba473471ba1221ed8c0bc512f621f27e3"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-11-02T14:42:55.956Z"
+    "at": "2026-12-01T16:59:09.432Z"
   }
 }

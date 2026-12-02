@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:ea327f0972b0d829c298bc38fde76a5f99fa1db104011e141c4a145c6f1eaeb4",
+  "pageVersion": "sha256:17fa276c773b7f0ad0f085acb1aff490e0c967734480cdda0393165e0de05e9a",
   "claims": [
     {
       "id": "claim_91464a61af184e1ba18b8694b7ea7bd4",
@@ -24,11 +24,11 @@
     },
     {
       "id": "claim_14f692ada1534a5c95ab101287ec2e4d",
-      "statement": "Screens send events by calling the public handleUiEvents directly on the ViewModel, as the demo entry does.",
+      "statement": "BaseViewModel declares handleUiEvents as a public abstract function, so screens send events by calling it directly on the ViewModel.",
       "evidence": [
         {
-          "resource": "repo://demo/presentation/src/main/java/com/demo/presentation/navigation/DemoScreenNavGraphEntry.kt#L34-L40",
-          "version": "repo-lines-v1:sha256:76f4c33ef2f26f556ac5f6502a25ec28a1e3cddc458d464a93d9336974f28143:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTFmMGZkM2JmNzA4MDc1MjdlZmQ0MjMyNDE1MTM0NjE3YThlMDNiODQzNTA1YWQwNjFjMGE0YzA0YjRmMjE3NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZiMDQ0OTE0Njk3MjJlODM2M2E5NGU0MDQ0NTM4ZTAxM2EyYTIxN2UzNmIxZTU2OGJhNjBhY2I3YjRjOGYyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmJjYjI4YTA0ZjYwMDVhMGM0MzI3MDUzODhmNGViMmRiOTA5NjczNDdhMjY1ZjhiZjlhMDhkMDg5ODkxNDY4MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTFjNWY2MzZmNGYzNzMxYTM0MTYxZTVjOTAzMDhiM2Y5N2U4ZjhjYTA5MDI0YzY4ODQ3OWZjYzM4YTQ0MTM2NSJ9"
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/base/viewmodel/BaseViewModel.kt#L36-L36",
+          "version": "repo-lines-v1:sha256:3f1d4c48fcda7eb468b6d4864fa767ac23ca599f24ec3a8cf544f78e0e6ce2c5:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2YxZDRjNDhmY2RhN2ViNDY4YjZkNDg2NGZhNzY3YWMyM2NhNTk5ZjI0ZWMzYThjZjU0NGY3OGUwZTZjZTJjNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2YxZDRjNDhmY2RhN2ViNDY4YjZkNDg2NGZhNzY3YWMyM2NhNTk5ZjI0ZWMzYThjZjU0NGY3OGUwZTZjZTJjNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2RkMWY2M2IyMWQ4OWU1ODE0MmI5NWUxNzljN2ViZGQ0MWU0YjZjMDg4ODViMzllMjhmNDYwZmE2YTkzOTdlYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTU1OGVhMzgxMDQ3OWRkMmNlNzZiYTI5ODRhYTZlZjRhMTFmNzg5NTA3Y2EzZTkxYzBjNjZhZTEyNjBkY2Y1MSJ9"
         }
       ]
     },
@@ -75,28 +75,10 @@
           "version": "repo-file-v1:sha256:1b714a503e940ceb91b465e621bbb9c9c7d9b40c9ec5811585c2b9ab51cc776d"
         }
       ]
-    },
-    {
-      "id": "claim_989d13d2fca646098e755f1bf7630533",
-      "statement": "A feature presentation module declares its contract, @HiltViewModel ViewModel and navigation entry as internal, as the login feature does.",
-      "evidence": [
-        {
-          "resource": "repo://login/presentation/src/main/java/com/login/presentation/navigation/LoginEntry.kt#L22-L22",
-          "version": "repo-lines-v1:sha256:1e0e0e52412a8662b1fec5689bddc4ef6fc49ad703b52b7e4795b79b58efc953:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWUwZTBlNTI0MTJhODY2MmIxZmVjNTY4OWJkZGM0ZWY2ZmM0OWFkNzAzYjUyYjdlNDc5NWI3OWI1OGVmYzk1MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWUwZTBlNTI0MTJhODY2MmIxZmVjNTY4OWJkZGM0ZWY2ZmM0OWFkNzAzYjUyYjdlNDc5NWI3OWI1OGVmYzk1MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNkMTU5ZmM0MTU3OTA0MjJiMTYzZjFlMzc0N2JlZDFjNWY1ZjIxZDJkMWRmYmY0ZjY2MmY4ODQ2YmFhNjhkMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGRmN2QzNTA2ZjRlNzU4ZjQ0NmI5MDc2MTM0M2Q3MWY0YTk0NTZhMzQ4NjlmZGYxYTVkOTQwMTA5YmYyNDY2ZiJ9"
-        },
-        {
-          "resource": "repo://login/presentation/src/main/java/com/login/presentation/viewModel/LoginContract.kt#L11-L11",
-          "version": "repo-lines-v1:sha256:b5f0301e4d2e4034473cb274e5b9056b75a68c51d810bdcb9dc1660ab200477c:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjVmMDMwMWU0ZDJlNDAzNDQ3M2NiMjc0ZTViOTA1NmI3NWE2OGM1MWQ4MTBiZGNiOWRjMTY2MGFiMjAwNDc3YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjVmMDMwMWU0ZDJlNDAzNDQ3M2NiMjc0ZTViOTA1NmI3NWE2OGM1MWQ4MTBiZGNiOWRjMTY2MGFiMjAwNDc3YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTllZDEzMTRiYTI3ZWEzZWI5YjU5MDczYTA0NjQyMTM3MTU3MDQxYmU2MzNkMDIyN2NlYWI1ZWQzNWJjY2NhOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGZhMzA0NDEzNGIwZDA4YzhlYmY2MWE5OGI1YmRhYjNjYjdkOWNlNjgyYzMxMmExYTMyZmIxOTAyZjU1MjY1ZSJ9"
-        },
-        {
-          "resource": "repo://login/presentation/src/main/java/com/login/presentation/viewModel/LoginViewModel.kt#L25-L26",
-          "version": "repo-lines-v1:sha256:1bf86c40034aa7680f12809e0cdc02131b13be0e0e8f706e4141f8806bd8bf83:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWJmYzNjMTlhNTU4OWI5ZTJmMTA2MTFlMWRmNzA0OWUxZDA2MGZiZWY4OGQ2ZDk0NDllZjNjNWM0OGIxNWFmMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTAwNTIyZmZkNTg5MzQyNGIxNTc3YTYzNTQ3YjM0ZmEyZWIxZmQwMjQ4YTFkYmE0ZDA0ZTk5NDU0MmFhOGY0NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzA1ZjA5YzAyOTIzZTNiMTNjNWJlMjI0NDE5MTNlODliOTJjZDI5MDZhMDg1ZGRiNjNkZmYxZTMxMzIxNjI1NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODE2ODhkMzgzNzVkYzU2Nzk0ZGNkYmVhNjZkZmJkOGM0NTE1MDBjYWQ4YzQxNTFmODRjYjM3MjQ0ZmVjMjRiOSJ9"
-        }
-      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-11-16T11:21:00.506Z"
+    "at": "2026-11-25T16:13:15.899Z"
   }
 }

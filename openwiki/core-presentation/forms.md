@@ -3,9 +3,6 @@ type: api reference
 title: "Forms: state, validation and transforms"
 description: The form model of core/presentation. Covers FormState, BaseFieldState and its text, date, range-date, select and multi-select subclasses, the Validators sealed interface (which validators each state accepts, semantics, messages), Transform, and the isNumeric helper. Includes the validation lifecycle and a complete submit example.
 tags: [core-presentation, forms, validation, state, compose]
-verified:
-  - by: openwiki/0.7.2
-    at: 2026-10-26T15:48:49.783Z
 sources:
   - id: openwiki-source-cd3c593dba313174b9ce1ccd
     resource: repo://core/presentation/src/main/java/com/core/presentation/ui/components/form/fields/BaseFieldState.kt
@@ -25,7 +22,10 @@ sources:
     resource: repo://core/presentation/src/main/java/com/core/presentation/ui/components/form/utils/Transform.kt
   - id: openwiki-source-8f325a7a6a15175bcd8afb11
     resource: repo://core/presentation/src/main/java/com/core/presentation/ui/components/form/validators/Validators.kt
-generated: { by: "claude-code", at: "2026-10-26T15:48:49.783Z" }
+generated: { by: "claude-code", at: "2026-11-25T16:13:15.899Z" }
+verified:
+  - by: openwiki/0.7.2
+    at: 2026-11-25T16:13:15.899Z
 ---
 
 # Forms: state, validation and transforms
@@ -234,4 +234,3 @@ Note that the field states are declared as **properties** and `setInitialState()
 
 - [Form field components](form-fields.md)
 - [Base architecture](base-architecture.md)
-- [Recipes](recipes.md)

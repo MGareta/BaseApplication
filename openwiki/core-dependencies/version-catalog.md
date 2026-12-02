@@ -3,15 +3,17 @@ type: build reference
 title: Version catalog (coreLibs)
 description: Every entry in core/dependencies/gradle/libs.versions.toml (the coreLibs catalog). Covers all versions, libraries with Maven coordinates, plugins with ids, and the test-unit bundle, each mapped to the convention plugins, build scripts or modules that use it, with unused and BoM-managed entries flagged.
 tags: [core-dependencies, gradle, version-catalog, dependencies, versions]
-verified:
-  - by: openwiki/0.7.2
-    at: 2026-10-26T16:41:29.588Z
 sources:
   - id: openwiki-source-2a9daaac1604f238ef4c63fb
     resource: repo://build.gradle.kts
   - id: openwiki-source-4a1624a1ef947742c273fc18
     resource: repo://core/dependencies/gradle/libs.versions.toml
-generated: { by: "claude-code", at: "2026-10-26T16:41:29.588Z" }
+  - id: openwiki-source-ebbe359b8fc397d0e2f617b5
+    resource: repo://core/dependencies/src/main/java/com/core/dependencies/plugins/FeatureDataPlugin.kt
+generated: { by: "claude-code", at: "2026-11-26T08:15:51.057Z" }
+verified:
+  - by: openwiki/0.7.2
+    at: 2026-11-26T08:15:51.057Z
 ---
 
 # Version catalog (`coreLibs`)
@@ -103,8 +105,8 @@ No library alias is completely unused.
 | `app` | `app` | unspecified | | `app/build.gradle.kts` |
 | `core-data` | `core.data` | unspecified | | `core/data/build.gradle.kts` |
 | `core-presentation` | `core.presentation` | unspecified | | `core/presentation/build.gradle.kts` |
-| `feature-data` | `feature.data` | unspecified | | `demo/data/build.gradle.kts` |
-| `feature-presentation` | `feature.presentation` | unspecified | | `demo/presentation/build.gradle.kts` |
+| `feature-data` | `feature.data` | unspecified | | every feature data module's `build.gradle.kts` |
+| `feature-presentation` | `feature.presentation` | unspecified | | every feature presentation module's `build.gradle.kts` |
 
 ## `[bundles]`
 
@@ -113,6 +115,49 @@ No library alias is completely unused.
 | `test-unit` | `kotlin-coroutines-test`, `robolectric`, `google-hilt-test`, `mockk` | core.data and core.presentation (`testFixturesApi`), reaching feature modules via `testImplementation(testFixtures(...))` |
 
 There's no JUnit entry. JUnit 4 arrives transitively (through Robolectric / coroutines-test), which works but is implicit.
+
+## Usage examples
+
+**Adding a library.** Declare the version and the library in `libs.versions.toml`. A BoM-managed artifact (such as the Compose ones) omits `version.ref`.
+
+```toml
+[versions]
+coil = "3.3.0"
+
+[libraries]
+coil-compose = { group = "io.coil-kt.coil3", name = "coil-compose", version.ref = "coil" }
+androidx-compose-foundation = { group = "androidx.compose.foundation", name = "foundation" }   # BoM-managed, no version
+```
+
+**Exposing it.** For one module, use the generated accessor (dashes become dots). For every module of a type, read it in the convention plugin through `findLibrary`; `api(...)` there re-exports it to the modules that apply the plugin.
+
+```kotlin
+// one module's build.gradle.kts
+dependencies { implementation(coreLibs.coil.compose) }
+
+// inside a convention plugin
+val coil = coreLibs.findLibrary("coil-compose").get()
+dependencies { implementation(dependencyNotation = coil) }
+```
+
+**Adding a bundle and reading it.** A bundle groups libraries under one name; plugins read it with `findBundle`, build scripts with the `bundles` accessor.
+
+```toml
+[bundles]
+test-compose = ["androidx-compose-ui-test-junit4"]
+```
+
+**Adding a plugin.** Add the alias under `[plugins]`, declare it with `apply false` in the root build file so it is on the build classpath, then apply it by alias in a module or read it with `findPlugin` in a convention plugin.
+
+```kotlin
+// root build.gradle.kts
+alias(coreLibs.plugins.my.plugin) apply false
+
+// inside a convention plugin
+pluginManager.apply(coreLibs.findPlugin("my-plugin").get().get().pluginId)
+```
+
+**Upgrading.** Change the `[versions]` value and check the couplings: `kotlin` drives the Kotlin Gradle plugin, the Compose and serialization compiler plugins and `kotlin-metadata`; `google-ksp` must support that Kotlin version; `android-gradle-plugin` must support the `compileSdk` and the Gradle wrapper version; the Compose BoM and the separately pinned `material3` must be compatible.
 
 ## Gotchas
 
@@ -125,6 +170,5 @@ There's no JUnit entry. JUnit 4 arrives transitively (through Robolectric / coro
 ## Related pages
 
 - [Dependency visibility](dependency-visibility.md)
-- [Recipes (add/upgrade a library)](recipes.md#3-add-or-upgrade-a-library)
 - [Overview](overview.md)
 - [Code quality](code-quality.md)

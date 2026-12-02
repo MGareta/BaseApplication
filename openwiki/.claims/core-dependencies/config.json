@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:187a3382b05882ff5089c91653e8bb1ef1e9eb273e05e420a2db51768f3d6780",
+  "pageVersion": "sha256:623ba07d78f47de67ab7bf893d2849a839d3bb777c50f35badc7930ffd826728",
   "claims": [
     {
       "id": "claim_8dfbd90db8374f29aa594e6f5b755b9b",
@@ -24,7 +24,7 @@
     },
     {
       "id": "claim_31ebc81ce4a148ceb14c15522e8db65b",
-      "statement": "The app inherits com.base.application as its namespace, while core:data, core:presentation, demo:data, demo:presentation, login:data and login:presentation override the default with module-specific namespaces.",
+      "statement": "The app inherits com.base.application as its namespace, while core:data and core:presentation override the default with module-specific namespaces; a library module that omits an override inherits the default.",
       "evidence": [
         {
           "resource": "repo://core/data/build.gradle.kts#L5-L7",
@@ -41,22 +41,6 @@
         {
           "resource": "repo://core/presentation/build.gradle.kts#L5-L7",
           "version": "repo-lines-v1:sha256:8619fceb34e29f076ec24956cf3806f10e1141e3c742fc533b1a5e40576e71f3:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTczMzgxM2U0MDEyZDcyZGVmZDFhMjAyYTMwNTdhZGMyMjYyNzhkNTBjODk2ODY2NDEzYzlkZWE0ZWE0NDA4YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDVhZmQzYmVjM2U5NjY5ZTFhOGMxOTJhYmRhOGMzMDM0MmQ3YzdlMGQ4NTM3MmQ4Y2RhMTU3Y2JiOGIzY2NkNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmUxZGI2OTYwNTJkYzNiNzQ2MDI2Njk5ZGM0NmIzNGU2MTA3ODJlOGI4OTJjNjRjNzdkOWI0ZDhkODc5NDgyZCJ9"
-        },
-        {
-          "resource": "repo://demo/data/build.gradle.kts#L5-L7",
-          "version": "repo-lines-v1:sha256:534f4ba29c29b42c69b073eadeb74bc78c5e3931eb4d650b39dde1c9f6290c65:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTczMzgxM2U0MDEyZDcyZGVmZDFhMjAyYTMwNTdhZGMyMjYyNzhkNTBjODk2ODY2NDEzYzlkZWE0ZWE0NDA4YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGNiMzQwMGZkYmJiMDJmMzljYzMyZTJkNDI3NmE1ZTM5MmVkMDIyY2U5ZDNhODA1NzIzMWNlZDEwYmZkMDUxZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmUxZGI2OTYwNTJkYzNiNzQ2MDI2Njk5ZGM0NmIzNGU2MTA3ODJlOGI4OTJjNjRjNzdkOWI0ZDhkODc5NDgyZCJ9"
-        },
-        {
-          "resource": "repo://demo/presentation/build.gradle.kts#L5-L7",
-          "version": "repo-lines-v1:sha256:329173c9634a2d4bbab4abab275449a92a848e87a90778d692c5ead99df3721f:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTczMzgxM2U0MDEyZDcyZGVmZDFhMjAyYTMwNTdhZGMyMjYyNzhkNTBjODk2ODY2NDEzYzlkZWE0ZWE0NDA4YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGUyYjNjOGI1N2RjMTcxNzBjNjZkZmJmZjcwZmU1ZTEzNGQxNjFhMThhZTMwZWE3ZGIxZDhiNzFmNzI1NjBlZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmUxZGI2OTYwNTJkYzNiNzQ2MDI2Njk5ZGM0NmIzNGU2MTA3ODJlOGI4OTJjNjRjNzdkOWI0ZDhkODc5NDgyZCJ9"
-        },
-        {
-          "resource": "repo://login/data/build.gradle.kts#L5-L7",
-          "version": "repo-lines-v1:sha256:9e2ed91bcc22beb750241ea7f104dfe2d68b83b609bca2e85d4461ec181deacd:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTczMzgxM2U0MDEyZDcyZGVmZDFhMjAyYTMwNTdhZGMyMjYyNzhkNTBjODk2ODY2NDEzYzlkZWE0ZWE0NDA4YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGNiMzQwMGZkYmJiMDJmMzljYzMyZTJkNDI3NmE1ZTM5MmVkMDIyY2U5ZDNhODA1NzIzMWNlZDEwYmZkMDUxZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmUxZGI2OTYwNTJkYzNiNzQ2MDI2Njk5ZGM0NmIzNGU2MTA3ODJlOGI4OTJjNjRjNzdkOWI0ZDhkODc5NDgyZCJ9"
-        },
-        {
-          "resource": "repo://login/presentation/build.gradle.kts#L5-L7",
-          "version": "repo-lines-v1:sha256:1ddba9c85ed6e8338ad1d8e6beb30ae268048fbd25d8f45d6c2fd69abfe89103:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTczMzgxM2U0MDEyZDcyZGVmZDFhMjAyYTMwNTdhZGMyMjYyNzhkNTBjODk2ODY2NDEzYzlkZWE0ZWE0NDA4YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGUyYjNjOGI1N2RjMTcxNzBjNjZkZmJmZjcwZmU1ZTEzNGQxNjFhMThhZTMwZWE3ZGIxZDhiNzFmNzI1NjBlZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTZmYjVlZWRiY2YxZWMzMDFiNGIxNWM4ZWNmMWIxNmYwZmVjZWRhNjdkNzE3Mjk5OTBjN2IwYWZlZDZiZmE0NCJ9"
         }
       ]
     },
@@ -73,6 +57,6 @@
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-11-02T14:42:55.956Z"
+    "at": "2026-11-25T16:13:15.899Z"
   }
 }

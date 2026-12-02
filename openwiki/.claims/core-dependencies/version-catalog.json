@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:861d53257a0303661d1f48e656f96b33583de6d2fcb633a7db17029af2a01833",
+  "pageVersion": "sha256:a6ec4b558f53b08988e65ddcb168e41592df30d0d80d543128c07800a40f0282",
   "claims": [
     {
       "id": "claim_484ad88ab7bf46488cfa2099bc7a0d53",
@@ -55,10 +55,46 @@
           "version": "repo-lines-v1:sha256:cc58056707b9dd0be4d5d99c33b7f5cc75cb1c18870f2e5cd6543394f901bc4f:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzY4ZmUzOTZiOGIzYzMyYTYxMWY0MDRkMDQ3ZTM2YzUyN2RmMzhiOWE0Y2NlM2U3MWYxZDMzYmE2ZjYxODRiMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjQzODNhZTc2NDM3Y2QzODhiZjg4MDJjNWY2NDA1MjA3NmViMDczZTJiNmMzNGYzYjAxMDk5ZTU1ZjUyMzNlNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjI5MmJiNTlmZWFmMzc5YzdlYmRiY2NjYWZlODA1NjBkNmM1YWRmODRmYTkwNGVkMDAwZDNmM2NiOWIyOTc3MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTgyMjM5ZjNjNzY0Zjg5ZWYxYzI4MmM5ZTgyNjA1ODgxM2JkOWViNzg4OTFlN2MzMDk5NmZkNjUxODUzNWEzYyJ9"
         }
       ]
+    },
+    {
+      "id": "claim_bba6b5b2ea26468c82aad61e68e47157",
+      "statement": "The Kotlin version drives the Kotlin Gradle plugin, the Compose compiler plugin and kotlin-metadata, while KSP, the Android Gradle plugin, the Compose BoM and material3 have their own versions, so upgrading Kotlin requires checking those.",
+      "evidence": [
+        {
+          "resource": "repo://core/dependencies/gradle/libs.versions.toml#L101-L101",
+          "version": "repo-lines-v1:sha256:bc1cf891a0a8833c92462bf7a37e4a58c37e7854b02b7d86654e5881335d5ae0:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmMxY2Y4OTFhMGE4ODMzYzkyNDYyYmY3YTM3ZTRhNThjMzdlNzg1NGIwMmI3ZDg2NjU0ZTU4ODEzMzVkNWFlMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmMxY2Y4OTFhMGE4ODMzYzkyNDYyYmY3YTM3ZTRhNThjMzdlNzg1NGIwMmI3ZDg2NjU0ZTU4ODEzMzVkNWFlMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTYwMWIxZjUzZjA2YjgzZjc5MTZmMWY3NDM5Mjg4YmU4MjIwM2YyOGVhYWFjMmJkMjdhMjQ4N2M1NjFiZWRmMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2FkYzc2OTc3ZmViODA0N2VjNzM1YTk5OTViYTg0OWIyYzAzZDNkYzJhMDlkMDMzYTkwNDZlNjdmOTNhZmZiMSJ9"
+        },
+        {
+          "resource": "repo://core/dependencies/gradle/libs.versions.toml#L3-L23",
+          "version": "repo-lines-v1:sha256:d379c6d2c2d43fa7270f03a09e36fbd51b9a3d61089bc37bc045593c867330df:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmNDFmOTE3NWExNDgzNDZkYTQ3YjkxMDEzZTJkYTcwYjk1NWI0YWM2NzgxZDU5OTliNzUxYzU2NTI1YjM5MTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2ODJlOTBjZTQ0MmJhOTk4NjNmZDNjNmMyZDY5NmQ3OWRjYTgxMTFhMGRjMGQyYjg1YWE5OWEyMDM4M2Y4MzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoyLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEzMWQ1ZDFhMmE3ZmEzZGNmYmE1ZGU0ZTAzYmM3M2FiOThjMzZjNmU2Yzg1ZjRhZTdlOTRjODM1OWFlZjk1NmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEwODk0MGNkNjkzNzM5NmVjY2MwZjY2OTYzMzU2OTE1YWY3MzIzYTViY2IxNGViZGVhMjY1YjI4ZTAwODFjMDYifQ"
+        },
+        {
+          "resource": "repo://core/dependencies/gradle/libs.versions.toml#L49-L59",
+          "version": "repo-lines-v1:sha256:b27dc4bd0a04be3cfffef29df0d0b2e254ea5fdcb4583e400d6c51afefb2d338:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxOThhMDA1NzhlNTU0N2M1YTcyNTEzNDVhMDhmNzczNDJmMmQzOWZjOTBiZTA0MDU4Y2Y0MzE2MDZhZDQzMmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxMDQ3NjU1NzcxODkxM2FkMTJlNzg1NTUxZDA2ZTI2YjBkMDIzYTNlN2E3YmJhMjk2M2FjY2I2MTNmZTRhMjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVkNjkyNjJlY2NkODBjZWU0ODJiMzFmZjM2NDY0ZGFhY2YyOTMxZTkxMzc4OWYyMzRiZmE4ZTdkZTRhMTg0NGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJlNTc4NDg0MzE4Y2EzZjI4YTMzY2IwM2E4OGE0MWNiZDliZmFkNmY3ODZjMTIzZTE5OWFjNjZlNWJiN2NhNzgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_335160da67b24e28888dec3b12e882ff",
+      "statement": "Catalog plugins are declared with apply false in the root build file and read in convention plugins through findPlugin, while libraries are read through findLibrary and bundles through findBundle.",
+      "evidence": [
+        {
+          "resource": "repo://build.gradle.kts#L1-L11",
+          "version": "repo-lines-v1:sha256:c88179299510ea0518681ddaca28616eadaae9ca85a36e80b406dc6f49d198ec:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ0MDQwMTAzMTViZGJiMGZlYTBmZDZmZjAyMTRkOGJjOTIxY2UyODM2ZDFjYzZiY2I4ODQ5ZjM1NzZjZjVhNjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://core/dependencies/gradle/libs.versions.toml",
+          "version": "repo-file-v1:sha256:5d8321469ebc8ab8747015b187ab263ba473471ba1221ed8c0bc512f621f27e3"
+        },
+        {
+          "resource": "repo://core/dependencies/src/main/java/com/core/dependencies/plugins/FeatureDataPlugin.kt#L24-L28",
+          "version": "repo-lines-v1:sha256:8a5ab3ff530443c111d31ea789da1230bdc06a15bb6b9c15e25d5aa92a478221:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmI5NzMyYzBjYTE1OTRkZTRiNjgzMTk4MzYyODgwZjg5NTA3MDNmNDE1N2VhMmNmYzRmMDhhYWZkMDJhY2RiMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGY4MzhkNGZlOWFiYzk5ZTRhYzhiODI4MTBlMmJkNmM1YmZlNjJmZWJlMDE0YzliMWNlNzA0ZDYxNjc3MDFiNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGVmMDg1YTAxMTI1NDM4ODAwZTU3NDYyMmQ0NTc4NjdmZWE5NzU4ODY2Y2VhZTJmMmE2MmE5Zjc4NmEwY2UxMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzA4Zjk0ZTJmMjFmZDQzM2IzNzExYTllOGQwNGUyMjgzYWIxZDUwMmQyYjIzNjRlYzA0NTlmNjAxMDczZGQ4ZiJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-10-26T16:41:29.588Z"
+    "at": "2026-11-26T08:15:51.057Z"
   }
 }

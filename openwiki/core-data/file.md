@@ -3,9 +3,6 @@ type: package reference
 title: File storage
 description: Reference for com.core.data.file. Covers IFileManager.saveFile and findFile, which store and look up files in the app's internal filesDir (PDFs under documents/), handle legacy storage permission requests, and return FileProvider content URIs via the manifest-declared provider and provider_paths.xml.
 tags: [core-data, files, fileprovider, permissions, hilt]
-verified:
-  - by: openwiki/0.7.2
-    at: 2026-10-26T12:11:14.549Z
 sources:
   - id: openwiki-source-a56635df0f53aef410e3990b
     resource: repo://core/data/src/main/AndroidManifest.xml
@@ -15,7 +12,10 @@ sources:
     resource: repo://core/data/src/main/java/com/core/data/file/manager/FileManagerImpl.kt
   - id: openwiki-source-9d1811ac3b83ccd28b767d1b
     resource: repo://core/data/src/main/res/xml/provider_paths.xml
-generated: { by: "claude-code", at: "2026-10-26T12:11:14.549Z" }
+generated: { by: "claude-code", at: "2026-11-26T08:15:51.057Z" }
+verified:
+  - by: openwiki/0.7.2
+    at: 2026-11-26T08:15:51.057Z
 ---
 
 # File storage (`com.core.data.file`)

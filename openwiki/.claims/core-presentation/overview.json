@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:ab294bf2a8887235500db7a3462aaba5022f29b50dff6f5320ac136066d36f4a",
+  "pageVersion": "sha256:f018543af3685aae7f49c103da1274f43798838e4e934c3f73fad1650c2b16fd",
   "claims": [
     {
       "id": "claim_c19e3159af164d8ab34212293d7f9aab",
@@ -21,12 +21,12 @@
       "statement": "Feature presentation modules and the app module depend on core:presentation as an implementation dependency.",
       "evidence": [
         {
-          "resource": "repo://core/dependencies/src/main/java/com/core/dependencies/plugins/AppPlugin.kt",
-          "version": "repo-file-v1:sha256:c2377860a77ae77b06009383a9665fbfdb817ab7234fc1e6638fd7fba9c6877d"
+          "resource": "repo://core/dependencies/src/main/java/com/core/dependencies/plugins/AppPlugin.kt#L74-L74",
+          "version": "repo-lines-v1:sha256:746c3d9f18cf43a9a5a0f084ba03a59ac0b66ac77399d642f13e4e8fae14ae5d:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzQ2YzNkOWYxOGNmNDNhOWE1YTBmMDg0YmEwM2E1OWFjMGI2NmFjNzczOTlkNjQyZjEzZTRlOGZhZTE0YWU1ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzQ2YzNkOWYxOGNmNDNhOWE1YTBmMDg0YmEwM2E1OWFjMGI2NmFjNzczOTlkNjQyZjEzZTRlOGZhZTE0YWU1ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjkyMDRlZGVkNjc3ZTI3OTBiMTMwOGJjZmRkMjdkMDAzNjI2MTE4YzEwZWUzY2YwZWIwNTZhNjlhOGI3YzM1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWVhNTA5Y2UwOGEyMDczNTQwYjFmMWE0NjUwNTMwMDRmMjRiM2VjMWRkMjMwZjk1NmY3NzBhYzNhMmQwNGM0OSJ9"
         },
         {
-          "resource": "repo://core/dependencies/src/main/java/com/core/dependencies/plugins/FeaturePresentationPlugin.kt",
-          "version": "repo-file-v1:sha256:269b2e9d9f6b3dd68df8f989f471a9f77920c0ba240e0fd707db8860575864b0"
+          "resource": "repo://core/dependencies/src/main/java/com/core/dependencies/plugins/FeaturePresentationPlugin.kt#L60-L60",
+          "version": "repo-lines-v1:sha256:746c3d9f18cf43a9a5a0f084ba03a59ac0b66ac77399d642f13e4e8fae14ae5d:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzQ2YzNkOWYxOGNmNDNhOWE1YTBmMDg0YmEwM2E1OWFjMGI2NmFjNzczOTlkNjQyZjEzZTRlOGZhZTE0YWU1ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzQ2YzNkOWYxOGNmNDNhOWE1YTBmMDg0YmEwM2E1OWFjMGI2NmFjNzczOTlkNjQyZjEzZTRlOGZhZTE0YWU1ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjkyMDRlZGVkNjc3ZTI3OTBiMTMwOGJjZmRkMjdkMDAzNjI2MTE4YzEwZWUzY2YwZWIwNTZhNjlhOGI3YzM1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWQ4OGJmM2IxOGIxOGQ0OTU4NDU0ZjNhNzBlYmY2YTBjNjNiODdjMzE4YTcwNjFlOWQzYmFjNDQ5Y2JmY2NmZCJ9"
         }
       ]
     },
@@ -99,7 +99,7 @@
           "version": "repo-lines-v1:sha256:082215f4e5177ca1598c8e1a9ce67713bdc5e677b3ab51c1d1c2333a2089cc77:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjk4MjQ3MWE0OTkxMDBkMDdiZTJlZDIwZWIxMTM3ZmZhZTkxZGIzMDc5NWMxNzRjN2YwZDJiMjcwZGUxNjJkZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODIwZDgwNmFhZDYxZDE0YmQ1MjYyM2MxZmQ4YWVkNTE1ZGViZmU0YzVjNmMxZDM4YTkxZDE4ZmI0ZGM4YWIxMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOThkNTMzZjY5MzJhMTliZDNhOWU0YWFiNDc4ZjNhMzNkMDY2MTI4ZDFkMzFiMTFhZjYzMjI4NTlhZmM1ODE2ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTkxOGIyYzE2MzM0ZmI1N2JiMzZjMDNhZjAzZWExMTU2YWEyOTg4MmYzNjU3MmI3ZDJkMzBiMzQyOGM3YzdiZCJ9"
         },
         {
-          "resource": "repo://core/dependencies/src/main/java/com/core/dependencies/plugins/FeaturePresentationPlugin.kt#L69-L73",
+          "resource": "repo://core/dependencies/src/main/java/com/core/dependencies/plugins/FeaturePresentationPlugin.kt#L74-L78",
           "version": "repo-lines-v1:sha256:5953ca496037fbaa0090557aefc9d9628472b19824daff5142d649c72f288f82:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjk4MjQ3MWE0OTkxMDBkMDdiZTJlZDIwZWIxMTM3ZmZhZTkxZGIzMDc5NWMxNzRjN2YwZDJiMjcwZGUxNjJkZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODIwZDgwNmFhZDYxZDE0YmQ1MjYyM2MxZmQ4YWVkNTE1ZGViZmU0YzVjNmMxZDM4YTkxZDE4ZmI0ZGM4YWIxMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOThkNTMzZjY5MzJhMTliZDNhOWU0YWFiNDc4ZjNhMzNkMDY2MTI4ZDFkMzFiMTFhZjYzMjI4NTlhZmM1ODE2ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTkxOGIyYzE2MzM0ZmI1N2JiMzZjMDNhZjAzZWExMTU2YWEyOTg4MmYzNjU3MmI3ZDJkMzBiMzQyOGM3YzdiZCJ9"
         },
         {
@@ -111,6 +111,6 @@
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-11-02T14:42:55.956Z"
+    "at": "2026-11-25T16:13:15.899Z"
   }
 }

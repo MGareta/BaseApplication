@@ -16,10 +16,10 @@ sources:
     resource: repo://core/data/src/test/java/com/core/data/permission/PermissionManagerTest.kt
   - id: openwiki-source-a8f6f071ebaabf16a777b580
     resource: repo://core/presentation/src/main/java/com/core/presentation/base/activity/BaseActivity.kt
-generated: { by: "claude-code", at: "2026-10-26T15:48:49.783Z" }
+generated: { by: "claude-code", at: "2026-11-26T08:15:51.057Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-10-26T15:48:49.783Z
+    at: 2026-11-26T08:15:51.057Z
 ---
 
 # Permissions (`com.core.data.permission`)
@@ -152,5 +152,4 @@ covers `hasPermission` granted/denied (Robolectric grants), `requestPermission` 
 - [ActivityProvider](utils.md)
 - [File storage](file.md)
 - [Notifications](notifications.md)
-- [Recipes](recipes.md)
 - [CoreApp and BaseActivity](../core-presentation/app-and-activity.md)

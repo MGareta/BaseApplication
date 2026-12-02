@@ -3,9 +3,6 @@ type: module overview
 title: core/data module overview
 description: Overview of the core/data Android library (namespace com.core.data). Covers its 12 packages, the I*Manager/*Impl + Hilt SingletonComponent conventions and multibinding maps, cross-package dependencies, the CoreDataPlugin build setup, how other modules consume it, and its manifest, resources and ProGuard files.
 tags: [core-data, architecture, hilt, gradle, android]
-verified:
-  - by: openwiki/0.7.2
-    at: 2026-11-02T14:42:55.956Z
 sources:
   - id: openwiki-source-a89a46a6562e5231bac73204
     resource: repo://core/data/build.gradle.kts
@@ -35,7 +32,10 @@ sources:
     resource: repo://core/dependencies/src/main/java/com/core/dependencies/utils/Extensions.kt
   - id: openwiki-source-7a8a9bf9712d2c5d9bff4f29
     resource: repo://core/presentation/src/main/java/com/core/presentation/CoreApp.kt
-generated: { by: "claude-code", at: "2026-11-02T14:42:55.956Z" }
+generated: { by: "claude-code", at: "2026-11-25T16:13:15.899Z" }
+verified:
+  - by: openwiki/0.7.2
+    at: 2026-11-25T16:13:15.899Z
 ---
 
 # core/data module overview
@@ -179,7 +179,6 @@ Kotlin is 2.4.21. AndroidX Activity/Fragment/Core/Lifecycle come in transitively
 ## Related pages
 
 - [Quickstart](../quickstart.md)
-- [Recipes](recipes.md)
 - [Testing](testing.md)
 - [Network](network.md)
 - [ActivityProvider](utils.md)

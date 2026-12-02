@@ -26,19 +26,19 @@ sources:
     resource: repo://core/presentation/src/main/java/com/core/presentation/navigation/model/utils/navigator/bottomSheet/BottomSheetNavigator.kt
   - id: openwiki-source-d502552da26384e7c0195b9e
     resource: repo://core/presentation/src/main/java/com/core/presentation/navigation/model/utils/StabilityWrappers.kt
-generated: { by: "claude-code", at: "2026-10-26T15:48:49.783Z" }
+generated: { by: "claude-code", at: "2026-11-25T16:13:15.899Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-11-02T14:42:55.956Z
+    at: 2026-11-25T16:13:15.899Z
 ---
 
 # Legacy Navigation Compose stack (`com.core.presentation.navigation`)
 
 ## Status: not used
 
-`BaseActivity` renders the **Navigation3** stack ([navigation3](navigation3.md)). Nothing in `app/`, `demo/` or `core/presentation`
+`BaseActivity` renders the **Navigation3** stack ([navigation3](navigation3.md)). Nothing in `app/` or `core/presentation`
 references this package except `base/screen/BaseFlow.kt` and the internal `coroutines/Utils.kt` helper used by `BottomSheetHost`. No `NavHost` is set up anywhere.
-**New features must use Navigation3.** This page exists so agents can recognise the legacy types (several share simple names with Navigation3
+**New features must use Navigation3.** This page exists so readers can recognise the legacy types (several share simple names with Navigation3
 types, for example `INavigationDestination`, `INavigationGraph`, `INavigationGraphFactory`, `NavigationModule`) and avoid importing the wrong package.
 
 | Concept | Legacy (`navigation.*`) | Active (`navigation3.*`) |

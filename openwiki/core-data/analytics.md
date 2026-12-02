@@ -3,9 +3,6 @@ type: package reference
 title: Analytics
 description: Reference for com.core.data.analytics. Covers the IAnalyticsManager facade that routes views and events to analytics frameworks registered in a Hilt map keyed by AnalyticsFramework, the Firebase implementation, the event/view model hierarchy, and how to add frameworks.
 tags: [core-data, analytics, firebase, hilt, multibinding]
-verified:
-  - by: openwiki/0.7.2
-    at: 2026-10-26T12:11:14.549Z
 sources:
   - id: openwiki-source-fc2a3562824a94dfc6e25cda
     resource: repo://core/data/src/main/java/com/core/data/analytics/di/AnalyticsFrameworkKey.kt
@@ -17,7 +14,10 @@ sources:
     resource: repo://core/data/src/main/java/com/core/data/analytics/manager/AnalyticsManagerImpl.kt
   - id: openwiki-source-ca352994d2ef5b7d33bfbfd9
     resource: repo://core/data/src/test/java/com/core/data/analytics/di/AnalyticsFrameworkModuleTest.kt
-generated: { by: "claude-code", at: "2026-10-26T12:11:14.549Z" }
+generated: { by: "claude-code", at: "2026-11-26T08:15:51.057Z" }
+verified:
+  - by: openwiki/0.7.2
+    at: 2026-11-26T08:15:51.057Z
 ---
 
 # Analytics (`com.core.data.analytics`)
@@ -193,7 +193,7 @@ when (val result = analyticsManager.initialize()) {
   `BaseAnalyticsView`/`BaseAnalyticsEvent`. Passing a non-Firebase view to `AnalyticsFramework.FIREBASE` compiles but
   throws `ClassCastException` inside `FirebaseAnalyticsFramework`. Always pair `FIREBASE` with `BaseFirebaseTrack*` subclasses.
 - **Unknown framework = silent no-op** in `trackView`/`trackEvent`.
-- **Nothing in this repository calls `initialize()`** (no call sites in `app`, `core/presentation` or `demo`), so the app must call it, typically at start-up.
+- **Nothing in this repository calls `initialize()`** (no call sites in `app` or `core/presentation`), so the app must call it, typically at start-up.
   Firebase itself needs a `google-services` configuration in the app module. None was found in this repo.
 - `trackView`/`trackEvent` are not `suspend` and run on the calling thread.
 - Dependencies come from `CoreDataPlugin`: Firebase BoM, `firebase-analytics`, `firebase-crashlytics` (all `implementation`,
@@ -210,5 +210,4 @@ when (val result = analyticsManager.initialize()) {
 ## Related pages
 
 - [Network](network.md): `ApiResult`.
-- [Recipes](recipes.md): adding a framework and events.
 - [Testing](testing.md)

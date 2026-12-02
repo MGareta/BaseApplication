@@ -3,9 +3,6 @@ type: package reference
 title: "Network: Retrofit, ApiResult and SSL"
 description: Reference for com.core.data.network. Covers the ApiResult sealed result type used across core/data, the Retrofit call adapter that turns suspend service methods into ApiResult, safeApiCall, the ApiResult extension operators, the Hilt network graph (OkHttp, JSON converter, Retrofit.Builder, RetrofitFactory/RetrofitBuilder) and environment-driven SSL pinning.
 tags: [core-data, network, retrofit, okhttp, apiresult, ssl, hilt]
-verified:
-  - by: openwiki/0.7.2
-    at: 2026-11-16T11:21:00.506Z
 sources:
   - id: openwiki-source-a56635df0f53aef410e3990b
     resource: repo://core/data/src/main/AndroidManifest.xml
@@ -33,11 +30,10 @@ sources:
     resource: repo://core/data/src/main/res/xml/network_config.xml
   - id: openwiki-source-a857b13092a243f1d1148bc2
     resource: repo://core/data/src/test/java/com/core/data/network/SSLPinningTest.kt
-  - id: openwiki-source-c55c28cd02b3694b7cc5ed20
-    resource: repo://login/data/src/main/java/com/login/data/api/LoginApiService.kt
-  - id: openwiki-source-bca8019d4930801ea2c9fd1b
-    resource: repo://login/data/src/main/java/com/login/data/di/LoginNetworkModule.kt
-generated: { by: "claude-code", at: "2026-11-16T11:21:00.506Z" }
+generated: { by: "claude-code", at: "2026-11-26T08:15:51.057Z" }
+verified:
+  - by: openwiki/0.7.2
+    at: 2026-11-26T08:15:51.057Z
 ---
 
 # Network (`com.core.data.network`)
@@ -94,7 +90,7 @@ Assisted injection:
 - `RetrofitBuilder @AssistedInject constructor(retrofitBuilder: Retrofit.Builder, okHttpClient: OkHttpClient)`. It has no `@Assisted` parameters.
 - `@AssistedFactory fun interface RetrofitFactory { fun create(): RetrofitBuilder }` is what features inject.
 
-**Declaring a feature API service** (pattern from `DownloadNetworkModule`; in a feature data module the service, its DTOs and the network module are `internal`, as shown below):
+**Declaring an API service** (pattern from `DownloadNetworkModule`):
 
 ```kotlin
 internal interface OrdersApiService {
@@ -276,5 +272,4 @@ internal class OrdersRepository @Inject constructor(
 - [Environment](environment.md)
 - [Downloads](download.md)
 - [Cache](cache.md) (`repositoryPattern`)
-- [Recipes](recipes.md)
 - [Testing](testing.md)

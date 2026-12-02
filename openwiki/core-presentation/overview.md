@@ -30,10 +30,10 @@ sources:
     resource: repo://core/presentation/src/main/res/values/strings.xml
   - id: openwiki-source-7e3d591f8636cbc331831be8
     resource: repo://core/presentation/src/testFixtures/java/com/core/presentation/BaseTest.kt
-generated: { by: "claude-code", at: "2026-11-02T14:42:55.956Z" }
+generated: { by: "claude-code", at: "2026-11-25T16:13:15.899Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-11-02T14:42:55.956Z
+    at: 2026-11-25T16:13:15.899Z
 ---
 
 # core/presentation module overview
@@ -75,7 +75,7 @@ Feature presentation modules build screens on top of it. The app module only sub
 ```mermaid
 flowchart LR
     app[":app (App, MainActivity)"] --> pres[":core:presentation"]
-    feat[":demo:presentation, :login:presentation / feature presentation"] --> pres
+    feat["feature presentation modules"] --> pres
     nav[":common:navigation (destinations)"] --> pres
     feat --> nav
     pres --> data[":core:data"]
@@ -116,11 +116,11 @@ Exact versions are in `core/dependencies/gradle/libs.versions.toml`.
 
 ## How other modules consume it
 
-- **`FeaturePresentationPlugin`** (feature presentation modules such as `:demo:presentation` and `:login:presentation`, and the shared `:common:navigation`): `implementation(project(":core:presentation"))`, `implementation(project(":common:navigation"))` (skipped for `:common:navigation` itself), Hilt + KSP, Compose, and
+- **`FeaturePresentationPlugin`** (every feature presentation module, and the shared `:common:navigation`): `implementation(project(":core:presentation"))`, `implementation(project(":common:navigation"))` (skipped for `:common:navigation` itself), Hilt + KSP, Compose, and
   `testImplementation(testFixtures(project(":core:presentation")))`. Feature-presentation tests inherit `com.core.presentation.BaseTest`; the core:presentation fixture also exposes core:data test fixtures. Because core/presentation only `implementation`s core:data in the main source set, **feature presentation production code doesn't see
   core/data types** (`ApiResult`, `ISessionManager`, …) unless it also depends on a feature data module (which `api`s core/data) or on core/data directly. All `api` libraries above
   (Material3, Navigation3, Paging, serialization, …) are visible to features.
-- **`AppPlugin`** (`:app`): `implementation(project(":core:presentation"))` + Hilt. The app provides `App : CoreApp()` (`@HiltAndroidApp`) and `MainActivity : BaseActivity()`. The app build also includes demo and login presentation modules.
+- **`AppPlugin`** (`:app`): `implementation(project(":core:presentation"))`, `implementation(project(":common:navigation"))` + Hilt. The app provides `App : CoreApp()` (`@HiltAndroidApp`) and `MainActivity : BaseActivity()`. The app's own build file adds its feature presentation modules.
 - **`:common:navigation`** (also `feature.presentation`, depends only on `:core:presentation`): holds every feature's public `<Screen>ScreenNavDestination` (package `com.common.navigation.destination.<feature>`). The `feature.presentation` plugin adds `implementation(project(":common:navigation"))` to every feature presentation module (not to itself), so features import destinations without declaring it; `AppPlugin` adds it to `:app` too, so `:app` can reference destinations; see [navigation3](navigation3.md#where-destinations-live).
 
 ## Manifest and resources
@@ -154,5 +154,4 @@ Navigation3 doesn't call `loadInitData`, Checkbox/Toggle ignore taps without `on
 - [Quickstart](../quickstart.md)
 - [core-data overview](../core-data/overview.md)
 - [Navigation 3](navigation3.md)
-- [Recipes](recipes.md)
 - [Testing](testing.md)

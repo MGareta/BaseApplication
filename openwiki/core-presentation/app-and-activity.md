@@ -14,10 +14,10 @@ sources:
     resource: repo://core/presentation/src/main/java/com/core/presentation/navigation3/factory/NavigationGraphFactoryImpl.kt
   - id: openwiki-source-c612bea63c86a3798eafddc8
     resource: repo://core/presentation/src/main/java/com/core/presentation/navigation3/model/entry/decorators/viewModel/SharedViewModelStoreNavEntryDecorator.kt
-generated: { by: "claude-code", at: "2026-11-02T14:42:55.956Z" }
+generated: { by: "claude-code", at: "2026-11-25T16:13:15.899Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-11-02T14:42:55.956Z
+    at: 2026-11-25T16:13:15.899Z
 ---
 
 # CoreApp and BaseActivity
@@ -128,7 +128,7 @@ class MainActivity : BaseActivity() {
 
     override fun onSessionTimeout() {
         super.onSessionTimeout()                                                  // invalidates the session
-        navigationGraphManager.get().goToDestination(LoginScreenNavDestination)   // import com.common.navigation.destination.login.LoginScreenNavDestination (AppPlugin adds :common:navigation to :app)
+        navigationGraphManager.get().goToDestination(SignInScreenNavDestination)   // a destination from com.common.navigation.destination.<feature> (AppPlugin adds :common:navigation to :app)
     }
 }
 ```
@@ -153,7 +153,7 @@ The current `MainActivity` implements both hooks with `TODO(...)`. Because a ses
 - **Unregistered destinations crash the activity:** `getNavigationGraphFromDestination` throws `IllegalArgumentException("Invalid destination")`
   when `backStack.last()` doesn't belong to any registered graph. That includes destinations whose graph has no `@ClassKey`-matched entry set.
 - **Status/navigation bar icons are always dark** (`SystemBarStyle.light`), which may be unreadable in dark theme.
-- Screens must handle insets themselves (edge-to-edge). The demo uses `windowInsetsPadding(NavigationBarDefaults.windowInsets)` plus
+- Screens must handle insets themselves (edge-to-edge). Insets are typically handled with `windowInsetsPadding(NavigationBarDefaults.windowInsets)` plus
   `Modifier.bottomNavBarPadding()` and `nestedScroll(LocalBottomNavBarScrollConnection.current)`.
 - `distinctUntilChanged()` on session commands suppresses consecutive identical commands (see core-data session).
 - The legacy `navigation/` package isn't used here (see [navigation-legacy](navigation-legacy.md)).

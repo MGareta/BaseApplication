@@ -4,8 +4,6 @@ title: Navigation 3 (active navigation stack)
 description: Reference for com.core.presentation.navigation3, the Navigation3-based stack BaseActivity uses. Covers destinations (NavKey), entries with Render plus dialog and bottom-sheet variants, graphs (launcher, bottom-nav), feature registration through Hilt @ClassKey multibinding in ActivityRetainedComponent, the factory and back-stack manager, graph-scoped ViewModel stores, the bottom-sheet scene strategy, and known pitfalls.
 tags: [core-presentation, navigation3, navigation, hilt, multibinding, viewmodel, bottom-sheet, dialog]
 sources:
-  - id: openwiki-source-bf3f24298a1cbf4d07ff2872
-    resource: repo://.claude/skills/wiki-context/SKILL.md
   - id: openwiki-source-a8f6f071ebaabf16a777b580
     resource: repo://core/presentation/src/main/java/com/core/presentation/base/activity/BaseActivity.kt
   - id: openwiki-source-5f31cbb6e624fb9b0eb9aadc
@@ -22,18 +20,10 @@ sources:
     resource: repo://core/presentation/src/main/java/com/core/presentation/navigation3/model/entry/INavigationEntry.kt
   - id: openwiki-source-ea052543c1f7bb3f0c11e875
     resource: repo://core/presentation/src/main/java/com/core/presentation/navigation3/model/entry/scenes/BottomSheetSceneStrategy.kt
-  - id: openwiki-source-fa1d9c4027b1b13f8543e591
-    resource: repo://login/presentation/src/main/java/com/login/presentation/di/LoginNavigationModule.kt
-  - id: openwiki-source-0a99751a4aaebc09c898f153
-    resource: repo://common/navigation/src/main/java/com/common/navigation/destination/login/LoginScreenNavDestination.kt
-  - id: openwiki-source-3d81ea9a2f39ace049ef5bdb
-    resource: repo://login/presentation/src/main/java/com/login/presentation/navigation/LoginEntry.kt
-  - id: openwiki-source-a26ab395010ddf1d5412cc1f
-    resource: repo://login/presentation/src/main/java/com/login/presentation/navigation/LoginNavGraph.kt
-generated: { by: "claude-code", at: "2026-11-16T11:21:00.506Z" }
+generated: { by: "claude-code", at: "2026-11-25T16:13:15.899Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-11-16T11:21:00.506Z
+    at: 2026-11-25T16:13:15.899Z
 ---
 
 # Navigation 3 (`com.core.presentation.navigation3`)
@@ -117,7 +107,7 @@ internal class OrdersNavigationModule {
 - A graph without an entry set (or the reverse) is **silently dropped** by the factory join.
 - One `@ClassKey` per map, so put all entries of a graph in one set provider (two providers with the same key fail with a Dagger duplicate-key error).
 - Entries and graphs are normal `@Inject constructor` classes. Entries receive `override val navigator: dagger.Lazy<INavigationGraphManager>`.
-- **Feature navigation types should be `internal`, except destinations.** Entries, the graph, the navigation module and screens in a feature presentation module (for example `LoginEntry`, `LoginNavGraph`, `LoginNavigationModule`) are `internal`; the examples on this page use it too. Destinations are the exception: they are public and live in `:common:navigation` (see [Where destinations live](#where-destinations-live)). This is safe because `:app` never references feature entries or graphs: it only receives the `@IntoMap` bindings, whose value types are the public `INavigationGraph` and `Set<INavigationEntry<INavigationDestination, ViewModel>>`, and `INavigationEntry` resolves its destination and ViewModel classes by reflection over generic type arguments, which works on `internal` classes because Kotlin `internal` is public in bytecode. Never widen a feature entry, graph or screen to public just to make it compile.
+- **Feature navigation types should be `internal`, except destinations.** Entries, the graph, the navigation module and screens in a feature presentation module (for example `<Screen>Entry`, `<Feature>NavGraph`, `<Feature>NavigationModule`) are `internal`; the examples on this page use it too. Destinations are the exception: they are public and live in `:common:navigation` (see [Where destinations live](#where-destinations-live)). This is safe because `:app` never references feature entries or graphs: it only receives the `@IntoMap` bindings, whose value types are the public `INavigationGraph` and `Set<INavigationEntry<INavigationDestination, ViewModel>>`, and `INavigationEntry` resolves its destination and ViewModel classes by reflection over generic type arguments, which works on `internal` classes because Kotlin `internal` is public in bytecode. Never widen a feature entry, graph or screen to public just to make it compile.
 
 ### Where destinations live
 
@@ -126,7 +116,6 @@ Every feature's navigation destination lives in the shared module `:common:navig
 ```
 common/navigation/src/main/java/com/common/navigation/destination/<feature>/<Screen>ScreenNavDestination.kt
 package com.common.navigation.destination.<feature>
-e.g. .../destination/login/LoginScreenNavDestination.kt, .../destination/demo/DemoScreenNavDestination.kt
 ```
 
 - The class is named `<Screen>ScreenNavDestination` and is a **public** `@Serializable data object` (no args) or `data class` (args as fields) extending `INavigationDestination()`.
@@ -200,7 +189,7 @@ sequenceDiagram
 
 ## Illustrative Navigation3 composition
 
-The Orders-named classes below illustrate how destinations, a graph, and entries fit together. They are not a required feature structure; each feature adds only the elements its approved design needs.
+The Orders-named classes below illustrate how destinations, a graph, and entries fit together. They are not a required feature structure.
 
 ```kotlin
 // Destinations
@@ -263,7 +252,7 @@ Register the graph and its entry set under matching keys as described in *Featur
 - **Back stack isn't persisted:** it lives in an `@ActivityRetainedScoped` object (it survives rotation, not process death), and destinations' `@Serializable` isn't used for restoration here.
 - `goBack()` on a single-entry stack empties it. Guard it if needed.
 - The navigation `CoroutineScope` is never cancelled.
-- `notificationCount` must be a real `StateFlow`. `flowOf(0) as StateFlow<Int>` (as in the demo and component preview) throws `ClassCastException` if it's ever read.
+- `notificationCount` must be a real `StateFlow`. `flowOf(0) as StateFlow<Int>` (as in a component preview) throws `ClassCastException` if it's ever read.
 - Bottom-nav tab taps aren't wired in `BaseActivity` (`onTabSelected = { }`).
 
 ## Extension guide
@@ -277,6 +266,5 @@ Register the graph and its entry set under matching keys as described in *Featur
 
 - [CoreApp and BaseActivity](app-and-activity.md)
 - [Base architecture](base-architecture.md)
-- [Recipes](recipes.md)
 - [Legacy navigation](navigation-legacy.md)
 - [Bottom nav bar](components-navigation.md)

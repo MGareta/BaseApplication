@@ -3,9 +3,6 @@ type: package reference
 title: "Cache: memory and encrypted disk scopes"
 description: Reference for com.core.data.cache. Covers ICacheManager over a Hilt map of cache scopes (in-memory LruCache and AES-encrypted Preferences DataStore), cache configs with TTL or infinite lifetime, expiry, serialization rules, and the repositoryPattern helper.
 tags: [core-data, cache, datastore, kotlinx-serialization, hilt, multibinding]
-verified:
-  - by: openwiki/0.7.2
-    at: 2026-10-26T12:11:14.549Z
 sources:
   - id: openwiki-source-50913bc69e09a08bf83108a3
     resource: repo://core/data/src/main/java/com/core/data/cache/di/CacheModule.kt
@@ -23,7 +20,10 @@ sources:
     resource: repo://core/data/src/main/java/com/core/data/cache/utils/Extensions.kt
   - id: openwiki-source-e59fc8fd9d5e42d7694d2dad
     resource: repo://core/data/src/test/java/com/core/data/cache/CacheManagerTest.kt
-generated: { by: "claude-code", at: "2026-10-26T12:11:14.549Z" }
+generated: { by: "claude-code", at: "2026-12-01T16:59:09.432Z" }
+verified:
+  - by: openwiki/0.7.2
+    at: 2026-12-01T16:59:09.432Z
 ---
 
 # Cache (`com.core.data.cache`)
@@ -182,7 +182,7 @@ None of these switch dispatchers. The disk scope relies on DataStore's own IO di
 
 ### `utils/Extensions.kt`
 - `internal fun CacheEntry.hasExpired(): Boolean` returns `false` for infinite durations, otherwise `timestamp + duration.inWholeMilliseconds < now`.
-- `suspend inline fun <reified T : Any> ICacheManager.repositoryPattern(scope: CacheScope, config: ICacheConfig, crossinline source: () -> ApiResult<T>): ApiResult<T>`:
+- `suspend inline fun <reified T : Any> ICacheManager.repositoryPattern(scope: CacheScope, config: ICacheConfig, crossinline source: suspend () -> ApiResult<T>): ApiResult<T>`. `source` is a suspend lambda, so a suspend call (a Retrofit method, for example) can be passed directly:
   1. If `config.bypassCache`, it calls `source()` and, on `Success`, `cacheData(scope, config, data)`. It returns the source result.
   2. Otherwise it runs `getData(scope, config.key, T::class).getOrNull()`. On a hit it returns `ApiResult.Success(cached)`.
   3. On a miss (including expiry and `Exception`), it calls the source and caches on success. `Error`, `Exception` and `NoContent` are returned unchanged and **not** cached.
@@ -227,7 +227,7 @@ suspend fun getProducts(forceRefresh: Boolean): ApiResult<ProductsDto> =
     cacheManager.repositoryPattern(
         scope = CacheScope.DISK_CACHE,
         config = TimeToLiveCacheConfig(key = "products", bypassCache = forceRefresh, duration = 10.minutes),
-    ) { productsResult }   // see the note about suspend calls below
+    ) { productsApiService.getProducts() }   // source is a suspend lambda: a suspend API call goes straight in
 
 // Direct use
 cacheManager.cacheData(CacheScope.MEMORY_CACHE, ImmortalCacheConfig(key = "profile"), profileDto)
@@ -235,10 +235,7 @@ val profile: ApiResult<ProfileDto> = cacheManager.getData(CacheScope.MEMORY_CACH
 cacheManager.deleteData(scope = null, key = "profile")    // both scopes
 ```
 
-**Calling suspend APIs inside `source`:** `source` is declared as a non-suspend `crossinline () -> ApiResult<T>`
-that's invoked inside an internal `suspend { }` lambda. The existing tests only pass non-suspend lambdas. Whether a `suspend`
-Retrofit call compiles directly inside `source` hasn't been verified in this repository. If the compiler rejects it,
-make the network call first and pass the result in, or change the parameter type to `suspend () -> ApiResult<T>`.
+**Calling suspend APIs inside `source`:** `source` is declared as `crossinline suspend () -> ApiResult<T>` and is invoked inside an internal `suspend { }` lambda, so a suspend Retrofit call compiles directly inside it. The existing tests pass plain lambdas; none of them calls a suspend function inside `source`.
 
 ## Extension guide: adding a cache scope
 
@@ -275,5 +272,4 @@ AES encrypt/decrypt return their input) runs every scope through: cache and retr
 - [Security](security.md): AES encryption used by the disk scope.
 - [Session](session.md): stores `SessionData` in `MEMORY_CACHE`.
 - [Network](network.md): `ApiResult` and its extensions (`getOrNull`, `onSuccess`).
-- [Recipes](recipes.md)
 - [Testing](testing.md)

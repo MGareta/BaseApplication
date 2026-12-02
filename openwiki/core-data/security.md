@@ -3,9 +3,6 @@ type: package reference
 title: "Security: AES/RSA cryptography"
 description: Reference for com.core.data.security. Covers ISecurityManager, which dispatches encrypt and decrypt by CipherType to AES (AndroidKeyStore AES/GCM or caller key) and RSA (AndroidKeyStore key pair or caller X.509/PKCS#8 keys) implementations registered in a Hilt map. Includes formats, key aliases, error behaviour and how to add cipher types.
 tags: [core-data, security, cryptography, aes, rsa, keystore, hilt]
-verified:
-  - by: openwiki/0.7.2
-    at: 2026-10-26T12:11:14.549Z
 sources:
   - id: openwiki-source-510e61c6cb0b27634a1da969
     resource: repo://core/data/src/main/java/com/core/data/security/cryptography/aes/CryptographyAesType.kt
@@ -17,7 +14,10 @@ sources:
     resource: repo://core/data/src/main/java/com/core/data/security/manager/SecurityManagerImpl.kt
   - id: openwiki-source-6ff2eef3543ca2bf18d4e529
     resource: repo://core/data/src/test/java/com/core/data/security/SecurityManagerTest.kt
-generated: { by: "claude-code", at: "2026-10-26T12:11:14.549Z" }
+generated: { by: "claude-code", at: "2026-11-26T08:15:51.057Z" }
+verified:
+  - by: openwiki/0.7.2
+    at: 2026-11-26T08:15:51.057Z
 ---
 
 # Security (`com.core.data.security`)
@@ -179,4 +179,4 @@ a mocked `ICryptographyType` passed to `SecurityManagerImpl`. Base64 is provided
 
 ## Related pages
 
-- [Cache](cache.md): the disk scope encrypts with AES. · [Testing](testing.md) · [Recipes](recipes.md)
+- [Cache](cache.md): the disk scope encrypts with AES. · [Testing](testing.md)

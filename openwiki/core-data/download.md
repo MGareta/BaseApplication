@@ -3,9 +3,6 @@ type: package reference
 title: Downloads
 description: Reference for com.core.data.download. Covers IDownloadManager.requestDownload, which resolves extension and MIME type, returns an already-saved local file if present, and otherwise streams the URL through a Retrofit DownloadApiService and saves it with IFileManager.
 tags: [core-data, download, retrofit, files, hilt]
-verified:
-  - by: openwiki/0.7.2
-    at: 2026-10-26T12:11:14.549Z
 sources:
   - id: openwiki-source-d06625245f2b0cc5b22838ed
     resource: repo://core/data/src/main/java/com/core/data/download/api/DownloadApiService.kt
@@ -21,7 +18,10 @@ sources:
     resource: repo://core/data/src/test/java/com/core/data/download/di/DownloadNetworkModuleTest.kt
   - id: openwiki-source-4cf29838e37dd09ed1b0d4d6
     resource: repo://core/data/src/test/java/com/core/data/download/DownloadManagerTest.kt
-generated: { by: "claude-code", at: "2026-10-26T12:11:14.549Z" }
+generated: { by: "claude-code", at: "2026-11-25T16:13:15.899Z" }
+verified:
+  - by: openwiki/0.7.2
+    at: 2026-11-25T16:13:15.899Z
 ---
 
 # Downloads (`com.core.data.download`)
@@ -193,4 +193,3 @@ when (val result = downloadManager.requestDownload(
 - [Network](network.md)
 - [Environment](environment.md)
 - [Testing](testing.md)
-- [Recipes](recipes.md)

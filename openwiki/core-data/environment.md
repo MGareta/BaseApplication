@@ -3,9 +3,6 @@ type: package reference
 title: Environment
 description: Reference for com.core.data.environment. Covers the Environment sealed class (DEV, UAT, PROD with default API URLs), the mutable singleton IEnvironmentManager that defaults to DEV, and how the selected environment feeds Retrofit base URLs and the SSL pinning decision when the network singletons are created.
 tags: [core-data, environment, configuration, network, hilt]
-verified:
-  - by: openwiki/0.7.2
-    at: 2026-10-26T12:11:14.549Z
 sources:
   - id: openwiki-source-dbb674f973430ce943e15269
     resource: repo://core/data/src/main/java/com/core/data/download/di/DownloadNetworkModule.kt
@@ -19,7 +16,10 @@ sources:
     resource: repo://core/data/src/main/java/com/core/data/network/di/builder/RetrofitBuilder.kt
   - id: openwiki-source-e4719247b8217948a22a7745
     resource: repo://core/data/src/main/java/com/core/data/network/di/NetworkModule.kt
-generated: { by: "claude-code", at: "2026-10-26T12:11:14.549Z" }
+generated: { by: "claude-code", at: "2026-11-26T08:15:51.057Z" }
+verified:
+  - by: openwiki/0.7.2
+    at: 2026-11-26T08:15:51.057Z
 ---
 
 # Environment (`com.core.data.environment`)
@@ -148,4 +148,3 @@ can be set and read back.
 
 - [Network](network.md): `NetworkModule`, `RetrofitBuilder`, SSL pinning.
 - [Downloads](download.md): `DownloadNetworkModule` uses `apiUrl`.
-- [Recipes](recipes.md): switching environments.

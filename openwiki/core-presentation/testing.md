@@ -17,7 +17,7 @@ sources:
 generated: { by: "claude-code", at: "2026-11-02T14:42:55.956Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-11-02T14:42:55.956Z
+    at: 2026-11-25T16:13:15.899Z
 ---
 
 # Testing core/presentation

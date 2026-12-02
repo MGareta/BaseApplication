@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:6d4e2b7560fbe0433d8d09bf3919dfcd7d8546394ae556623383158459e11c3b",
+  "pageVersion": "sha256:4ea54bd6436be5d152a92c07533f5405a9be4d148a0497aaea9cddd43953c0a3",
   "claims": [
     {
       "id": "claim_a21ad9bf5fce4ca2814aa4b5c5baf8c4",
@@ -55,10 +55,64 @@
           "version": "repo-lines-v1:sha256:cf5990f6f836f1eacfe1981c490eed25a566d46c5dff16ac9ff13656cdfecfe1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1NTYyNzk3ZmNjMmJlOGE0OGE0ZTE2ODk0MzMwZmMyNDNlMWE3OTM1Y2IxMjZhOTk3MGQ0N2UyZTg2YzY1MzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5ZTc2MzU1Y2YxMTk5NDgwYzNmOTk4MzZiMTQ4NmM4NDFkODkxZmFhZDkwNGM2MDhlMDkzMDIyZDM3NTdhZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI3NzY4ZjdiNTU5YjExNWZiOWQ0MDQzZDg4MDVlOTUxYTNmMzkwNmQ1MjljNDU1OTQ4MDQ0MjFiOWU4NzZhZjkifQ"
         }
       ]
+    },
+    {
+      "id": "claim_7980a0348292453ba5fe409d4008897e",
+      "statement": "The feature data and feature presentation plugins call configureTests(), add the matching core test fixtures as a testImplementation dependency and run Hilt's compiler on test sources with kspTest.",
+      "evidence": [
+        {
+          "resource": "repo://core/dependencies/src/main/java/com/core/dependencies/plugins/FeatureDataPlugin.kt#L48-L48",
+          "version": "repo-lines-v1:sha256:c37898b69fdb31ff9d75fc9e59b07e41ae4cfdca0870912f8a1b5a71dbfd993e:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzM3ODk4YjY5ZmRiMzFmZjlkNzVmYzllNTliMDdlNDFhZTRjZmRjYTA4NzA5MTJmOGExYjVhNzFkYmZkOTkzZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzM3ODk4YjY5ZmRiMzFmZjlkNzVmYzllNTliMDdlNDFhZTRjZmRjYTA4NzA5MTJmOGExYjVhNzFkYmZkOTkzZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDQ3MGUxMDc5ODIwOGRhNjYxNDA0M2E3NmUxZDkzYWFkNDJlZGMwNjI0MjQ0OTMwM2YwZDJhZTJhNTVmNDdhMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjA1MWUxZDkxZmI1YmNmZWNiMjgzYTVhNmIwYjkyNDA3MmNlNWRjMDU2ZTYxYjE4MDFmMzZiZDJhZjY5ZjZjOSJ9"
+        },
+        {
+          "resource": "repo://core/dependencies/src/main/java/com/core/dependencies/plugins/FeatureDataPlugin.kt#L64-L68",
+          "version": "repo-lines-v1:sha256:dc41fac78396216634196b0a85e159c2e162fda449809ae61194721cac60f4b1:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjk4MjQ3MWE0OTkxMDBkMDdiZTJlZDIwZWIxMTM3ZmZhZTkxZGIzMDc5NWMxNzRjN2YwZDJiMjcwZGUxNjJkZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODIwZDgwNmFhZDYxZDE0YmQ1MjYyM2MxZmQ4YWVkNTE1ZGViZmU0YzVjNmMxZDM4YTkxZDE4ZmI0ZGM4YWIxMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOThkNTMzZjY5MzJhMTliZDNhOWU0YWFiNDc4ZjNhMzNkMDY2MTI4ZDFkMzFiMTFhZjYzMjI4NTlhZmM1ODE2ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTkxOGIyYzE2MzM0ZmI1N2JiMzZjMDNhZjAzZWExMTU2YWEyOTg4MmYzNjU3MmI3ZDJkMzBiMzQyOGM3YzdiZCJ9"
+        },
+        {
+          "resource": "repo://core/dependencies/src/main/java/com/core/dependencies/plugins/FeaturePresentationPlugin.kt#L49-L49",
+          "version": "repo-lines-v1:sha256:c37898b69fdb31ff9d75fc9e59b07e41ae4cfdca0870912f8a1b5a71dbfd993e:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzM3ODk4YjY5ZmRiMzFmZjlkNzVmYzllNTliMDdlNDFhZTRjZmRjYTA4NzA5MTJmOGExYjVhNzFkYmZkOTkzZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzM3ODk4YjY5ZmRiMzFmZjlkNzVmYzllNTliMDdlNDFhZTRjZmRjYTA4NzA5MTJmOGExYjVhNzFkYmZkOTkzZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDQ3MGUxMDc5ODIwOGRhNjYxNDA0M2E3NmUxZDkzYWFkNDJlZGMwNjI0MjQ0OTMwM2YwZDJhZTJhNTVmNDdhMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmE2ZGQyMDFkMDc2Mzg1NDFhNmY4MjI3ZGM4Y2Y0ZTYzM2U4ZDMyOTdiMzcxNDQyNGNjNTI1OGUwYjgxYTVkMiJ9"
+        },
+        {
+          "resource": "repo://core/dependencies/src/main/java/com/core/dependencies/plugins/FeaturePresentationPlugin.kt#L74-L78",
+          "version": "repo-lines-v1:sha256:5953ca496037fbaa0090557aefc9d9628472b19824daff5142d649c72f288f82:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjk4MjQ3MWE0OTkxMDBkMDdiZTJlZDIwZWIxMTM3ZmZhZTkxZGIzMDc5NWMxNzRjN2YwZDJiMjcwZGUxNjJkZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODIwZDgwNmFhZDYxZDE0YmQ1MjYyM2MxZmQ4YWVkNTE1ZGViZmU0YzVjNmMxZDM4YTkxZDE4ZmI0ZGM4YWIxMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOThkNTMzZjY5MzJhMTliZDNhOWU0YWFiNDc4ZjNhMzNkMDY2MTI4ZDFkMzFiMTFhZjYzMjI4NTlhZmM1ODE2ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTkxOGIyYzE2MzM0ZmI1N2JiMzZjMDNhZjAzZWExMTU2YWEyOTg4MmYzNjU3MmI3ZDJkMzBiMzQyOGM3YzdiZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_1001b778b0b540e1b6a04fb39df84e3b",
+      "statement": "The core data and core presentation plugins publish test fixtures through testFixturesApi, core presentation also exposes the core data fixtures, and Kotlin sources in fixtures are enabled by android.experimental.enableTestFixturesKotlinSupport.",
+      "evidence": [
+        {
+          "resource": "repo://core/dependencies/src/main/java/com/core/dependencies/plugins/CoreDataPlugin.kt#L88-L89",
+          "version": "repo-lines-v1:sha256:61dacfc6718d25e84b60677bb3d194cae19b47896f842a0326a99a716c1f8b87:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGNiZmZjY2QzNjYyZDQxNzMwNjc5YmJhYTllNWQ5NjhhMWI1OGY5ODc3N2Y3ZjgzMThiZGY1ZDc2Mzk0YTg0MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODIwZDgwNmFhZDYxZDE0YmQ1MjYyM2MxZmQ4YWVkNTE1ZGViZmU0YzVjNmMxZDM4YTkxZDE4ZmI0ZGM4YWIxMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWIzMTliYjVkYTNmZmNjMDU3ODJkYTYxNTIzNDZmYjU4YjFiNTQ1OGFhNTM3NDYxODlhZmY0YWVjNzdjODRhNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTkxOGIyYzE2MzM0ZmI1N2JiMzZjMDNhZjAzZWExMTU2YWEyOTg4MmYzNjU3MmI3ZDJkMzBiMzQyOGM3YzdiZCJ9"
+        },
+        {
+          "resource": "repo://core/dependencies/src/main/java/com/core/dependencies/plugins/CorePresentationPlugin.kt#L103-L105",
+          "version": "repo-lines-v1:sha256:1f6f2090eb911a1e46a623584fa143061b2256f332a778a0066cfc501f564c66:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGNiZmZjY2QzNjYyZDQxNzMwNjc5YmJhYTllNWQ5NjhhMWI1OGY5ODc3N2Y3ZjgzMThiZGY1ZDc2Mzk0YTg0MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODIwZDgwNmFhZDYxZDE0YmQ1MjYyM2MxZmQ4YWVkNTE1ZGViZmU0YzVjNmMxZDM4YTkxZDE4ZmI0ZGM4YWIxMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDkyNzhiZmY2YmU2MTQ1YzEwOGM3NzA4N2EyNzlkNmEwZTAyMWRjZmMxNGNiZWZkMjIyZDc1YTQ1NmRiOWQ0ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTkxOGIyYzE2MzM0ZmI1N2JiMzZjMDNhZjAzZWExMTU2YWEyOTg4MmYzNjU3MmI3ZDJkMzBiMzQyOGM3YzdiZCJ9"
+        },
+        {
+          "resource": "repo://gradle.properties#L12-L12",
+          "version": "repo-lines-v1:sha256:f1c39be8f23098a0e32c0cca39aedc9eb417b9e75d27a8c8052f20dbb3fb9f66:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjFjMzliZThmMjMwOThhMGUzMmMwY2NhMzlhZWRjOWViNDE3YjllNzVkMjdhOGM4MDUyZjIwZGJiM2ZiOWY2NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjFjMzliZThmMjMwOThhMGUzMmMwY2NhMzlhZWRjOWViNDE3YjllNzVkMjdhOGM4MDUyZjIwZGJiM2ZiOWY2NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWY3NmYyMjJjMTBjZDAyM2Q4OWUyNGQ3MDY3NTBhMTEyMTZkNjJmMGM3N2I4MGM5ODkzYjFkOGI5ODc3NGI1NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_b9885dbe957249fb8dcb91a5931d8c05",
+      "statement": "No catalog entry or plugin configures Compose UI test artifacts, and Extensions.kt provides no androidTest helper; its debugApi helper adds a debugImplementation dependency.",
+      "evidence": [
+        {
+          "resource": "repo://core/dependencies/gradle/libs.versions.toml",
+          "version": "repo-file-v1:sha256:5d8321469ebc8ab8747015b187ab263ba473471ba1221ed8c0bc512f621f27e3"
+        },
+        {
+          "resource": "repo://core/dependencies/src/main/java/com/core/dependencies/utils/Extensions.kt#L137-L168",
+          "version": "repo-lines-v1:sha256:358a7eb8cf7469243c708c4bd05ca88801307705f92ca2ded0427a85c55cb7b1:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYxMGI1ZDU4YjE0ZTg4NjhjMGRiZTI1MDY0YmVmNGZmY2M4ZTkxMDBiMmZhNDg2Mjk4MTE5M2U4MmJmMjc1MzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiMWQ5NGU3YjMzY2RlYzQ0NWI5MjIxNTExZDFhNTNiNjI1NmIxODBjNzE0ZTU0ODY2NmI2Y2I3ODM0OTRlNTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5ZTc2MzU1Y2YxMTk5NDgwYzNmOTk4MzZiMTQ4NmM4NDFkODkxZmFhZDkwNGM2MDhlMDkzMDIyZDM3NTdhZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRjY2U1NjM4YzE0NjJlMDY5ODJiNGJkYmRlYjFjMmFkZDEzNTYwMmMxYzRkY2Q4ZmNlZGU0MDEwNWZmM2ZjMDgifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-10-26T16:41:29.588Z"
+    "at": "2026-11-26T08:15:51.057Z"
   }
 }

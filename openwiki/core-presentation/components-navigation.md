@@ -3,9 +3,6 @@ type: component reference
 title: "Components: top nav bar, toolbar, bottom nav bar, tabs, stepper"
 description: Reference for core/presentation's navigation chrome. Covers TopNavBarComponent, the collapsing ToolbarComponent with its state and pinned, enter-always and exit-until-collapsed scroll behaviors, the floating BottomNavBarComponent with its inline scroll connection and padding modifier, TabComponent and StepperComponent.
 tags: [core-presentation, compose, components, toolbar, bottom-nav, tabs, stepper, nested-scroll]
-verified:
-  - by: openwiki/0.7.2
-    at: 2026-10-26T15:48:49.783Z
 sources:
   - id: openwiki-source-0253254addf75e1786030c7e
     resource: repo://core/presentation/src/main/java/com/core/presentation/ui/components/bottomnavbar/BottomNavBarComponent.kt
@@ -35,7 +32,10 @@ sources:
     resource: repo://core/presentation/src/main/java/com/core/presentation/ui/components/toolbar/ToolbarComponent.kt
   - id: openwiki-source-55d0dcf874e3c3880b388961
     resource: repo://core/presentation/src/main/java/com/core/presentation/ui/components/topnavbar/TopNavBarComponent.kt
-generated: { by: "claude-code", at: "2026-10-26T15:48:49.783Z" }
+generated: { by: "claude-code", at: "2026-11-25T16:13:15.899Z" }
+verified:
+  - by: openwiki/0.7.2
+    at: 2026-11-25T16:13:15.899Z
 ---
 
 # Components: top nav bar, toolbar, bottom nav bar, tabs, stepper
@@ -250,7 +250,7 @@ Helpers (`scrollconnection/utils/ComposeUtils.kt`):
 - `@Composable fun Modifier.bottomNavBarPadding(extraPadding: Dp = space16): Modifier` adds an animated bottom padding of `bottomBarHeight + extraPadding`,
   so the last content isn't hidden under the floating bar. It **reads `LocalBottomNavBarScrollConnection`**, so it crashes outside `BaseActivity`/a provider.
 
-Screen pattern (from `demo/presentation/.../DemoScreen.kt`):
+Screen pattern:
 ```kotlin
 Column(
     modifier = Modifier

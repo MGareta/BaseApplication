@@ -16,18 +16,10 @@ sources:
     resource: repo://core/presentation/src/main/java/com/core/presentation/navigation3/factory/NavigationGraphFactoryImpl.kt
   - id: openwiki-source-e8b13a3752a96095685bba51
     resource: repo://core/presentation/src/main/java/com/core/presentation/navigation3/model/entry/decorators/viewModel/NavigationGraphViewModelStoreOwner.kt
-  - id: openwiki-source-3917a7c895954ef50b72f64c
-    resource: repo://demo/presentation/src/main/java/com/demo/presentation/navigation/DemoScreenNavGraphEntry.kt
-  - id: openwiki-source-3d81ea9a2f39ace049ef5bdb
-    resource: repo://login/presentation/src/main/java/com/login/presentation/navigation/LoginEntry.kt
-  - id: openwiki-source-d6dace19f552fba3d9b93352
-    resource: repo://login/presentation/src/main/java/com/login/presentation/viewModel/LoginContract.kt
-  - id: openwiki-source-fcae1cef16ee40b1defb756b
-    resource: repo://login/presentation/src/main/java/com/login/presentation/viewModel/LoginViewModel.kt
-generated: { by: "claude-code", at: "2026-11-16T11:21:00.506Z" }
+generated: { by: "claude-code", at: "2026-11-25T16:13:15.899Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-11-16T11:21:00.506Z
+    at: 2026-11-25T16:13:15.899Z
 ---
 
 # Base screen architecture
@@ -66,7 +58,7 @@ interface IBaseContract {
     interface ViewEffect
 }
 ```
-Convention (from `demo/presentation/.../DemoContract.kt`): declare a `class XContract` with nested types that implement the markers.
+Convention: declare a `class XContract` with nested types that implement the markers.
 Use `data class` for state, and `sealed interface` with `data object`/`data class` for events and effects.
 
 ### `base/viewmodel/BaseViewModel`
@@ -84,7 +76,7 @@ abstract class BaseViewModel<
 | `val viewState: StateFlow<UiState>` | public | Backed by `MutableStateFlow(initialState)`. Collect with `collectAsStateWithLifecycle()`. |
 | `val effect: Flow<Effect>` | public | `Channel<Effect>(CONFLATED).receiveAsFlow()`, a hot, **single-consumer** flow that keeps only the latest uncollected effect. |
 | `abstract fun setInitialState(): UiState` | public | Initial state (evaluated lazily, but during construction, see *Gotchas*). |
-| `abstract fun handleUiEvents(event: Event)` | public | Event handler. **The UI calls this directly** (the demo does `viewModel.handleUiEvents(event = it)`). |
+| `abstract fun handleUiEvents(event: Event)` | public | Event handler. **The UI calls this directly** (`viewModel.handleUiEvents(event = it)`). |
 | `abstract fun loadInitData()` | public | Initial load hook. Only the legacy `BaseFlow` calls it automatically (see below). |
 | `protected fun setState(reducer: UiState.() -> UiState)` | protected | Atomic `MutableStateFlow.update(reducer)`. |
 | `protected fun setEvent(event: Event)` | protected | `viewModelScope.launch { _event.emit(event) }` into a `MutableSharedFlow<Event>()` (no replay or buffer) collected in `init`, which calls `handleUiEvents`. It's only usable from inside the ViewModel (for example to re-dispatch). |
@@ -146,7 +138,7 @@ sequenceDiagram
 ## Full screen template (Navigation3)
 
 ```kotlin
-// Contract (feature declarations are `internal`: nothing outside the module needs them)
+// Contract (these declarations are `internal`: nothing outside the module needs them)
 internal class ProfileContract {
     data class UiState(val isLoading: Boolean = false, val name: String = "", val error: String? = null) : IBaseContract.ViewState
     sealed interface Event : IBaseContract.ViewEvent {
@@ -232,5 +224,4 @@ See [coroutines](coroutines.md).
 - [Coroutines use case runner](coroutines.md)
 - [Navigation 3](navigation3.md)
 - [Legacy navigation](navigation-legacy.md)
-- [Recipes](recipes.md)
 - [core-data network (`ApiResult`)](../core-data/network.md)

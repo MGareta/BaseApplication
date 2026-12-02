@@ -14,18 +14,10 @@ sources:
     resource: repo://core/dependencies/src/main/java/com/core/dependencies/utils/Extensions.kt
   - id: openwiki-source-cad10bb1596f0f842c7efb0a
     resource: repo://core/presentation/build.gradle.kts
-  - id: openwiki-source-5ad5829264c75ebc25f88ee6
-    resource: repo://demo/data/build.gradle.kts
-  - id: openwiki-source-823d791cada9047e35d0e367
-    resource: repo://demo/presentation/build.gradle.kts
-  - id: openwiki-source-18004d7f627db083d489bc78
-    resource: repo://login/data/build.gradle.kts
-  - id: openwiki-source-06e0b2c5eb0f49f9782454e5
-    resource: repo://login/presentation/build.gradle.kts
-generated: { by: "claude-code", at: "2026-11-02T14:42:55.956Z" }
+generated: { by: "claude-code", at: "2026-11-25T16:13:15.899Z" }
 verified:
   - by: openwiki/0.7.2
-    at: 2026-11-02T14:42:55.956Z
+    at: 2026-11-25T16:13:15.899Z
 ---
 
 # Config: Android and JVM settings (`com.core.dependencies.config`)
@@ -84,7 +76,7 @@ object Config {
 | `targetSdkVersion = 37` | **only** `defaultConfiguration(ApplicationExtension)` | Only `:app` sets a target SDK (libraries don't need one). |
 | `applicationId` | `AppPlugin` (`defaultConfig.applicationId`) | `com.base.application`, plus the `.debug` suffix in debug builds. |
 | `versionCode = 1`, `versionName = "1.0"` | `AppPlugin` | App version, plus `versionNameSuffix = "-debug"` in debug. |
-| `nameSpace` | both `defaultConfiguration` overloads (`defaultConfig { namespace = ... }`) | The **default namespace** is `com.base.application`. `:app` inherits it. `:core:data`, `:core:presentation`, `:demo:data`, `:demo:presentation`, `:login:data` and `:login:presentation` override it with module-specific namespaces. |
+| `nameSpace` | both `defaultConfiguration` overloads (`defaultConfig { namespace = ... }`) | The **default namespace** is `com.base.application`. `:app` inherits it. `:core:data` and `:core:presentation` override it with module-specific namespaces. |
 | `javaVersion = VERSION_21` | both `defaultConfiguration` overloads (`compileOptions.source/targetCompatibility`) | Java 21 bytecode and language level. |
 | `kotlinJvm = JVM_21` | both overloads, via `kotlinExtension.jvmToolchain(kotlinJvm.target.toInt())` | Requires a JDK 21 toolchain (Gradle auto-provisioning or a local JDK 21). |
 
@@ -103,7 +95,7 @@ flowchart LR
 
 ## Gotchas and constraints
 
-- **Default namespace:** `:app` inherits `com.base.application`; the current core, demo and login library modules override it with module-specific namespaces. A new module that omits an override will also inherit the default, so set a unique `android { namespace = "..." }` in each new module (see [recipes](recipes.md)).
+- **Default namespace:** `:app` inherits `com.base.application`; the core library modules override it with module-specific namespaces. A new module that omits an override will also inherit the default, so set a unique `android { namespace = "..." }` in each new module.
 - There's a single app version for all builds, with no flavors.
 - Changing `minSdkVersion` affects permissions and API checks in core/data (for example `FileManagerImpl` and `NotificationsManagerImpl` branch on API 33).
 
@@ -117,5 +109,4 @@ flowchart LR
 
 - [Build helper extensions](extensions.md)
 - [Plugin: app](plugin-app.md)
-- [Recipes](recipes.md)
 - [Overview](overview.md)
