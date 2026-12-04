@@ -18,7 +18,9 @@ CHANGE = "add-orders-feature"
 
 def make_project(active=True, run_json=True):
     root = tempfile.mkdtemp()
-    for d in ("core/data", "orders/data", "orders/presentation", "login/data", ".claude", f"openspec/changes/{CHANGE}/.orchestrator", "scripts/orchestrator"):
+    for d in ("core/data", "orders/data", "orders/presentation", "login/data", ".claude",
+              f"openspec/changes/{CHANGE}/.orchestrator", f"openspec/changes/{CHANGE}/specs/orders",
+              "openspec/specs/orders", "scripts/orchestrator"):
         os.makedirs(os.path.join(root, d), exist_ok=True)
     if active:
         with open(os.path.join(root, ".claude/orchestrator-active"), "w") as f:
@@ -26,6 +28,8 @@ def make_project(active=True, run_json=True):
     if run_json:
         with open(os.path.join(root, f"openspec/changes/{CHANGE}/.orchestrator/run.json"), "w") as f:
             json.dump({"change": CHANGE, "feature": "orders"}, f)
+    with open(os.path.join(root, f"openspec/changes/{CHANGE}/specs/orders/spec.md"), "w") as f:
+        f.write("## ADDED Requirements\n")
     os.symlink(os.path.join(root, "core"), os.path.join(root, "orders", "linkcore"))
     return root
 
@@ -67,7 +71,7 @@ class GuardTests(unittest.TestCase):
     def test_zones_blocked_for_everyone(self):
         for p in ("core/data/X.kt", "openwiki/index.md", ".claude/agents/a.md", "scripts/orchestrator/guard/guard.py", "scripts/benchmark/collect.py",
                   ".openwikiignore", "AGENTS.md", ".github/workflows/x.yml", "docs/orchestrator/reference/rubric.md", "build.gradle.kts",
-                  "openspec/config.yaml", "openspec/specs/x/spec.md", "gradle/wrapper/x"):
+                  "openspec/config.yaml", "openspec/specs", "openspec/specs/x/spec.md", "gradle/wrapper/x"):
             for role in (None, "feature-data", "feature-coordinator", "general-purpose"):
                 self.blocked(write_call(self.root, p, role))
 
@@ -159,10 +163,55 @@ class GuardTests(unittest.TestCase):
                     "echo x > /dev/null", "./gradlew :orders:data:test 2>&1", "git status", "python3 -I scripts/orchestrator/maintenance/lint-kit.py"):
             self.allowed(bash_call(self.root, cmd))
 
-    def test_archive_allowed_with_approval(self):
+    def test_archive_approval_markers_are_human_only(self):
+        for name in ("archive-approved", "archive-sync-approved"):
+            path = f"openspec/changes/{CHANGE}/.orchestrator/{name}"
+            self.blocked(write_call(self.root, path, "feature-coordinator"))
+            self.allowed(write_call(self.root, path))
+            self.blocked(bash_call(self.root, f"touch {path}", "feature-coordinator"))
+            self.allowed(bash_call(self.root, f"touch {path}"))
+
+    def test_direct_archive_cli_is_disabled_even_with_approval(self):
         with open(os.path.join(self.root, f"openspec/changes/{CHANGE}/.orchestrator/archive-approved"), "w") as f:
             f.write("ok")
-        self.allowed(bash_call(self.root, "openspec archive add-orders-feature --yes"))
+        self.blocked(bash_call(self.root, f"openspec archive {CHANGE} --yes", "feature-coordinator"))
+        self.blocked(bash_call(self.root, f"/usr/local/bin/openspec archive {CHANGE} --yes", "feature-coordinator"))
+
+    def test_archive_skill_move_requires_approval_and_canonical_target(self):
+        destination = f"openspec/changes/archive/2026-03-01-{CHANGE}"
+        command = f"mv openspec/changes/{CHANGE} {destination}"
+        self.blocked(bash_call(self.root, command, "feature-coordinator"))
+        self.blocked(bash_call(self.root, "mkdir -p openspec/changes/archive", "feature-coordinator"))
+        with open(os.path.join(self.root, f"openspec/changes/{CHANGE}/.orchestrator/archive-approved"), "w") as f:
+            f.write("ok")
+        self.allowed(bash_call(self.root, "mkdir -p openspec/changes/archive", "feature-coordinator"))
+        self.allowed(bash_call(self.root, command, "feature-coordinator"))
+        self.blocked(bash_call(self.root, command, "feature-data"))
+        self.blocked(bash_call(self.root, f"mv openspec/changes/{CHANGE} openspec/changes/archive/not-the-change", "feature-coordinator"))
+        self.blocked(bash_call(self.root, f"rm -rf openspec/changes/{CHANGE}", "feature-coordinator"))
+        os.makedirs(os.path.join(self.root, destination))
+        self.blocked(bash_call(self.root, command, "feature-coordinator"))
+
+    def test_archive_sync_is_limited_to_human_approved_delta_targets(self):
+        target = "openspec/specs/orders/spec.md"
+        self.blocked(write_call(self.root, target, "feature-coordinator"))
+        with open(os.path.join(self.root, f"openspec/changes/{CHANGE}/.orchestrator/archive-approved"), "w") as f:
+            f.write("ok")
+        self.blocked(write_call(self.root, target, "feature-coordinator"))
+        sync_marker = os.path.join(self.root, f"openspec/changes/{CHANGE}/.orchestrator/archive-sync-approved")
+        with open(sync_marker, "w") as f:
+            f.write("not sync\n")
+        self.blocked(write_call(self.root, target, "feature-coordinator"))
+        with open(sync_marker, "w") as f:
+            f.write("sync\n")
+        self.allowed(write_call(self.root, target, "feature-coordinator"))
+        self.blocked(write_call(self.root, "openspec/specs/login/spec.md", "feature-coordinator"))
+        self.blocked(write_call(self.root, target, "feature-data"))
+        self.blocked(write_call(self.root, f"openspec/changes/{CHANGE}/.orchestrator/archive-sync-approved", "feature-coordinator"))
+        self.allowed(bash_call(self.root, "mkdir -p openspec/specs/orders", "feature-coordinator"))
+        self.blocked(bash_call(self.root, "mkdir -p openspec/specs/login", "feature-coordinator"))
+        self.allowed(bash_call(self.root, "rm openspec/specs/orders/spec.md", "feature-coordinator"))
+        self.blocked(bash_call(self.root, "mv openspec/specs/orders/spec.md /tmp/spec.md", "feature-coordinator"))
 
     def test_evaluators_get_a_read_only_bash(self):
         r = "feature-presentation-eval"

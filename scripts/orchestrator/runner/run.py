@@ -4,28 +4,31 @@
 Usage:
   run.py --feature orders --stage plan --request "natural-language feature request"
   run.py --feature orders --stage implement --base-ref <git sha before implement>
-  run.py --feature orders --stage archive
-  options: --budget-usd N (default 20)  --model NAME  --dry-run  --no-profile
+  run.py --feature orders --stage archive [--archive-choices '{"specs":"sync"}']
+  options: --budget-usd N (default 20)  --model NAME  --dry-run  --no-profile  --archive-choices JSON
 
 Why a launcher: permission rules passed with `--settings` apply to this launch only, so the read-only zones are enforced by
 declarative deny rules for the run without blocking your own sessions (deny rules are evaluated before hooks and hold in every
-permission mode, subagents included). `--permission-mode dontAsk` makes everything not explicitly allowed fail instead of
-prompting, which is the documented setup for unattended runs, and `--max-budget-usd` caps the spend.
+permission mode, subagents included). For archive stage only, the broad `openspec/specs/**` deny is omitted so the archive skill
+can sync; the PreToolUse guard still restricts that exception to the approved delta targets and sync marker. `--permission-mode
+dontAsk` makes everything not explicitly allowed fail instead of prompting, and `--max-budget-usd` caps the spend.
 
 Deny rules cover the editing tools and the common shell commands; they do not cover an arbitrary script that writes a file, so
 the guard hook (scripts/orchestrator/guard/guard.py) and the RO-1 content-hash gate stay as the second and third layer.
 
-The `claude -p --output-format json` result (cost, tokens per model, turns, permission denials) is saved to
-openspec/changes/<id>/.orchestrator/run-result.json and read by scripts/benchmark/collect.py.
+The `claude -p --output-format json` result (cost, tokens per model, turns, permission denials) is saved as
+`.orchestrator/run-result-<stage>.json` under the active change; after a successful archive move, the archive-stage result is saved under the moved archive directory so the runner never recreates an active change folder. `scripts/benchmark/collect.py` reads these files.
 Standard library only. Run with `python3 -I`.
 """
 import argparse
+import glob
 import importlib.util
 import json
 import os
 import re
 import subprocess
 import sys
+import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -45,10 +48,14 @@ ALLOWED_BASH = [
 CLAUDE_READONLY = ["agents", "skills", "workflows", "commands"]
 
 
-def profile(root=ROOT):
+def profile(root=ROOT, archive_stage=False):
     root = root.rstrip("/").lstrip("/")  # the rules anchor absolute paths as //<path>, without the leading slash
     deny = []
     for zone in guard.READONLY_ZONES:
+        # The archive skill may sync main specs only in archive stage. The PreToolUse hook
+        # still limits writes to the approved change's delta targets and human sync marker.
+        if archive_stage and zone == "openspec/specs/":
+            continue
         if zone == ".claude/":
             deny += [f"Edit(//{root}/.claude/{d}/**)" for d in CLAUDE_READONLY]
             deny += [f"Edit(//{root}/.claude/settings.json)", f"Edit(//{root}/.claude/settings.local.json)"]
@@ -57,9 +64,35 @@ def profile(root=ROOT):
         else:
             deny.append(f"Edit(//{root}/{zone})")
     deny += [f"Edit(//{root}/{z}**)" for z in guard.EXTRA_BLOCKED]
-    deny += ["Bash(git push *)", "Bash(git push)", "Bash(git reset *)", "Bash(git clean *)", "Bash(git checkout *)", "Bash(git restore *)"]
-    allow = ["Read", "Glob", "Grep", "Edit", "Write", "Skill", "Agent", "Workflow(openspec-feature)"] + [f"Bash({c})" for c in ALLOWED_BASH]
+    deny += ["Bash(openspec archive *)", "Bash(openspec archive)", "Bash(git push *)", "Bash(git push)",
+             "Bash(git reset *)", "Bash(git clean *)", "Bash(git checkout *)", "Bash(git restore *)"]
+    allowed_bash = ALLOWED_BASH + (["mv *"] if archive_stage else [])
+    allow = ["Read", "Glob", "Grep", "Edit", "Write", "Skill", "Agent", "Workflow(openspec-feature)"] + [f"Bash({c})" for c in allowed_bash]
     return {"permissions": {"allow": allow, "deny": deny}}
+
+
+def archive_dirs(root, change):
+    archive_root = os.path.join(root, "openspec/changes/archive")
+    if not os.path.isdir(archive_root):
+        return set()
+    return {
+        path for path in glob.glob(os.path.join(archive_root, "*"))
+        if os.path.isdir(path) and (os.path.basename(path) == change or os.path.basename(path).endswith("-" + change))
+    }
+
+
+def result_change_dir(root, change, stage, archives_before):
+    active = os.path.join(root, "openspec/changes", change)
+    if stage != "archive":
+        return active
+    new_archives = archive_dirs(root, change) - archives_before
+    if not os.path.isdir(active) and len(new_archives) == 1:
+        return next(iter(new_archives))
+    if os.path.isdir(active):
+        return active
+    if len(new_archives) == 1:
+        return next(iter(new_archives))
+    return None
 
 
 def main():
@@ -72,6 +105,7 @@ def main():
     ap.add_argument("--model", default=None)
     ap.add_argument("--dry-run", action="store_true", help="print the command and the profile, do not run")
     ap.add_argument("--no-profile", action="store_true", help="do not pass the run-scoped permission profile (not recommended)")
+    ap.add_argument("--archive-choices", help="JSON object of explicit archive skill responses when stage is archive")
     a = ap.parse_args()
 
     if not re.fullmatch(r"[a-z][a-z0-9]*", a.feature):
@@ -79,17 +113,29 @@ def main():
     if a.stage == "plan" and not a.request:
         sys.exit("run: --request is required for stage plan")
     change = f"add-{a.feature}-feature"
-    orch = os.path.join(ROOT, "openspec", "changes", change, ".orchestrator")
+    archive_choices = None
+    if a.archive_choices is not None:
+        if a.stage != "archive":
+            sys.exit("run: --archive-choices is only valid with --stage archive")
+        try:
+            archive_choices = json.loads(a.archive_choices)
+        except ValueError as exc:
+            sys.exit(f"run: --archive-choices must be valid JSON ({exc})")
+        if not isinstance(archive_choices, dict):
+            sys.exit("run: --archive-choices must be a JSON object")
 
     wf_args = {"feature": a.feature, "stage": a.stage}
     if a.request:
         wf_args["request"] = a.request
     if a.base_ref:
         wf_args["baseRef"] = a.base_ref
+    if archive_choices is not None:
+        wf_args["archiveChoices"] = archive_choices
+    archives_before = archive_dirs(ROOT, change) if a.stage == "archive" else set()
     prompt = ("Run the Workflow named openspec-feature with exactly these args (a JSON object, not a string): "
               f"{json.dumps(wf_args)}. Do nothing else. When it finishes, report its returned status and reason.")
 
-    prof = profile()
+    prof = profile(archive_stage=a.stage == "archive")
     cmd = ["claude", "-p", "--permission-mode", "dontAsk", "--max-budget-usd", str(a.budget_usd), "--output-format", "json"]
     if not a.no_profile:
         cmd += ["--settings", json.dumps(prof)]
@@ -109,11 +155,17 @@ def main():
 
     # Nothing may be written into the change folder before the run: `openspec new change` refuses an existing folder (stage plan).
     out = subprocess.run(cmd, cwd=ROOT, env=env, capture_output=True, text=True, stdin=subprocess.DEVNULL)
+    result_dir = result_change_dir(ROOT, change, a.stage, archives_before)
+    if result_dir:
+        orch = os.path.join(result_dir, ".orchestrator")
+    else:
+        orch = os.path.join(tempfile.gettempdir(), "openspec-orchestrator-results", change, ".orchestrator")
     os.makedirs(orch, exist_ok=True)
     with open(os.path.join(orch, "run.settings.json"), "w", encoding="utf-8") as f:
         json.dump(prof, f, indent=1)  # an audit copy of what this run was allowed to do
     result_path = os.path.join(orch, f"run-result-{a.stage}.json")
-    open(result_path, "w", encoding="utf-8").write(out.stdout)
+    with open(result_path, "w", encoding="utf-8") as f:
+        f.write(out.stdout)
     try:
         d = json.loads(out.stdout)
     except ValueError:

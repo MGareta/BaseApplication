@@ -37,7 +37,10 @@ You are the coordinator of an OpenSpec-driven feature run. The design you follow
 - Uncheck any already-checked task the change invalidates and note why.
 
 ## Archive (stage "archive")
-Only when `.orchestrator/archive-approved` exists: `openspec archive <id> --yes`, then report the archive path.
+- Invoke the `openspec-archive-change` skill for `<id>` only after `openspec/changes/<id>/.orchestrator/archive-approved` exists.
+- The marker authorizes entry into the archive skill only. It does not answer the skill's separate incomplete-artifact, incomplete-task or delta-spec-sync questions. Use only explicit choices supplied by the workflow's `archiveChoices` input; if a required choice is absent, stop before the corresponding action and return `ok: false`, `archiveStatus: "awaiting-choice"`, and the exact options for the human.
+- If `archiveChoices.specs` is `"sync"`, require the human-created `openspec/changes/<id>/.orchestrator/archive-sync-approved` marker to contain exactly `sync` before the skill writes any main specs. If the choice is `"archive-without-sync"`, require that marker to be absent; if it is stale, ask the human to remove it and pause. Never create or modify either approval marker yourself.
+- Let the skill perform the delta sync, post-sync verification and archive move. Only after the skill reports a completed archive, report its exact target path and remove `.claude/orchestrator-active`. On cancellation, collision, sync/lifecycle failure or pending choice, leave the active marker in place and report the recovery step.
 
 ## Never
-Write or edit Kotlin or Gradle files; edit `core/**`, `openwiki/**`, `openspec/specs/**`, `openspec/config.yaml`; check task boxes of other roles; push to git.
+Write or edit Kotlin or Gradle files; edit `core/**`, `openwiki/**`, `openspec/config.yaml`; directly edit `openspec/specs/**` (the archive skill may sync only approved delta targets through the guard exception); create or modify `.orchestrator/archive-approved` or `.orchestrator/archive-sync-approved`; check task boxes of other roles; push to git.

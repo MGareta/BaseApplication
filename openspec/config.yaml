@@ -19,32 +19,71 @@ context: |
 
 rules:
   proposal:
-    - Use the sections Why, What Changes, Impact, Platform dependencies, Out of scope, Analytics (template in docs/orchestrator/reference/proposal.md Appendix C.1).
-    - Mark each platform dependency as "not needed", "supported" or "BLOCKED (<reason>)".
-    - List every analytics view and event with class name, Firebase key and params.
+    - Use the sections Why, What Changes, Impact, Platform dependencies, Out of
+      scope, Analytics (template in docs/orchestrator/reference/proposal.md
+      Appendix C.1).
+    - Mark each platform dependency as "not needed", "supported" or "BLOCKED
+      (<reason>)".
+    - List every analytics view and event with class name, Firebase key and
+      params.
   specs:
-    - Capabilities are exactly <feature>-module, <feature>-data, <feature>-presentation and <feature>-analytics.
-    - One observable behavior per requirement, stated with SHALL or MUST; requirement titles are unique within a capability.
-    - Every requirement has at least one WHEN/THEN scenario that a JVM unit or integration test can assert; scenario titles are unique within a capability.
+    - Capabilities are exactly <feature>-module, <feature>-data,
+      <feature>-presentation and <feature>-analytics.
+    - One observable behavior per requirement, stated with SHALL or MUST;
+      requirement titles are unique within a capability.
+    - Every requirement has at least one WHEN/THEN scenario that a JVM unit or
+      integration test can assert; scenario titles are unique within a
+      capability.
   design:
-    - Include the sections Data API surface, Cache policy, Presentation contract, Navigation, Analytics map and Test plan (format in docs/orchestrator/reference/proposal.md Appendix C.4).
-    - In Analytics map, list per entry the event/view class, its <Feature>Analytics method and the ViewModel hook (scaffold in docs/orchestrator/reference/proposal.md section 4, row 4).
-    - In Presentation contract, declare one <Screen>UiModel per screen (holding its form fields, which are BaseFieldState subclasses) kept by the single <Feature>Contract.UiState, with the FormState owned by the view (rubric VM-6, V-F1 in docs/orchestrator/reference/proposal.md section 7.2).
-    - Reference the wiki (what the core provides) and the recipes (how a feature is built with it) for every technical decision; do not introduce libraries or patterns absent from them.
+    - Include the sections Data API surface, Cache policy, Presentation
+      contract, Navigation, Analytics map and Test plan (format in
+      docs/orchestrator/reference/proposal.md Appendix C.4).
+    - In Analytics map, list per entry the event/view class, its
+      <Feature>Analytics method and the ViewModel hook (scaffold in
+      docs/orchestrator/reference/proposal.md section 4, row 4).
+    - In Presentation contract, declare one <Screen>UiModel per screen (holding
+      its form fields, which are BaseFieldState subclasses) kept by the single
+      <Feature>Contract.UiState, with the FormState owned by the view (rubric
+      VM-6, V-F1 in docs/orchestrator/reference/proposal.md section 7.2).
+    - Reference the wiki (what the core provides) and the recipes (how a feature
+      is built with it) for every technical decision; do not introduce libraries
+      or patterns absent from them.
   tasks:
-    - Use exactly these sections, in order - 0. Module, 1. Data, 2. Presentation, 3. Testing.
-    - Every task line starts with one role tag [module], [data], [data-test], [viewmodel], [view], [analytics] or [testing] and never mixes roles.
-    - Every task line ends with "Req':' <capability>/<Requirement title>"; test tasks add "Scn':' <Scenario title>[, <Scenario title>]".
-    - Each scenario of <feature>-data has a [data-test] task; each scenario of <feature>-presentation and <feature>-analytics has a [testing] task.
+    - Use exactly these sections, in order - 0. Module, 1. Data, 2.
+      Presentation, 3. Testing.
+    - Every task line starts with one role tag [module], [data], [data-test],
+      [viewmodel], [view], [analytics] or [testing] and never mixes roles.
+    - Every task line ends with "Req':' <capability>/<Requirement title>"; test
+      tasks add "Scn':' <Scenario title>[, <Scenario title>]".
+    - Each scenario of <feature>-data has a [data-test] task; each scenario of
+      <feature>-presentation and <feature>-analytics has a [testing] task.
 
 operations:
   apply:
     guidance:
-      - Implement only the tasks that carry your role tag; never check or uncheck another role's tasks.
-      - Before writing code, load your role's wiki pages with the wiki-context skill (what the core code is) and follow your recipes (how to build the feature), then cite the recipe steps and wiki sections you relied on in your summary.
-      - Add "@see openspec <change-id> task <n.m>" to the KDoc of every new Kotlin file.
-      - If a task cannot be done inside your owned paths, without new dependencies, or contradicts the recipes or the wiki, stop and write openspec/changes/<change-id>/.orchestrator/requests/spec-change-<n>.md.
-      - Run the narrowest Gradle task that proves your change (compile or the module's testDebugUnitTest) before reporting done.
+      - Implement only the tasks that carry your role tag; never check or
+        uncheck another role's tasks.
+      - Before writing code, load your role's wiki pages with the wiki-context
+        skill (what the core code is) and follow your recipes (how to build the
+        feature), then cite the recipe steps and wiki sections you relied on in
+        your summary.
+      - Add "@see openspec <change-id> task <n.m>" to the KDoc of every new
+        Kotlin file.
+      - If a task cannot be done inside your owned paths, without new
+        dependencies, or contradicts the recipes or the wiki, stop and write
+        openspec/changes/<change-id>/.orchestrator/requests/spec-change-<n>.md.
+      - Run the narrowest Gradle task that proves your change (compile or the
+        module's testDebugUnitTest) before reporting done.
   archive:
     guidance:
-      - Archive only when openspec/changes/<change-id>/.orchestrator/archive-approved exists, and always pass --yes.
+      - Use the openspec-archive-change skill for archive operations.
+      - Before entering the skill, require
+        openspec/changes/<change-id>/.orchestrator/archive-approved. This marker
+        does not answer the skill's incomplete-artifact, incomplete-task, or
+        delta-spec-sync prompts; collect each required human choice explicitly.
+      - If the human chooses to sync delta specs, require the human-created
+        openspec/changes/<change-id>/.orchestrator/archive-sync-approved marker
+        to contain exactly "sync" before writing main specs. If the human
+        chooses archive-without-sync, require that marker to be absent. Never
+        create or modify approval markers as the agent.
+skillsScope: project

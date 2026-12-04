@@ -145,8 +145,8 @@ def check_scenario_tests(change, capability, test_files, owner):
 # ---------- gates ----------
 def gate_preflight(args):
     code, out, _ = run(["openspec", "--version"])
-    if code != 0 or not out.strip().startswith("1.15"):
-        add("PRE-0", "CRITICAL", "openspec", f"OpenSpec 1.15.x required, found '{out.strip()}'", "human")
+    if code != 0 or out.strip() != "2.3.0":
+        add("PRE-0", "CRITICAL", "openspec", f"OpenSpec 2.3.0 required, found '{out.strip()}'", "human")
     nav = os.path.join(ROOT, "core/presentation/src/main/java/com/core/presentation/navigation3")
     nav_src = "".join(read(p) for p in kotlin_files(nav))
     if "HasDefaultViewModelProviderFactory" not in nav_src and "hiltViewModel" not in nav_src:

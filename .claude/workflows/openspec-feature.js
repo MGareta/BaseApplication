@@ -9,7 +9,7 @@ export const meta = {
     { title: 'Data', detail: 'data agent, data test loop, data eval (G1)' },
     { title: 'Presentation', detail: 'ViewModel (with analytics) and view in parallel, presentation eval (G2)' },
     { title: 'Testing', detail: 'feature-integration tests, defect routing, final gate (G3)' },
-    { title: 'Archive', detail: 'openspec archive after human approval (G4)' },
+    { title: 'Archive', detail: 'openspec-archive-change after human approval and explicit skill choices (G4)' },
   ],
 }
 
@@ -19,7 +19,12 @@ export const meta = {
 //   request: "natural-language feature request", // required for stage "plan"
 //   stage: "plan" | "implement" | "archive",   // required
 //   allowMissingPrerequisites: false,          // continue when preflight only reports PRE-P1/PRE-P2
-//   baseRef: "HEAD"                            // git ref captured before implementation, for test-weakening checks
+//   baseRef: "HEAD",                           // git ref captured before implementation, for test-weakening checks
+//   archiveChoices: {                          // only explicit human responses; omitted values remain unanswered
+//     incompleteArtifacts: "confirm" | "cancel",
+//     incompleteTasks: "confirm" | "cancel",
+//     specs: "sync" | "archive-without-sync" | "cancel"
+//   }
 // }
 // ---------------------------------------------------------------------------
 const feature = args && args.feature
@@ -29,6 +34,22 @@ if (!['plan', 'implement', 'archive'].includes(stage)) throw new Error('args.sta
 const id = `add-${feature}-feature`
 const base = args.baseRef || 'HEAD'
 const LIMITS = { evalRounds: 3, testFixPerPhase: 8, defectRounds: 3 }
+const archiveChoices = args.archiveChoices || {}
+if (stage === 'archive') {
+  if (!archiveChoices || typeof archiveChoices !== 'object' || Array.isArray(archiveChoices)) {
+    throw new Error('args.archiveChoices must be an object of explicit human responses')
+  }
+  const allowedArchiveChoices = {
+    incompleteArtifacts: ['confirm', 'cancel'],
+    incompleteTasks: ['confirm', 'cancel'],
+    specs: ['sync', 'archive-without-sync', 'cancel'],
+  }
+  for (const [key, value] of Object.entries(archiveChoices)) {
+    if (!allowedArchiveChoices[key] || !allowedArchiveChoices[key].includes(value)) {
+      throw new Error(`invalid archiveChoices.${key}: ${value}`)
+    }
+  }
+}
 
 const VERDICT = {
   type: 'object',
@@ -74,6 +95,17 @@ const DONE = {
   type: 'object',
   properties: { ok: { type: 'boolean' }, summary: { type: 'string' }, specChangeRequested: { type: 'boolean' } },
   required: ['ok', 'summary'],
+}
+const ARCHIVE_RESULT = {
+  type: 'object',
+  properties: {
+    ok: { type: 'boolean' },
+    archiveStatus: { type: 'string', enum: ['awaiting-approval', 'awaiting-sync-approval', 'awaiting-choice', 'cancelled', 'archived', 'cleanup-pending', 'failed'] },
+    summary: { type: 'string' },
+    archivePath: { type: 'string' },
+    requiredChoices: { type: 'array', items: { type: 'string' } },
+  },
+  required: ['ok', 'archiveStatus', 'summary'],
 }
 
 const ctx = `OpenSpec change: ${id}. Feature: ${feature}. Modules: :${feature}:data (com.${feature}.data), :${feature}:presentation (com.${feature}.presentation).
@@ -149,12 +181,33 @@ Return ok=true only if G0a passes; summary = what the human must review (capabil
 // ---------------- Archive ----------------
 if (stage === 'archive') {
   phase('Archive')
+  if (Object.values(archiveChoices).includes('cancel')) {
+    return { change: id, stage, status: 'cancelled', summary: 'The human cancelled an archive confirmation or spec-sync choice; no archive action was requested.' }
+  }
   const arc = await agent(
     `${ctx}
-Stage: archive. If openspec/changes/${id}/.orchestrator/archive-approved does not exist, return ok=false. Otherwise run "openspec archive ${id} --yes",
-then remove .claude/orchestrator-active, and return ok=true with the archive path.`,
-    { label: 'coordinator:archive', agentType: 'feature-coordinator', schema: DONE })
-  return { change: id, stage, status: arc && arc.ok ? 'archived' : 'not-archived', summary: arc && arc.summary }
+Stage: archive. Explicit user responses for this invocation: ${JSON.stringify(archiveChoices)}.
+First verify openspec/changes/${id}/.orchestrator/archive-approved exists. If it does not, return ok=false, archiveStatus="awaiting-approval" and do not invoke a skill or change files.
+If archiveChoices.specs is "sync", also require the human-created openspec/changes/${id}/.orchestrator/archive-sync-approved marker to contain exactly "sync". If absent or different, return ok=false, archiveStatus="awaiting-sync-approval" and do not invoke a skill or change files.
+If archiveChoices.specs is "archive-without-sync" while that marker exists, return ok=false, archiveStatus="awaiting-choice", requiredChoices=["remove archive-sync-approved marker"], and ask the human to remove the stale sync marker before continuing.
+Invoke the Skill tool with skill "openspec-archive-change" and args "${id}". Follow the skill's status, task, artifact, collision, sync and post-sync checks. Treat only the explicit archiveChoices values above as the user's answers; if a required answer is absent, do not guess or continue past that prompt. Return ok=false, archiveStatus="awaiting-choice", requiredChoices=[the missing choice fields], and a concise question/options summary without syncing or moving the change. A supplied "cancel" means stop with archiveStatus="cancelled".
+If the skill completes the sync and archive move, return its exact archive path. Only then remove .claude/orchestrator-active and return ok=true, archiveStatus="archived". If the skill reports a post-move lifecycle/cleanup failure, return archiveStatus="cleanup-pending" with the actual archive path and do not ask the user to rerun the archive. On any other pause or failure, leave .claude/orchestrator-active in place and report the recovery step. Never create or modify either approval marker.`,
+    { label: 'coordinator:archive', agentType: 'feature-coordinator', schema: ARCHIVE_RESULT })
+  let archiveStatus = arc && arc.archiveStatus || 'failed'
+  if (archiveStatus === 'archived' && (!arc.ok || !arc.archivePath)) archiveStatus = 'failed'
+  const next = archiveStatus === 'awaiting-approval'
+    ? `Create openspec/changes/${id}/.orchestrator/archive-approved as the human, then rerun this workflow with stage "archive".`
+    : archiveStatus === 'awaiting-sync-approval'
+      ? `As the human, write exactly "sync" to openspec/changes/${id}/.orchestrator/archive-sync-approved, then rerun with the same archiveChoices.`
+      : archiveStatus === 'awaiting-choice'
+        ? `Rerun this workflow with stage "archive", provide the explicit answer(s) requested in archiveChoices: ${JSON.stringify(arc.requiredChoices || [])}, and perform any human-only marker action stated in the summary.`
+        : archiveStatus === 'cleanup-pending'
+          ? 'The skill already moved the change; resolve the reported lifecycle/cleanup issue without rerunning the archive.'
+          : undefined
+  return {
+    change: id, stage, status: archiveStatus, summary: arc && arc.summary,
+    archivePath: arc && arc.archivePath, requiredChoices: arc && arc.requiredChoices, next,
+  }
 }
 
 // ---------------- Implement ----------------

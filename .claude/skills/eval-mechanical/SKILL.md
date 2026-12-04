@@ -15,7 +15,7 @@ python3 -I scripts/orchestrator/gates/eval-mechanical.py --change <change-id> --
 
 | Gate | Checks |
 |---|---|
-| `preflight` | OpenSpec 1.15.x; prerequisites P1 (Navigation3 Hilt ViewModel factory) and P2 (feature plugin test setup); allowlist freshness |
+| `preflight` | OpenSpec 2.3.0 (exact version pin); prerequisites P1 (Navigation3 Hilt ViewModel factory) and P2 (feature plugin test setup); allowlist freshness |
 | `G0a` | `openspec validate --strict`; `isPlanningComplete`; every task has a role tag and `Req:`; every scenario has a test task; only the four expected capabilities |
 | `G0c` | module build files (plugin, namespace, no external deps, presentation → data, no own `:common:navigation` edge: the plugin adds it), `settings.gradle.kts` includes, `:app` dependency; with `--gradle`, assembles both modules and `:app` |
 | `G1` | data imports vs. allowlist, data visibility (D-10: only the manager interface, `model/` classes and the `<Feature>Module` object are public), test imports, test visibility (TR-6: everything `internal` except JUnit classes/abstract bases), `@see openspec … task` KDoc, data scenario coverage (`Scn:`), test weakening since `--base`; with `--gradle`, `:<feature>:data:testDebugUnitTest` |

@@ -3,24 +3,20 @@
 | | |
 |---|---|
 | Repository | `BaseApplication` (`:app`, `:core:data`, `:core:presentation`, `core/dependencies`, and feature modules) |
-| Status | Design proposal, not implemented |
-| OpenSpec version assumed | **v1.15.0** (latest release, 2026-10-24), verified against `Fission-AI/OpenSpec` `main` docs (`README.md`, `docs/cli.md`, `docs/commands.md`, `docs/customization.md`, `docs/concepts.md`, `docs/supported-tools.md`, `docs/agent-contract.md`, `docs/writing-specs.md`) |
+| Status | Implemented orchestrator; this document is the design and operating reference |
+| OpenSpec version pinned | **2.3.0**, installed CLI verified locally on 2026-12-04; the preflight gate requires this exact version |
 | Wiki baseline | `openwiki/` as generated on 2026-10-26 (`quickstart.md`, `core-data/*`, `core-presentation/*`, `core-dependencies/*`) |
 
 ---
 
-## 0. Implementation status (v1 scaffolding, 2026-10-26)
+## 0. Implementation status (OpenSpec 2.3.0 integration, validated 2026-12-04)
 
 This section supersedes conflicting details in the rest of the document and in the appendix drafts.
 
 **Verified in this repository**
-- OpenSpec **1.15.0** is installed and initialized with the **`core` profile**: commands `/opsx:propose`, `/opsx:explore`, `/opsx:apply`, `/opsx:update`, `/opsx:sync`,
-  `/opsx:archive` (`.claude/commands/opsx/`). The installed skills are `openspec-propose`, `openspec-explore`, `openspec-apply-change`, `openspec-update-change`,
-  `openspec-sync-specs` and `openspec-archive-change` (`.claude/skills/`).
-- `/opsx:verify` is **not installed** (it's expanded-profile only). The gates therefore don't depend on it. Mechanical checks plus the judged rubric replace it. If you enable the expanded
-  profile later (`openspec config profile` → `openspec update`), eval agents may use it as extra input.
-- A probe change confirmed that `openspec validate --strict` accepts a `.orchestrator/` folder inside a change, role-tagged task lines, and `x-` keys in `.openspec.yaml`.
-  `openspec new change` already writes `schema:` and `created:`, so agents must **append** `x-` keys only; redeclaring `schema:` makes `status` fail with "Map keys must be unique".
+- OpenSpec **2.3.0** is installed. `openspec config list` reports profile `custom` with the `propose`, `explore`, `apply`, `update`, `sync` and `archive` workflows. OpenSpec skills live under `.agents/skills/`; `.claude/skills/` contains symlinks to them. The old `.claude/commands/opsx/` command files have been removed.
+- The current project profile includes `openspec-propose`, `openspec-explore`, `openspec-apply-change`, `openspec-update-change`, `openspec-sync-specs` and `openspec-archive-change`, plus the `openspec` router skill. Optional workflows such as `openspec-verify-change`, `openspec-new-change`, `openspec-continue-change`, `openspec-ff-change`, `openspec-bulk-archive-change` and `openspec-onboard` are not installed. This orchestrator uses its mechanical gates and evaluator agents; it does not depend on an OpenSpec verify skill.
+- `openspec update --dry-run --json` reports no pending generated-file changes. The installed CLI exposes the `new change`, `status`, `instructions`, `validate` and `show` commands used by the orchestrator. Archiving is delegated to the `openspec-archive-change` skill under the explicit-choice protocol in §3.2.
 
 **Implemented files**
 
@@ -54,6 +50,7 @@ Workflow openspec-feature  args: {"feature": "<feature>", "stage": "plan", "requ
 Workflow openspec-feature  args: {"feature": "<feature>", "stage": "implement", "baseRef": "<git sha before implement>"}
 # review the feature; then: touch openspec/changes/add-<feature>-feature/.orchestrator/archive-approved
 Workflow openspec-feature  args: {"feature": "<feature>", "stage": "archive"}
+# if paused, rerun with the requested archiveChoices; for specs="sync", write exactly "sync" to .orchestrator/archive-sync-approved first
 ```
 
 ---
@@ -71,10 +68,10 @@ and every file, test and finding is traceable to a requirement/scenario and a wi
 | 0 | Module team (module agent → module eval) | `:<feature>:data` + `:<feature>:presentation` Gradle modules, wired into `settings.gradle.kts` and `:app`, reviewed against `openwiki/core-dependencies` |
 | 1 | Data team (data → data test → data eval) | Retrofit API, DTOs/models, `I<Feature>Manager`/`<Feature>ManagerImpl`, Hilt modules, scenario-mapped unit tests |
 | 2 | Presentation team (ViewModel + analytics ∥ view → presentation eval) | Contract, ViewModel, UI models, screens, Navigation3 destinations/entries/graph, Hilt navigation module, analytics views/events and tracking |
-| 3 | Testing team | Feature-level integration ("end-to-end") tests on the JVM, then `openspec archive` |
+| 3 | Testing team | Feature-level integration ("end-to-end") tests on the JVM, then human-approved `openspec-archive-change` |
 
 Two rules make "build as the recipes prescribe, on the core as the wiki describes it" enforceable rather than aspirational: (1) **read-only zones** (`core/**`, `core/dependencies/**`, `openwiki/**`,
-`openspec/specs/**`) guarded by Claude Code hooks and verified by a content-hash gate (RO-1), and (2) **eval agents** that combine mechanical checks (build, `openspec validate --strict`, an import/dependency
+`openspec/specs/**`) guarded by Claude Code hooks and verified by a content-hash gate (RO-1); the sole exception is the archive skill's human-authorized sync to paths represented by the active change's delta specs. (2) **eval agents** combine mechanical checks (build, `openspec validate --strict`, an import/dependency
 **allowlist** derived from the wiki, Detekt) with an LLM-judged rubric in which every rule cites a recipe step or a wiki page.
 
 **Before the first run**, three human-approved prerequisites are required (§2). The most important is a small core fix so Navigation3 can create Hilt ViewModels.
@@ -91,12 +88,12 @@ handful of **skills** (wiki loading, eval checks), and **PreToolUse hooks** for 
 
 | Step | Command / result |
 |---|---|
-| Install CLI | `brew install openspec`, or `curl -fsSL https://raw.githubusercontent.com/Fission-AI/OpenSpec/main/scripts/binary/install.sh \| sh`, or `npm install -g @fission-ai/openspec@latest` (Node ≥ 20.19.0). Pin **1.15.0** in the team README. |
-| Initialize | `openspec init --tools claude --profile custom` (non-interactive), then `openspec config profile` to enable the **expanded workflow** (`/opsx:new`, `/opsx:continue`, `/opsx:ff`, `/opsx:verify`, `/opsx:bulk-archive`, `/opsx:onboard`) and `openspec update` to apply it. `/opsx:verify` is used by the eval gates. |
-| Generated files (per `docs/cli.md` "What it creates" and `docs/supported-tools.md`) | `openspec/specs/`, `openspec/changes/`, `openspec/config.yaml`; Claude Code skills in `.claude/skills/openspec-*/SKILL.md`; Claude Code commands in `.claude/commands/opsx/<id>.md` (invoked as `/opsx:<id>`). |
+| Install CLI | Install the team's approved OpenSpec distribution at **2.3.0**. Preflight requires the exact `openspec --version` output `2.3.0`; run a pilot before changing this pin. |
+| Initialize/update | `openspec init --tools claude --profile custom --scope project`, then `openspec update`. The current profile is `custom`; do not enable optional workflows unless the project adopts them. |
+| Generated files (verified in this repository) | `openspec/specs/`, `openspec/changes/`, `openspec/config.yaml` (including `skillsScope: project`); OpenSpec skills under `.agents/skills/`; `.claude/skills/` symlinks for Claude Code discovery. This update no longer provides the old `.claude/commands/opsx/<id>.md` slash-command layout. |
 | Telemetry | Optional opt-out: `openspec config set telemetry.enabled false` or `OPENSPEC_TELEMETRY=0`. |
-| `AGENTS.md` | v1.15 **does not create or edit `AGENTS.md`** (`docs/supported-tools.md`: "No `AGENTS.md` is created or edited"; older versions used marker blocks). The existing `<!-- OPENWIKI:START -->…<!-- OPENWIKI:END -->` block is untouched. Add, by hand, a short `## Feature orchestration` section **outside** the OpenWiki markers pointing to `openspec/config.yaml` and this document. |
-| Verify after init | `openspec --version` (expect 1.15.0); `ls .claude/commands/opsx .claude/skills`. Record the **exact skill folder names** (`openspec-*`) in §10, because agents invoke those skills by name. **Not verified** here because OpenSpec isn't installed yet. |
+| `AGENTS.md` | Keep this repository-owned file and its OpenWiki retrieval guidance intact. The OpenSpec 2.3.0 update in this working tree did not modify it. |
+| Verify after update | Confirm `openspec --version` is exactly `2.3.0`, inspect `openspec config list`, and confirm `.agents/skills/` plus `.claude/skills/` symlinks. The current profile installs the six project workflows listed in §0; it does not install optional `verify`, `new-change`, `continue-change`, `ff-change`, `bulk-archive-change` or `onboard` skills. |
 
 ### 2.2 Build and core prerequisites (ranked; each requires human approval)
 
@@ -131,8 +128,7 @@ After approving P1–P3, regenerate the wiki (the OpenWiki workflow) so agents r
 
 **Change granularity: one OpenSpec change per feature** (`add-<feature>-feature`, kebab-case as required by `openspec new change`), with **four capabilities**:
 `<feature>-module`, `<feature>-data`, `<feature>-presentation`, `<feature>-analytics`.
-Justification: one proposal/approval per feature; cross-team contracts live in a single `design.md`; `tasks.md` gives one progress view; a single `openspec archive`
-merges all capability specs atomically. One-change-per-team was rejected because it splits the contract, needs four approvals and four archives, and OpenSpec has no
+Justification: one proposal/approval per feature; cross-team contracts live in a single `design.md`; `tasks.md` gives one progress view; the `openspec-archive-change` skill assesses and syncs all capability deltas in one archive flow. One-change-per-team was rejected because it splits the contract, needs four approvals and four archives, and OpenSpec has no
 cross-change dependency mechanism. Team scoping is achieved with **task sections + role tags** instead.
 
 ```
@@ -163,16 +159,18 @@ to `docs/orchestrator/runs/<change-id>/` (to be verified in the pilot).
 
 | Stage | Trigger | Who | Gate |
 |---|---|---|---|
-| Explore (optional) | `/opsx:explore <feature idea>` | Human + coordinator | none |
+| Explore (optional) | Invoke the `openspec-explore` skill | Human + coordinator | none |
 | Scaffold | `openspec new change add-<feature>-feature --description "<one line>" --json` | Coordinator | none |
-| Plan artifacts | `openspec status --change <id> --json` → for each `ready` artifact: `openspec instructions <artifact> --change <id> --json`, then write it. (Interactive equivalent: `/opsx:ff <id>` or `/opsx:continue`.) | Coordinator | — |
+| Plan artifacts | `openspec status --change <id> --json` → for each `ready` artifact: `openspec instructions <artifact> --change <id> --json`, then write it. The current workflow delegates planning to `feature-coordinator`. | Coordinator | — |
 | Validate plan | `openspec validate <id> --strict --json` (exit 0 required) | Coordinator | **G0a** |
 | Approve plan | Human reviews `openspec show <id>` / `openspec view` | Human | **G0b** (no code before this) |
-| Implement | Per agent: `openspec instructions apply --change <id> --json`, then implement its own tagged tasks and check them off in `tasks.md`. (Interactive equivalent: `/opsx:apply <id>`.) | Phase agents | G1…G3 per phase |
-| Revise plan | `/opsx:update <id>` (or edit artifacts) + re-validate | Coordinator only | Human approval if scope changes (§3.6) |
-| Verify | `/opsx:verify <id>` (expanded profile) + mechanical checks | Eval agents / testing team | G1, G2, G3 |
-| Archive | `openspec archive <id> --yes` (merges deltas into `openspec/specs/`, moves the change to `changes/archive/YYYY-MM-DD-<id>/`) | Coordinator, after human OK | **G4** |
+| Implement | Per agent: `openspec instructions apply --change <id> --json`, then implement its own tagged tasks and check them off in `tasks.md` | Phase agents | G1…G3 per phase |
+| Revise plan | Invoke the `openspec-update-change` skill or edit artifacts, then re-validate | Coordinator only | Human approval if scope changes (§3.6) |
+| Verify | Project mechanical gates plus role-evaluator reviews; this profile has no OpenSpec verify skill | Eval agents / testing team | G1, G2, G3 |
+| Archive | Invoke `openspec-archive-change` through `openspec-feature` only after `.orchestrator/archive-approved`; pause for its explicit warning and sync choices | Coordinator, after human OK | **G4** |
 | Lint archives (CI, optional) | `openspec validate --archived` (fails if an archived change has unchecked tasks) | CI | — |
+
+**Archive integration (selected: migrate to the OpenSpec skill).** The `openspec-feature` workflow invokes `openspec-archive-change` only after `.orchestrator/archive-approved` exists. That marker authorizes entering the archive workflow; it does not answer the skill's separate questions about incomplete artifacts/tasks or whether to sync delta specs. The workflow pauses and returns those choices to the human, then resumes only with explicit `archiveChoices` (`confirm`/`cancel` for warnings; `sync`/`archive-without-sync`/`cancel` when delta specs need a decision). A `specs: "sync"` response additionally requires a human-created `.orchestrator/archive-sync-approved` file containing exactly `sync`; if changing the choice to `archive-without-sync`, the human must remove that file. The coordinator cannot create or change either marker. The skill performs its own sync assessment, post-sync verification and archive move. The guard allows only the coordinator's matching delta-spec targets and canonical archive move after the relevant human approvals, while blocking unrelated writes.
 
 ### 3.3 Phases, sequencing and gates
 
@@ -203,9 +201,9 @@ flowchart TD
     G2 --> T[Phase 3: testing team]
     T -->|defect| D1
     T -->|defect| P1
-    T --> G3{G3 /opsx:verify + all tests}
+    T --> G3{G3 all tests + mechanical/evaluator gates}
     G3 --> G4{G4 human approves archive}
-    G4 --> ARC[openspec archive --yes]
+    G4 --> ARC[openspec-archive-change skill]
 ```
 
 | Gate | Entry | Exit (all required) |
@@ -215,8 +213,8 @@ flowchart TD
 | G0c | Section 0 tasks checked | `./gradlew :<feature>:data:assembleDebug :<feature>:presentation:assembleDebug :app:assembleDebug` succeeds; mechanical M-1…M-5 pass; module-eval verdict `PASS` (judged M-6…M-10 against `openwiki/core-dependencies`) |
 | G1 | Section 1 tasks checked | `:<feature>:data:testDebugUnitTest` green; every `<feature>-data` scenario has ≥1 test; data-eval verdict `PASS` |
 | G2 | Section 2 tasks checked | `:<feature>:presentation:compileDebugKotlin` + `:app:assembleDebug` green; mechanical S-1/VIS-1/CN-1 pass; presentation-eval verdict `PASS` |
-| G3 | Section 3 tasks checked | all feature unit/integration tests green; `/opsx:verify` reports 0 CRITICAL; `openspec validate <id> --strict` still green |
-| G4 | G3 | Human approval → `openspec archive <id> --yes` |
+| G3 | Section 3 tasks checked | all feature unit/integration tests green; mechanical G3 checks and evaluator verdicts pass; `openspec validate <id> --strict` still green |
+| G4 | G3 | Human creates `archive-approved`; the archive skill collects any additional warning/sync choices and performs the sync/move |
 
 **Parallelism:** Phases are sequential. Inside Phase 2, the ViewModel agent and the view agent run **in parallel** because the contract (state/event/effect types and
 UI models) is fixed in `design.md` §"Presentation contract" during planning and they own disjoint files (§5). Analytics belongs to the ViewModel agent, which writes the analytics scaffold and the tracking calls in the ViewModel it owns, so no
@@ -259,7 +257,9 @@ operations:
       - If a task is impossible without leaving your owned paths or adding a dependency, stop and report a SPEC-CHANGE request.
   archive:
     guidance:
-      - Archive only after the human approves; use --yes.
+      - Use openspec-archive-change only after the human-created archive-approved marker exists.
+      - Do not infer warning confirmations or spec-sync choices from that marker; pause for explicit archiveChoices.
+      - If archiveChoices.specs is sync, require the human-created archive-sync-approved marker containing exactly sync before syncing.
 ```
 
 **Keeping it in sync:** the context points to wiki **paths**, not copied facts, so a regenerated wiki is picked up automatically. The allowlist (§7.1) is the only
@@ -282,7 +282,7 @@ derived artifact. Regenerate it whenever `openwiki/.last-update.json` changes (a
 
 1. Any agent that finds the spec wrong, ambiguous or unimplementable within its constraints **stops** and writes `.orchestrator/requests/spec-change-<n>.md` (or `core-change-<n>.md` for a core change). Nothing in the workflow reads that folder, so every gate checks it deterministically (REQ-1): an unresolved request stops the run and returns it to a human, who renames it to `resolved-<name>.md` once handled
    (task id, requirement, problem, evidence, proposed delta).
-2. The coordinator evaluates it. For a **clarification without scope change** (for example a field name), it updates `design.md`/spec delta via `/opsx:update <id>` or a direct edit,
+2. The coordinator evaluates it. For a **clarification without scope change** (for example a field name), it updates `design.md`/spec delta via the `openspec-update-change` skill or a direct edit,
    runs `openspec validate <id> --strict`, and notes it in the run log. For a **scope change** (new/removed requirement or behavior), it does not decide: a subagent cannot ask the user, so it records its recommendation in `.orchestrator/decisions.md` and stops, and the human decides (re-approval of G0b).
 3. Affected unchecked tasks are rewritten. Already-checked tasks that are invalidated are **unchecked** with a note, and their owner re-runs.
 4. No agent may "fix" a spec by implementing something different and noting it afterwards. The eval rubric treats untraceable behavior as a FAIL (rule TR-2).
@@ -325,16 +325,16 @@ deleting or skipping tests, checking tasks they don't own, and touching other fe
 
 | Agent | Purpose | OpenSpec interaction | Done when |
 | --- | --- | --- | --- |
-| **Coordinator** | Plan, gate, route, archive | `new change`, `status`, `instructions <artifact>`, `validate --strict`, `/opsx:update`, `/opsx:verify`, `archive --yes` | G4 archived, or run escalated |
+| **Coordinator** | Plan, gate, route, archive | `new change`, `status`, `instructions <artifact>`, `validate --strict`, `openspec-update-change` skill when needed, `openspec-archive-change` with explicit user-choice pauses | G4 archived, or run escalated |
 | **Module (0.1)** | Create and wire modules | `instructions apply`; checks off `[module]` tasks; owns fixes for module-eval findings | G0c |
 | **Module eval (0.2)** | Strict `core-dependencies` wiki compliance of Phase 0 | `show --json --deltas-only`; mechanical G0c + judged review | verdict written |
 | **Data (1.1)** | API, DTOs, models, manager, repository, DI | `[data]` tasks; owns fixes for failing tests and data-eval findings | its tasks checked; data module compiles; zero open findings assigned to it |
 | **Data test (1.2)** | Scenario-mapped unit tests | `[data-test]` tasks | every `<feature>-data` scenario covered; failures reported with attribution |
-| **Data eval (1.3)** | Strict wiki compliance of Phase 1 | runs `/opsx:verify` (scoped) + checks | verdict written |
+| **Data eval (1.3)** | Strict wiki compliance of Phase 1 | mechanical G1 checks plus rubric review of owned changes | verdict written |
 | **ViewModel (2.1)** | Contract, ViewModel, UI models/mappers, analytics views/events and tracking calls | `[viewmodel]` and `[analytics]` tasks | compiles against the data API surface; contract matches `design.md`; every *Analytics map* entry exists and is called once |
 | **View (2.2)** | Screens, destinations, entries, graph, Hilt navigation module | `[view]` tasks | compiles; registration matches `design.md` → *Navigation* |
-| **Presentation eval (2.4)** | Strict wiki compliance of Phase 2 (incl. analytics) | `/opsx:verify` (scoped) + checks | verdict written |
-| **Testing team (3)** | Feature-integration tests + final verify | `[testing]` tasks; runs `/opsx:verify <id>` | G3 |
+| **Presentation eval (2.4)** | Strict wiki compliance of Phase 2 (incl. analytics) | mechanical G2 checks plus rubric review of owned changes | verdict written |
+| **Testing team (3)** | Feature-integration tests + final verify | `[testing]` tasks; runs feature tests and the G3 mechanical gate | G3 |
 
 Not repeated here, because each has one home: **wiki pages** per role in the `wiki-context` skill, **owned paths and outputs** in §6.1 and §6.2, **rules** in [`rubric.md`](rubric.md), **tools and model** in each agent's frontmatter.
 
@@ -446,7 +446,7 @@ The rubric is in [`rubric.md`](rubric.md) (rule IDs M-*, D-*, D-T*, VM-*, VIS-1,
 
 | Mechanical (script/skill `eval-mechanical`, deterministic, runs first) | Judged (eval agent) |
 |---|---|
-| Gradle assemble/compile/test, module build-file checks (M-1…M-4), shared-destination folder check (CN-1), `openspec validate --strict --json`, `openspec status --json`, import scan vs. allowlist, forbidden-symbol grep (V-1, V-K1, V-K3, V-K4), visibility scan (VIS-1, TR-6; D-10 for data main), dependency diff (M-5), scenario coverage (TR-1), diff-shape checks (D-T4, TR-3), Detekt delta (W) | architecture conformance (D-2…D-7, VM-2…VM-5, V-2, V-N1/N2/N4, V-K2/K5, AN-1/AN-2, TR-2), using the wiki section cited by each rule, `/opsx:verify` output (completeness/correctness/coherence) as input |
+| Gradle assemble/compile/test, module build-file checks (M-1…M-4), shared-destination folder check (CN-1), `openspec validate --strict --json`, `openspec status --json`, import scan vs. allowlist, forbidden-symbol grep (V-1, V-K1, V-K3, V-K4), visibility scan (VIS-1, TR-6; D-10 for data main), dependency diff (M-5), scenario coverage (TR-1), diff-shape checks (D-T4, TR-3), Detekt delta (W) | architecture conformance (D-2…D-7, VM-2…VM-5, V-2, V-N1/N2/N4, V-K2/K5, AN-1/AN-2, TR-2), using the wiki section cited by each rule and the requirement/test traceability evidence |
 
 The judged pass only runs if the mechanical pass has no CRITICAL findings, which saves tokens.
 
@@ -479,7 +479,7 @@ The coordinator routes each finding to `owner`. **Max iterations:** 3 eval round
 | Testing-team defect | Attributed to the data or presentation owner by the failing layer; the owner fixes; the testing team re-runs | 3 per defect | Human |
 | Spec change request | §3.6 | — | Human if scope changes |
 
-**Progress preservation:** checked boxes in `tasks.md` are the durable state (`/opsx:apply` resumes from them). Each gate passing creates a git commit (`chore(openspec): <id> G1 passed`)
+**Progress preservation:** checked boxes in `tasks.md` are the durable state; `openspec-apply-change` resumes from them when invoked. Each gate passing creates a git commit (`chore(openspec): <id> G1 passed`)
 on a feature branch `feature/<id>`, so a failed later phase never loses earlier work. On escalation, the run stops with the change active (not archived) and the latest verdicts in `.orchestrator/`.
 
 ---
@@ -511,10 +511,10 @@ git worktree add /tmp/detekt-<id> HEAD && (cd /tmp/detekt-<id> && ./gradlew :<f>
 
 # Testing (G3)
 ./gradlew :<f>:data:testDebugUnitTest :<f>:presentation:testDebugUnitTest
-/opsx:verify add-<f>-feature        # expanded profile; 0 CRITICAL required
+python3 -I scripts/orchestrator/gates/eval-mechanical.py --change add-<f>-feature --feature <f> --gate G3 --gradle  # plus PASS from the role evaluator
 
 # Archive (G4, after human approval)
-openspec archive add-<f>-feature --yes
+# Invoke openspec-archive-change through openspec-feature with explicit archiveChoices
 openspec validate --archived       # optional CI lint
 ```
 Detekt note: `configureDetekt` sets `autoCorrect = true` (`core-dependencies/code-quality.md`), so run it in a disposable worktree. Its findings are warnings here because the
@@ -539,7 +539,7 @@ OpenSpec itself recommends high-reasoning models for planning and implementation
 
 One file per role. The file's frontmatter (`model`, `tools`) and body are authoritative; this document doesn't repeat them. Planning, evaluation and judgment roles use a high-reasoning model, scoped code-writing roles a faster one. Eval agents have no Write/Edit access to source.
 
-### 10.3 Skills (`.claude/skills/`)
+### 10.3 Skills (`.claude/skills/` for project skills; `.agents/skills/` for OpenSpec-generated skills)
 
 | Skill | Purpose |
 |---|---|
@@ -549,12 +549,12 @@ One file per role. The file's frontmatter (`model`, `tools`) and body are author
 | `recipes-presentation` | Hand-written orchestrator procedure for the presentation layer (layout, ownership, what each design section requires; how a core API is called lives in the wiki's *Usage examples*, where it is regenerated with the source): an index plus topic files (`viewmodel`, `navigation`, `screen-ui`, `forms`, `analytics`, `testing`), each with Use when / Steps / Snippet / Rules / Reference. Preloaded by the viewmodel, view, testing and presentation eval agents through the `skills:` frontmatter field; the agent reads the topic file for its task |
 | `recipes-data` | Same format for the data layer: `feature-data` (API service, DTOs, models, manager, Hilt modules, and when a core service may be used) and `testing`. Preloaded by the data, data-test and data eval agents |
 | `recipes-module` | Same format for the module scaffold: build files, manifests, settings and app wiring (a single `SKILL.md`, no topic files). Preloaded by the module and module eval agents |
-| `openspec-*` (installed by OpenSpec) | Apply/verify/archive workflows. The exact skill names are recorded after `openspec init` (§2.1); the workflow calls the CLI directly so it doesn't depend on them |
+| OpenSpec-generated skills | Current profile: `openspec` router plus `openspec-propose`, `openspec-explore`, `openspec-apply-change`, `openspec-update-change`, `openspec-sync-specs` and `openspec-archive-change`, stored in `.agents/skills/` and linked from `.claude/skills/`. The feature workflow delegates archiving to `openspec-archive-change` and mediates its explicit user choices as described in §3.2 |
 
 ### 10.4 Hooks (`.claude/settings.json`)
 
 - **PreToolUse `Edit|Write|MultiEdit|NotebookEdit|Bash`** → `scripts/orchestrator/guard/guard-paths.sh` (wrapper) → `scripts/orchestrator/guard/guard.py`: denies the read-only zones (`core/`, `openwiki/`, `openspec/specs/`, `gradle/`, the kit, root build files, repository instruction files) and, per `agent_type`, any path outside the role's ownership globs. Verified: hook input carries `agent_type` inside subagents; the `ORCH_ROLE` fallback is not needed. Any error blocks (fail closed).
-- **Bash rules** (same hook) → deny `openspec archive` unless `.orchestrator/archive-approved` exists; denies `git push`, and denies `./gradlew detekt` outside a worktree.
+- **Bash/file rules** (same hook) → route archiving through the archive skill; allow its exact active-change-to-canonical-archive move only after `archive-approved`; allow main-spec edits only for delta targets when both human markers exist and the sync marker contains `sync`; keep approval markers human-owned; deny `git push` and `./gradlew detekt` outside a worktree.
 - **PostToolUse `Write`** → warns if a new `.kt` file has no `@see openspec … task` reference (TR-1 early feedback).
 
 ### 10.5 Worktrees
@@ -569,10 +569,10 @@ Within a run, agents share the worktree: ownership is disjoint (§6.1), so paral
 | Risk | Mitigation |
 |---|---|
 | Wiki drift (code changes, wiki stale) | Allowlist stamp check before each run; the OpenWiki daily workflow; agents verify cited APIs with Grep before using them (prompt rule) |
-| Spec drift during implementation | §3.6 protocol; TR-2; `/opsx:verify` coherence dimension at G3 |
+| Spec drift during implementation | §3.6 protocol; TR-2; G3 requirement traceability and evaluator review |
 | Hallucinated APIs | Compile gates per phase; import allowlist; `data-api-surface.json` diff; eval citations required |
 | Flaky tests (Robolectric, timing) | `UnconfinedTestDispatcher`/`runTest` pattern from `BaseTest`; one automatic re-run before a failure counts; flaky tests flagged W, not fixed by weakening |
-| OpenSpec version changes (command names, file layout) | Pin 1.15.0; the workflow uses the documented CLI JSON contract (`docs/agent-contract.md`) rather than slash commands; `openspec update` only with a pilot re-run |
+| OpenSpec version changes (command names, file layout) | Pin exactly 2.3.0; preflight rejects other versions. Run `openspec update` only with a pilot re-run and deliberate validation of command output, skill paths and archive-skill prompts/choices (§3.2) |
 | Core prerequisites not approved | P1/P2 are blocking: the workflow refuses to start Phase 1/2 when a pre-flight check fails (`grep HasDefaultViewModelProviderFactory` in the decorator; `configureTests()` in the feature plugins) |
 | Token cost | Mechanical checks before judged ones; per-role wiki page lists; resumable workflow; Haiku-class models could later run the mechanical-summary steps |
 | Agents editing outside ownership | Hooks + leases; TR-3 diff check |
@@ -605,7 +605,7 @@ Within a run, agents share the worktree: ownership is disjoint (§6.1), so paral
 | Test team size | "Team" vs. single responsibility | One agent in v1 |
 | Presentation testing | Not assigned to a presentation agent | ViewModel unit tests are part of the testing team's tier 1 (feature-integration through the ViewModel) |
 | Core changes | Requests implicitly need P1/P2 | Human-approved prerequisites; agents never edit core |
-| OpenSpec command set | "Triggered through OpenSpec commands" | Slash commands for interactive use; the workflow uses the CLI (`new change`, `status`, `instructions`, `validate`, `archive`) plus `/opsx:verify`, all verified in the v1.15 docs |
+| OpenSpec command/skill set | "Triggered through OpenSpec commands" | OpenSpec 2.3.0 project skills are invoked by skill name; the custom workflow uses CLI commands (`new change`, `status`, `instructions`, `validate`) plus mechanical/evaluator gates and `openspec-archive-change` for archiving. No `/opsx:*` commands or OpenSpec verify skill are assumed |
 
 ---
 
@@ -862,10 +862,8 @@ See [`rubric.md`](rubric.md) (rule IDs M-*, D-*, D-T*, VM-*, V-*, V-N*, V-K*, V-
 
 ## Sources
 
-- OpenSpec v1.15.0: `README.md`, `docs/cli.md` (Human vs Agent Commands, `init`, `update`, `new change`, `status`, `instructions`, `validate`, `archive`, metadata `x-` keys),
-  `docs/commands.md` (`/opsx:*` core and expanded profiles, legacy `/openspec:*`), `docs/customization.md` (`openspec/config.yaml` `context`/`rules`/`operations`, schemas),
-  `docs/concepts.md` (artifacts, delta sections), `docs/supported-tools.md` (Claude Code paths; no `AGENTS.md` edits), `docs/agent-contract.md` (JSON shapes, exit codes),
-  `docs/writing-specs.md` (SHALL/MUST, observable requirements).
+- OpenSpec v2.3.0 installed CLI: `openspec --help`, `openspec new change --help`, `openspec status --help`, `openspec instructions --help`, `openspec archive --help`, `openspec config list`, and `openspec update --dry-run --json`; generated project skill layout verified in `.agents/skills/` and `.claude/skills/`.
+  The CLI archive warning and this repository's approval-marker workflow are documented in §3.2; re-check them on any version upgrade.
 - Repository wiki: `openwiki/quickstart.md`; `openwiki/core-data/{overview,network,cache,analytics,security,testing,recipes,permission,activity-result}.md`;
   `openwiki/core-presentation/{overview,app-and-activity,base-architecture,coroutines,navigation3,theme,theme-tokens,components-*,forms,form-fields,testing,recipes}.md`;
   `openwiki/core-dependencies/{overview,config,dependency-visibility,plugin-feature-data,plugin-feature-presentation,plugin-app,version-catalog,code-quality,recipes}.md`.

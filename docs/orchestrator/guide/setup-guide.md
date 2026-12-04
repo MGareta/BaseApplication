@@ -30,12 +30,12 @@ feature request
   → Phase 1  data team      (data agent ⇄ data test agent → data eval)          ─ G1
   → Phase 2  presentation   (viewmodel + analytics ∥ view → presentation eval)  ─ G2
   → Phase 3  testing team   (feature-integration tests, defects routed back)     ─ G3
-  → human approves (G4) → openspec archive
+  → human approves (G4) → openspec-archive-change skill
 ```
 
 Two mechanisms make "build as the recipes prescribe, on the core as the wiki describes it" enforceable instead of a wish:
 
-1. **Read-only zones** guarded by a Claude Code hook and verified by a content-hash gate (RO-1): agents can't edit core modules, the wiki, the accepted specs or the orchestrator itself.
+1. **Read-only zones** guarded by a Claude Code hook and verified by a content-hash gate (RO-1): feature agents can't edit core modules, the wiki, accepted specs or the orchestrator itself; only the archive skill may sync delta-matched specs when the human has created both required approval markers.
 2. **Eval agents** at every gate: a deterministic script runs first (build, imports against an allowlist derived from the wiki,
    scenario coverage), then a read-only reviewer applies a rubric in which every rule cites a recipe step or a wiki section.
 
@@ -50,7 +50,7 @@ Findings go back to the builder in a bounded loop (3 rounds). Anything beyond a 
 |---|---|---|
 | Claude Code | Agents, skills, hooks, workflows | `claude --version` |
 | OpenWiki (skill + MCP server) | Generates and serves the wiki | the `openwiki` skill and the `openwiki_*` MCP tools are available in a session |
-| OpenSpec **≥ 1.15** | Spec-driven change lifecycle | `openspec --version` |
+| OpenSpec **2.3.0** | Pinned spec-driven change lifecycle | `openspec --version` (must report `2.3.0`) |
 | Python 3 (standard library only) | Mechanical gate script | `python3 --version` |
 | `jq` | Guard hook parses tool input | `jq --version` |
 | Node (optional) | Syntax-checking the workflow script | `node --version` |
@@ -158,13 +158,14 @@ The wiki answers **what the core is and how its API is called**: facts, constrai
 ## 5. Step 3: Install and configure OpenSpec
 
 ```bash
-openspec init --tools claude          # creates openspec/{specs,changes}, config.yaml, .claude/skills/openspec-*, .claude/commands/opsx/*
-openspec --version                    # record it
-ls .claude/commands/opsx .claude/skills
+openspec init --tools claude --profile custom --scope project
+openspec update
+openspec --version                 # this repository pins 2.3.0
+openspec config list               # confirm the selected profile/workflows
+ls -l .agents/skills .claude/skills
 ```
 
-What you get with the default `core` profile (v1.15): `/opsx:propose`, `/opsx:explore`, `/opsx:apply`, `/opsx:update`, `/opsx:sync`, `/opsx:archive`,
-and the matching `openspec-*` skills. `/opsx:verify` only exists in the expanded profile, so the gates in this setup don't depend on it.
+In this repository, OpenSpec 2.3.0 uses `skillsScope: project`: generated project skills live under `.agents/skills/`, with `.claude/skills/` symlinks for Claude Code discovery. The current `custom` profile installs the `propose`, `explore`, `apply`, `update`, `sync` and `archive` skills, plus the OpenSpec router skill. It does not create `.claude/commands/opsx/` or `/opsx:*` commands. Optional skills such as `openspec-verify-change`, `openspec-new-change`, `openspec-continue-change`, `openspec-ff-change`, `openspec-bulk-archive-change` and `openspec-onboard` are not installed; this orchestrator uses its own mechanical gates and evaluator agents rather than an OpenSpec verify skill.
 
 The CLI commands the orchestrator uses (all have `--json`):
 
@@ -175,7 +176,7 @@ The CLI commands the orchestrator uses (all have `--json`):
 | `openspec instructions <artifact\|apply\|archive> --change <id> --json` | Templates, context and task lists for agents |
 | `openspec validate <id> --strict --json` | Gate G0a and G3 |
 | `openspec show <id> --json --deltas-only` | Requirements and scenarios for coverage checks and human review |
-| `openspec archive <id> --yes` | Final merge of the deltas into `openspec/specs/` |
+| `openspec-archive-change` skill (through `openspec-feature`) | Assesses deltas, applies a human-chosen sync decision, verifies synced specs, then moves the change to the archive |
 
 Before relying on anything, **probe it**: create a throw-away change, add the extra things you plan to put in it (a `.orchestrator/` run-state folder,
 role-tagged task lines, custom `x-` keys in `.openspec.yaml`), run `openspec validate --strict`, then delete it.
@@ -204,7 +205,11 @@ rules:
   tasks:    [sections 0. Module / 1. Data / 2. Presentation / 3. Testing; one role tag per line; "Req: <capability>/<Requirement>"; test tasks add "Scn: <Scenario>"]
 operations:
   apply:   { guidance: [only your role's tasks; read your wiki pages first; add "@see openspec <id> task <n.m>" to new files; stop and file a spec-change request if blocked; the gates report an unresolved request as REQ-1 and stop the run] }
-  archive: { guidance: [archive only when .orchestrator/archive-approved exists] }
+  archive:
+    guidance:
+      - Use openspec-archive-change only when .orchestrator/archive-approved exists.
+      - The marker is not a response to warning or sync prompts; collect explicit archiveChoices.
+      - For sync, require human-created .orchestrator/archive-sync-approved containing exactly "sync".
 ```
 
 The **role tags** (`[module]`, `[data]`, `[data-test]`, `[viewmodel]`, `[view]`, `[analytics]`, `[testing]`) and the `Req:`/`Scn:` suffixes are what make
@@ -376,10 +381,12 @@ Keep each recipe under 500 lines with the critical steps first, because only the
 [`scripts/orchestrator/guard/guard-paths.sh`](../../scripts/orchestrator/guard/guard-paths.sh) is a `PreToolUse` hook. It's active only while
 `.claude/orchestrator-active` exists (the workflow creates it at the start of `implement` and removes it after archive), so normal development is unaffected.
 It blocks (exit 2, message to the agent):
-- edits to core modules, the wiki, `openspec/specs/`, `openspec/config.yaml`, root build files, the orchestrator's own files and repository-specific protected sample-module paths (guardrails, not implementation baselines);
-- `openspec archive` without `.orchestrator/archive-approved`;
-- `git push`;
-- shell writes (`sed -i`, redirections, `tee`) into read-only zones.
+- edits to core modules, the wiki, `openspec/config.yaml`, root build files, the orchestrator's own files and repository-specific protected sample-module paths (guardrails, not implementation baselines);
+- archive requests are routed through `openspec-archive-change`, with the skill's canonical move gated on human approval;
+- writes to `openspec/specs/` except the feature coordinator's exact delta-spec targets when both human-created archive markers exist (`archive-approved` and `archive-sync-approved` containing exactly `sync`);
+- creation or modification of either archive approval marker by an agent;
+- change/archive moves except the feature coordinator's canonical active-change-to-archive move after `archive-approved`, with a collision check;
+- `git push` and shell writes (`sed -i`, redirections, `tee`) into other read-only zones.
 
 Register it in `.claude/settings.json`:
 
@@ -397,13 +404,13 @@ Register it in `.claude/settings.json`:
 The wrapper only starts `python3 -I scripts/orchestrator/guard/guard.py` (it blocks if python3 is missing); the rules live in `guard.py`: `READONLY_ZONES`, `ROLE_PATHS` (what each `agent_type` may edit) and the Bash checks. Port it by editing those lists: iOS `Packages/Core*/*`, `*.xcodeproj/*`, `Tuist/*`, `Package.resolved`; Flutter `packages/core_*/*`,
 the root `pubspec.yaml`, `pubspec.lock`, `melos.yaml`, `analysis_options.yaml`.
 
-Prove it works: create the marker, try a blocked command (for example `openspec archive zz-probe --yes`), confirm the block message, remove the marker.
+Prove it with the unit tests: `python3 -I scripts/tests/test_guard.py`. They verify that approval markers are human-owned, the archive skill can move only to a human-approved canonical target, and spec writes are limited to delta targets after both sync markers are present. The tests use isolated fixtures and do not move a real change.
 
 Per-role ownership is enforced at write time through `agent_type` (builders write only their own paths, evaluators only verdict files and run read-only commands); the eval agents still diff against the ownership map afterwards. The hook cannot parse arbitrary interpreters (`python -c`), so RO-1 (content hashes of the read-only zones) is the backstop. Test the rules with `python3 -I scripts/tests/test_guard.py`.
 
 ### Unattended runs
 
-`python3 -I scripts/orchestrator/runner/run.py --feature <f> --stage plan --request "..."` (then `implement --base-ref <sha>`, `archive`) starts the workflow headless with `--permission-mode dontAsk`, a run-scoped permission profile passed with `--settings` (deny rules for the read-only zones, applied to subagents too, and only for this launch) and `--max-budget-usd` (default 20). Each stage's JSON result is saved under `.orchestrator/run-result-<stage>.json`; extend the allow list in `run.py` from the permission denials it prints. `--dry-run` shows the command and rules.
+`python3 -I scripts/orchestrator/runner/run.py --feature <f> --stage plan --request "..."` (then `--stage implement --base-ref <sha>`, then `--stage archive [--archive-choices '<json>']`) starts the workflow headless with `--permission-mode dontAsk`, a run-scoped permission profile passed with `--settings` and `--max-budget-usd` (default 20). Archive choices are supplied only after the skill returns its required options; for `specs: "sync"`, create `.orchestrator/archive-sync-approved` with the exact contents `sync` before rerunning. The archive-stage permission profile allows `mv` and omits the broad specs deny only because the PreToolUse hook enforces the marker- and delta-target-limited exceptions. Each result is saved under the active change, or under the archive directory after a successful move. `--dry-run` shows the command and rules.
 
 ---
 
@@ -413,7 +420,8 @@ Per-role ownership is enforced at write time through `agent_type` (builders writ
 
 ```json
 { "feature": "<feature>", "stage": "plan | implement | archive", "request": "<natural-language feature request>",
-  "allowMissingPrerequisites": false, "baseRef": "<git sha before implement>" }
+  "allowMissingPrerequisites": false, "baseRef": "<git sha before implement>",
+  "archiveChoices": { "incompleteArtifacts": "confirm | cancel", "incompleteTasks": "confirm | cancel", "specs": "sync | archive-without-sync | cancel" } }
 ```
 
 Structure (platform-independent; only the prompts mention platform names):
@@ -422,7 +430,7 @@ Structure (platform-independent; only the prompts mention platform names):
 3. **`implement` stage**: check `plan-approved`, write `.claude/orchestrator-active`, then for each phase run the builder(s), then the
    `eval → route findings by owner → fix` loop (≤ 3 rounds). The data phase has an inner `test ⇄ fix` loop (≤ 8 fixes) where disputed test failures are ruled
    on by the data eval. ViewModel and view run in `parallel()`. Testing routes defects to the owning layer (≤ 3 rounds). Returns "awaiting archive approval".
-4. **`archive` stage**: check `archive-approved`, `openspec archive <id> --yes`, remove the marker.
+4. **`archive` stage**: check `archive-approved`, invoke `openspec-archive-change`, and return any incomplete-artifact/task or spec-sync question to the human. Resume with explicit `archiveChoices`; if choosing `specs: "sync"`, the human must also write exactly `sync` to `.orchestrator/archive-sync-approved`. Keep `.claude/orchestrator-active` until the skill reports full success, then remove it.
 
 Every limit breach and every `spec`-attributed failure calls `stopForHuman(...)`: progress is never lost because checked boxes in `tasks.md` and the verdict files
 are the durable state.
@@ -445,8 +453,7 @@ Workflow openspec-feature  args: {"feature": "<feature>", "stage": "implement", 
 Workflow openspec-feature  args: {"feature": "<feature>", "stage": "archive"}
 ```
 
-Interactive alternative without the workflow: `/opsx:propose` (plan), then invoke each `feature-*` agent in phase order, running the gate script between phases,
-then `/opsx:archive`.
+Interactive alternative without the workflow: invoke the `openspec-propose` skill for planning, then invoke each `feature-*` agent in phase order and run the gate script between phases. For archive, invoke `openspec-archive-change` through the project's `openspec-feature` workflow after the human creates `archive-approved`. If the skill pauses for incomplete-artifact/task confirmations or a spec-sync choice, provide that explicit choice when resuming; for `specs: "sync"`, the human must also write exactly `sync` to `archive-sync-approved`. Neither marker answers the skill's warning prompts.
 
 Pick a small pilot that avoids known gaps (no forms, paging or platform permissions). Record per phase: first-try gate pass rate, loop iterations, findings by rule ID,
 spec-change requests, tokens and wall time. Tighten the rules that produced false positives and turn frequent judged findings into mechanical checks.

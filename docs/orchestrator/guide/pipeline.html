@@ -186,7 +186,7 @@
           <div class="wiki">wiki <code>quickstart</code><code>recipes-* skills</code></div>
           <div class="node" tabindex="0" style="--c: var(--series-1)" data-tip="preflight">
             <span class="team">Coordinator · gate script</span><span class="name">Preflight</span>
-            <span class="what">OpenSpec 1.15.x, P1/P2, allowlist freshness</span>
+            <span class="what">OpenSpec 2.3.0, P1/P2, allowlist freshness</span>
           </div>
           <div class="node" tabindex="0" style="--c: var(--series-1)" data-tip="plan">
             <span class="team">Coordinator</span><span class="name">feature-coordinator</span>
@@ -299,8 +299,8 @@
             <span class="what"><code>archive-approved</code></span>
           </div>
           <div class="node" tabindex="0" style="--c: var(--series-1)" data-tip="archive">
-            <span class="team">Coordinator</span><span class="name">openspec archive</span>
-            <span class="what">deltas merged into main specs</span>
+            <span class="team">Coordinator</span><span class="name">openspec-archive-change</span>
+            <span class="what">human choices → sync/verify → archive move</span>
           </div>
         </section>
       </div>
@@ -310,8 +310,7 @@
   <div class="bands">
     <div class="band"><b>Escalation.</b> Any loop over its limit, a spec-attributed failure, a core-change request, or a failed preflight stops the run and returns to the human.
       Progress is kept in the checked <code>tasks.md</code> boxes and <code>.orchestrator/verdicts/</code>.</div>
-    <div class="band"><b>Guardrails.</b> PreToolUse hook (<code>scripts/orchestrator/guard/guard-paths.sh</code>) blocks edits to <code>core/**</code>, <code>openwiki/**</code>, <code>openspec/specs/**</code>,
-      <code>git push</code>, and <code>openspec archive</code> without approval, but only while a run is active.</div>
+    <div class="band"><b>Guardrails.</b> PreToolUse hook (<code>scripts/orchestrator/guard/guard-paths.sh</code>) blocks edits to <code>core/**</code>, <code>openwiki/**</code>, and <code>openspec/specs/**</code> except approved delta-target sync; archive requests use <code>openspec-archive-change</code>, whose canonical move requires the human marker while a run is active.</div>
   </div>
 
   <details>
@@ -332,7 +331,7 @@
   }
   const STEPS = {
     preflight: { wiki: 'docs/orchestrator/config/allowlist.yaml (derived from openwiki)', phase: 'Preflight', team: 'c', name: 'Preflight', def: 'scripts/orchestrator/gates/eval-mechanical.py --gate preflight',
-      out: 'Stops unless OpenSpec 1.15.x; PRE-P1/PRE-P2 allowed with allowMissingPrerequisites', gate: 'preflight' },
+      out: 'Stops unless OpenSpec 2.3.0; PRE-P1/PRE-P2 allowed with allowMissingPrerequisites', gate: 'preflight' },
     plan: { wiki: 'quickstart + dependency-visibility, navigation3; recipes-* skills', phase: 'Plan', team: 'c', name: 'feature-coordinator', def: '.claude/agents/feature-coordinator.md',
       out: 'openspec/changes/add-<f>-feature/{proposal,design,tasks}.md + specs/<f>-{module,data,presentation,analytics}', gate: 'G0a: validate --strict, tags, Req/Scn' },
     g0b: { phase: 'Review', team: 'h', name: 'G0b plan review', def: 'openspec show <id> / openspec view',
@@ -365,8 +364,8 @@
       out: '<f>/presentation/src/test (real VM → manager → fake API)', gate: 'Defects routed ≤ 3; G3' },
     g4: { phase: 'Archive', team: 'h', name: 'G4 review', def: 'Human reviews the delivered feature',
       out: '.orchestrator/archive-approved', gate: 'Required by the guard hook' },
-    archive: { phase: 'Archive', team: 'c', name: 'openspec archive --yes', def: 'stage "archive" of the workflow',
-      out: 'openspec/specs updated; change → changes/archive/YYYY-MM-DD-<id>/', gate: '—' },
+    archive: { phase: 'Archive', team: 'c', name: 'openspec-archive-change', def: 'stage "archive" of the workflow',
+      out: 'explicit sync choice; verified specs; change → changes/archive/YYYY-MM-DD-<id>/', gate: 'archive-approved + optional sync marker' },
   }
 
   const tip = document.getElementById('tip')
