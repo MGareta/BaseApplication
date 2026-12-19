@@ -20,7 +20,6 @@ A modular Android application template built with **Kotlin**, **Jetpack Compose*
 - [Creating a New Feature](#creating-a-new-feature)
 - [Build Configuration](#build-configuration)
 - [Code Quality and Testing](#code-quality-and-testing)
-- [Documentation and AI-assisted Delivery](#documentation-and-ai-assisted-delivery)
 
 ## Highlights
 
@@ -30,7 +29,6 @@ A modular Android application template built with **Kotlin**, **Jetpack Compose*
 - **Ready-to-use managers** for networking, caching, encryption, sessions, files, downloads, permissions, analytics and notifications.
 - **Compose design system**: typed theming (light and dark), form validation and a library of reusable components.
 - **Convention plugins and a centralized version catalog** so every module is configured the same way.
-- **Spec-driven, agent-assisted feature delivery** with OpenSpec, OpenWiki and Claude Code (optional).
 
 ## Tech Stack
 
@@ -43,8 +41,8 @@ A modular Android application template built with **Kotlin**, **Jetpack Compose*
 | Persistence | Jetpack DataStore, encrypted disk cache |
 | Observability | Firebase Analytics and Crashlytics |
 | Build | Gradle (Kotlin DSL), Android Gradle Plugin, convention plugins, version catalog |
-| Quality | Detekt (with ktlint rules), Dokka |
-| Testing | JUnit, MockK, Robolectric, Hilt testing, Coroutines test |
+| Quality | Detekt (with ktlint rules), Konsist, Dokka |
+| Testing | JUnit, MockK, Robolectric, Hilt testing, Coroutines test, Konsist |
 
 Exact versions live in [`core/dependencies/gradle/libs.versions.toml`](core/dependencies/gradle/libs.versions.toml).
 
@@ -82,12 +80,8 @@ Other top-level folders:
 
 | Folder | Purpose |
 |---|---|
-| `config/detekt` | Detekt rule configuration. |
-| `openwiki/` | Generated documentation index of the codebase (architecture, recipes, gotchas). |
-| `openspec/` | Specs and change proposals for spec-driven feature delivery. |
-| `docs/orchestrator/` | Guide and design notes for the agent-assisted delivery pipeline. |
-| `scripts/orchestrator/` | Deterministic gate checks used by the pipeline. |
-| `.claude/` | Agents, skills, commands and workflows for Claude Code. |
+| `core/dependencies/config/detekt` | Detekt rule configuration. |
+| `openwiki/` | Generated architecture and implementation reference for the core modules, conventions, and reusable APIs. |
 
 ## Getting Started
 
@@ -233,26 +227,8 @@ Convention plugins: `app`, `core.data`, `core.presentation`, `feature.data` and 
 
 ## Code Quality and Testing
 
-- **Static analysis**: Detekt with ktlint rules, configured in [`config/detekt/detekt.yml`](config/detekt/detekt.yml).
+- **Static analysis**: Detekt with ktlint rules, configured in [`core/dependencies/config/detekt/detekt.yml`](core/dependencies/config/detekt/detekt.yml).
 - **API documentation**: Dokka is applied through the `core.data` convention plugin.
 - **Unit tests**: JUnit, MockK and Robolectric for JVM tests, Hilt testing for DI-aware tests and Coroutines test for suspending code.
-- **Feature tests** are scenario-mapped: each test traces back to a requirement scenario of the feature spec.
-
-## Documentation and AI-assisted Delivery
-
-The repository ships with an optional workflow in which Claude Code agents deliver a complete feature under strict rules.
-
-- [`openwiki/`](openwiki/index.md): a generated, searchable index of the codebase. Start at [`openwiki/quickstart.md`](openwiki/quickstart.md) to find the right page for networking, caching, navigation, forms, theming, testing and more. A scheduled GitHub Actions workflow refreshes it; do not edit generated pages by hand.
-- [`openspec/`](openspec): spec-driven changes (`add-<feature>-feature`) with requirements, scenarios, design and role-tagged tasks.
-- [`docs/orchestrator/`](docs/orchestrator): the pipeline design ([`proposal.md`](docs/orchestrator/reference/proposal.md)), the single list of build and review rules in [`rubric.md`](docs/orchestrator/reference/rubric.md), hand-written how-to recipes as skills in [`.claude/skills/recipes-*`](.claude/skills), a step-by-step [`setup-guide.md`](docs/orchestrator/guide/setup-guide.md) and an interactive [`pipeline.html`](docs/orchestrator/guide/pipeline.html) overview.
-
-The pipeline runs through the gates below. Each team has a builder agent and a read-only evaluator, and a human approves the plan and the final result.
-
-| Phase | Team | Agents |
-|---|---|---|
-| 0 | Module | `feature-module`, `feature-module-eval` |
-| 1 | Data | `feature-data`, `feature-data-test`, `feature-data-eval` |
-| 2 | Presentation | `feature-presentation-viewmodel` (includes analytics), `feature-presentation-view`, `feature-presentation-eval` |
-| 3 | Testing | `feature-testing` |
-
-Using these tools is optional: the project builds and runs without them.
+- **Architecture tests**: Konsist checks architecture in `:core:data` and `:core:presentation`.
+- **Feature tests** cover expected behavior and integration flows across the data and presentation modules.
