@@ -13,6 +13,7 @@ import com.core.dependencies.utils.implementation
 import com.core.dependencies.utils.ksp
 import com.core.dependencies.utils.kspTest
 import com.core.dependencies.utils.testFixturesApi
+import com.core.dependencies.utils.testImplementation
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.kotlin.dsl.dependencies
@@ -43,6 +44,7 @@ class CoreDataPlugin : Plugin<Project> {
             val detektLibraryDependency = coreLibs.findLibrary("detekt-library").get()
 
             val testUnitBundle = coreLibs.findBundle("test-unit").get()
+            val konsistDependency = coreLibs.findLibrary("konsist").get()
 
             with(pluginManager) {
                 apply(androidLibraryPlugin.pluginId)
@@ -86,6 +88,7 @@ class CoreDataPlugin : Plugin<Project> {
 
                 // Test
                 testFixturesApi(dependencyNotation = testUnitBundle)
+                testImplementation(dependencyNotation = konsistDependency)
                 kspTest(dependencyNotation = hiltCompilerDependency)
 
                 // Detekt

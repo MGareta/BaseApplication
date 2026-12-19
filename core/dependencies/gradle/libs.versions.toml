@@ -41,6 +41,9 @@ dokka = "2.2.0"
 # Detekt
 detekt = "2.0.0-alpha.6"
 
+# Konsist
+konsist = "1.0.0-beta.1"
+
 [libraries]
 # Android
 android-gradle = { group = "com.android.tools.build", name = "gradle", version.ref = "android-gradle-plugin" }
@@ -87,10 +90,13 @@ robolectric = { group = "org.robolectric", name = "robolectric", version.ref = "
 # Mock
 mockk = { group = "io.mockk", name = "mockk-android", version.ref = "mockk" }
 
-#Detekt
+# Detekt
 detekt-gradle = { group = "dev.detekt", name = "detekt-gradle-plugin", version.ref = "detekt" }
 detekt-ktlint = { group = "dev.detekt", name = "detekt-rules-ktlint-wrapper", version.ref = "detekt" }
 detekt-library = { group = "dev.detekt", name = "detekt-rules-libraries", version.ref = "detekt" }
+
+# Konsist
+konsist = { group = "com.lemonappdev", name = "konsist", version.ref = "konsist" }
 
 [plugins]
 # Android

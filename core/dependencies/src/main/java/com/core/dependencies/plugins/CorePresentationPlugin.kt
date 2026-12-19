@@ -7,13 +7,14 @@ import com.core.dependencies.utils.configureDetekt
 import com.core.dependencies.utils.configurePackaging
 import com.core.dependencies.utils.configureTests
 import com.core.dependencies.utils.coreLibs
-import com.core.dependencies.utils.debugApi
+import com.core.dependencies.utils.debugImplementation
 import com.core.dependencies.utils.defaultConfiguration
 import com.core.dependencies.utils.detektPlugins
 import com.core.dependencies.utils.implementation
 import com.core.dependencies.utils.ksp
 import com.core.dependencies.utils.kspTest
 import com.core.dependencies.utils.testFixturesApi
+import com.core.dependencies.utils.testImplementation
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.kotlin.dsl.dependencies
@@ -50,6 +51,7 @@ class CorePresentationPlugin : Plugin<Project> {
             val detektLibraryDependency = coreLibs.findLibrary("detekt-library").get()
 
             val testUnitBundle = coreLibs.findBundle("test-unit").get()
+            val konsistDependency = coreLibs.findLibrary("konsist").get()
 
             with(pluginManager) {
                 apply(androidLibraryPlugin.pluginId)
@@ -85,7 +87,7 @@ class CorePresentationPlugin : Plugin<Project> {
                 implementation(dependencyNotation = platform(androidXComposeBomDependency))
                 api(dependencyNotation = androidXComposeFoundationDependency)
                 api(dependencyNotation = androidXComposePreviewDependency)
-                debugApi(dependencyNotation = androidXComposePreviewDebugDependency)
+                debugImplementation(dependencyNotation = androidXComposePreviewDebugDependency)
                 api(dependencyNotation = androidXMaterial3Dependency)
                 api(dependencyNotation = androidXLifecycleViewModelDependency)
                 api(dependencyNotation = androidXNavigationDependency)
@@ -102,6 +104,7 @@ class CorePresentationPlugin : Plugin<Project> {
                 // Test
                 testFixturesApi(dependencyNotation = testUnitBundle)
                 testFixturesApi(dependencyNotation = project(":core:data"))
+                testImplementation(dependencyNotation = konsistDependency)
                 kspTest(dependencyNotation = hiltCompilerDependency)
 
                 // Detekt
