@@ -165,6 +165,6 @@ fun DependencyHandler.testImplementation(dependencyNotation: Any): Dependency? =
 
 fun DependencyHandler.testFixturesApi(dependencyNotation: Any): Dependency? = add("testFixturesApi", dependencyNotation)
 
-fun DependencyHandler.debugApi(dependencyNotation: Any): Dependency? = add("debugImplementation", dependencyNotation)
+fun DependencyHandler.debugImplementation(dependencyNotation: Any): Dependency? = add("debugImplementation", dependencyNotation)
 
 fun DependencyHandler.detektPlugins(dependencyNotation: Any): Dependency? = add("detektPlugins", dependencyNotation)
