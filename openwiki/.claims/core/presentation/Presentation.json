@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:8eebf1d7ed7cbc29a86b34836156ba6fec26317929566bf8b7c5f3b9f82e986b",
+  "claims": [
+    {
+      "id": "claim_627694b0fc61496cb4a152f8b156b848",
+      "statement": "CoreApp's onCreate() calls super.onCreate() before invoking ActivityProvider.init(this), making provider initialization the presentation module's application-startup hook.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/CoreApp.kt#L6-L11",
+          "version": "repo-lines-v1:sha256:0cfb6a76ed90685a418639b27ad472089a368fd6e1bcfe21ebb4a20887b86ed9:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWJhYTNmYzUxYzA3MWY1M2Q3YmFlOTY3ZTA1Y2RkOTg2ZmU4NTIzYjNiZTk0YTRjYjA0ZjYwNzg3NDcwY2U5OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTk0MDAxZWQ0OGM2MTVjZjI0ZmFjN2ZjN2FjZTE2ODAwNzgxYTkwNWU3MGVlNWU4ODMyMjljOTg4ZmFiYThjYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_5f71e6773e924f9b87c901be674e8d39",
+      "statement": "ActivityProvider.init stores the supplied Application in its lateinit application-context backing field and registers ActivityProvider as an Application.ActivityLifecycleCallbacks listener.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/utils/ActivityProvider.kt#L17-L43",
+          "version": "repo-lines-v1:sha256:63c1dc9ea9040f7d554899803b4e0b095ecc8b41c7d2bb3cf1d1c45f27b9648c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ1Y2NkNTc4ZWE2Yjc3MTE3OGY5ZTA4NGNkZjI4MThlYTZiNWY5NzUzNDZiYmQ0OWM4MWFlZmZjNDhmM2E1MDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlkZWYyZWUxNGNiZjI0ODQxYjhkNTY0YTMxMzIyZWMyYTZlYWY4N2RhNDdjMjYwZTc3OGEwYmEwYzdlZjY0M2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjczZTA5ODliZWI5YWY1MTQ2ZWI4YjY3MGMwYjZiNzEwN2QxY2RjNTk1MjM0ZmI5OGI2YWQwMjVlNjc0Y2FiZDIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_07f386e0611f4b28a922d1749ff2e9a6",
+      "statement": "ActivityProvider replaces its weak reference with FragmentActivity instances received by created, started, and resumed callbacks, ignores non-FragmentActivity instances, and does not change the stored reference on pause, stop, save-instance-state, or destroy callbacks.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/utils/ActivityProvider.kt#L45-L89",
+          "version": "repo-lines-v1:sha256:34f49d4bf824ce100b07031ea5dc978ae96e9f1dbb0d7ef6e7576da6eaa71867:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlkYmU0MWYwNWVmZGEzZGE0ZGMwYWY1MzA3YjE0ODA4OWExZDljOGQ2MDliODdiMWE3MWIxYmYzMjg0Nzc1NmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY0OTM0YjA5YmFkNWRhODZlOTEwNDNjODczY2NlYTQ2Mjc0NWM2ODIxYTIxMDFjMmIyMTk0ODhkNWE3NTQyNTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3ae50dca49c244a690e43c40681f4639",
+      "statement": "ActivityProvider.currentActivity returns a referenced FragmentActivity only while its lifecycle is at least INITIALIZED; activityFlow drops cleared references, deduplicates consecutive references by activity identity, and filters by the same lifecycle threshold.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/utils/ActivityProvider.kt#L26-L36",
+          "version": "repo-lines-v1:sha256:ec5b3c33362aa2f6318fb2e31c7c486f98e1cb3e225bdfab9078f2067bb74f9d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2Yzc4OTdhNWQ0MzcwMGJmOGQ3OGQ0YTliOTI0ODI3ZjI4MDllMjY5YjY5MjU5MGE3NzU4MDI4NDM1YTZjOTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRiMzI3MGUzMWRmMzljNDNkMzAxZDEwYmExMjVkODIzZjEzZjg2OTk5NTgwODgwYjg3OTg0MWJhNTJiMDBmMjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5ZWEyODQ5MDc5ZTY3Zjk1YzZiMjJmZjkzY2U5NGZjNDRlNTIyZThlMDhkZWZiZjFmMjQxYTNiYmMyYWYwYTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ4OGVjNTkyNjMzOTdhNWE1YjY2NDM0YzgxZGM2MTAxZmYyYTAzYzNhNjk0ZTFmM2VkMGYzMTQxMDY3YjgzMTQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_88fa4270b86d409c99c4b56d2b5cee1a",
+      "statement": "ActivityResultManagerImpl returns null when no eligible currentActivity is present at request entry, then consumes activityFlow to register and launch the result request against an activity.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/activityResult/manager/ActivityResultManagerImpl.kt#L20-L55",
+          "version": "repo-lines-v1:sha256:caf16e235da81e3295484c5d367bd076a709d663acc756609d82e6bb6091987e:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVlZjRjMWI3YzVhZWVkZTgxMWZmMjVlODMyNDU5MTE1YzczNDg0MDU2MmI5ZWM0ZTA4YTM4YmNkNjFlOTk1YTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU3YTVmZmEzZTA5NWRmMDViNmIzMzMzODcxYWJhMWMxYjNlMjVhYjNkYmYxZDQ5MmYxNTRjMmNjMmIxMjJmNTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ5Yzc2NmVlMDU2ZTU4MjE1Y2RiMmExODkyYzBhOTQ1NTk0ZmVhMWU1NzRiZGYxNWNlMzUyZDg2ZTk1NzUxOWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjViZTczNDA3NTI4MWMxMWEyZTYyOTQ5NTRhYTVkNDgzZTQ1ZjA0NWRlYjFiOGFhNGM4OGQ1M2QyNzYwMGEzMGIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_923b3de0e53a4039a9303c83fdfcef66",
+      "statement": "PermissionManagerImpl uses ActivityProvider.applicationContext for permission checks and consults ActivityProvider.currentActivity when deciding whether to show a permission rationale.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/permission/manager/PermissionManagerImpl.kt#L15-L70",
+          "version": "repo-lines-v1:sha256:2fbee8a6ee1635924341dcab8ba775774e9c5ec840bc4a9b660388bb8096e7b1:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkOTMwZWM0YTcxNzM3NTQ4YmZiNTQ1MmI2YzgyM2UyMzI1ODk0MTk1ODU2YTQ2ZmVlNjMxNTViOWNjYjU1ZDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjNjQ3OWNjMjMwNDQwZmQ0MWU4MjI0MjE4Njc5Njk4NTU5ZDI4OTNiZDY3YjQzODBhZmFiODExYjM4YTU1YWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI5NDU4OTlhMGZkYTIwMzU0MGEwMGM0NmQ4MmUxYjQ5ODU0MzhmNGI1M2NiYmUwZTFkYzlmMTA2ZGFlYjU3MGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk0NWVkYzQzZjZiMTJmOTVlMWRiZDg1MTFhM2NjMzk3ZTQzMTM0NzFjMWQ1NzA3N2E1ZjJmMTA0ZTZjMjc3ODUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_08c88b71fe1f40e8b1b25cdcede67772",
+      "statement": "The presentation module applies the core.presentation convention plugin with no local dependencies listed, while that plugin configures an Android library and adds project(\":core:data\") as an implementation dependency.",
+      "evidence": [
+        {
+          "resource": "repo://core/dependencies/src/main/java/com/core/dependencies/plugins/CorePresentationPlugin.kt#L52-L79",
+          "version": "repo-lines-v1:sha256:ad8a8e92b5a6173e715c288e3a84ace72e89d7bb5a71f20456d29f093fb4b11d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ0OWIwNDY5MjAwNTE2ODNmOWI5Y2FlNGVjYjlmY2Y4MmM0OWQyYjA2MzA2NzZiYmViM2RlOGUwNzVmNzFmZmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU0ZWRjZGUwYjJmMDhmOTg1NGU2YzdlZDliMjQ2ZjY1MjliMWNkZWFhMDU1MzJjNzlmMmM4ZTg3NjU1MDgxYTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMwZTJhMDQ1NTFmMTMyZTI2NDhlODMyOTE0YzgwNTU0OWExOTg1NjQzODM0ZjFmOTIyYWJjY2M0OTNhZGQwYTEifQ"
+        },
+        {
+          "resource": "repo://core/presentation/build.gradle.kts#L1-L9",
+          "version": "repo-lines-v1:sha256:669d5f95c29172d6260f134a4addd5b9fff911a4757b44d3e286378a6bde5b58:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDQwNDAxMDMxNWJkYmIwZmVhMGZkNmZmMDIxNGQ4YmM5MjFjZTI4MzZkMWNjNmJjYjg4NDlmMzU3NmNmNWE2NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGYzODgyYTY4NjQ4MWMwMThhN2ZkNTBmNzc1M2Q3MjU2MTllZTgzNjUyNjBmNDU4MjUxNDUwOGVmNTJiMTk3YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_4e08060be7c44e5a861282a7d65e2357",
+      "statement": "The presentation module manifest has no application declaration and therefore does not select CoreApp as an application's Application class.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/AndroidManifest.xml#L1-L4",
+          "version": "repo-lines-v1:sha256:f0f4b47043b24ea2136dabe1cd4309c3b71d84d779889989dbe6d6e5126bfd56:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDM4ZGZiMDkwZDdiMTkxODI2Njk5MDhhODkxMTg2MzY4ZDRhZjViMDE5YTllNzE2OGU0YzA4YzkyODI3YjU0ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmQwZWJhNTk4ODRiYzUyNzY0NzI0NWY5NmI0YTRlZGFkODk4MTJmZmFkZmEyYmUwNzc1NGZkMDY3MWE1YzNmNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-21T15:20:50.152Z"
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:703a6e16009f5041e6c15819d398ba43ec69c70b930a7701a41be99e67273ea4",
+  "claims": [
+    {
+      "id": "claim_80101ca4ac9e48589eae44bdc2cf9a0d",
+      "statement": "IPermissionManager exposes a synchronous hasPermission(permission): Boolean check and suspendable single- and multiple-permission request methods; the multiple request accepts varargs and returns a permission-to-PermissionStatus map.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/permission/manager/IPermissionManager.kt#L5-L18",
+          "version": "repo-lines-v1:sha256:c9931b6c3f605d9eb4ea1c4b84caf5e1f1bcda6d1094233a265bec472ba55ba4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJjOWMyNzgxYzZkMDhjNjI1OWRiOTRkZDRhY2UxZGUxYzE2NzQ0NWMwYjNkNmMzNjA3MjFhNTYyNDQyYWI1MzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImViMmU3YmIxZDJlODM5YWI1NDE0ZGVmN2ZjNGFmZWRiMGJlYjQwNjQ5NjI0NTkyZjRkOGZhYTZjZWQwNDJmMjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c95b4d3a25034b46be46175104e3e02a",
+      "statement": "hasPermission checks the Android grant state with ActivityCompat.checkSelfPermission using ActivityProvider.applicationContext and returns true only for PERMISSION_GRANTED; it does not initiate a request.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/permission/manager/PermissionManagerImpl.kt#L18-L23",
+          "version": "repo-lines-v1:sha256:2cc2daa6cc082c1455921da8789897dc0b1376cce4ae45c39e251a86f1fffef3:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjQ5ZWM3N2ZkNTZiMTlhMTEzYjc0Y2U1OTY4MWFkZTg0MDBkMTA4NGY1OTA5MjU2MWZhMmE0Y2JhZjJiNGVlOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDZjZWZkZWI4MzYwZGYyZmVjMWFjZTkzM2VmOWEwMGUyZmE5NmJkZDM2N2I5MDk2MTY5Y2JhMWYzNGZiNmJlNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjkxZTg2ZGUzN2RhMzY1ODg1NTYzYWFhYjUwMjNlZmJiYmUzMDI2NWUxM2EyOGJkOGYwYjE3MmRiZGU1ZmYzYSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_b053bbb4ac7a4a23bfd1fee69d2aba48",
+      "statement": "A single permission request uses ActivityResult's RequestPermission contract; a true result maps to Granted, while a non-granted result maps to ShowRationale only when the current Activity reports rationale, otherwise Denied. A null ActivityResult value is converted to false before this mapping.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/activityResult/utils/Extensions.kt#L10-L15",
+          "version": "repo-lines-v1:sha256:95d70f8720e550144508b7fbbaf37f20ee9535ceefabade31299b83291f3ab52:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzljYTM2MmQ5OWU5MGVmMjdiZWI1ZTgzZTM4Yzg0YjYzZDNkYTlkNzc5MTBhZTg0MGE1OTMwMTc2NTI0MDU3ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWY2N2NlM2FmMDhiMGIwNmE1ZTY4MDVhMTU3ZTczYzc4NTUwMjhjZjA4MDJhNDUxNmExYTE5ZDQ3MGNiMzdiMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTkzOGQ3ZmVjN2IxNjAxMTJjNmUwNDk4OWY5Nzc2ZmI3YjlmYzVmMmQyYjEwZDFhMjA4YTQ0YTZhMWJmNDJkOCJ9"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/permission/manager/PermissionManagerImpl.kt#L25-L48",
+          "version": "repo-lines-v1:sha256:9de7795d097b363e206a74468a02d89d1e4c42e6d0bdd789e7650a9c3f1d54b1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY0OWVjNzdmZDU2YjE5YTExM2I3NGNlNTk2ODFhZGU4NDAwZDEwODRmNTkwOTI1NjFmYTJhNGNiYWYyYjRlZTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUyMzU1MzhiZTA4YjQ0MzMwNWRlNGRkNzllOGRiMzg0N2E5ZWNkNGI4Yzk5NWQzODQ2YzQ2ZTg0MDExMjNhMzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQwOWRjNWQxZDM0N2I1YjM5Mzc0YzRhODk1ZDUyOTBiMjMwZWY3NTNiY2JiNDczYmI2NGYwMWY4YWIxZTEwZTYifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/permission/model/PermissionStatus.kt#L3-L8",
+          "version": "repo-lines-v1:sha256:da695fe8277e5a1576cdebaea23c3e2321833c51182321b68f6f035849a570a8:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGEyNTIxOTU5YTFiNWYxN2RhNGJkOTE5ZjVkYzM0M2JlNWZiYzA3ZDJmZDgwOGI5MGU4ZTI1ZjU0ZjNiMzI3NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTNmZDc2MzNjZmZiOWQ5NzhkZTU4MTVmMDY0NDNjZjQ2OTVhZjUwZDYwNTk3MGFjNzliNGFmNWIzZWExZWQ0NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjIsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjEwOTNlZjVjMjk5YzIzYmI1NDdmODc1ZjZjYjE1ZTNjZjc5MDFhMzg3Mzk0NGRlMTI2MGY1ZDU4NWM0N2JiMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_fbd0d12467de45c08c86c61bc4d3f574",
+      "statement": "Multiple permission requests associate every input permission with a status: true result entries become Granted, other entries use the rationale check, and a null result map falls back to fresh hasPermission checks that return only Granted or Denied.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/activityResult/utils/Extensions.kt#L17-L22",
+          "version": "repo-lines-v1:sha256:51c69c144af107ee0e28089b91840ff08ebe6942a67a8bb52a1ba6f48748995e:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTQwY2MyNjkwNjZlNGEyODIyMDFmMzczZjIwYjVlZmU3MzJhMTRiYjFjZDhkZmU0MTc0ODg2ZjdlZDEyMWI4NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjMxMjVlMDhjZjQwZDhlZWZhMTJiNmZiYWMyMjAyOWE1ZDIzODExZmJkNGE1MmIyYWRiYTc3NDZhMDk4ZjMwMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTk3MTQ3YzRjOWY3Y2IzOTAxNjYwNDU4NmI0NzQ3NzMxNDExODU0ZTZlODY2NDc4MTk1OWQ0YTZmM2NiNDNkNiJ9"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/permission/manager/PermissionManagerImpl.kt#L51-L80",
+          "version": "repo-lines-v1:sha256:0aede534ce333ba22b44c32dcd4e65ee2574bf5980bfa376daca9fd1ab17abc4:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4NWRhMDc5NTBmNDU5ZDAxYTlkNTk2OGQ1ZjUyYjQ0NjM4OWJmMTM0MjQyZmNmYWQ3OTJjOTE3MjVmNDhiMTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlhNmI3ZGI5MGU0ZTI4NTVhOGFjOTMwNjI1NzZiOWEyMTMwZGRiOWZiMDUwMjI0YjZiYTE0OGRjYTg2MzliMjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/permission/model/PermissionStatus.kt#L3-L8",
+          "version": "repo-lines-v1:sha256:da695fe8277e5a1576cdebaea23c3e2321833c51182321b68f6f035849a570a8:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGEyNTIxOTU5YTFiNWYxN2RhNGJkOTE5ZjVkYzM0M2JlNWZiYzA3ZDJmZDgwOGI5MGU4ZTI1ZjU0ZjNiMzI3NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTNmZDc2MzNjZmZiOWQ5NzhkZTU4MTVmMDY0NDNjZjQ2OTVhZjUwZDYwNTk3MGFjNzliNGFmNWIzZWExZWQ0NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjIsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjEwOTNlZjVjMjk5YzIzYmI1NDdmODc1ZjZjYjE1ZTNjZjc5MDFhMzg3Mzk0NGRlMTI2MGY1ZDU4NWM0N2JiMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_1c2f72309bbd41beb91ec588b835d14c",
+      "statement": "PermissionManagerImpl delegates requests through IActivityResultManager and contract-specific extensions; ActivityResultManagerImpl registers a launcher in the current Activity's registry and suspends for its callback, but returns null immediately when no current Activity is available at invocation.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/activityResult/manager/ActivityResultManagerImpl.kt#L23-L61",
+          "version": "repo-lines-v1:sha256:ec275006786e0766d7105a3693c6fbf92cca122cc91e8686bfc9d7b205c1a6ed:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZlNWQxMzU2NTQ1M2I2Mjk1MGI3N2I3ZWI3M2M0YmM0ZWNmNjk3NDdjM2RkZWVmZjUyNmNjZDEzMmJjZmUzMjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI1YWJjOTRhYmQ4NzI2ZmJkODYxOTY0MWMyYjM2MDAwNTMxMmZlMGU2ODljMDk1MTQ5YmM5Njg0OTBjMTFlNzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE0MDgzZTBkYjcwNGZkMjEyZGMyNjExZTExMDEzNzllNTk4NjI1YjY5Mjg0YWMxODg5MzM3NmVlYzc0NmI3NGYifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/activityResult/utils/Extensions.kt#L10-L22",
+          "version": "repo-lines-v1:sha256:351f0fb5d70308ac736b5b16ce7e92617ff41c0387a566da5e2a77af6d5ad861:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0MGNjMjY5MDY2ZTRhMjgyMjAxZjM3M2YyMGI1ZWZlNzMyYTE0YmIxY2Q4ZGZlNDE3NDg4NmY3ZWQxMjFiODciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVmNjdjZTNhZjA4YjBiMDZhNWU2ODA1YTE1N2U3M2M3ODU1MDI4Y2YwODAyYTQ1MTZhMWExOWQ0NzBjYjM3YjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU5NzE0N2M0YzlmN2NiMzkwMTY2MDQ1ODZiNDc0NzczMTQxMTg1NGU2ZTg2NjQ3ODE5NTlkNGE2ZjNjYjQzZDYifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/permission/manager/PermissionManagerImpl.kt#L13-L16",
+          "version": "repo-lines-v1:sha256:01b353fc40cae1dee997e7c597a3be49c6b65ac05a2c1329375512182c5aee8b:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzZhNmQ2ZmI5YWQ2MDkyZTE2MjE2ODRhNWYwMGQ1ODM3NjZkMDc2ZTZjY2IxNjNiZTYyM2ViYzFmYjA3NjUzMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2U4YzdlNDUwY2FhNmNmOGQ3YTZkYzk0NTQ3ZWRlNjgzYTM5YmY5Y2Q5NjM0YWE0YjU1ZmJlZmM5MWQxMDI2YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2M5ZmRiOWIwN2ExZjEzOGRlNzg1ZTZlNjg0NTU3ZjZjZDE0NTc1NmY3MmM4NzI4YzRjMTU5Mjc0MmYxYmNkMSJ9"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/permission/manager/PermissionManagerImpl.kt#L25-L30",
+          "version": "repo-lines-v1:sha256:241d9f37beab2e666eb5be9e7683c64892be64822a79d724bdac761fd9cbf224:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjQ5ZWM3N2ZkNTZiMTlhMTEzYjc0Y2U1OTY4MWFkZTg0MDBkMTA4NGY1OTA5MjU2MWZhMmE0Y2JhZjJiNGVlOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTIzNTUzOGJlMDhiNDQzMzA1ZGU0ZGQ3OWU4ZGIzODQ3YTllY2Q0YjhjOTk1ZDM4NDZjNDZlODQwMTEyM2EzNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDEwZTQwN2U4MTMzY2FlNDk1ZGVkZDU5ZWJmYTViZGEzOTJkODUyZjZhYjAwN2U4MzRhNmM0MDcwNWM0NjkzMSJ9"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/permission/manager/PermissionManagerImpl.kt#L51-L56",
+          "version": "repo-lines-v1:sha256:735ae782abe37580c007b535f8a89c98ace9f5ed74c85c51e9bff3e48232afba:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjg1ZGEwNzk1MGY0NTlkMDFhOWQ1OTY4ZDVmNTJiNDQ2Mzg5YmYxMzQyNDJmY2ZhZDc5MmM5MTcyNWY0OGIxNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTkxZTU0N2YxODk2MWMyZDI4ZTE5ZmU5MTRlYWIzNzllMTgzM2YxNTZmZjkyYjdjNzJjM2I5ZDJiZTgwNTBiMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWE2YjdkYjkwZTRlMjg1NWE4YWM5MzA2MjU3NmI5YTIxMzBkZGI5ZmIwNTAyMjRiNmJhMTQ4ZGNhODYzOWIyMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDFiNzY4ZTcyZjk4ZjBlOGEzN2JhYTM1ZDJlMjZlMTc5MTliYzQ4OTE0MTNjOTM2ZjAzNDg3YjM3N2RiYWVmZSJ9"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/utils/ActivityProvider.kt#L35-L38",
+          "version": "repo-lines-v1:sha256:7f06e6318dc33dad91f3628e4477bd7d75d9c7aaa1f1d899a0d76fbd716da776:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzM3Zjg0YWRjNTUyMjUyOTJjZWE4MTZjMGE3NGRkOWIwYjZjOTRlZDI5YWNkYjg3ZmExMTEwYTRjNjgxYTRkMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzVkYTNjMWNjMmQ1MTZmOWE4YjBkMzU5NzNlY2ZmOWJlOTQxZDIxNDg2NzRkZGU3MDQxNDBmYTg5NGU3NTBlMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWE0OWI5ZDExN2ViOGYyMTY2YjJlNGE5YmI1YTQyNDM3YWY3YmQxNzY4NGNhNjEyOWRjNTAyZjZmZTg3Y2VhYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODAwNmVmMmQ4NzNmYzMwNGVkMmJlNzhhNjczYzRmOWFmYzQwY2EyN2E1YWI5NGI0ZWNiMWYwMTUxNzFjMmNhNiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c432abbfe1eb4ed985da41393556f0ba",
+      "statement": "PermissionModule binds IPermissionManager as a singleton in Hilt's SingletonComponent and constructs PermissionManagerImpl with the injected IActivityResultManager.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/permission/di/PermissionModule.kt#L12-L23",
+          "version": "repo-lines-v1:sha256:ba1db7c52fdaa6228433c58a05b6183be707739d562c8deca4f5d0a6f7a577da:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5NTVmNTFkN2UyOTIxN2MxMTk0NmJhMDA4NWNlYTVkYmZlOTAxZmE3MWU2ZmM5NjIxN2JlN2Q3OTllYTkzZjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVjODkwMDIzNGQwODcwNjU5YTI0ZWM0NTQ0MzA3ZWJiY2IxM2FjYmQzNGE5YWNlOTQzMjExNWMxNTRlYWQ4MTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-21T15:20:50.152Z"
+  }
+}

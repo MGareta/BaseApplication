@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:e88f2413e0147e98f8b2e1f6a8fe058f67e3edd17b2e6a32725aaa69362ea17e",
+  "claims": [
+    {
+      "id": "claim_560823bb382f4c9797cdd9c91b01d037",
+      "statement": "StepperComponent derives progress from the supplied steps-list order: it computes currentStepIndex with steps.indexOf(currentStep), renders one equally weighted segment per list member, accents each segment at or before that index, and uses a taller segment for the current one while later segments remain transparent and bordered.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/stepper/StepperComponent.kt#L47-L53",
+          "version": "repo-lines-v1:sha256:cead49c6ba1da0a62061ceda03ee166a3b60ca959d675e85cf0af53f3b6ced47:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzNlNmM1NjNiMTc4ZDI3OTc5YjE4NzUzOTA5OTVmZTZmYWQzYTg0ODgyOTIxMjdiYWExYjUyMzJhZjIzZTBkMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWE2ZDVlODRmM2RiNDVlODc4ZGExM2ZiNDBhNTFiMjM2ODViZjI5MjZlMzE2Nzk1NjBlMDdhMTUxYWIxZmQ1NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2JmMzhlMzEyNTU1NzIzODM5YzVlMzYzMzRlNzFhODhkNjJmNzliYjRlYzYyOGExN2I2Zjg2ODk2MmViNTk4ZSJ9"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/stepper/StepperComponent.kt#L85-L127",
+          "version": "repo-lines-v1:sha256:fbde9dc8304b7d199b956a5a5321d0b1f82754c627633ef40fb4e52bdbe4167e:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc4Zjg1YjM0YzkzYWJjYjNkODZkNjlkZGIxOTZkZWFlZjFmMjJjMjZhMjQ4M2M4NmQ1ZWNlNzYyNjk0MjJiOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliNTk0NzEwMTg5NWQ5MmU1NzMzMTc4ZTcyYjYzYTA2MGU3NWJiZmYxODBjNTQxNWY2NDhiNjk2ODRiMjBmNDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI4YjVlYzEzYWUyNjMwNTIxZGE0MTQ4NDc1NjEwNjY5NDJkNDUyOTFjOWIyOWRkYTU2YzI4ZDlmNTk0OWUyNzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRkZWFlZjllNTdlOGE4NThiMDliODdkNWZkNzJhOGQwNzZjZjIwY2RmYzZhYmYyMGFkMGNkNmI1ODIyYWU1ODAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d75a2b926a9d42579f65e59ebd04a819",
+      "statement": "Step content and navigation are caller-owned: StepperComponent invokes content(currentStep) and does not provide a transition control; the preview holds currentStep in mutable state and advances it with a separate button callback only when the next enum ordinal is within PreviewSteps.entries.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/stepper/StepperComponent.kt#L129-L131",
+          "version": "repo-lines-v1:sha256:af0416c9077aa2a6eb03fb8ddf9c8b5484aa856382bb150b1a747ee8f4ece82a:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzlmNGZkZTkwNWZjNmEwNTBiYjAyNWZjYWEzNjJiODliMDNiNDNmMDdjNDg2NDUzNzUyZTY4YjgyMWI4ZGFhYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmYyNjkyZWM5MDQ0N2ViOGRlNWExZTdlYzA0ODAxOWJmZjk2ZTZhYTBiNTNiNWY0ODcxYWZjOWQwZjVkMDVlMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDhiMDlkZTYyODhiOGNiYjJlNWZmNmIyZDgwMmEyYTU3YTA3YmEzNzJjZTIzOTEyNjBkMGQ5OGRhNTE3ODk1YSJ9"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/stepper/StepperComponent.kt#L133-L137",
+          "version": "repo-lines-v1:sha256:d0a32aaf7e04a94b3c141c5431d039e2a018af2a877d8fcf672256d0a7c3a838:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjViNjE4NmU2NThmOGRjZmI4ZjY2NTA1ZDVkMGQ2MTk0MDExY2Y4MmI5NjNkNGFkZTEzYmIyMDc3MTVjM2E4MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzc1NDRkNWE5ZGE2MzRhMTQ3MWEyMjllMzRhNzY3YzVhODg5MWQ5OWY4ZDU5MWNmNGYwOWZmZmE0MTk1MTdkNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2Y2YjExN2VhMGZmY2ZlZDZkNjAxMGRmMTZlZGVhNGI4MGQ0NWE5NDMyOWM4ZDliMzJlMDU5YjA0N2MzNWYxZiJ9"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/stepper/StepperComponent.kt#L176-L191",
+          "version": "repo-lines-v1:sha256:30cfc227c704b2261b8a0d15ed7b0eeca4e9082668b959f847aeb811379e082b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjViYTg0ZmVkZmZkYjdmNjMxNzljYjJiZGFiOWFjNzQ4MTk1YTMwZmM2NzQzYjJiNGFjMTRjMjkyOGEwMTgxMDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg5Mjk2YjM3NzA5YTI3MGUyZGY0Y2Y4NzE4MGQ5OTQ2MmQ2YzViYmQ0YzJlNzA1YWZjMGFjODQ3MmZiMzVlMGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjMzdiZWY1OGY5Mjk3MzRlMzVkODg5NjE1ZGNmYTZjNDI5YTJjNWNiODQzMTUwNzhhMjRkZDJiZjQ0ZTBiMzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkzOGRlNzRiZTk3YmYzYWJhNzg3MmE2MWJhMGU0MjA4NDAwOGM4MWU4YTIwMmE2MTIxMzRjNzU1YWFmN2ZhMDYifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/stepper/StepperComponent.kt#L41-L45",
+          "version": "repo-lines-v1:sha256:86a058a78a85334799afb35d926a6c872ea900807ba04dc1b07c13f407f0ef7f:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTIxY2ZlNzJkZDU5NmZmMDczODRjYjc3NDZiODNiMDA5MDc0ZjYwY2E3YThlOGZjNDRlODhlZWFkN2E3NmIyOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTIxNWE3MGUwMDY1YmY5NjRhYWEzMjYzZTgwNThmMmE0NjQ0OWM4NGQyNmUxMTE2OWYwOTlmZjViMmFhODllZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODc1ZGYyMWI3NmRhZDkzZmE1MmE5OTI0NTg5MTliM2ZjNjk4MmUwN2EwM2VmMGY2YjZhZGEzYmE2Zjc4MDEwMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjExNzEyMzI0MDc0MjFjOGVhMDRkMzVjOGRkMjkwZjA5YTkzODhhYzViZGQzYzkwYWEwMDJmNjJhMWFmMWU5MyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_086fab16730d4ea8b8eaf7220987c3ca",
+      "statement": "The stepper's root Column is a traversal group with a content description formatted from currentStepIndex + 1 and steps.size using the accessibility_step resource, whose English text is “Step %1$d of %2$d, progress bar”; if currentStep is absent from steps, indexOf returns -1 and the announced position is zero.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/stepper/StepperComponent.kt#L47-L70",
+          "version": "repo-lines-v1:sha256:fdf0e0592feba1bf66c3f16f041f717c9863c37ff7eec7f03ebf55d9d52d467f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMzZTZjNTYzYjE3OGQyNzk3OWIxODc1MzkwOTk1ZmU2ZmFkM2E4NDg4MjkyMTI3YmFhMWI1MjMyYWYyM2UwZDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwOGRkYzFhYjFkYThlYTY3OWQ2ZTBkYTFjM2Y3ZTRmNzZkN2U0ZDZjYzkyZDc2ZGFhMmQ3NDJlOGU5MDgwZmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFhNmQ1ZTg0ZjNkYjQ1ZTg3OGRhMTNmYjQwYTUxYjIzNjg1YmYyOTI2ZTMxNjc5NTYwZTA3YTE1MWFiMWZkNTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc2YzA0ZjhjMmQ3OTgxNjdkNGVlOTA3Y2ZmOWJhZGQzOTEzYWIzNmVkNTBlZmY2N2EwMjBiMTFmMzg3MmVjYWMifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/res/values/strings.xml#L15-L15",
+          "version": "repo-lines-v1:sha256:6aacbe2f3eeb5b1c762376a4a73090259965c12f83190fcce058238644080cae:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmFhY2JlMmYzZWViNWIxYzc2MjM3NmE0YTczMDkwMjU5OTY1YzEyZjgzMTkwZmNjZTA1ODIzODY0NDA4MGNhZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmFhY2JlMmYzZWViNWIxYzc2MjM3NmE0YTczMDkwMjU5OTY1YzEyZjgzMTkwZmNjZTA1ODIzODY0NDA4MGNhZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTk5ZTA0MDIxYmRiMDYyMjNhODEwN2IwNjBlYTJhMjA4ZGJkYjE1M2ViYTRhNGY3MmRhZmYxOWE0MTNlNDRlMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGVjNWM3NTE4MmU0MTQzYjcwOWU2YjgwYTljMWYwNjRjMjAwZTRiMDI0NWViNTRhYWNmOGVlNDkzMTE5ODJiZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_912b5a762d5149e5805dc726b622152a",
+      "statement": "Focus movement is opt-in through the caller's modifier: the preview keys accessibilityFocusTarget by currentStep, and the helper clears existing focus when its key effect runs, waits for its configurable delay (50 ms by default), then requests focus on a focusable target.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/stepper/StepperComponent.kt#L144-L150",
+          "version": "repo-lines-v1:sha256:a4c0f89f6c405e9b89f4e33416e7d86ba8e619db1f2822971eabe161186c059b:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmM4NmU3YzkyMTk2MTcwZTk3MmUyMWEzZDIyNDdkYTI1ODBhODczMWI0MTk4YmQzNzkyN2UwMDc4NGQxMTM4MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTk2MGEwMjEyNDk0Y2QzMjZlNDUxNzdlZDIwY2IxYmY5ZjcxMjE5ODNjOTAxMmY4ODkyZTJiMDE0NGI4MTFkZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDhiNDNkYjRkNDNkNmViODUyMjI2OTQ1N2E5NmQzODViMjVmZTY2YzFjOTg3ZDNjZTFiMWQxMmYwNWYwYTk4OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTg4NWNmNDg3OTdjNmI4ODYxZWYxYzhjNjUzOWYzNjZlZjQzZTMyY2QyNjViMjA1YTk4YWVkMWU5NjYyMDUyYyJ9"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/utils/AccessibilityUtils.kt#L32-L53",
+          "version": "repo-lines-v1:sha256:a440bbf00550fbc0f6d01e0ea0c884c56351fade2cee3ec36f191a2e5e7e86f4:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRhNDQwNWI0ZWZmOGUxNGQ5ODg3NGViOWY4MzA4MTBjMGM1NTljNzQ4YmM3MDRmZGViYTY2NGRhZDU0Zjc1ZmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEyZmFhOWFmMzFlY2U4NTdiM2MxNzgyOGE1Yjc3YzQ1NGI0MWI3NWY5OWEzZjAxYmZlMmEwOWM5NjFlYTBiYjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUyN2EyMWM4MzEzNDUwOGZhYjM0YjEyMjMxNWVjNzU2OGJiZmY4ZDkwNWQyZjUzNDA5ZWU4YzU0OThmZDcyNzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2ad34690b6824c55aceb2420bbb148a9",
+      "statement": "BlockButtonComponent merges button semantics and enforces its enabled flag through styling, a disabled state description/semantics, and an onClick guard, while passing enabled = true to the underlying OutlinedButton.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/button/block/BlockButtonComponent.kt#L29-L35",
+          "version": "repo-lines-v1:sha256:d5770fd3b08a813467d6d7f0d5c75a15f95d57e98ad9c2c5def730edfb2b9994:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDlmMGI3MjFjNDJhZWMxMmI3MWUzYjcwMmQyYTFmMmRlODA2ZjA2MWJjYTgzMGMzOWY1MjU2ZmY3NjFiMTZmYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmU4ZDk3OWEzYmI2NTgzZjI5YmFiZmVmYmU0YzhiNTAwYzEwNzE5YmM5Nzg4ODA3NjIxOWFhZjc1NTNkMDM4YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzI4Y2QyNTFjMjQxYWEzZDc4OTk5MTBkZGM2YzViNzQzNzMxYWE1Y2JmMjE4OWUxNzYzMzI2NDhjZjMxYTU0YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmFhYjBmMDcxZjcwN2UwZmM4NDU2NzhmOWM0YzVjMDM2N2Y5MWIxNDk4ZTY1Mzg0N2U1YjEwZmVjNWZlMmRmMyJ9"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/button/block/BlockButtonComponent.kt#L46-L50",
+          "version": "repo-lines-v1:sha256:e84822850235bc07eb6f9fd3f178b184c7ebe3284db0762fc21fb60b8139a2a3:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2YxNjNmNzc4NmM0MmNhODg5MjcwZjc1M2E3ODA2MjY0MjZjMDNmOTczYTA1YWRlYWVkZDRmYTRkMjcwZjBkNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmYyODIwZDNlYjc1ZTYwOWQ5ZjdhNzBkMDJjZDZmZTE4ODA3YmIzOWI3ZGU1YjMzMGNkNjM5MWQxNzMxNDk5MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDMyNDVjZmZiNjE5YmVjY2NhMmNlZDUwYWNlNWRhYjVjMTQwZTdjMmY1NjFjODBkOTQxY2ZjNTMxOGQ0ZDg3MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTFhZjI1Y2FmZDgwN2M4MjllOWYxYzI4OTg5YjYzYzhhNTk4ZTVmYzBjMDU1ZWVhM2NkYjk0ZjlkYzliZWU0NyJ9"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/button/block/BlockButtonComponent.kt#L66-L89",
+          "version": "repo-lines-v1:sha256:43c1039131201ce4aee9555dcacb04e04c6df45cf9aa70dd229ce65d9f102795:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQwMDEwNWUwYTY4NTIxYzNkMzMyNjE1MzkwZTg1OWUzOWNmMjQxMjc0YTdkNzgxZDE5NmEzYWRhMDdiMTBmZDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiZDZhNzMwNjZkZDQxYjUzYTAyYzAzMWZmMDIxYjYzNjIwNGYyZGVjZjBlNzMxNWZjZGFkNjc3NzA4NDIyYjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc3ODU0ODczNmM0MDkyNDY3ZTZhMjUwOTc1YTU5Yzc5NGM3YjNiMjI4NmI3NjM0NzU3MDkzYTM2ZDhkYjFiMjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRjY2VhNzJhYzIzZGNhYzA2ZTkwNjcyOTgxZWY1ZmQzYTVmYTBiYjQ5NWZhM2NiZjc5Nzk0NTNkZDZiZWVjNmEifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-21T15:20:50.152Z"
+  }
+}

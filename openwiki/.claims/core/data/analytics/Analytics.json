@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:e6e65f5606ad52a32218c36490236db9398e68d624f3759cfbd17f01a1b72979",
+  "claims": [
+    {
+      "id": "claim_d8efded559ae40c898c5dce0c5f8b659",
+      "statement": "The production Hilt setup installs a singleton Firebase framework contribution in a map under `AnalyticsFramework.FIREBASE` and constructs a singleton `IAnalyticsManager` from that map; Firebase is currently the only framework enum value.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/analytics/di/AnalyticsFrameworkKey.kt#L6-L9",
+          "version": "repo-lines-v1:sha256:55bd64cf2eb11e4478d98b1cf3f970257300a8f78797a49e12ddaf4101cfbcc0:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzFlODQ3NTk5ZTY1YTE5NjZkOGIxODVmYTg0Y2NjMTkyNjdhNGNjNmZjOGY2MDAxNzA0MmI1M2ExNjczN2YwZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmFmYmEwNTI3YzM5NTNjNGI2ZTBlNWI1NzM5YmE4MzYxMmY4MDUzYmNkYzk0NjY3MzAxOTNjZDFkNTkwYjQwOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWJmNDI1N2M0MDFjZjg0YzNmOWVkNDYyMzU1YzJlZGZlYjM4Mjg2ZWFkYmIwMDA3M2E4M2U5MDNmOWQ2ZjA2ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/analytics/di/AnalyticsFrameworkModule.kt#L15-L26",
+          "version": "repo-lines-v1:sha256:6744b659aed62d72db734ef07464816e1f85779db094c55683479d6633ed1c04:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5NTVmNTFkN2UyOTIxN2MxMTk0NmJhMDA4NWNlYTVkYmZlOTAxZmE3MWU2ZmM5NjIxN2JlN2Q3OTllYTkzZjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQzYTk2MmZkOGFjYjgzYmM0NjQ5ZDk5NzdhMmQ0NDk3YzIwYmEzYmNhYzg4M2NjY2EzMmFkMjBiMGRlMDM3MDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/analytics/di/AnalyticsModule.kt#L15-L28",
+          "version": "repo-lines-v1:sha256:be836c4d36ca3fe2824c8d40982aeffd57058e9f4224456869d07a7c2bd92bea:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5NTVmNTFkN2UyOTIxN2MxMTk0NmJhMDA4NWNlYTVkYmZlOTAxZmE3MWU2ZmM5NjIxN2JlN2Q3OTllYTkzZjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVjODkwMDIzNGQwODcwNjU5YTI0ZWM0NTQ0MzA3ZWJiY2IxM2FjYmQzNGE5YWNlOTQzMjExNWMxNTRlYWQ4MTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/analytics/model/AnalyticsFramework.kt#L3-L5",
+          "version": "repo-lines-v1:sha256:7a69484a5dd25244dcd874b22d37ff27804bcb616ace8af2b0d8520a3b0f1564:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2U1YWU0YjMxNjA5NDcwNTg1YmE5ZGU0ZmVkMTkwYWNkODE5ZTNjOGZiNzAzZDQzNmE3NzljMTI0ZWY5YTBhYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjIsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2U0Yzk0ODFmNWY5YThmOGU1OTMzNzlkNDA2NTRmOWFmYzg0NGQzZGNiNjhlMWY3MGZiYzQ4ODg3N2FhNTAzZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_1f9c4d04d69841b28c355c1d66fec43c",
+      "statement": "The manager-facing API uses shared view and event base types, while adapters define provider-specific generic types; the Firebase Hilt contribution bridges its Firebase-specific adapter to the shared map type with an unchecked cast, so provider models must remain compatible with that boundary.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/analytics/di/AnalyticsFrameworkModule.kt#L19-L25",
+          "version": "repo-lines-v1:sha256:9950fd8630d4213395fbcce846c1e4b311dd3d95efa6274f40dbeb01372fd4a0:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjMwODg2NDQyNmI5MWZjZGZlYzg2MGU1MWMzMzFmOWE5ZWQ1MjhlZWE2ODhhYjZiMGMzYjkwOTE0MzQzNjc4ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzQzYjY2NzU5ODBjYzcyYTYzYjUxYWU1OTk1NDc2MWQwOTg0MDFmNjFkN2EwMTE4NWI4YzRhODFkYmZlYTJhZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGI2NDMxMDhlZWQ3MjRkODlkNWU3MmI5NGVlMDY0Njk2NzhkODU1YjI5YTRiZDFjYTAxZmQ4ZDU3ODUwNTZkNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/analytics/frameworks/IAnalyticsFramework.kt#L7-L13",
+          "version": "repo-lines-v1:sha256:b3cf23cd6cd2827ffd56504925ef8fa2d04eb7229f0526ba73fdb9929d2d0c09:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2IxNWZhY2I4MmU0YmUwNzIxZGQ5MGY1OTAxZDdhNjNiZTRmYmVmZjQ1NjQ5ODEwYWE0MjExOGM1OGJhN2M0ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzY5OTRhM2EzMDk0N2VjM2Q2YjUxN2Q2MDNlODg1ZTlhMzRlYzQwZGU0ZDVjOTI0N2IzN2JjNTFiZTM3ODQ5NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTA0MDIyNjAwNWQ5NWQ5YjA2ZjhmMGZlMjE0ZmY1M2FjMjM2OTEwYmMzMmY1YmE1YjIwNGNiMTE5ZDYzYzljYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/analytics/frameworks/firebase/FirebaseAnalyticsFramework.kt#L13-L14",
+          "version": "repo-lines-v1:sha256:e8d09d29f5d6860fc57fb2eebc9d69c3ce341c5ec3c1ccc971a7fb238add4b6d:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjNlZTljZjAwMWJjYTkzOGZjZTk4NzM3M2YyMGQ4YTYyNzFmYjI3ZWQ3NWZkNmRkOTViYjk1YzU3Y2I1OTQxMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjk2ZDk2YzZjNjkzYmNkYzk2NTFmNzYzMDU4OTc5NGExZTAwNDg3YjNlMjAxYTQ0YWZhMmFlYjkzMTE4YWI4MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWJjNDQ3NGFkMzIxMmVlMjY1MWJjMzcyYTEzNjkxMGE4ZjZhOGRkNTQ2ZWQ3Y2IyMGRkMWE2NzIwMTUwZjhjNyJ9"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/analytics/manager/IAnalyticsManager.kt#L8-L14",
+          "version": "repo-lines-v1:sha256:034d5acc9899bd6d9a8a7d9f4f3c6e6da367f954b88ca36259c171193b15c85e:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNThhYmU1ZDc1ODE3NmUzZjAzZDQ4ZGUzMDI2YjI4NGJlOGE1YzQ0MDI4YWMyZGJlZGNlZjU2MjVmYTAyMmViYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGY4ZTczOTViNDY1NmMzNjU1MzY4MGE3OTQ4M2IzMmQ1MDIwZDU0M2E3YjEzM2YzMDMxZjZkOThlOGY2NzYzNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTA0MDIyNjAwNWQ5NWQ5YjA2ZjhmMGZlMjE0ZmY1M2FjMjM2OTEwYmMzMmY1YmE1YjIwNGNiMTE5ZDYzYzljYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_8f54d4d3f7d443d3ad922c3f76077d11",
+      "statement": "The shared analytics view and event types are marker interfaces; Firebase view models add a parameter map, Firebase event models add a key and parameter map, and the Firebase adapter maps those fields to screen-view or named-event logging with bundled parameters.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/analytics/frameworks/firebase/FirebaseAnalyticsFramework.kt#L24-L34",
+          "version": "repo-lines-v1:sha256:a1bd79e36fdd5b81ec9cbe2451685fe761c505822791c9abc8ef1a656fe6179d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNmMWEyZWUwNTdmODlmNTU3NjI3NmRiOGI1YjZiMjgyNzIwZDgxZTA2ODJlY2IwMGQ3NjQ0M2E5ZGYzMDNkNWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUwMTMzMGEzYjlkNTAzNDlmNWNhNTRiNDE3OTBkZDU2OTQxYTVmMjViNGFhY2NiOGE4ZjMzZjQyZTQ3NWZmYzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/analytics/frameworks/firebase/model/BaseFirebaseTrackEvent.kt#L5-L8",
+          "version": "repo-lines-v1:sha256:e2d9e652e4cb68ec26a45291e9aba180b11e578a8783502a49a62630b31ff9d2:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODA2OWNkOGZiMTUyZTE5OTAzODJlZTYyOGM0NGZhOTBmYjE1MzlmZTc2ZjkxMjQ3MmE4NTY5ZjVkZGQ1ODZmNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjZhMGJiODY4NGQ1MjAyMTZhYWMwNTRiMmJmOTliMzdjYWUxZWI4OWVmNDc5YTU0OGRkMDQ2ZmVkMGNiZjE4OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDhkZjU5YmJmM2Q0N2Q3YjA3YTZhZjFlMWRjOTA0MjRmYzMxZDJmZjQ3ZmQ3YmFlYTEwZmI4OTM1MTc5M2VmYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/analytics/frameworks/firebase/model/BaseFirebaseTrackView.kt#L5-L7",
+          "version": "repo-lines-v1:sha256:91c5dc60c98bbc3bce4cd70b95f38b2919223af8e460e17d50d895cfdabe8429:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTNjYmVkNWM5YTIxMjg0OGZmNzliMzE4YzI1OGI4MGYzNjI3NzIzY2E3NWUzYjk2NTI1NjMzNGYxYWYzYzFiMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjE3OGM4N2ExNzVmMGFhYWNiMjQzNTQ1NmE5OWM3MTdiOWY1YWVmYzkwN2Q3NDFhZDgwNzFlNTUxZTkzZjZjNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjhkMTkxMDQyNTI3YmVlODBlZWU3YzJkYmMyOTMwODdkNzNjNzMwNDNiODlhNDc1ODUyMGE4YWEyYTE5Y2Q1OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/analytics/model/BaseAnalyticsEvent.kt#L1-L3",
+          "version": "repo-lines-v1:sha256:d22590b3690a9ddc54984f1005711cd93080b81851de1b338b24a143de110c50:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjcwOWE4ZTU0ZjA3Mjk5NGJlZmMyMGY2YzVjNzA2NDg2ODc1ODY3MzYyYTUyMzU5NTNhOTZkNzI2ZDUxZDZmZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDhkM2E2NzQ1ZjgxOTlhYjAzZTg0Yzk0Y2YzOTA2YjkyMGEzZWM2YTYzMzhkZWEyZWMwNjkzYTRhNTc1OGJkOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/analytics/model/BaseAnalyticsView.kt#L1-L3",
+          "version": "repo-lines-v1:sha256:e4dfd0d9259d9e55ae9004c9d995639df3e8a95931ee377e6ddc32ca4523a43c:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjcwOWE4ZTU0ZjA3Mjk5NGJlZmMyMGY2YzVjNzA2NDg2ODc1ODY3MzYyYTUyMzU5NTNhOTZkNzI2ZDUxZDZmZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmJmNDU3NTRmMTI0ZWU4OWQyNjEzNDNhM2I5MTgyY2M5NTg0OWFhOGI1YWQ2ZDZkYzljMjNjMWEyMjA3M2FkMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_7ac39be2d6f24bddb37970ae751a7832",
+      "statement": "AnalyticsManagerImpl initializes every registered framework in asynchronous tasks within a coroutine scope and waits for all results; it returns the first returned ApiResult.Exception or Success(Unit) if none is present, so Error and NoContent results are not exposed as initialization failures, and exceptions thrown directly by an adapter are not converted by the manager into ApiResult.Exception.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/analytics/manager/AnalyticsManagerImpl.kt#L19-L33",
+          "version": "repo-lines-v1:sha256:ddfbdebbd092a9f2666b9c36b6b7e54da89b07c1530f65345ed612e5fc81ecf7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc1MmIwMWE5NTk0ZmVjNjA4ZDgzZDUyM2I4NTA5MTI0MGRmM2FhYjdhNjgyYTJjODIyOWQzZDVlMmUyNGQ2NDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc0NmQ2NmQ3OWEyZTA5ZjRmNTU0ODY3ZTM1ZjE5OWE0NzE3OTJlYThmYzBhMjFmNGFkYTMyZmJhOGVlNDgwYjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc4MjkxM2FmNGFkNTY1ZjFmYzhkYjdiYWM1NTZkMjBhZDYxOGIzZjQzNjVlMWMzNDliYWVhM2E1NmJkNTFkNDIifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/network/model/ApiResult.kt#L3-L19",
+          "version": "repo-lines-v1:sha256:5b7015edb7c3f66b333d7bd2a2ce9128ac3a4e49caed4f0df042a9f18e411b1a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMzZGM1NzhiYWZkNjkwNDQ0Mzk2YzBiZjgwYjZhOTFkODk0NTI1YjE4M2Y0NDVlMDI4NmJhMDQ3ZWViNmRmN2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoyLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMzNDU3NDE3MDRlNDY1NjA3MjlmNTc4YjAyZDcxYzYzOGM3MzBkMzQ2YmM3NzdlNzAyY2ZlNWJhNTdhYmVjOGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5da4e58e107d42f88647c866f4da7056",
+      "statement": "Firebase initialization enables Crashlytics collection, returns Success(Unit) when that succeeds, and catches an Exception to return ApiResult.Exception.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/analytics/frameworks/firebase/FirebaseAnalyticsFramework.kt#L15-L22",
+          "version": "repo-lines-v1:sha256:8adad90380edbf4afb11f863109634a6d1cd17ee2950e68fdb4eb27e640c4930:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOThmYWI1ZDIwZjI0MjRkY2QyNTkxN2IzMmYyMmU3ZGU3YWUzY2Q1MmZmNDY0ODQ5NzNlNjUzZmNkMThmN2E5ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTczMjY0YzMwNTI4YWJjZTJmMDYyODNiZmQ4NjkyMTE2ZTViMmY2YzljZjgwODhhNTQxODc5MTJiNWIwZjZjOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWM0OGUwYzcwOTMwYzJlYTdhNzMzOTlhMjNiY2FjNGMwZWNhNjRmNGJlZTI5ZTE4M2Q3NzBiZmZlN2UyMjVhYiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_5bc24a4be46048ef89b6051f0f3a7042",
+      "statement": "For tracking, AnalyticsManagerImpl looks up the requested framework key, forwards the supplied view or event to the adapter when present, and performs no call when the map has no entry for that key.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/analytics/manager/AnalyticsManagerImpl.kt#L35-L47",
+          "version": "repo-lines-v1:sha256:01bd4a0687364e444b2feff4aea80b926e2a2dfe605991d05c200f477f13e56f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVmN2JiNTVjNzVhNmQ0ZTI1NTgwNjIxY2YyMGVlNzZiZmJhMjdjODk2MWZkM2NhNDM2YjY0NDEwZTYzNDc5NjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRlZTJjM2U5OGQ3ODQxOWExNzM5MjdhNjY4MmYxOGEwYmU0N2M5MjZkNTNhN2JlMGRiNmI3NmZhMGQxY2JhY2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://core/data/src/test/java/com/core/data/analytics/AnalyticsManagerTest.kt#L67-L93",
+          "version": "repo-lines-v1:sha256:b5127e1ea4ba1df76da7332f0b2fd481c4a933618aacbee5f164b0c237230f4c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVmYzhkM2MyYzQxNmM5OWJiZTVjODE2YmQ5NGQ3MTM5NDZkYzU0NzkxNDFkZDJiMDczMDc3YmQ0YzliMDQwZWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI1MWI5NzA0NWU5M2ZhNGI5MTNlMWE1MTEzYjVjZDhlMGQ0YTZkOTBjOThjMDQ0YjVmYzVjYjNlNDQwNjgyOTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI0YTM2NWE5MGVjMTFlOTA0MzI3NTJjZjkzNzZlYzVlZDM2YjgwYmE1ZThlNjg1NGZjZjk4OTcwZDMwNDQ0NjkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0d4969e102434a9ca382dfbac772694f",
+      "statement": "The analytics manager tests replace the production framework module with a relaxed Firebase-keyed mock and verify success and returned-exception initialization results plus manager-level view and event delegation; they do not exercise Firebase SDK logging.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/test/java/com/core/data/analytics/AnalyticsManagerTest.kt#L34-L65",
+          "version": "repo-lines-v1:sha256:567b93e50fbb5db3779c81c5207bd3dcc3e16707f78f168e1fc2ee567e3038e3:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlNTMxY2I2MGY1NzYwOTE0MTJkZmExODAyMjRkMGZlNjAwYTI4YThmZWRiMGE4ZmRlYzg5MTM2MzFkZDBjYWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxNzZmOTAwOTdmNTJkZmNhZDkyZWQ5NDkyMmEwYzRkMDUwOGRlZjA2OTlkMGRkYmY2NDk3MDFkYTc1YWFlNjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY2ZmIwMmRiZDZkMThmZDY4MWZhMjEwZjQ5NzliNjkyYjY0YjMzNTkzYjc2MzIzM2IyYTRkMmE4NTQ4Nzk4MTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk5OWJkZWZlZWFjYTYzNDBlMDI5MGRjODZlODg5Yzg5ZDVlMTg5YWE1YmE0NGI1ODViM2I3MDczNGY0YTYyZDgifQ"
+        },
+        {
+          "resource": "repo://core/data/src/test/java/com/core/data/analytics/AnalyticsManagerTest.kt#L67-L93",
+          "version": "repo-lines-v1:sha256:b5127e1ea4ba1df76da7332f0b2fd481c4a933618aacbee5f164b0c237230f4c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVmYzhkM2MyYzQxNmM5OWJiZTVjODE2YmQ5NGQ3MTM5NDZkYzU0NzkxNDFkZDJiMDczMDc3YmQ0YzliMDQwZWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI1MWI5NzA0NWU5M2ZhNGI5MTNlMWE1MTEzYjVjZDhlMGQ0YTZkOTBjOThjMDQ0YjVmYzVjYjNlNDQwNjgyOTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI0YTM2NWE5MGVjMTFlOTA0MzI3NTJjZjkzNzZlYzVlZDM2YjgwYmE1ZThlNjg1NGZjZjk4OTcwZDMwNDQ0NjkifQ"
+        },
+        {
+          "resource": "repo://core/data/src/test/java/com/core/data/analytics/di/AnalyticsFrameworkModuleTest.kt#L15-L28",
+          "version": "repo-lines-v1:sha256:2714fd58cf76e711e1428ebd3f3d87e175b615364b6c1124f388f51346a5d091:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5NTVmNTFkN2UyOTIxN2MxMTk0NmJhMDA4NWNlYTVkYmZlOTAxZmE3MWU2ZmM5NjIxN2JlN2Q3OTllYTkzZjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFkYzQzMTI3ZWViMjlmNzQzMzE1Njk2YzE5ZTNjNzVkNmQxMmFlNWE1NjgxYjQ1MzNhY2UyMTNhNGM0MDI3NTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-21T15:20:50.152Z"
+  }
+}

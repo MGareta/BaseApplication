@@ -1,0 +1,238 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:f6f5c914246c1ebfe49e77c0579b31066d0999af71c2d6040ed9fbf377e426f8",
+  "claims": [
+    {
+      "id": "claim_bedcdb70bc3d4e06aa6fc93fabb9e856",
+      "statement": "FormState delegates validation across its configured field list and returns true only when every field's validate() result is true; its eager map invokes each field before the aggregate result is combined.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/form/FormState.kt#L5-L7",
+          "version": "repo-lines-v1:sha256:3396e2cb31e928f4080e288de0c4319925ee36cc135c257f2283143a319f1b28:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTM0ZjVjNmMyY2JiZDAxNThmOTk0MmRlN2I4ZTgxMTgzYjA5ODZhYjJkMDlmZDRhMGY3MWEwYzZiM2U4MmIwMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjMxMTliOWUxMTM1MDRjYWY1Y2NmNjE2ZTYwYjcxNmI3MjIzNzhhNjE3ODBiODZmZTBhNTE1YTFhMTE5NTQxMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_a424f426c6ec48c488b96452652468cd",
+      "statement": "BaseFieldState owns a field's initial value, optional transform, validators, and observable error flag/message; setError and clearError update both error properties, while getData returns the current value unchanged for null or no transform and otherwise applies the transform.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/form/fields/BaseFieldState.kt#L11-L42",
+          "version": "repo-lines-v1:sha256:c69d54de42fd16422c20e8a27289150e3ef832be3793868cea56dc7da7a1f60b:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAzZjI1MWVmYjFkZDAxYjQyYTk4M2ZjNzkzNjY2ODNjODJmYTgwOWI2ODc4ZjY4MmY0NTQwOTcxYzJiYWMyMGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc0NTkwMzUwYzc1MWRkYjQyODQwZjg1OWU1YTI0ZDFhZDdkNmRmYzI3YmZiMmNhMWEzNzNjN2M4MDE5NWZkZDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_dfe8159d929144188003e106e1e50232",
+      "statement": "TextFieldComponent binds its displayed value to TextFieldState.value, uses state.change by default, and replaces that update path when a custom onValueChange is supplied. TextFieldComponent and TextAreaComponent show errors only for nonblank values when unfocused and expose the error message through accessibility semantics.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/form/fields/input/text/TextAreaComponent.kt#L231-L340",
+          "version": "repo-lines-v1:sha256:b0d96199598bfdda26f918f7e6593d7d328c808a3df1a461e134f1bf40394777:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEwLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJjNzgwNmFjMjk3MDJlMWFhYTU0Zjg4Zjc3ZjA0NTdmODU5YWZjMDI0OWViODNhMTAyMTRkN2U3OTRkMGQyNjkyIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0ODkzZjQwZTM3ODFlYjg5NmM4MmQwNDZhMDgwNjdhMTFlMzVjZGYyZjFkZmFmMjZmZWE5MGI4ZGI2Njc2NDEzIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJiODc4YTliMzdlNjg1ZWY4OTNiMmM1NWU5MDczZTU4NjNmMDE0MjU3ZGQ0ZWFjYTc1YWM5M2NmNmI3ZWU1ODcwIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIwYmU4NTg0ZDEzMmE4ZjhkNjNhZTA5ODhiMjNlZThhZDE5ODVmODI2YmI5MzFiYzk2OGEyZTgzM2UxZGEyNmYxIn0"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/form/fields/input/text/TextAreaComponent.kt#L64-L128",
+          "version": "repo-lines-v1:sha256:dc22fe021e16c4e7c83596c80ffec526fdf3702acb7b923816cd37772e20a8bc:eyJzZWxlY3RlZExpbmVDb3VudCI6NjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlZTRlM2UwZTljZmM1MzRkMjIyNGQ0YmQ1MDZhMDdjYjRlNzVkNTExMzAxYTZkMzEyMTc3NjY4ZDI5YzQxY2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlNjczYWJkNDU3YTk3ZWVhMTdhNjAwNjJlYjBmYWVhNmJkZjA5NDg2OGNjNmI4ZjhjMGViZGEyZjYxZWQ0MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjExZWI1ZGI1ZWJkZDliZDg3YWYwMmU4ZDJmNGVjOWNjNDg5NTk5Mzc1ZDQyZDliNzg5YWNhNGFhMmNjODA2ZGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI4ODM1ODVhOWMyYWMzMzQ1MGMzYTU3ODkyYzA1MDQ0MzcyZWI4MjQ4ZjE2ODE3YzE0MmM3NzY3ZDUxYjZiMmMifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/form/fields/input/text/TextFieldComponent.kt#L214-L226",
+          "version": "repo-lines-v1:sha256:6d513d9721f777f4e1bdf5d1d3a9e3aa30bd18b1b7937808308b439609047a96:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk0MzNkMGVhOWVjZjJmMzljOWE1MDQwNzM5NWVlNDExNzJmZTY4MmM5Yzg4NWEzNTA4Zjc1YmRlZTE1MWVmZmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIzMjUwM2JiZGVjNzIyOGY0YzAzMTgwODZjNTcwNWI1NGNlNjM4OGJjYWRjOWFkM2ZhMzZiMWFhZTBjODczMjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlhYmMxOTgwY2I1ZjY4NGI0ZTJmNTY5ODNjZWZhZDk5NmExMDlhZTIxMWM3ZjMyYzQ0Nzc4MGRjY2IxODBlZWYifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/form/fields/input/text/TextFieldComponent.kt#L233-L312",
+          "version": "repo-lines-v1:sha256:e855279880e7fb2c2bf79b86a13b7af5855a4a6ef053e6b929552da2b0a5dd72:eyJzZWxlY3RlZExpbmVDb3VudCI6ODAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhY2FmM2E2NzBjY2NlMjE1NDAyY2ZiM2EwMDBlMGU5MmQ5N2M3NjMxNDhkYTFjYmQwYmZlMDY3MGU2YjU4ZGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVjMWQxOTgzMDFkYTUxMDE3MTg0ZjM2N2MwMzg5YTYwODBmZDgxZjAxM2UwZGM2MTUwZTYxYmY3NWY3YmRmYjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgzZWM1ZDk4NzkxMTljOTFjNmVhNGExZWQxMzViODdmY2NiZTNlOTBjYjJlNTA0ZWY4MzQyY2IzZDBjZGUyYzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdkYTM2MTZmNDY4YTg5YzY1OTg1ZDgwMWZhODZhMGRiNTU4NjNiMmJhOTEzOWM3NDA0NTExZWEzN2M3NGY1NDMifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/form/fields/input/text/TextFieldComponent.kt#L46-L126",
+          "version": "repo-lines-v1:sha256:548ad25c7ca22d0897433987bc864f6048ebefc76ce144e40d0f187587e9a39b:eyJzZWxlY3RlZExpbmVDb3VudCI6ODEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5NWM0YTZmNWVlYjdiOGU0NzVlOTYxZWQ0MTY1YjY0ZmRkMzg3YWE1ZTQ2NDY0ODRjZDM1MGJjMWVlMWRkYzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiMTc0YmZjYTkwZTIyZjhiYjY1ODgxMzgxOTJjZGNmNzgwNGQ5NDM5NjVkOThjYzBjZDFjZDU4NmUwYjIwNmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYyODk2ZWIzZTUyZGRmMWFkMDRmMzA2N2M4ZWIyZmFkOGM5NDM1Zjc4YjU2MDk1OTI5ZmVkNDE1ZjBmNzU0MGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVhNDdmYzI0NDkxNWExNWExZmFmZmQ2NTljNDNmNGZmNmIzY2QwZDY1NTU1ZGFmMGI5ZWRkNWVhZjM1MmRjZjEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4ac03709ee2b49aea423457c266a90c2",
+      "statement": "AmountFieldComponent reuses TextFieldState, applies numeric keyboard and amount visual formatting with a currency suffix, and updates state only for digit-only input that does not begin with 0.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/form/fields/input/amount/AmountFieldComponent.kt#L33-L100",
+          "version": "repo-lines-v1:sha256:af478e43e52cea0cd94577cd5e3a31086b15cdaa479e622d3082e3105e649ade:eyJzZWxlY3RlZExpbmVDb3VudCI6NjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjNjQ3OWNjMjMwNDQwZmQ0MWU4MjI0MjE4Njc5Njk4NTU5ZDI4OTNiZDY3YjQzODBhZmFiODExYjM4YTU1YWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk2MWY1YjRhNTc3MWVkMTk2OTI3M2FkZGI0ZWMzMGY2OTI5MTZlMjJlM2E1MWI4NjExNTdkYWM4MDUwNjE1N2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA0MTQ4MjE5MjQ4MDkwNzNiYzFjNGViMTczNGZjMmViOTFjYzBhZDNhNWUwYTc0MjRkZmNkODk5MTQwZjdlNjQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9f48229f5de749618e46fc19c15511a5",
+      "statement": "DateFieldFieldState validates MinDate and MaxDate strictly with after and before comparisons, while DateFieldComponent uses an inclusive selectable date interval and writes a confirmed picker choice back through state.change; a picker-selectable boundary can therefore fail validation.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/form/fields/input/DateFieldFieldState.kt#L29-L67",
+          "version": "repo-lines-v1:sha256:29af366777f85b59f31269054bc30fc2b09486b137897dad4ccdb21f6878ba76:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiMTZiMmY4M2QxZWE2MTZmMWVhNzA5YWZmMjY5YzdhZDMwN2E0YmRiZGQxMjZmZjkwYTJmZjA1OGVjNTJlZjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4Y2Y3MDJlNTA2ZTVlNGVhMTFiMDQxM2I4OGI0ZDAzYzUyYWEwODE2Y2E0YzBmYzBhY2UwMWZiNjVmOTAyMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAxODZiOTI3YWFlMDNmNjBmZWJiNTFhYmIxOWFhNmY4ODFjZTQ4M2Q5YmZhZjI3MzFkMjBhYjhmNDkxMTQ2MTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY0NmIxNjliY2E4YjVmYjBmMTJiZTBiNjVlMzUyMjdlOTE2NjJjZTdiYzViZDJkODRhZDQwN2I3MGM1MzM1MWIifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/form/fields/input/date/DateFieldComponent.kt#L165-L177",
+          "version": "repo-lines-v1:sha256:ffb8d58841e7c356192fba81cbcf4f587fca9d581d83959af1b0ad5f2f291abb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhZDZjOGVhYTg1M2RmYjcwNzIwNTFhNWY1OTYyOWJiNzZmMDJkMTMzMDQyZjY0MTQzNDNmYTAxOWFiOGU2ZDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJlODhkMGFjOTZhN2I3YzUyZWFjNzgyYmZhYmMyNTY1NTc1N2JmZDBhYWU5ZGMxZjZiZjM4NDE0YTQwOTgwNWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA3MGVjOWNjYzZiOTIyOTQwOGNlN2QyNTljZDljMjg4N2E4ODgyM2ZhZTQ3MmU0MDgzNTcxMGRhMjAzMDNjYTIifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/form/fields/input/date/DateFieldComponent.kt#L34-L93",
+          "version": "repo-lines-v1:sha256:28f7920079073e4a71530f26a76c783847067380de7a26a4e691383fd72242e4:eyJzZWxlY3RlZExpbmVDb3VudCI6NjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ1OGYyNWUzMzkzOTYxMTE1OGJmZGZhNzg0YzVkNjViMjg3NWY3YmY3NmM0MDk3ODIyMmNlY2U2ZTk5OGU2ZDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEwMjYwMzFkYWQ0ZDM0NGJlNzJkYmM0MzQ5MzQ4NzM2YTEwODMzNGNkYWY2MGJlMDFiNjI4YzJmMWMzNmZjYzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE0MGM4MjhiMDJkMjE5ZTFjNzA1ZjE2MDdjNjM0MWZhNmU4ZGUwYTc5NjE5ZDYxZTUzOTE1ZDUzMDkwNmIxY2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZmMGQ3NTk1MGRmMGZmOWEzZWU5NjYzOWRjYzhmZjVlYWVkYjQwZDY4MmJlYTkyNjIyYjUyMGRkODg3ZDkzZTkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_860496ee0bc54e79ab5b04f9bf70514a",
+      "statement": "Validator support is field-specific: TextFieldState supports required, size and numeric bounds, equality, email/phone/DNI/NIE/passport, regex and custom rules; DateFieldFieldState supports required/date bounds/custom; SelectFieldState supports required/custom; MultiSelectFieldState supports required/size/custom. Each state throws for unsupported validator types.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/form/fields/input/DateFieldFieldState.kt#L29-L49",
+          "version": "repo-lines-v1:sha256:d66aa6e551d5cce615394ca874e0006de05c26ef216a55efcc5485e1e8ce659a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiMTZiMmY4M2QxZWE2MTZmMWVhNzA5YWZmMjY5YzdhZDMwN2E0YmRiZGQxMjZmZjkwYTJmZjA1OGVjNTJlZjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ1OTMwZmVhODc1MDFiODA0YWM5NzExMzJlNGEzNTZmZjMzNTU3YTdkYjA1NzhmNDk4NzdiOGY4OTFiYWNlZDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAxODZiOTI3YWFlMDNmNjBmZWJiNTFhYmIxOWFhNmY4ODFjZTQ4M2Q5YmZhZjI3MzFkMjBhYjhmNDkxMTQ2MTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQyZjVjODdjYTIyODAyMTNjMzk1MDAyM2I0MGM5NDgzOTE1MTg0NTU4ZTZmMjllODUyMDNkNmE3ZjE1N2VkOGEifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/form/fields/input/TextFieldState.kt#L31-L56",
+          "version": "repo-lines-v1:sha256:6b09cd08d82e0205fea07e2a9ef27748aada89362f7d7a8775ad3b0fffd0a913:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiMTZiMmY4M2QxZWE2MTZmMWVhNzA5YWZmMjY5YzdhZDMwN2E0YmRiZGQxMjZmZjkwYTJmZjA1OGVjNTJlZjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAxODZiOTI3YWFlMDNmNjBmZWJiNTFhYmIxOWFhNmY4ODFjZTQ4M2Q5YmZhZjI3MzFkMjBhYjhmNDkxMTQ2MTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM4MDU1NTIyN2IxNGM1ZmEwYTQ0NTA1NjhmM2U0N2RmNzAxMDg1NjFlZDU4NjM3ZTZiODlkZDc5ZmVhOGE3NzgifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/form/fields/multiselect/MultiSelectFieldState.kt#L40-L61",
+          "version": "repo-lines-v1:sha256:92ef8823ac4fe81f0d5f8dd9db03d026ed495d522dfd336df41a720e932866dd:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAzOTNhN2U0YWMwN2NjZWU3ZmVkMzY2ZjQxNGJmN2NhNWI5NWY1ZTcyN2VhZTM1MWJiMDI5ODBkYjEwNzZjYjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmYjQ2NTU3NWU2NmY2ZjE0NmNkZjNhODQ2NjA2NmQxODcwN2RmYzE1MDY1MzRhZmNlOWY1ZDMzNjY0YzE4YzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQyZmViMTgzM2VhNDc5MzY3YTlhZTBmZGZhZGMyMGRkNjk4YzA0YTAxZWRmZGM3YWY2ZGQ0M2I1ODZhMDA4YjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY5ODMzOTdiZmJjZDk4MGQ5ZDIyNTVjNGM5OTUzYjNiZDQ4Yjg5MzEzYjQ0MmU4ODdiNjY5YWU5ZWE4ZDY3NjUifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/form/fields/select/SelectFieldState.kt#L23-L43",
+          "version": "repo-lines-v1:sha256:84ab6296e29f55be2cdebc20f9a002ccd2eebd886d7cf53f5be1ebbd4e5ae980:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0NzNmNGYwMzdkNmIzMGU2MDFkNmIxZDJhZjAwZTNjNDU0NjA3MmQyOWMzZDBkNmNjZTBiMDk4NjY3MjI2NmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVkMjg5NDlkMGYyYjNhYWMyOGU2MWMyZWEwZDRhY2E3N2Y3NDM4ZTA1ZTJiY2RhOTQ0YWNiNzRhNTRkZGU5ZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMTUwMmMzNWJkZDY1NTdlMDU1MTg2YmNiNDRjMWZiY2YyN2FkMmYxOWM5OWM4YzhlYjJhNGFlYTg1YTY1MzkifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/form/validators/Validators.kt#L5-L42",
+          "version": "repo-lines-v1:sha256:7bfe95ff5d4bc618c0adac682d80b1d4b2c4138e49137ad8805df3b1664cbec4:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJkMjc3YzE4ZGFjNmUwZjVmOWEzMjM2OWY0ODAxYzUzY2YyNjY2OTJiODViNTM0N2I3OWNiNzFkMWIzY2ZmMGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY4NDY4MzgwN2IxZWNmMTZjZGE2OWM2ZWVkMzhlMzU5OTljYjhlYjk1ZmE5YzkwYzU4NDM1YmRkMjlkYWU5NTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0db59d47a1f847dda92e49ee8f733e17",
+      "statement": "For text state, Required accepts a nonempty string without trimming, MinSize and MaxSize compare string length, MinValue and MaxValue require a numeric string, and Equal compares exact strings; transforms are applied by getData rather than by these validators.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/form/fields/BaseFieldState.kt#L35-L42",
+          "version": "repo-lines-v1:sha256:98137eb35ca7c6700f3ce43079bd097f997ac8b3063a2b341df424c39d3373c8:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTIyZDZkYjY5MGZlNDJjZjlkMjQ5NjBhMGEwNDRkNGFlZTk5ODE0YjcwNmRlODc0YzUxMmI2NjViNGUxMzI3NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTlkMThmZTlmMWIwNjY1MTk1NDNmZWRmYmMzMTZiZDU1MzU2YTQwMzBlZWE1MjRlMTFiN2M5YWRkYTYxZjhkZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/form/fields/input/TextFieldState.kt#L55-L90",
+          "version": "repo-lines-v1:sha256:15206f289b46adfc6082d8e4970394fa72c7284d8b58926671715839f2ce4d4d:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5ZTlkMWI3NDVjYThiNzM2M2U5N2UwZGI2NDNhODQ5OGYyNTI0MzdkNmE5ZTRiNDkzOTJiODIwNDI0OWI2NTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAyMTNjNDc3YWNlZWM5MGRkZTBjNzEwZjhiYmEyNTg2NzRlYWFkNzhhOWY1M2M1ODIzMzI3OWE1NzU1YzNkMWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA5N2MwZDZhZWIzOTJlNDMzNTE1MTVmMWQ4YmFhZGM0M2NhZDAwZjcxODY1ZDUxNDMzYmQ2YzA4MGExNjRmOGIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e0a48ca4d3344b72bf562bfd7a04a7f6",
+      "statement": "Nullable text and date fields can throw if a value-dependent validator runs before Required: failed size/value/equality or date-bound checks build their messages with value!!, and text/date validation stops at the first failed rule.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/form/fields/input/DateFieldFieldState.kt#L29-L67",
+          "version": "repo-lines-v1:sha256:29af366777f85b59f31269054bc30fc2b09486b137897dad4ccdb21f6878ba76:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiMTZiMmY4M2QxZWE2MTZmMWVhNzA5YWZmMjY5YzdhZDMwN2E0YmRiZGQxMjZmZjkwYTJmZjA1OGVjNTJlZjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4Y2Y3MDJlNTA2ZTVlNGVhMTFiMDQxM2I4OGI0ZDAzYzUyYWEwODE2Y2E0YzBmYzBhY2UwMWZiNjVmOTAyMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAxODZiOTI3YWFlMDNmNjBmZWJiNTFhYmIxOWFhNmY4ODFjZTQ4M2Q5YmZhZjI3MzFkMjBhYjhmNDkxMTQ2MTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY0NmIxNjliY2E4YjVmYjBmMTJiZTBiNjVlMzUyMjdlOTE2NjJjZTdiYzViZDJkODRhZDQwN2I3MGM1MzM1MWIifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/form/fields/input/TextFieldState.kt#L31-L90",
+          "version": "repo-lines-v1:sha256:a8ba696ffd9b805b65b571e52743c6c2494f6e7a4de4166bf7aef6f127d00fca:eyJzZWxlY3RlZExpbmVDb3VudCI6NjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiMTZiMmY4M2QxZWE2MTZmMWVhNzA5YWZmMjY5YzdhZDMwN2E0YmRiZGQxMjZmZjkwYTJmZjA1OGVjNTJlZjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5ZTlkMWI3NDVjYThiNzM2M2U5N2UwZGI2NDNhODQ5OGYyNTI0MzdkNmE5ZTRiNDkzOTJiODIwNDI0OWI2NTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAxODZiOTI3YWFlMDNmNjBmZWJiNTFhYmIxOWFhNmY4ODFjZTQ4M2Q5YmZhZjI3MzFkMjBhYjhmNDkxMTQ2MTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA5N2MwZDZhZWIzOTJlNDMzNTE1MTVmMWQ4YmFhZGM0M2NhZDAwZjcxODY1ZDUxNDMzYmQ2YzA4MGExNjRmOGIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_50a79b94b6ec4d09b0f6f21fdf4e00b8",
+      "statement": "SelectFieldState is Boolean state whose Required validator means true. CheckboxComponent and ToggleComponent do not invoke state.change when their onValueChange callback is omitted, whereas ChipComponent updates state through its default callback path.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/form/fields/select/SelectFieldState.kt#L13-L53",
+          "version": "repo-lines-v1:sha256:9773e84db940f496ba12774c61299669abd51044472ba28093bbbff2b3aad58d:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE5NWYwNDY2ZjAzY2IxY2I2MDhlZGM0MjBlZmQ2YjczM2FmZjhmNWNiNzI4OTUyMTFkMGE3YzMyZjM5MTY0ZGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1MGJkOWI0NzIyOTlkODY0MTVlYmI4MGE0MzNkOTRmYmNjZjBkNTEzZDJkZDY0MjM5OWI4MTJkYzkwN2M2NzMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUxMmI1MTc4MmQwOTk3ZWJhMDQ3NTZlYTZhZTcwMGQ0NzYzODNjZTVhMzJkMGUxZTJiNzNhZjY1MDM5ZGQ5YjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM3OTRkMDJhODEyMTk0NGQxNzZkMjY1ZTliYjljYzU5ZjZhYjg5MGJjYWRmOGFlZmRlYmRiYmI0ZjJlYTg0NDQifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/form/fields/select/checkbox/CheckboxComponent.kt#L46-L105",
+          "version": "repo-lines-v1:sha256:9150a7729e9cabe49fc05642e11cb1c8dfdb641c4b25be33de9c5672a2d14154:eyJzZWxlY3RlZExpbmVDb3VudCI6NjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJlOGQ5NzlhM2JiNjU4M2YyOWJhYmZlZmJlNGM4YjUwMGMxMDcxOWJjOTc4ODgwNzYyMTlhYWY3NTUzZDAzOGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhkYjMzOWMxN2Q0Y2M1NGU3MGM0ZmNmZWNiNjExYmI5ZTdkMzYzZjI1YjE4ZTA5MjNhMWQzMDZjYzk1OTI0ZTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM4ZDY0NDlkYjliZGZmZWZkODlmYWM1MGFkZmE1MWFjNDFjODEyZmMyNjFjNWE3ZGZkMmJlZTlmMTFjMzc2NWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg3NzU4ZTcxOWQwMGFmYzRiODhlOTAxMTQ3N2FhZGVhMzI2ODE1MzFkNTBmOGUyN2U4OWQzNTg3NTdiM2MzOWYifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/form/fields/select/chip/ChipComponent.kt#L23-L100",
+          "version": "repo-lines-v1:sha256:8a4f396ad82f06db9a85bdd65921d3530f0ea9b5e11d016920c770ef8a14e277:eyJzZWxlY3RlZExpbmVDb3VudCI6NzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhYTZmZWYxZDc2OTZiNjM1YTQyOWFkZDA3MTEyYTUyZDc5ZGUyNWJjNmEzOWI5YWNiOTUxZWJkNmQ0OTA1NTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0YTcyY2UzMjY3MWIyMDM5MDFkZTljOWU2NjQyZTYxYjZhY2Q2ZjcwOGJhMTljNWI3YzI4MmU2ZWIzYzFiMWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk3YjRjNmFlOTEzYjA1YWZiZDAwMjJkYTAwNDQxYTllZmQ1Njk5Y2E1MjgzMGFlNzZiZWQ2NjY1ODRkNjlkOWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNiNTYwODdkZTg0OWIzZTc4Njk2NThmNjBkZDhlZjcxNGUxYjQ5MDMyOWUwOGUyZmUwZmUyM2RlNDljNjE5MmMifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/form/fields/select/toggle/ToggleComponent.kt#L26-L95",
+          "version": "repo-lines-v1:sha256:8da3fe9f9127d2cb05ec0e8ffcd4ce71e040e06b2a3b8b1c4056553d3beeef0f:eyJzZWxlY3RlZExpbmVDb3VudCI6NzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNkZGM1ZDFiNzc1NTQyNTliMWM1YTJjNGViNzAxNTQzYzNhNWRjN2I2YmFmZmU3Y2I2OTJmYmJkNWUxNTE0NjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc3YWIxY2JjYjRhZDZjM2U0YWQ0ZDI5YWY2ZDMwZDhjNzdkMTcyYWRiYjE4ODc2NmZlZjUzZTVmOTUwZWY1MGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFiOWQxY2NmM2I1Mjg3NmFlMGRlMWFmZWUxNWE3YzMxOGRjM2MwMzliODdiNWI2OTk2NzEwNDcyMzc5NzgxZjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQyMjk4YzRmNWYzNjk4MjMxZDYyZjYyMWMwOWFhOTQ4MjliNjgwNzk5ZDAwMWIyNzk4MmE3ZGVkNzIxZWEwN2EifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_97d0ec500fed4924b2378c28cc57154b",
+      "statement": "MultiSelectFieldState stores a mutable list, toggles membership when changed with an item, and replaces its contents when changed with a list. The provided multi-select controls pair this parent state with child SelectFieldState objects; extracting Boolean selections therefore requires mapping each selected child through its own getData().",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/form/fields/BaseFieldState.kt#L35-L42",
+          "version": "repo-lines-v1:sha256:98137eb35ca7c6700f3ce43079bd097f997ac8b3063a2b341df424c39d3373c8:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTIyZDZkYjY5MGZlNDJjZjlkMjQ5NjBhMGEwNDRkNGFlZTk5ODE0YjcwNmRlODc0YzUxMmI2NjViNGUxMzI3NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTlkMThmZTlmMWIwNjY1MTk1NDNmZWRmYmMzMTZiZDU1MzU2YTQwMzBlZWE1MjRlMTFiN2M5YWRkYTYxZjhkZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/form/fields/multiselect/MultiSelectFieldState.kt#L11-L45",
+          "version": "repo-lines-v1:sha256:2732f3388e4b3c1cb4477ec09a509ba5d361146c84481b43cf8dae3139e414ee:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5Y2M3ODE3YzhhZThhZmM1NTc5NjA3NTc4OTNjYzFjMDcxYTgxZDdmZTc1NTVlYWI3OWEzYzU1ZjE0MDM0NGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhiZjFiM2E1MTgyMWNlZmM1ZmMwZDc0NTVmZDhmODkxNmQzYTUyNTQzMzQ2ZGYxYzhkOWFiZTAwMDVlZDRjZmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFkNGQ2ZGNmYzI4M2U4YTEwNzUyNDhiMDcwYThkMzI5Yjc4NjIwZGViNjQ5MGE0ZjE2OTQ4N2Q2NDZjNGQ4ZTEifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/form/fields/multiselect/checkbox/MultiCheckboxComponent.kt#L28-L40",
+          "version": "repo-lines-v1:sha256:aed536cd1f46b79667cfba105fe0f637114367b2569a5dbffbc40799de33608b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJlOGQ5NzlhM2JiNjU4M2YyOWJhYmZlZmJlNGM4YjUwMGMxMDcxOWJjOTc4ODgwNzYyMTlhYWY3NTUzZDAzOGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhMTA0ZDJhYTg1NWVkY2E3OTVkYzgxMGY0MzhlYjY4OWMxNTlhYTAzZTEzY2ZjNDlhYjc4N2ZiMDJmMGU4NDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA1M2U2MjJkN2Q3MTgxZDg5YjYwZTk1YzFlMDVkODRkNWQ0ODkwOTIxZWJjYTRhZjE1ZmE2YTQ3N2U2YmVjYmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg2ZDdiZTZkNWY5NzMxMTQ4Yzc3ODE1YzZkYTY3NWMzNzlhNGFlY2VjM2ZlMjYxYmI0ZTMyZTM1Mzk0NzYwZDMifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/form/fields/multiselect/checkbox/MultiCheckboxComponent.kt#L95-L139",
+          "version": "repo-lines-v1:sha256:7cbc0a5567464724eeadd3710de3b3dff014ff47e32d4e53e20dbf41fbb553e9:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5NjdhMGY1MTU4OTQyYjljNDgxNGMzYmNkNzhlZjA0ODE3ODIyOTM3YmQ5YWU0MTZhZjg4YTkxNDQ2Y2IwNzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjM2FkMTU4NTU1M2Y2YTUyOTNjZjIxMGFhNmIxYjA5OTQwMWJmNGJhOTNlNmM0OTk3ZTM5NTM4MTRlZjg2M2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIxMjZhYzgxMGE2NWJkYWMyZGY4OWEyMTc4OTg0OTcxZTFkZTZmM2E1MWFhYzA0YjkxZDJjNjJlYmZjZGI1NTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFhMGQ1NTcyYjQyOGY3OGQ5MjE5ODMyMmYwMjQ0MWM5ODBjZTkzNGQwNTVjYjNhZGJmNjdlNjZhZDVhZWU0NjUifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/form/fields/select/SelectFieldState.kt#L13-L25",
+          "version": "repo-lines-v1:sha256:bac33acee487496467ae6897f9d0e98528ace04fe8e7d7985ce026c0aa7d4b53:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE5NWYwNDY2ZjAzY2IxY2I2MDhlZGM0MjBlZmQ2YjczM2FmZjhmNWNiNzI4OTUyMTFkMGE3YzMyZjM5MTY0ZGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUxMmI1MTc4MmQwOTk3ZWJhMDQ3NTZlYTZhZTcwMGQ0NzYzODNjZTVhMzJkMGUxZTJiNzNhZjY1MDM5ZGQ5YjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFkNGQ2ZGNmYzI4M2U4YTEwNzUyNDhiMDcwYThkMzI5Yjc4NjIwZGViNjQ5MGE0ZjE2OTQ4N2Q2NDZjNGQ4ZTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e06ae3af8a1243aeb90ca56c15ec8638",
+      "statement": "MultiCheckboxComponent, MultiChipComponent, and MultiToggleComponent use the first MaxSize validator as an interaction cap, disable additional unselected options when reached, and implement a limit of one by clearing the previous child selection and retaining at most the new choice.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/form/fields/multiselect/checkbox/MultiCheckboxComponent.kt#L28-L139",
+          "version": "repo-lines-v1:sha256:79fa00af5a34c5903cdd6ba6cf32a81291f671314899ab64d60a1a21f2b558fe:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEyLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIyZThkOTc5YTNiYjY1ODNmMjliYWJmZWZiZTRjOGI1MDBjMTA3MTliYzk3ODg4MDc2MjE5YWFmNzU1M2QwMzhiIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIzYzNhZDE1ODU1NTNmNmE1MjkzY2YyMTBhYTZiMWIwOTk0MDFiZjRiYTkzZTZjNDk5N2UzOTUzODE0ZWY4NjNiIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIwNTNlNjIyZDdkNzE4MWQ4OWI2MGU5NWMxZTA1ZDg0ZDVkNDg5MDkyMWViY2E0YWYxNWZhNmE0NzdlNmJlY2JlIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJhYTBkNTU3MmI0MjhmNzhkOTIxOTgzMjJmMDI0NDFjOTgwY2U5MzRkMDU1Y2IzYWRiZjY3ZTY2YWQ1YWVlNDY1In0"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/form/fields/multiselect/chip/MultiChipComponent.kt#L28-L139",
+          "version": "repo-lines-v1:sha256:8952733d85aae5702d2e79eb06f814761a45514d0b4c140e8b34f657b1e39297:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEyLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIyZThkOTc5YTNiYjY1ODNmMjliYWJmZWZiZTRjOGI1MDBjMTA3MTliYzk3ODg4MDc2MjE5YWFmNzU1M2QwMzhiIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIzYzNhZDE1ODU1NTNmNmE1MjkzY2YyMTBhYTZiMWIwOTk0MDFiZjRiYTkzZTZjNDk5N2UzOTUzODE0ZWY4NjNiIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIwNTNlNjIyZDdkNzE4MWQ4OWI2MGU5NWMxZTA1ZDg0ZDVkNDg5MDkyMWViY2E0YWYxNWZhNmE0NzdlNmJlY2JlIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJhYTBkNTU3MmI0MjhmNzhkOTIxOTgzMjJmMDI0NDFjOTgwY2U5MzRkMDU1Y2IzYWRiZjY3ZTY2YWQ1YWVlNDY1In0"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/form/fields/multiselect/toggle/MultiToggleComponent.kt#L29-L140",
+          "version": "repo-lines-v1:sha256:2d2824080fa096b1a409b6f95777d0bf17ef7b0e33c42ccc4917a925fdc497bb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEyLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIyZThkOTc5YTNiYjY1ODNmMjliYWJmZWZiZTRjOGI1MDBjMTA3MTliYzk3ODg4MDc2MjE5YWFmNzU1M2QwMzhiIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIzZTFlM2QxMWZmYTJlNmRlY2MyYTQwZjYxODZhYjI5ZmI0N2RlMTE4MDljYjg1YjNiZjY0MDYzZTg4OGI4Y2Q0IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIwNTNlNjIyZDdkNzE4MWQ4OWI2MGU5NWMxZTA1ZDg0ZDVkNDg5MDkyMWViY2E0YWYxNWZhNmE0NzdlNmJlY2JlIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIxZTFmM2QyNzY5YTJkNThlMWYwMTg1NWQ1ZmEwMzliY2Q5MjA5Njk5NzBmMWM1YjhmNTAwYmNkN2IyMjg4NTFhIn0"
+        }
+      ]
+    },
+    {
+      "id": "claim_b3394aa7e4c64a48bf1418fe05b21612",
+      "statement": "DateFieldComponent formats the selected date into a temporary TextFieldState with an empty validator list rather than connecting the DateFieldFieldState error message, and the select and multiselect controls do not render their state error properties.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/form/fields/input/date/DateFieldComponent.kt#L103-L134",
+          "version": "repo-lines-v1:sha256:fd9ab6465a05bd770d98a2f49b5b23893779b1c96113cd4c7f647d77bf99df51:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFhYmMwMjBkODIyODgyZWVjNzJmYWZiZDVlMTc1NGEwM2JmNjYxYTc5MThlNTNiMmJiMDIxYjU5YWNjMDMyM2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk0MzNkMGVhOWVjZjJmMzljOWE1MDQwNzM5NWVlNDExNzJmZTY4MmM5Yzg4NWEzNTA4Zjc1YmRlZTE1MWVmZmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFiZjdkODJkNjIyYzhkMzdjODExMDMxZDVkMTc3YWQ5Y2E0ZmNjYmQ5ZjExNTQyZjIyNDM1ZWQ1MDE3YThkYmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM2ZmE0YWU0MDFiZDQzZTNmMWM2MmQ5YjYzY2Y3YjAyZjRkMTBlZDQ0MzllZDRhYmMwMzY5OTQ2OTE3OWZjZmUifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/form/fields/multiselect/checkbox/MultiCheckboxComponent.kt#L28-L139",
+          "version": "repo-lines-v1:sha256:79fa00af5a34c5903cdd6ba6cf32a81291f671314899ab64d60a1a21f2b558fe:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEyLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIyZThkOTc5YTNiYjY1ODNmMjliYWJmZWZiZTRjOGI1MDBjMTA3MTliYzk3ODg4MDc2MjE5YWFmNzU1M2QwMzhiIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIzYzNhZDE1ODU1NTNmNmE1MjkzY2YyMTBhYTZiMWIwOTk0MDFiZjRiYTkzZTZjNDk5N2UzOTUzODE0ZWY4NjNiIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIwNTNlNjIyZDdkNzE4MWQ4OWI2MGU5NWMxZTA1ZDg0ZDVkNDg5MDkyMWViY2E0YWYxNWZhNmE0NzdlNmJlY2JlIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJhYTBkNTU3MmI0MjhmNzhkOTIxOTgzMjJmMDI0NDFjOTgwY2U5MzRkMDU1Y2IzYWRiZjY3ZTY2YWQ1YWVlNDY1In0"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/form/fields/multiselect/chip/MultiChipComponent.kt#L28-L139",
+          "version": "repo-lines-v1:sha256:8952733d85aae5702d2e79eb06f814761a45514d0b4c140e8b34f657b1e39297:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEyLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIyZThkOTc5YTNiYjY1ODNmMjliYWJmZWZiZTRjOGI1MDBjMTA3MTliYzk3ODg4MDc2MjE5YWFmNzU1M2QwMzhiIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIzYzNhZDE1ODU1NTNmNmE1MjkzY2YyMTBhYTZiMWIwOTk0MDFiZjRiYTkzZTZjNDk5N2UzOTUzODE0ZWY4NjNiIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIwNTNlNjIyZDdkNzE4MWQ4OWI2MGU5NWMxZTA1ZDg0ZDVkNDg5MDkyMWViY2E0YWYxNWZhNmE0NzdlNmJlY2JlIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJhYTBkNTU3MmI0MjhmNzhkOTIxOTgzMjJmMDI0NDFjOTgwY2U5MzRkMDU1Y2IzYWRiZjY3ZTY2YWQ1YWVlNDY1In0"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/form/fields/multiselect/toggle/MultiToggleComponent.kt#L29-L140",
+          "version": "repo-lines-v1:sha256:2d2824080fa096b1a409b6f95777d0bf17ef7b0e33c42ccc4917a925fdc497bb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEyLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIyZThkOTc5YTNiYjY1ODNmMjliYWJmZWZiZTRjOGI1MDBjMTA3MTliYzk3ODg4MDc2MjE5YWFmNzU1M2QwMzhiIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIzZTFlM2QxMWZmYTJlNmRlY2MyYTQwZjYxODZhYjI5ZmI0N2RlMTE4MDljYjg1YjNiZjY0MDYzZTg4OGI4Y2Q0IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIwNTNlNjIyZDdkNzE4MWQ4OWI2MGU5NWMxZTA1ZDg0ZDVkNDg5MDkyMWViY2E0YWYxNWZhNmE0NzdlNmJlY2JlIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIxZTFmM2QyNzY5YTJkNThlMWYwMTg1NWQ1ZmEwMzliY2Q5MjA5Njk5NzBmMWM1YjhmNTAwYmNkN2IyMjg4NTFhIn0"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/form/fields/select/checkbox/CheckboxComponent.kt#L46-L145",
+          "version": "repo-lines-v1:sha256:0e1cde5d51a8490a154654fc3aedfb9633e72eefd7b779e33ad3abde6549d73f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAwLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIyZThkOTc5YTNiYjY1ODNmMjliYWJmZWZiZTRjOGI1MDBjMTA3MTliYzk3ODg4MDc2MjE5YWFmNzU1M2QwMzhiIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI2MmU5NTA1YmI4OGFhYmUzM2I5MDQ1MzU4NDEwYjlkNzU0OTVjM2I5MGEwZjk5NmY2MDgyYjI2MmRiZTgwMDgyIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJjOGQ2NDQ5ZGI5YmRmZmVmZDg5ZmFjNTBhZGZhNTFhYzQxYzgxMmZjMjYxYzVhN2RmZDJiZWU5ZjExYzM3NjVmIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIzYTJjMWZlZjMzOWU0NTFjMjEwNDFjNTEzYmE5MWVhNzVlZGExZDYzMzM1OGJmMjYyNzA2YmJlZTEzMTY0YTY2In0"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/form/fields/select/chip/ChipComponent.kt#L23-L107",
+          "version": "repo-lines-v1:sha256:9eec6742e4cd603ff83299218beae5a27ad92ece659a720557028826cd6172e6:eyJzZWxlY3RlZExpbmVDb3VudCI6ODUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhYTZmZWYxZDc2OTZiNjM1YTQyOWFkZDA3MTEyYTUyZDc5ZGUyNWJjNmEzOWI5YWNiOTUxZWJkNmQ0OTA1NTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk3YjRjNmFlOTEzYjA1YWZiZDAwMjJkYTAwNDQxYTllZmQ1Njk5Y2E1MjgzMGFlNzZiZWQ2NjY1ODRkNjlkOWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA5ZjkzMDgzYzE5NzEyMWI5ODI3MDBiYThhZmFiZDE3MjJjZjFkM2U3NDA0NTA5ZTgwZWZhMjcyNDdmNjJmMDcifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/form/fields/select/toggle/ToggleComponent.kt#L26-L115",
+          "version": "repo-lines-v1:sha256:1fb6aab00a5098eadfebf7363250750ace6a11a241683c0fe03283f1ccd3eca4:eyJzZWxlY3RlZExpbmVDb3VudCI6OTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNkZGM1ZDFiNzc1NTQyNTliMWM1YTJjNGViNzAxNTQzYzNhNWRjN2I2YmFmZmU3Y2I2OTJmYmJkNWUxNTE0NjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3ZDU3Njg5MDk1MTI1MjNlODNmYmU2ZjJjYzJkODYzZGFhMmUwNzdkYWVkNmM3MTg3OGMwMjkyNmM4OGYzMzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFiOWQxY2NmM2I1Mjg3NmFlMGRlMWFmZWUxNWE3YzMxOGRjM2MwMzliODdiNWI2OTk2NzEwNDcyMzc5NzgxZjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQzODNkNGUyNjc5MmU0NGIyYjljMjFlZWYyNmQ3Nzc4Y2ZjZjgyYTA0OTljMWExY2FkZGVkM2ZjNDNiODA5ZmEifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-21T15:20:50.152Z"
+  }
+}

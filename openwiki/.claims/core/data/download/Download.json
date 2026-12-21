@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:8a399005126266b8e92366073d696c149cfadb2a13eb7dca79c46c9163b57cad",
+  "claims": [
+    {
+      "id": "claim_fec4d76abdf74319a6b05dff923d1c73",
+      "statement": "The download manager derives the extension from the URL when available and uses the caller-provided extension only when the URL has none; the interface defaults that extension to `pdf`. It resolves the extension to a MIME type and substitutes an empty string when no MIME mapping exists, using that MIME type for both file lookup and save.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/download/manager/DownloadManagerImpl.kt#L17-L38",
+          "version": "repo-lines-v1:sha256:b3b6cd7ac13c37256b795f57a457d786a3010454b746d50bf76b65fd06ddfe31:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZhODUxZmE4NTVkYTQxMmVjYjA4ZGZiMTdmZGY1ZTYxZjRhYTdhNjc4OTFkZmE0OWM2NTI1MDYyYzIzMTJhMjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFkZjFjN2Y4ODAyMDc4NDc0ODA1NGExMGEyYjFiNjMzOWZkOTQxMGZjNGJkZDRkNTY5N2RhYzg1OWY1MWFjOTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUwMDNmMWRlNzZmOGZhNGQ4MTM4ODQxZjYxODA2NTkzNmQxOTY4NzA0ODQ1MzFkMWQyZmRjOTNiYmY1MWM0ZGUifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/download/manager/IDownloadManager.kt#L8-L14",
+          "version": "repo-lines-v1:sha256:f8a5cc15532f0a4de0b47de96edea21118ca8c6092642f8326595c1f241a6b20:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDA0OTQ1OTM1NWMwMGIxY2M3YjkwZGE4OGY3MWYzYWIwZTk4Njc0MmJlNGEyZTFjMzBiZTY3OTBjNDEwNzQzZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTIyZDVjZDczYWEwMjgyMTlkZjRhN2M5NDlkZDNmMWZkY2MxZTI4NmRmZWU1MjU3N2VlMjI1YzhmYzFhMjUxZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_2c2a3c384f854a27a5e0e275bb5a6538",
+      "statement": "The manager treats only a successful local lookup as a cache hit; every other returned lookup result proceeds to the repository with the original URL and headers. For a successful download result it reads the entire response stream into a byte array and passes it to file persistence.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/download/manager/DownloadManagerImpl.kt#L35-L53",
+          "version": "repo-lines-v1:sha256:a865cd94d460305deee26c826f48a9ce6ee96f3008c5130e1169ee68c94c9569:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE5MDRiZmIyN2NkZGIzYzg4ZTY4MGU2NzNhYmY0YWE3YTcwMWM5YjkxZGYzOTc0MjU1YTUzODI1ZjgyY2UxMmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRlZGZhNWRjMzBhMWEzYTI4ZjUyNzEwYjIzM2RmNGRjMGM1MTQ5MDQ1NjNjODA5ODJjODcwNWRiZWUwNmUxNjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM3OTRkMDJhODEyMTk0NGQxNzZkMjY1ZTliYjljYzU5ZjZhYjg5MGJjYWRmOGFlZmRlYmRiYmI0ZjJlYTg0NDQifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/download/repository/DownloadRepositoryImpl.kt#L10-L18",
+          "version": "repo-lines-v1:sha256:0aec5d1b986159a38a57e4e8d777b7b36b2b95ea6f42c07fca19b233a0f143c4:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2U2NzdjMDU1YzcwYWIyMDA0MGQxNzU2MTU2ZTgxYTEyYmU2Yjk5ZDJmYTYxNzVlMDVkZDI3ZDE3MTk3M2FiNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_04e4926dd42240aeb684cc40134f8fec",
+      "statement": "The download Retrofit service performs a streamed GET against the supplied `@Url`, forwards the supplied `@HeaderMap`, and returns `ApiResult<ResponseBody>`; the repository directly delegates those URL and header arguments to the service.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/download/api/DownloadApiService.kt#L13-L18",
+          "version": "repo-lines-v1:sha256:0eb076378310c03845e4e49d9582b630f5849f6f7185d17898b047e9957e2df5:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGVkNTM0MGJiYzM5ODUwZGM3NjdkYjhlMjMzNTk3MjljY2NmMDM2NzRmZWE0YTljY2Q1Y2E5YTkwZjQ2MDg5YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGNlNzk3NzMxY2MzOGNlNTY5YjU0NWY1MWI5MzE2ZWY3NzIxOWE1ZDNjMTk5ZmZiMTJmZmNmYzQ1NGI1ZDlmZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/download/repository/DownloadRepositoryImpl.kt#L10-L18",
+          "version": "repo-lines-v1:sha256:0aec5d1b986159a38a57e4e8d777b7b36b2b95ea6f42c07fca19b233a0f143c4:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2U2NzdjMDU1YzcwYWIyMDA0MGQxNzU2MTU2ZTgxYTEyYmU2Yjk5ZDJmYTYxNzVlMDVkZDI3ZDE3MTk3M2FiNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/download/repository/IDownloadRepository.kt#L6-L12",
+          "version": "repo-lines-v1:sha256:bb4b842667118f95f74ff21c8ef94601623611436f2fffa0a07ddc8f6d7ff6eb:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTJiZmUxZjEyZTdlMGE2ZGJiNjRhNTIzNmU3Nzk0ZGZjOGExNDM3YzdlYjI5NjBkZjY4MWJmZjBlNmU2MDM3ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmU2ZjEwZjk5MDExYjZlNmJlMTAzOGQ4NWI5ZTQwM2UzMjE4MDhhODRiMzdmMWI2OWU0OWEzZjVjZWJmZDVhMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_f6ce3d959cae42a89f28f752cb6dd767",
+      "statement": "File lookup searches the `documents` subdirectory for PDF MIME types and the app files directory otherwise, returning the first file whose base name matches without checking its extension; no match yields `ApiResult.NoContent`. It requests read permission when needed, but on Android 13 or later coerces a non-granted request result to granted, while a final denied status yields `ApiResult.Exception`.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/file/manager/FileManagerImpl.kt#L21-L61",
+          "version": "repo-lines-v1:sha256:e98231024e0ce1a06c9dbab02448126ffb5f272f2de37b0607622f8542b6ec31:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkNjM5NWExMWI4OGQ3OTNlZDY3NDBhZjAyNTMyY2IyNDA4N2RkYzgxMDE3Y2JkOWJlZjAyOTEyMTE5NjkyMGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjMGU2ZDRjOTdiNTJhYjIwOTBlODI1ZmFiODMyYmZhYTQzM2Q4Y2MzMzQzMTA0NDIyNTA4YTA5ZGY1MDgzMTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIwNmZlZTEzNTlhZmY5MjVkYTgzNzcwY2ViYzQ4MzcxOTUyNDkyOGE1MTRiYWY3NGIxMDBiZjgxMTFkMTVkMTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0c8215c07dc24fd2b94f9f80c422a49b",
+      "statement": "File persistence uses the same MIME-dependent directory rule, derives the saved filename extension from the MIME type (or writes a bare name if no extension is known), and returns a `FileData` for the written file. It requests write permission, applies the same Android 13+ permission-result coercion, and returns `ApiResult.Exception` for a final denial or failure to create the output directory.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/file/manager/FileManagerImpl.kt#L68-L137",
+          "version": "repo-lines-v1:sha256:65aee46a0bcac2062a1cb042e7298012a274dd40f475cb4b8c5126f21a93c251:eyJzZWxlY3RlZExpbmVDb3VudCI6NzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImExNDExNjJjM2I3YWJmOGQ0N2MyMzQ3Y2FmMTg1ZjZiN2M0NDFjZDc4NjM3MzAzOGMwMjg4ODI3YmNlN2QzNTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_acd1eb391ce347dda6bd8afe9380e9a4",
+      "statement": "The shared network result adapter maps successful HTTP responses with a body to `Success`, successful responses without a body to `NoContent`, non-2xx responses to `Error` with the status and error body, and transport failures to `Exception`.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/network/adapter/NetworkResultCall.kt#L18-L42",
+          "version": "repo-lines-v1:sha256:039f5abacabb9e1d17e1c45b0e7c6997337c417224c4af95a2139526945b49da:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiYjk3ZThiMzRhMWNjYmU4NmY3MzI4ZGM0OWQ1ZTI2OWY1NzMyNzllZDRmMWE3MjhiYjViMzZmMmI5NzMyMTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5YjE5ODJlOGRkNzQ4MTE4MTQ2YjM5YTJkMDA2MmY0MDgxZTM0Nzc5Yjg2NzVjMjM0YzRmYjEyNGRjMzkzOTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU4MGI0MzljNzFkOTY1ZGEwMWNlZjcyMTQ5ZmJlZjczMDFkZDM5ODBlMTA1ZTFjM2IyOGY5ZWEyMmE4YjQ2YjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYyODdmMmQ2OTkyYmJlMmQxMzE0YjhiZjZlOTMxNjdkOWQyOGE2YTk4MzA4NWI0MWU2MzJiZjQzNzVmMDRjODAifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/network/di/NetworkModule.kt#L81-L92",
+          "version": "repo-lines-v1:sha256:ec89c9cd7deeb3b5fa0c82f390d22a3a375dbdfc0113a6cda74e62f0b27940eb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ5Y2YzNTRlNzcxNDRkYzYyMDFlYWQyNTY5OTUzMGZiODRlMzY1MDA4NmM0MDE0YWI4OWE3ZmRlZGI2MmM3YWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/network/utils/SafeApiCall.kt#L6-L28",
+          "version": "repo-lines-v1:sha256:5e1238a623ac85e64097b7ba6fd88b3bc4ff26f3856a8f2d0b58bb9356c86f92:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFlOGIzODAyNjZmMjM1NTk1ZTVjNThhOTdmNmIwOTZmYjRiOWI4YzYyYmVlYWM1OTRkMjY5YjFjNGY1NDJjZmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg3NDU4Y2MwZDdkMDJlMjBiNWFlNzk1OWQ4ZGNlMTliOGE5YTliNjg2YTA2ZjIxMmE1N2E5N2JmZWNmMWQ2N2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7c70c4db258e43f5ae0e517aae263788",
+      "statement": "The manager's `ApiResult.map` runs the save transformation only for `Success`, preserves `Error`, `Exception`, and `NoContent`, and converts a thrown exception during the success transformation into `Exception`; therefore network failures bypass persistence and save failures become the returned download result.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/download/manager/DownloadManagerImpl.kt#L47-L53",
+          "version": "repo-lines-v1:sha256:d84c0ceab9116977b2f31fe43763702436aff5e8124504cd43b03aa38c717422:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzRiZTljY2YxZTBhMDk2Zjc0M2VlODdmY2UzYmRmMWMwZGMwY2VhMTUxNmEyMjFmOGMxNGViYzhlY2Q2ZDYzNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZiMDQ0OTE0Njk3MjJlODM2M2E5NGU0MDQ0NTM4ZTAxM2EyYTIxN2UzNmIxZTU2OGJhNjBhY2I3YjRjOGYyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmM5YjI3NTc2OTAyYzhjZjFkNGMyMTMwNTM5YWZiNTBhOTBiMmUzNjkyNDVhYTk3YjY3Y2IzNGVhNjY2N2Y4MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzc5NGQwMmE4MTIxOTQ0ZDE3NmQyNjVlOWJiOWNjNTlmNmFiODkwYmNhZGY4YWVmZGViZGJiYjRmMmVhODQ0NCJ9"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/network/utils/Extensions.kt#L44-L62",
+          "version": "repo-lines-v1:sha256:c85c70647f9788bd5cc96e0247ea33e45a3ddaa8fa881d829320850a60ef6b47:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNkNjRiMTlkNmZkMTczODAyNjg2ZDgyMTU2ZGI4Yjg4NTFlZGU0MjAzZTQ4ZDkwMmNiMzYwZDgyZDRlZDQxYzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdhNzdiN2IyODIwMzRlYTcyZWZiMmEwMGUyMmE4ODhjZDU4ZjI5YzE4OGViNDIzYTdiNzBhMTIwNjMwZjllZWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdhNzdiN2IyODIwMzRlYTcyZWZiMmEwMGUyMmE4ODhjZDU4ZjI5YzE4OGViNDIzYTdiNzBhMTIwNjMwZjllZWMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3b37da03e2f742b8ae116e3cb0e2ea02",
+      "statement": "Hilt provides the download manager, repository, and API service as singletons; the service is built with the environment's `apiUrl` and no download-specific interceptors, while the shared Retrofit builder supplies the OkHttp client, result adapter, and converter factory.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/download/di/DownloadModule.kt#L14-L36",
+          "version": "repo-lines-v1:sha256:87294816e7187c7712e68c5bd0fe7a018cb063ad3ffb1a3b6ce98cad960748f9:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdkNTcwMzczNzhiYmQ4OWY1YjI2MWM4MTUzNzlkNDY0ZTU0OWY3MzdlZTkzMzU3MDhkYTc5OGNmYTI3MjAxZmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/download/di/DownloadNetworkModule.kt#L14-L28",
+          "version": "repo-lines-v1:sha256:e6d7809ef6187bd2f38024ab66e058acfeb5d454bdf320d8517ca6393f08b161:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRiODZlN2U5NWFmZGZhOGRkZWQ3NjljNzY3MmVkNDE4MTRmNzJjOGUyZWRlNWYwOTM5NWJmYmY5ZGY2YTFhZmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVjYzIxMjEzYzVhYmIyNmExMTRlM2U2OTdhNWM5OGUyNDJmMGMxMzY3NGYwOWMzMjYyOGEyZjVkOGI0MDRlZDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/network/di/NetworkModule.kt#L81-L92",
+          "version": "repo-lines-v1:sha256:ec89c9cd7deeb3b5fa0c82f390d22a3a375dbdfc0113a6cda74e62f0b27940eb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ5Y2YzNTRlNzcxNDRkYzYyMDFlYWQyNTY5OTUzMGZiODRlMzY1MDA4NmM0MDE0YWI4OWE3ZmRlZGI2MmM3YWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a46771702dfe473d9cb68f2c02ef56fb",
+      "statement": "The download manager tests assert that a successful local lookup avoids an API request, successful response bytes are persisted with URL-derived MIME and forwarded headers, a supplied extension is used when the URL has none, and an HTTP error is returned without creating a file.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/test/java/com/core/data/download/DownloadManagerTest.kt#L40-L155",
+          "version": "repo-lines-v1:sha256:2c20f3d3ada9ee9514894898d6048e6817eea860414d6f06ee78f51ae47347a1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTE2LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJkOGNmMDE2ZmMzYTM5MWMyMjI3YTkyYzQyNDNlMmE2ZTA0YzY5YjJhZDVjNmU2NDkzMmE4ZWUyODUyOGFhYTY1IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJiMjI3NDE2ZGJjZDMwMDRjMDQzZDU1MjJkY2M5NTJkMzU2NDkyMTg5ZjE3M2Y4NjZiOGYwYmU4OTUzODQxMDBlIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-21T15:20:50.152Z"
+  }
+}

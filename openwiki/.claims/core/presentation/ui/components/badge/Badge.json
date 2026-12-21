@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:c3fafdfc46fe9c2a70b9a827f76f4a5148758dfe641cc202b3dea27b54b82da2",
+  "claims": [
+    {
+      "id": "claim_5120f65e795f4884a93f811b35ca0f18",
+      "statement": "Badge style variants resolve to paired colors from the active `LocalPalette`: Alert uses warning-low background and warning content, Inbox uses accent-low/accent, Info uses info-low/info, and Notification uses accent/on-accent; Custom uses its supplied background and content colors.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/badge/model/BadgeStyle.kt#L27-L60",
+          "version": "repo-lines-v1:sha256:6105fbd80a5e8242dd42f28dd6aa6d2502d5ba60b01d90c42bdf989f41aa6305:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJlOGQ5NzlhM2JiNjU4M2YyOWJhYmZlZmJlNGM4YjUwMGMxMDcxOWJjOTc4ODgwNzYyMTlhYWY3NTUzZDAzOGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZmMWIwNGUxMjI4ZWEwZWI5ZDE3YjJlMWNkM2RmM2JhMjc5ZTM0N2NiZTVhYjZiOWRmNjA5OTkzY2JjMDRhZjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/badge/model/BadgeStyle.kt#L9-L18",
+          "version": "repo-lines-v1:sha256:b062298060d1b9bdc5fa8ec0a6559d1ceb4a672114cc4532479c5cd1271e0abb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0OWMyZjJjODlhOTIxMjk0NDEwMTE5ZmM5YjFjZjRkZTZjZGE4ZDc0YTg2OWZjZjZjNjgyYzZlODA2MDY2NzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFjZGE2MGE4YTJkNjk4MzM1MTI1NGI2YzBlMTczNzZhMjdhMDUyNjk1MTYwOGIxNDQ0OTFmZmI0NTE1MmZlNmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU2ZDA1MThjNjcxNjA2ZDhmYTA3Y2NkNGNjY2EzYTM5Nzc0NmYyNTJiYjA0Y2Y2MGU3ZTVlNWMzNjk1MzJjMDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI3ZDZhYmU3YTlmODU4YzE3ZDdmMjExOGZiNjZkNmUwNDM0MDBlMjU3ZDkwNTQ1OGJlNjBjYjVkZGMzMTRkZDAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7fa802dac8474e5a9a53c7ee772ad910",
+      "statement": "Badge size presets map Small, Medium, and Large to the corresponding active-theme label typography, while Custom supplies a `TextStyle`; the component uses the resolved style for its text rather than a fixed size preset.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/badge/BadgeComponent.kt#L76-L80",
+          "version": "repo-lines-v1:sha256:ee35e14555538b477e164791d0cb1ff52e4da5878665e444eba0d515fb105ad7:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjAxZDY3ZTI0YzllODBhYjA3NmY3ZDQ4ZTRiNjg5YTZhZWFmYTM1NzhjMDIxOWNkNmFmOTFjNmRjZTliY2IwMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmIzNDhlOTllYTE4NDdlNzY2MTliOGRiMTc3NjhkNjA3OTkyN2NiODM4NmYwNzM3ODlmNDNkM2QxZWE2MTg2NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTUyYTRiNjRiMjljZWVhNDdiNWJkZjQyMzIxZWEyNzhmMmU2MGViMmU0ZTUzMjJmMTk2MTlmMmEwZThlZTU1NSJ9"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/badge/model/BadgeSize.kt#L24-L46",
+          "version": "repo-lines-v1:sha256:abe6edd30213f0e0507dfe1ae4e52f80055fc88852a782ea3f2436651e692ce6:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJlOGQ5NzlhM2JiNjU4M2YyOWJhYmZlZmJlNGM4YjUwMGMxMDcxOWJjOTc4ODgwNzYyMTlhYWY3NTUzZDAzOGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MDMyZTk2NGQwOTMyMzUxZTVkMTg1MjY5MjgxYjE3MWEzYTA5YjA4YjI4NmU2NjFlYTQ3MDMyM2M4MmViNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA4NzBkMjg4MzM0ZjgzMzY5MDkwZGYxMDAzMWViZTY1NmVkNzIzZDY1MGRkNWVkZWNkNWM4N2EzMzY2OTNlZGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI0YTM2NWE5MGVjMTFlOTA0MzI3NTJjZjkzNzZlYzVlZDM2YjgwYmE1ZThlNjg1NGZjZjk4OTcwZDMwNDQ0NjkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_42384f278adc4051bd14385083c2764d",
+      "statement": "BadgeComponent uses a `CircleShape` background and a content-driven layout: it preserves measured height, sets width to the greater of measured width and height, centers the child horizontally when widened, and applies horizontal `space4` padding.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/badge/BadgeComponent.kt#L40-L78",
+          "version": "repo-lines-v1:sha256:a9037d508c7ac7400cd28d51d737aca4e5038d19009ff461f2838a40dd7ace15:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY4NGQ4ZjY0YjhiMzdkZmI5YjZiOGQ5OTI5NmQ1NTFjMGY3NjA0NzQzMGYwMGU5OTkyMzIzM2MyOGQ4MDhkMTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4YzVmMmYyZGM2YTc3YzFmMmYxY2RhNTNiMjc3MjM3MTdjNDAyMDY0NmQyZjIyYzRmZWY3MmM0ZGI0OWRjOTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMxNTFkODY2NTJiZGI1OTkyZDNiNzQwMGQyZjQ4NDBhOGQ5MGUxMTJmMTc2YjE0ZWVlMGM5Y2IxZTFmOTllN2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU5NmY4Y2IwODNmYTgwMGE0ZGNkMjk2OTcyMmQ3YjkyNjg2YWRkOWViZTM2NTU0OTJmYTY3MmIxYTdjZWQyNDIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_af62ca0986584ae8bdc517eb8bc30010",
+      "statement": "A null badge label is converted to an empty string; the component still composes the badge with its styling and modifier chain, including background, padding, and semantics.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/badge/BadgeComponent.kt#L41-L80",
+          "version": "repo-lines-v1:sha256:67c3f6a32d852ab1ff357a0624d2ee9ec3767f580ae59172b31ccf7271900c97:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMzOTljMTIzNjNiNzdmMmEyNGFiMDRlMDg5ZjU2NDNkMjdjMTJiYjc5MjhjODVkODNjNzdhNzk5NDBmMzBmMjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNhMzQ2YTFjMTY3NTA4N2Q1NjczYzY2NmU1YzQwNGI2NGI1MTg5OGY4ZTNjYThkYTQwNzMwN2M2NjFiZjlmZmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE1MmE0YjY0YjI5Y2VlYTQ3YjViZGY0MjMyMWVhMjc4ZjJlNjBlYjJlNGU1MzIyZjE5NjE5ZjJhMGU4ZWU1NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bb2b1eb0b4b348df9f337619a83bbfd9",
+      "statement": "BadgeComponent assigns the caller-provided `AccessibilityState.Description.description` as its semantics `text` value independently of the visible label; the preview demonstrates this by pairing visible `1` with description `100 left`.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/badge/BadgeComponent.kt#L69-L73",
+          "version": "repo-lines-v1:sha256:0da9b7a0551602f570091d72264461758cf18c209ea3f7129a74033168494633:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGUyNTdlN2Q0ODc3OWNiMWJlZWRjNzUwYjc4OTRmZjhlN2NhNzdhNTIzMjNmZjRjMDk3ZTljNjFjMzJkMDFiZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMThmNDUwYTM5YzZmZTRlNTkyMDQ0ODYxMWE0OTE3ZmJkODcwNGQ3ZDNmOTU5MThlN2JjMmZkNWJiZjkzY2JiMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWU5ZGYyZjg4MDViNzFiNTAwNWYxZTY5MTkxMWY1NDk3ZDg5ZmI2MDkwNDEzZmFmMjk4ZmJhYjFiZjkwZjJmNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmQ5NmU2NWE1N2E4ZWY0NDdmNDY0OTYzNjUwNjkwZDk3ZTcwOTE1NGE3YjdiY2Q3ZDFhZmQ2YWFkNzJkODYxYSJ9"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/badge/BadgeComponent.kt#L86-L96",
+          "version": "repo-lines-v1:sha256:3fef1db6fd2d9a91e0e8fe36f62693dd72ad146714729abb2d58487792b501a2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmMGMyMjFjZjIzYjExNGM4NTc1MDdhNGI0MWRjMGEyOWIyMmIxZTBjOGQ0ZGQ3OGJhYjBkODJjYzhkOWEzZjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJhNDQyNGU5Yzc0MmM2OWZjMGJhZDc0Y2ZlYWRjZjI0ZDBlNmEyZTE5ODM5M2EyMThhZjlkNDcxZTMxNWY2NjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/utils/AccessibilityUtils.kt#L24-L27",
+          "version": "repo-lines-v1:sha256:329bd185e3c160fea1ef68db3e562a4c7441b7554123f7d3e2c43069849d120d:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzBjMWYxODhmMTQyZWQ3YTgyNDY4MGIyMDcxNzJjNTUxOWJjNjE0YTQ4ZmRhN2NmMTY3ZWRiOGRkZjc5OTU2YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmI5N2M3ZTI0OTkxZTRhYjg5NGIxN2I3ZjhkYmQzYThmNmJjNzRmN2JhNGFkMjVkYjQxZmQ2Zjk5MTQxZWQ3YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDlmOTMwODNjMTk3MTIxYjk4MjcwMGJhOGFmYWJkMTcyMmNmMWQzZTc0MDQ1MDllODBlZmEyNzI0N2Y2MmYwNyJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-21T15:20:50.152Z"
+  }
+}

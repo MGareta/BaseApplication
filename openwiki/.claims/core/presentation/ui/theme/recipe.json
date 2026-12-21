@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:66425319f50b89df3567a7a74c551835ff3484d911260203aaebfe1f5203c02c",
+  "claims": [
+    {
+      "id": "claim_8ab4a8d193634a1f82cbb4369537965f",
+      "statement": "Theme provides LocalPalette, LocalColors, LocalDimensions, and LocalTypographies to its content, and each local throws an error if read without a provider.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/theme/Theme.kt#L26-L40",
+          "version": "repo-lines-v1:sha256:2cc1cf98c015d220df14e4e5cd845a92d37a14453528a36b2e4c9efe79bcb5e8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwZmE2MTBiNmQxMjljYmQwMjg3NzlmNDM4NDM2NTdjODg2ZDM3NjRhZWM1MDQ4YjU3OWI0MjU2ZWIyZGFhMzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhkZjYyMzYzMDNjYzNlOGQ4ODkwNzYwNDAwNTljNWEwNDU5YTViOGUxMmY4ZDdhN2RlMjZiYzI3OTQyOGY1OWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdiODY4NzljZTM1OWYzYzAyMThlNDMxOGYyMmEwMjQyZGMwMjA1ODFkMGQ4NTI5ZDc0ODVkNThjZTY4YjliMjMifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/theme/Theme.kt#L72-L80",
+          "version": "repo-lines-v1:sha256:325d0e50a2aa218f8312c1943aab1d2e5cf31db82920570946fc0b4f99cc3ba4:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjkxOTM5Njc3YWIzYTUyNjRlMDM5ZWFjM2Y5YzNiMWZjM2EzOTNmYWE0YTQ4NTk5ZTE3NDRiNTM4MmQ4ODQ2OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGE0OTg2YmM2MzY1NDA0YzdjYmYzMzBhZTkyNWMzNDE0Zjc1NDYxZTI0OTZjYThlMWFmMThmYTYwNTMxZjA3NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmRiN2FlOGY4ZTJiYzc2NzY4MDZiYjEyOTAwNzQxOGZhZmVjMzAxMjVlOTJlMTdiZTkyZWU4MzE1MWVjOWE2MCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_5296380a77d44f7fbf84eb6c18425f7d",
+      "statement": "Theme resolves the semantic palette from system dark/light appearance and contrast: contrast at or above 1.0 selects high contrast, at or above 0.5 selects medium contrast, and lower values select default; API 34 and later it observes contrast changes, while earlier versions use 0f.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/theme/Theme.kt#L42-L60",
+          "version": "repo-lines-v1:sha256:4810c048ea32ffbec956b36788094afa8c7bd9415813de030989148b930943bf:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMxZjU5NTEyMjM2ZDUzY2M2Y2M2NTQ3NmQzMmZlNmQ5OTE4M2ZiMzYwM2QwNmM3OGE2N2UyZTA1MTBjYzAwYjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBiZTg1ODRkMTMyYThmOGQ2M2FlMDk4OGIyM2VlOGFkMTk4NWY4MjZiYjkzMWJjOTY4YTJlODMzZTFkYTI2ZjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIzYzRjOGNhNDljM2U2MjdhYWY1Nzg3M2U5YmYxM2E3YTRiNGQ2YWNjMjU2YjViZWRhMWNiODgwMzBhYmJjYzkifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/theme/Theme.kt#L83-L135",
+          "version": "repo-lines-v1:sha256:d28083c63260b45468c2a7213625ea3ed1303540d0984099e6f72d2d91399385:eyJzZWxlY3RlZExpbmVDb3VudCI6NTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZjYmQ1YmU0N2NmMTJhMGY1NTkxMzgyNDIyZmY0ZjdhZTMxY2ExOWU3MWYxMDU3Y2JkMGY4MzYzNmVjZWUwOGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU2YmY5MzQyNGM2MWQ2OGIxYzA4NTg1ODlkMDcxZTAxNmM0YWVhNTg5NDVjZGM0MWFjOWNmMzAyOTRmZTMwZTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e524ba75ff85409189367539cc1f456f",
+      "statement": "LocalColors supplies named color token groups plus white and black, independently of the system-selected semantic palette; for example, the blue group exposes blue50.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/theme/Theme.kt#L47-L60",
+          "version": "repo-lines-v1:sha256:c953475a076023c64999fc95b18397e543cc2c3d4f8afd11d499eca2c3aa4664:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyOTBkZDY2YWZmODE5NGFjMWJmZjE5MWQ2YTVmNjFmNmM4NjhhMDljNTU5NTVjNmJkNzMyNmI1MmMyNThmYmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEwYjBhZGJkNGRkMzBlZmFkNTUyYjI5ODZjOWZhNzNiYzBlODNjZDU1YzA4MGMwOGI1MGU4OTk1Y2FlZTRkYmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIzYzRjOGNhNDljM2U2MjdhYWY1Nzg3M2U5YmYxM2E3YTRiNGQ2YWNjMjU2YjViZWRhMWNiODgwMzBhYmJjYzkifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/theme/colors/Colors.kt#L14-L24",
+          "version": "repo-lines-v1:sha256:9a0b4dc69b9e3a6034ffab7bf7129bb3cb26ba8330604c529ed4c24ec7015cde:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJjNGY2MjNmMTIwNGE0MDFlODk1MGUyNzYyMzM4YmJmZGM0NWZhNDM4MDg2Y2ZiMGM5OGQ0MmI2ZWIwMmUwZjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhZmJhMDUyN2MzOTUzYzRiNmUwZTViNTczOWJhODM2MTJmODA1M2JjZGM5NDY2NzMwMTkzY2QxZDU5MGI0MDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdhMzUyYWEyMGUwMGVkYzZlM2EwODBjMmVhYWM4MWI2OWQ3NjZiODI2MGI0MDRlODRhOTM2OTJiNjE3OGE3MDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/theme/colors/blue/BlueColors.kt#L5-L15",
+          "version": "repo-lines-v1:sha256:3ad4287e6154bcf0489f4cdc8572eed80b4730f61e3230517dfe146c6e587ace:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE4Y2MyZDJmZjg2Njg0MTEwYzdjYjUzY2E5YjFkODkzNWE0Y2JmNjNlNmRiZDY5NzdiZDk0OWU5NzA1ZDQ0ZGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzNzg5NjVkOTE1ZmM4Y2E2YTA2MzRiYWU2NzZjZDZlYzA0ZGRmYzdkMzRlM2VmZmQ4MTk4OTZlNjg0NmI2OWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRhOTg5ZGY0ZGM3MTU4ZmE3NDAyZjM2ZTQxODQ3YzYyMTU3ZTMyYWRjNmUxNjhiODc3M2UzOWQyODUyMzc4YzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ffaaff10f19a45c983e05f35fa0a7e58",
+      "statement": "The semantic palette exposes background, border, and content groups, including the background base and content primary roles used for common surface and foreground styling.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/theme/palette/ColorsPalette.kt#L14-L67",
+          "version": "repo-lines-v1:sha256:1d8aeec60c72fc84374ec4738d63fe7e5d56c623c504034570f5210bfd449f88:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhNmFjMThjN2VhNmI5N2U2ODBhMzExNzYxYTQzMjBlZDZhZDY5YjUzY2M5NTgxYTgyNjg2OThmZWZkYTdjYWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMxZjMyMWM0OTAyN2IxYTcwYWJkMTQ4MDkxYjA5MzY5N2Y4ZGIyMTQ2ZWZjMmRhNmMxMGViYjIxZWJjZmFhYWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgzYTk0ZDRjYTY0MGNiN2JlZDk3M2U0NDQ5OTZhMjdlNmJiNmJjMzkwNGM2ZjEwNWZlYmFlZDE5Yjc0Nzc1YTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVhMGFmNTQ1MjY3MWY5OTQ0MjMyMDY0NGY0ZjM0YTgzN2RkZDc4NDRhZjgxYzY5MjQ3YTlhYmZjMzM3M2IzZGMifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/theme/palette/background/base/BaseBackgroundPalette.kt#L7-L18",
+          "version": "repo-lines-v1:sha256:aba1c1e73f6844447f3630f351d964528e1eb7f02bdcdd456a7e0ae285cf1e67:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ1ZWFjZjkzMDBlOWVmYWE2NzJlZTE4MDY3YWQyNzRlMDZlODQ2NDE4MjNmOGVlMmNlYzA0N2UxZTdjOGZhZjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxMGIzNmFhNzRhNTliY2Y0YTg4MTg1ODM3ZjY1OGFmYWYzNjQ2ZWZmMmJiMTZjMzkyOGQwZTkzMzVlOTQ1ZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFjMzMyMzdhMmM4ZGEyNTljYTkwYmM2YjA0NjAwNGUxOGNhOWNmM2Y0ZmEzYjM3NWUzY2I4NTAzYWMyYjBlMjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/theme/palette/content/base/BaseContentPalette.kt#L7-L18",
+          "version": "repo-lines-v1:sha256:5d49a0822c62f69062b8b24ae8c970e7b68e7dbfe46ab6078baafa52a69640ee:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE0ZDk4MzgzMjY5MTk3ZWM5NmU2NzA5M2VmMTYxMDgwMjZlZmJiYmEzN2JkNDkxMjY5NzQxOTBiYzk0MzZjYmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFjMzMyMzdhMmM4ZGEyNTljYTkwYmM2YjA0NjAwNGUxOGNhOWNmM2Y0ZmEzYjM3NWUzY2I4NTAzYWMyYjBlMjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0ae2c5d0f7ee49c2ac2a158e84899023",
+      "statement": "Dimensions groups reusable values under dp, em, and sp; the dp group exposes spacing tokens such as dp.space.space16.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/theme/dimensions/Dimensions.kt#L8-L13",
+          "version": "repo-lines-v1:sha256:addf74901694fd9761fa7ae729074c402bfae14404d1caa32901f468598d09ea:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWE2YWMxOGM3ZWE2Yjk3ZTY4MGEzMTE3NjFhNDMyMGVkNmFkNjliNTNjYzk1ODFhODI2ODY5OGZlZmRhN2NhZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmFmYmEwNTI3YzM5NTNjNGI2ZTBlNWI1NzM5YmE4MzYxMmY4MDUzYmNkYzk0NjY3MzAxOTNjZDFkNTkwYjQwOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTdiOWEzOTIyZTBmYjllZGZhOWRhODYyZDUxYTU1OWI5N2ExYWNlZTJmODM0N2NkOTI0MzdkMjNiNzQ0Y2JhNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/theme/dimensions/dp/DpDimensions.kt#L9-L14",
+          "version": "repo-lines-v1:sha256:22c9f17414f5c9f5bca2091ce340af228a19604363e09785bf91afd720fb6b5e:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWE2YWMxOGM3ZWE2Yjk3ZTY4MGEzMTE3NjFhNDMyMGVkNmFkNjliNTNjYzk1ODFhODI2ODY5OGZlZmRhN2NhZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTUyMWIwOWQyODYwOWNmMmFkZmJjZGJhNGYwODJiMDY1YjYyOWFiZmYyMWVjNGFiZjcyMDA5MDE3ZGFlOGIxZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2I3MGE1MTNjMTNkY2U2ZjZhOGIyZjU4ZWY4OTI3NzA2NmVmODA2OTczNDRjOTE3MGI5NDllZmI5OGZmMzNmNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmFmYmEwNTI3YzM5NTNjNGI2ZTBlNWI1NzM5YmE4MzYxMmY4MDUzYmNkYzk0NjY3MzAxOTNjZDFkNTkwYjQwOCJ9"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/theme/dimensions/dp/space/SpaceDimensions.kt#L5-L18",
+          "version": "repo-lines-v1:sha256:12104c971dbfa44390a88a448127c52bff92d0d268e943ea4ab0cf1e6ef53979:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYxYzIxZGUwYTM4M2U2N2FmZWNkNzU5MTI2ZTQ3NGIzYTgzOTk5OTUzODgzMmQ1NzNmYTQ0YmU1YmNiM2M3ZjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4ZjkyMTU4ZTI3MzQ2N2RiMzE1NWY2MDFhZjVlMmU1YjBhYjliMWJmMjAyNTAyMTJjZjIwZjlhNTYyZjA4MDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMyYWZlM2U5YjExYzIzZWZhN2I2MTAwMTA4YTljNzVmNmRhMjdiZjZlYTVlMTZiMWM5MTI4Y2Q3ZWNhMmM2MWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d9fa13a941f74bb29ef3d8f4170a6103",
+      "statement": "Theme builds typography from its dimension groups and current contrast level; the exposed groups are body, display, label, and title, with body including a ready-made medium style.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/theme/Theme.kt#L62-L70",
+          "version": "repo-lines-v1:sha256:2f812a4d177613f14dc94d1ce6a3541e574035dedebf2da4fd7a2fc03b7c1afa:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTNlMjYwNmExODE1ODc2NmZhOWFjZDdkOGNjZDg1ZDZhOTVkY2EzMjM4OGI5OWMzYjQ5YmRiNDliZmE3N2MzZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmQzNzdkNDQ4NGQ2MzE4YjhmNmUyNjMyNWZhYTcyNmJmZDMzZWQyZWE1NjA5MDBjYTVjMDkyOGVkNTNkZGRkYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGYxYmVmMmVmMmRhNzZhNjMyYmRmY2JjYWRkYTU1YzliMjdiNDI3MTllZDA3YzdhMjk2NjczMDJhYjZiOGRjNSJ9"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/theme/typographies/Typographies.kt#L12-L39",
+          "version": "repo-lines-v1:sha256:700ac73e8277634d850d731f9fdc91d6c6b1e6ad0bdebf4265c05550e876d2a7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlNjRjNjBlZDFjMTE4NWIyNTE2MDBhYmVhOGQ3MDEwN2Q5ZTFlMzVhMmU4ZjI0NDI1ZTI4YjYxYmU0MTA5YTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIwZTBlNzMyNjcyMjIxYjU3MTA1MTc4N2VmNWMxOTQwYjZmOTdmNDVhYTM2MjhlY2RlZDUwN2M4NWE2ZjI2MzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/theme/typographies/body/BodyTypographies.kt#L14-L53",
+          "version": "repo-lines-v1:sha256:dd37c1fa39dd03f2df51d2c35b14f4893aa33506bb87ecb78a017340dcb42faf:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJlYWMxOGE1NDBiNTdlNTNjYjhmZDQwMzUwMTRlODRhNjY1MmUzYjMwMTFmMzNhNTUxOWQ2YTAwYWJmMGYzZDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQwZmZlZmFiODQ4ODZlMTI2YjQ1MWMzNzAyOGUxYWE2MTllYWU1N2M4MGFlZGMxYjAxM2FmOWI4MzE4YjFmZjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_156c1a0b83ef4623b4df24a37520dd70",
+      "statement": "Theme provides LocalDensity using the current density but fixes fontScale at 1f for the themed subtree.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/theme/Theme.kt#L72-L80",
+          "version": "repo-lines-v1:sha256:325d0e50a2aa218f8312c1943aab1d2e5cf31db82920570946fc0b4f99cc3ba4:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjkxOTM5Njc3YWIzYTUyNjRlMDM5ZWFjM2Y5YzNiMWZjM2EzOTNmYWE0YTQ4NTk5ZTE3NDRiNTM4MmQ4ODQ2OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGE0OTg2YmM2MzY1NDA0YzdjYmYzMzBhZTkyNWMzNDE0Zjc1NDYxZTI0OTZjYThlMWFmMThmYTYwNTMxZjA3NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmRiN2FlOGY4ZTJiYzc2NzY4MDZiYjEyOTAwNzQxOGZhZmVjMzAxMjVlOTJlMTdiZTkyZWU4MzE1MWVjOWE2MCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_2e6c99a81e19488fbd676cbc9793d240",
+      "statement": "BaseActivity uses Theme around its navigation content, providing an app-level integration pattern for the theme wrapper.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/base/activity/BaseActivity.kt#L99-L139",
+          "version": "repo-lines-v1:sha256:f7d1f880a37acf0e9f06110f3be8c16119adf91f4dd29a9b1d08e26d33b97a10:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNiMjliMjM1N2FlMzgzZWVlODE3ZjAwYTVmZjFjOGEwZjRmMzlmMGExY2MzMTMyMzQ3YmY3ZTMyOTNjMDhjOWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI4YTkzMDgyZGUxZmEyZDcyMDdiYTdkNDhlNGUxNzA5ZTNlOWY3MWFiOTJmZWQzYjNiZDUyYjlhMGE3NWZkY2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEzOGI3OWE3ZWQyYjhhMzIzMjUyYzM4NmY1OGM1OGVhOTY3NzMzMTUyZmExY2I1YjU2MGM1MDQzYmU5MWU5MjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ2YmU1N2VhNmU3MzFhNjU1OWRkOTA2YmIyZTYyOWI1NmI5M2FmODA4NmYxMTFiYTMzYjA4NzEwZmEyMTIzZjEifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-21T15:20:50.152Z"
+  }
+}

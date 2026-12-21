@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:09ddef40cc4fd376a0f0a39f7f26ae6e37c61ae0553ea5ecd47f66d08d6afa78",
+  "claims": [
+    {
+      "id": "claim_5dfebcc3a053431cbfea77dfc6693ce3",
+      "statement": "`Environment` is a sealed model with DEV, UAT, and PROD data-class variants, each allowing an overridden `apiUrl`; their defaults are `http://dev.api.example.com`, `http://uat.api.example.com`, and `http://api.example.com`, respectively.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/environment/model/Environment.kt#L3-L23",
+          "version": "repo-lines-v1:sha256:f125bb0b2a1b4d969f81a353a4479763fc14a8d28dc4cc1e7eabe727fc8250c4:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUyOWMyODk5NGQ3YjU1ZjI4NDE2Y2NmNWE1ODhhMTRmZDBkNzlmODhmOTIyZTY4ZTk5MjBjYjkzYWUxMzllM2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoyLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgxMGJhZTMwMDJlMjFkYzViY2U0YzVlYjVkOGE4OGM2ODA4ZGIzZGE4MTFhYWI0ZjI0YTVhNDc3MDdiZThkMDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c42773b8516a4a4190b423c71377c26e",
+      "statement": "The environment selection is a mutable `IEnvironmentManager.environment` property; its implementation starts at DEV, and Hilt provides the manager as a singleton in `SingletonComponent`.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/environment/di/EnvironmentModule.kt#L11-L17",
+          "version": "repo-lines-v1:sha256:e27799418dc42d33d56b2155b60d2079c637254e5f70c9e5064d4730360d93ad:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTk1NWY1MWQ3ZTI5MjE3YzExOTQ2YmEwMDg1Y2VhNWRiZmU5MDFmYTcxZTZmYzk2MjE3YmU3ZDc5OWVhOTNmMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzk0Y2RjMGNiNWFmOTZhOGNkZTYzNGQ2MTEwMTc3ZmVjOTIwNzkxYWMyNmFiOTJlZDExMWZjMzczMjYyYzYyZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWM4OTAwMjM0ZDA4NzA2NTlhMjRlYzQ1NDQzMDdlYmJjYjEzYWNiZDM0YTlhY2U5NDMyMTE1YzE1NGVhZDgxMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/environment/manager/EnvironmentManagerImpl.kt#L5-L7",
+          "version": "repo-lines-v1:sha256:ee6db15060bbce35acb268a1198b243f66732e37aa674e20433d7647192b7e2b:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDI1NDFmYjFjMjViYzIwMDk1YTg5MTM5YWUzZjlkYjgwOGI2ZTRkODg2OGYwZWU4NDE5NmE5Y2QyOTkyZGFiZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTY3MzBjNTIzNDk1NmU3NzY5ZjBkZTk1NjRkZTE1OWQyZGIyMTFkNmJmOWFjZDE0MGNiMjk1ZTA5NTAxODBkZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjFjNDQ1MTQ4MzgyM2FmYTYyOGUwNTIxMGZjZTNmYWZhMWFjMjE0NWQ1NjAxMDc0Y2NlMWE4YzMyMzJjNDBmMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/environment/manager/IEnvironmentManager.kt#L5-L7",
+          "version": "repo-lines-v1:sha256:7d257f15d12ca41d50b876de5721c5108268d1297e4f31e31539b4af3bfe6b55:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjM3NmY4MTQwNmVmMWNmYjgxZDhiNjA5NTlkZGIzOTJmZDJiODQ2M2UzYzJmYzY3OWJkNjI3YTMzY2U1ZGZhOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGVlZGQxOTU1YzkwNjdlY2Q3ZDA4ZTc4NzYwNzgwZThmNGQxYmU5OGU3NDNkNGJiMThkOTJmMjljZTY4ODhkMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjFjNDQ1MTQ4MzgyM2FmYTYyOGUwNTIxMGZjZTNmYWZhMWFjMjE0NWQ1NjAxMDc0Y2NlMWE4YzMyMzJjNDBmMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_abdb0064c79b42f3913c29fb1620f560",
+      "statement": "The singleton OkHttp client enables SSL pinning only when the manager's environment equals the default `Environment.PROD()` value; an overridden PROD `apiUrl` is a different data-class value and takes the non-production branch. The pinning decision is made when the singleton client is constructed, so later manager mutations do not reconfigure it.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/environment/model/Environment.kt#L19-L23",
+          "version": "repo-lines-v1:sha256:228bdf62c6b62c6a367d7ba8edf422b1cb724579a363f950328a6c081053ed10:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGU2ODg3OWRlNDE3MDRjM2VjYTFmNTJlZjQwMmJlYzYyYWNhYzVjOTFmZGVmZDM2YzVlNzZlZTJhMTJmYzk1MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzBjMWYxODhmMTQyZWQ3YTgyNDY4MGIyMDcxNzJjNTUxOWJjNjE0YTQ4ZmRhN2NmMTY3ZWRiOGRkZjc5OTU2YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTc1YTA4ZDdkNzg2Y2UwMmE5OTQ5MDk5MTBhNTBkN2U2YTA1YzU5YTcwNWY1MGZhMDFiMzMyYjUwMjcwNTJhMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/network/di/NetworkModule.kt#L42-L61",
+          "version": "repo-lines-v1:sha256:0f3c4444db697c481327ab3961a78c86a45982c56c70604ced373ce377156ffd:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljNzEyZWE1NTE0MDdkODgzOGI2ZjJlNmYwYmY0ZDkxYjE4YTJmNWMyNmU2ZTY1MGVmNGMyN2JjZGRiMDBhNTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVmNjA1NjczOTY2YzFlNDJjOWYyY2NlYTNlZTQzOGQ5ZDUyZjI3YmFiOGNmZmQzZDY0NWI3ZWE5MGMxZDZmMjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNkMGNkY2ZkMmIyZmMzYzdjZDk4YTMxMzFlYjYwYmIxYWE5ZDk3OTdlOTM2ZjFjMTNjZGNhOTk1NDEyZjk5YzgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6e7712b258154d7281e20c4c8ce0f52c",
+      "statement": "`RetrofitBuilder` sets Retrofit's base URL from either `Environment.apiUrl` or an explicit URL. When custom interceptors are supplied, it adds them on a derived OkHttp client rather than mutating the injected client.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/network/di/builder/RetrofitBuilder.kt#L44-L58",
+          "version": "repo-lines-v1:sha256:9a67a6b56e7591c8e2565f73f7c16f0fc239df2857cf0ff2a83c71e1709b06da:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMyMTE0NDA0MmZiNTU3ODE3ZDgyZTQ4NjJiYTg3ZjIyODVkMDBhZjlmMWNkNDdkNmQwNDQ1OGY3YTE3NmQ2MjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU4NGJiYzY4MzA3NjE5NDc1ODFkMWI5OGU2MWY5YTQ3OWU3MGQ0MDg5M2IxZDBhNjJkZWJmZmIyY2ZmM2U0MWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA4N2FkMzVmYTAxZGU3MjcyZDhkMWM5ZGNlYjliZmNiZjRhM2EyNGFhYjU2MDBmOWU0ZjFiNzJhNDBjYjMzYzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM3OTRkMDJhODEyMTk0NGQxNzZkMjY1ZTliYjljYzU5ZjZhYjg5MGJjYWRmOGFlZmRlYmRiYmI0ZjJlYTg0NDQifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/network/di/builder/RetrofitBuilder.kt#L9-L35",
+          "version": "repo-lines-v1:sha256:3a58a6c4c1548a9378ec64799ac402872472171da8ff35a14f04b1c6a817b17e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0NTU1Mjg0ZWJmYjMyMWRlNDE2M2YwYWI2NzdmNTExNjE1NzBhYWE1YWRjZGM4ZGQyMzJmNmRkMzI1YjE0YWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjllNzE5NDgwMGViNDk1OThlYzVkMDEzYmI1NTFhOWQ0MDJiZTJlNjNlOWEwMzNmY2ZjZTQxZGIzYjRlYzNjZDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ0NGFhZWFiMjFiNmIwNTExN2FmZmRjNWY2NTQ0YTU0NGI5YTA3N2VmYjg2ZDc2OWJkYjY5NzI1OTliZGI2NjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFmYjE5MGMzZDU3NmEzZmFiMThkMDcwNGFmMzQ3MmJiYjllM2YyOWFlZDJlMGVmMmZlYmJmMDc4OGZmYjJhMDAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_78c3a0f3c0dc4c4ca7df452ca588cfdd",
+      "statement": "The singleton download-service provider reads the manager's current `apiUrl` and passes it through the explicit-URL RetrofitBuilder overload; the resulting service's base URL is therefore selected at construction rather than dynamically per request.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/download/di/DownloadNetworkModule.kt#L16-L27",
+          "version": "repo-lines-v1:sha256:1cd8f1673293e2b9b32bf4280f51edc10eb06631e6232d759eddd8cd749eb826:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1ZDAwYmQ1MDQwOWM0MWE3MjUwM2QyYTE3YWY4NjUzYTUyNjkxMDgwZmNlM2ZmOTI4ZWMxNzZjMTE2YjVhZjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZhNTk0MjBiNmJmM2FjNzU4MWQ3ZTVkN2I5MGFlYTI3YWZjYzNmNmQ0OWVlODUxMTVmYzMxM2JmNzVkYTBhNmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/network/di/builder/RetrofitBuilder.kt#L29-L35",
+          "version": "repo-lines-v1:sha256:abf9508e08c3c206f960ef6c0649f76e025c709f20bf52689e38218742299bf7:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTFiN2M3MWEyN2FlMjU1ODgxOWYzNDA0NTc3NGIyMWRjZjE0ZDIyNDY1MDhkY2Q5NDY5OTMzNmVmMjEzMjY3MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWU3MTk0ODAwZWI0OTU5OGVjNWQwMTNiYjU1MWE5ZDQwMmJlMmU2M2U5YTAzM2ZjZmNlNDFkYjNiNGVjM2NkMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDg3YWQzNWZhMDFkZTcyNzJkOGQxYzlkY2ViOWJmY2JmNGEzYTI0YWFiNTYwMGY5ZTRmMWI3MmE0MGNiMzNjMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWZiMTkwYzNkNTc2YTNmYWIxOGQwNzA0YWYzNDcyYmJiOWUzZjI5YWVkMmUwZWYyZmViYmYwNzg4ZmZiMmEwMCJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-21T15:20:50.152Z"
+  }
+}

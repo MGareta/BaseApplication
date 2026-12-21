@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:a108785204bc04e1304411086401ed814c64d05c8bec3412936f7639b156dc77",
+  "claims": [
+    {
+      "id": "claim_5139493fe9134b819ffdc1a81001bbde",
+      "statement": "AmountComponent accepts a nullable BigDecimal, a size choice, optional fraction digits and positive prefix, and a currency type; its locale parameter defaults to Locale.getDefault().",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/amount/AmountComponent.kt#L27-L35",
+          "version": "repo-lines-v1:sha256:e05755e36d1f76f23ae8c3b569c297cd22c7204d79eaadbad3c4406c7bfe8009:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmU4ZDk3OWEzYmI2NTgzZjI5YmFiZmVmYmU0YzhiNTAwYzEwNzE5YmM5Nzg4ODA3NjIxOWFhZjc1NTNkMDM4YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2ZiZTc5MDM0MTNlZDYzMjFmYzNjMTJjNGYxZGFkNWUwNzRhYzAxY2RhZmVlNTc5NWIwYWEzOWE5ODVmMWQ3MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjJiNTAwMDYwYjNkZGE5MDg4YTJmMDg3NTE2MWU5NTNiMDdjYTVmNDg0MzE1NTBhNmRkMjBkYTMwOWJkZDZhNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDA0NTUyN2M5NmQ4MGVmMWZmZmE3ZTZkNzg2ZjczNDFlNDhjZDU0ZmNkNDA2ZTg4ZjUwZmUzODljY2ViZDU3MSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_7020d6d86cc84092bbb56a4183010693",
+      "statement": "AmountComponent passes the amount, fraction digits, positive prefix, and locale to a locale-specific NumberFormat; explicit fraction digits set both minimum and maximum digits, otherwise the formatter uses its currency default or falls back to 2, and it applies RoundingMode.DOWN and the supplied positive prefix.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/amount/AmountComponent.kt#L38-L47",
+          "version": "repo-lines-v1:sha256:a9a97ee2be9ab2b09f20b1c47bced325e36d561ec1c70d9c98fbf63f20c983b5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE3M2ZhMzViMTdlYTliNTI1NzRmOWMyMDI1NzJlMjZkNDU2YjQyNDIzZmZiODUxZmIzNGJhMTczOTVjM2YzYTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIyNzA0M2JmN2NlMWZmZWZkMDJjY2Y0ZGQxYjhkNjNiNWZkMmU0ZTBjMTkzYWYxZjEyZjA1YWE5ZjUzMmFmZmYifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/utils/Extensions.kt#L118-L137",
+          "version": "repo-lines-v1:sha256:2df732e58f36d73611db6e398b8a9fa3a7baf74e8c1538371c30b4036c134dc1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVjODBlYWQ4MTAzODI0NjI3YzA0OWY2NTU5NDY5M2Q2MGJmZjkwNzVlYTQ3NTk0ZjZjMDg5NDBkZGI2NmYwYTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhN2E3ODVmNjU3MDUyYzdjM2E1MzIzYTQ3ZWNhYWUzZTY1NmI1ZGVjMmFjZGI5ZDMzZjVmNDY1NjM5MjUyMzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU5NmY4Y2IwODNmYTgwMGE0ZGNkMjk2OTcyMmQ3YjkyNjg2YWRkOWViZTM2NTU0OTJmYTY3MmIxYTdjZWQyNDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlmOGIxOGZhNTIxZmU4YjM2NDMwNThhNTliZjM0ZDk5ZDdjZjZkYzEyYWZmNDM5Y2NlMzA5NjA2M2U3NjdhN2UifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/utils/Extensions.kt#L144-L152",
+          "version": "repo-lines-v1:sha256:c0e2bb6fef2aa5692ef52475c598d9b0c1048b57127db5c1307b1df23b4001d9:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGE0ZDkyZTlhOGYwODAwMzI3NzQ2ZjQyM2JkYTJiNjYxZGNhNzFjOTEwOWNlYjhiODczNWRhNWM0ZWEwOTlhOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2NmYzMwMmE0ZmE1NGJjOTY3ZGZkZjc3ODkxOTAwOTJjZGVmMDEwZmE4OTdlYTJiNGVhZjQzMjBmNGIyOWM0NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjEzNmQ3NzI5M2RmMWZkNDJlZjAzNjQ2YWE2NmJlZGFmODk4NDg4YzBhN2JkOWEyNDAwYTNlNmYwZmQwZjQ0YyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_6bcb25f2a7de43a99b88c0e3fbeb66a2",
+      "statement": "The Small, Medium, and Large amount sizes map integer and fractional text to theme typography pairs, while Custom supplies both TextStyles directly.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/amount/model/AmountSize.kt#L11-L18",
+          "version": "repo-lines-v1:sha256:c69304e43cd51a0dcf03f3e9eeb07b4bfaf191264dd31f4469c65a3fb435ac3f:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDY0ZjhjYmZjYjBiMzkwM2Y0NDBiZjAyYjE0MTA3ZjU0Njc0ODM5ZGZiZmQyOGUwZGI4YmMxMTEwYjNlNTgyNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjRiZGI4YTg2NzdjYmIzYTBjZTJjNDI5ZWQwZDU5MWZkOGE4YjQ3Y2M5NzZlNzZkMWVkNjYyN2RmNGYxMzgzMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2JlNjM2MWNlNzBjYTY4MDBkOTUxZDRlYTRlNTJjOGY1MTg4OTBmNmNkNDg0OGFkNWQwZWRkNjEwMjQyNTY5NiJ9"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/amount/model/AmountSize.kt#L31-L53",
+          "version": "repo-lines-v1:sha256:41aa943445bc1bd285f05813232fb19dc9273131ef5944eaa66206846c01f2a6:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBiYWQwZDM5NjAwMmQzYjc1MWEyMTgwZTQ5MWM0OTRjYjhjYTY5N2ZkYTdjZmY2Yzk4NDY4NmFhNzkxNWZmYzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MDMyZTk2NGQwOTMyMzUxZTVkMTg1MjY5MjgxYjE3MWEzYTA5YjA4YjI4NmU2NjFlYTQ3MDMyM2M4MmViNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU2OGZiYjEyYTBlNDliNTM1NDU2ZTBjZDkzZGE4ZjYwMWFlN2Q1YTBkZjQ4OTc5NzFiNjcwNDYzZTE1ZTkxMzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI0YTM2NWE5MGVjMTFlOTA0MzI3NTJjZjkzNzZlYzVlZDM2YjgwYmE1ZThlNjg1NGZjZjk4OTcwZDMwNDQ0NjkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cca3efe366634bf6a3b355af90988c5c",
+      "statement": "CurrencyType.Symbol, Code, and Custom provide a symbol, currency code, or supplied string respectively; AmountComponent appends the chosen currency label after the amount with a space, placing it with the integer when fractionDigits is null or zero and with the fractional span when fractionDigits is positive.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/amount/AmountComponent.kt#L77-L100",
+          "version": "repo-lines-v1:sha256:a226cb0c37f9537fcabd5dcdb3b00289471eb4f9fd9f8f4c55c1daf3eef0369e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyNjMwZDcyMjQzZTkyZjAzNjg4MjMzNjQwYjIxNWNjMDk3MGY1MDg4ODc2ZmMxMjA2NDFmYjNkZDAzNTBlNGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg2YjRiMzNhNzI1NGNjNWI5ZjQ4YTYxNDkwMDMyOTQxODZmYTdiNmY0ZDZkN2VlMjYzYmY3ZGFmZmYwZDhlM2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUyYTlkZDI5M2JjMWEzNGZjNjNkMGE1Y2FiNGFiZmM0MmE5ZDViNzBkMTE3Y2ZiNDYzZTE3NmUzOTI4MDkxNTYifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/form/fields/input/amount/model/CurrencyType.kt#L7-L26",
+          "version": "repo-lines-v1:sha256:331c86e62ee038063ffdf9429ccd1da4968fe1e207a2e1e2ed3d8c376f7f28d3:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkMzkxYTQ4N2JmYjQ5OWY0ZGQ4M2ZjZjQ0MGY4MzkyMGFiYjk3YTZjMmY2NDc4NTVhZGVhNzQ1YTYzMTNkNGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFlMWJiNDRjN2FjYTZhYzdhYjUwYzNlNDAyNzMxZDhkZDkxMmJiZjAyZWExNjYxYjU1YjRhOWI2YWQ2Y2QwMTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQxMGIzNmFhNzRhNTliY2Y0YTg4MTg1ODM3ZjY1OGFmYWYzNjQ2ZWZmMmJiMTZjMzkyOGQwZTkzMzVlOTQ1ZDIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_34b4f5af030d46888a671622440e30c9",
+      "statement": "For a null amount, the formatter returns an integer placeholder of three dashes and a locale decimal separator followed by dashes up to the configured maximum fraction digits; AmountComponent includes the fractional placeholder only for positive fractionDigits and sets a localized accessibility contentDescription for null amounts.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/amount/AmountComponent.kt#L49-L60",
+          "version": "repo-lines-v1:sha256:cad00a1169b7b307428993121681e1fc1c5184bd669b27c5d90d2f19bf25d73f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRhZTY3MWY5ZmY0M2YzMDVhNzIxMTMyMDExYjM0YzQxZTE4ZGE4MTllY2M0ZTAxZTlmMTZiYmIyMWJkMGVhMzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQwOTNkY2UwMmZhM2U1YzBiOGMxYzg2YWM2N2U4NzYzZTNhMjQ5YWFhZDAxZjlhOGVkZTJkNjcyNzE1MGJkNzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk1YmFiNThjNTQ0NTE3ZDc1ODM3MmU2ZDE0YjE0NTJjODBkYWI0ZjZmZmJmNzYwYmY0OTU1YTFiYjY5YjBkZTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY4NzMwMzJlZWZjODA5NzBjYjM0MjY5MDQ2ZjkwMzQ1MGFkNzc3MTFjN2Q1NWNjNzM1ZDQ1MTAzYTkxNDY5NTUifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/amount/AmountComponent.kt#L81-L100",
+          "version": "repo-lines-v1:sha256:3eb831ab8069ac01e46cdcdc00275537131bde5aa61e4cf8cc518340d1007c55:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQzOThlMWE3MjEyNjU1NWJmZTgzOTYyMzViN2I3ZWJjMzE0ODc2ZWY3YTNmN2JjOWQ0MTYzMWE4MGQ5ZTkwMTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUyYTlkZDI5M2JjMWEzNGZjNjNkMGE1Y2FiNGFiZmM0MmE5ZDViNzBkMTE3Y2ZiNDYzZTE3NmUzOTI4MDkxNTYifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/utils/Extensions.kt#L124-L143",
+          "version": "repo-lines-v1:sha256:5039a13840de9c184964632f4afcbdecd567fd3c3ff1837a915242d917fcd4cb:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2NDUyY2ZmMjMyNWU3Mjk3NGNjN2I2YTY5OGE4NjZmNTRjYjdmOTU2OTk3ZjU1ZjY2MmNmMTFlZTZmYzFhMmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAzNmU3YmVhMjg3NzY3MTlhNzYzZDVlM2E1ZTNiMjYyMzgyN2ZjYzNiODlkOWY1YzRlMjAwYjQ3NTcyMTM2NmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBjYzc1Y2E2MDU5ZGE2NGQxY2RkYjRjMWQwMjQyNjM3ZjIxMjUzZjlmODBmN2VlOGU1MjM5OGU3MmYyNTJhYzQifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-21T15:20:50.152Z"
+  }
+}

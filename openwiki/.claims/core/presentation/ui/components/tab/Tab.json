@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:85c2c826b86f2c2e4827cc7cad7f9696c78b43855c258f11dd9584e0b6e1e3a4",
+  "claims": [
+    {
+      "id": "claim_76151f1792e64cb6a5d5cdf66241748f",
+      "statement": "TabStyleType supports icon-and-text, icon-only, and text-only tabs; TabComponent renders whichever elements are present, uses accent versus primary content colors for selected and unselected labels/icons, applies the theme's medium body typography and target24 icon size, and colors the selection indicator with the accent color.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/tab/TabComponent.kt#L62-L77",
+          "version": "repo-lines-v1:sha256:568405996a0b4056215f6f33f126d23847cbb004650aaaa4b6dd4e7f256885b1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBmM2YyMDNhYjk0YzNmMGVkNzg5NTA0ODIwMzg4ZTBjZDJlYzA3MzFhNjc0MDE1NzZmMGJmMWI0OTViYmMzMTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2YTk5YTAyMzRkNzhhYTY5OGNiNmY2MTA4MmE2ODJkNzUwODRhYjU4Yjc2YTc3MDQ3ZTEzNjY4YzMwN2RjYmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAzM2YzNjE3NjgzMzQxMmRmZTg4NWUwNjkxMmZiOTFlMWIyNDU1NWU0YmFhYzAxZTg5MWY3OTExZDRlYjJmNDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAyNDFiNDhmYjZiZmIwN2ZkNjkzM2ViNjA4MzEyNzk4NmE4ZjhiMTAyNWU3YmUyMmY4OWI0MjIyOTIwNDU4OWEifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/tab/TabComponent.kt#L91-L121",
+          "version": "repo-lines-v1:sha256:998fe900df59f1318c41e3197a15562c4cbb66c76aa39766e59c3edf822fa9b5:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmMmY4NDIwYjJjODgwMjA2NWI4ZDExZjExMWQyNDI3NDFjYTVjZmU4MDRhMDJmMmM1ODAzODY2NzA5ZTVlNDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxMDM0ODFjNTdkMGYwZGMwZjc2Y2QyY2M4YjM2MDRjNGU4Mjk2ZGE0MTIyYWRkMTllODE3NDVkYzdlMzMxYTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJkYjg0NzVmYWE5ZGViYWJjZDQ2YjJmOWEzMzg2YWY2MGQ2ZmM2MzQ3ODAxMTg1Y2I0ZTk0Y2NkYWQ0ZjAwMDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRhOWY4NmQyOGU3ODRmOWZkMzFmYjcyZDE1ZjYwY2JjZWFhZmRkNjY5Y2JkNWI2ZGE3ODg4YTAyMzMyMWViYjkifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/tab/model/TabStyle.kt#L8-L34",
+          "version": "repo-lines-v1:sha256:edcc4e24f048c6295deb7097e121c23499401e6d09ce9c456d1bc721fbff4b5d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0OWMyZjJjODlhOTIxMjk0NDEwMTE5ZmM5YjFjZjRkZTZjZGE4ZDc0YTg2OWZjZjZjNjgyYzZlODA2MDY2NzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEyYWYyZDYyZWFkMzI5MzkyNjRjOTBmMjU5OTZiNmUxZGE5ZTVkYjgwMTRjYjE1MzBjMzJlZjFhZjRlYWY5MmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA4ZTk3YmU0ZTNjODJhMzkyYjQ0NTc0MjMxMGM5MjZmY2M5NjQwNTZiOGQyZDBhZWNlN2IzYzMxNzI1OGI3YzYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ad868da7d5d8404e99133adad321e287",
+      "statement": "TabComponent initializes a remembered internal selected index from currentTab, updates that index on tab clicks, and calls content with the enum key at the selected index; because currentTab is read only in the unkeyed remember initializer, it is an initial selection input rather than a continuously controlled value.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/tab/TabComponent.kt#L124-L134",
+          "version": "repo-lines-v1:sha256:eaf057cdcf02dce699d7ddd2514aa7f0f450d6b9ee05e2e7a769141a5c3b2675:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJlOGQ5NzlhM2JiNjU4M2YyOWJhYmZlZmJlNGM4YjUwMGMxMDcxOWJjOTc4ODgwNzYyMTlhYWY3NTUzZDAzOGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNlZDY2YjM4ZTY2ZTFiNzAzZGFiNWExNGE1MWRjMzI5MGFkMGEyY2VjNDgwZWMyNjJmMjM2YzZmNDRjNTMyZmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNlMGZkNDNhNjBhZWJiN2Y1MDQzNDkzNGI5M2NjZDI2MDY0MGU4ZTc5ZjNjMTI0Yjc3YzZlZmQwMWNlYzI1NDkifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/tab/TabComponent.kt#L32-L36",
+          "version": "repo-lines-v1:sha256:8e786d3b324113137c325370415ce16842f19644e985cda2cc428c066c0f162f:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzA1YzU3YTE2MTI0ZjAwMmZiNDA4NGQ3MjliYjBmNzEyYjEzYTZmYmEzYWRkOTNlMjJlNzhjNDZlNGMwODZmNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTkxYWE2MjlkZDUyYzRlZDAxMTEzOWNlNDM4MjliNzA3NjZlZTA0N2YyYTY1MDY1MGQ0NDRjOGU3MzNlNGE5ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjYyNzI2NGJjZTYyZmFlYjlkNDc0NzA1YjQ2MWM4MWE3MGZkMjkzMWQ0NGJkMTI0MTQ1YTA2M2Q4OGUwNTBlNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmYyODFhNDEwMzcxNmU5ZmUyOWQ3NWU5ZWI0OWU5N2VlZGMyZmE3Y2UyZDliODU3Mzk2MzAyMDFhZTIyMTVkNiJ9"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/tab/TabComponent.kt#L46-L54",
+          "version": "repo-lines-v1:sha256:e88979d57b92edb39cfa6af1da6a5fae9c37e861a2a619e330384f608b4ec224:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmFmODQ3NDBlMzRkMzJmODBiODEzNjQzMzI1YTg2ZTM4OWFkNzU3MWY3YjE0MWJmMDBmMTIxNTk0NzI3NDBkYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGUxYTM4YmYxNTk2MDJmZmQ3NzM3ZTFkMmM1MWJiZDQ2ZGNlNjg0NWE1ZjAxYTUzYmUxZWExMzBlZGZjN2M3MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzc1NTQ1ZGU5ZTA5NjBhNzY4M2VhYjIwYWJiOTVhZTY1YmVmMzYyNjZlODYyMWJhNGRhMjBiNmM4NDg0YWUzOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjQwNWMwYWI4MjUzZjI3Nzg1MzU5MzM3MjE2ZGI3MjYxMmQxOTQ5MTY4NTI5MGJkYTJkY2Q3OGIzZWJiZWQwNyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_73af7f576e854450b192352ac14a5a77",
+      "statement": "The tab row iterates a key-list snapshot remembered with tabs, while content resolves the selected index against tabs.keys directly; because selected state is retained as an index, map or key-order changes can make the row's key snapshot, selected position, and content mapping diverge.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/tab/TabComponent.kt#L130-L134",
+          "version": "repo-lines-v1:sha256:e57968ce73d35395fb8730f8a279f972543cc57f81ec7aa929d71351283071a3:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmU4ZDk3OWEzYmI2NTgzZjI5YmFiZmVmYmU0YzhiNTAwYzEwNzE5YmM5Nzg4ODA3NjIxOWFhZjc1NTNkMDM4YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDJiN2FhZTkxYjI3ZjM5NjA4MWUwZWYwOTIyYTY0YTRjOGE0NWQ5NjMxMWQ1MWEyNDU1OTdhYmFjMmQyNGEyMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2UwZmQ0M2E2MGFlYmI3ZjUwNDM0OTM0YjkzY2NkMjYwNjQwZThlNzlmM2MxMjRiNzdjNmVmZDAxY2VjMjU0OSJ9"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/tab/TabComponent.kt#L39-L54",
+          "version": "repo-lines-v1:sha256:ecebb9a920bb0c7034a967dfb746dce8a11f0e45fea12d3feb81a115647878d1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhMTE1Mjk1MGQ2YzNlNDAwZGZiMWZjMWExYmE1MTA2MDQyYzJhM2UxN2IxMmUxMTU2OGRlZWJiOGQxYTExNzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlMWEzOGJmMTU5NjAyZmZkNzczN2UxZDJjNTFiYmQ0NmRjZTY4NDVhNWYwMWE1M2JlMWVhMTMwZWRmYzdjNzEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY4YTIxNTA5ODJkMDhlNTZjNjE2MGFhZjVjNDRkZTI5NjJiYjZjNWFmMTVmNzY0NGE0YzgzYTVmNDZkYTBiZDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY0MDVjMGFiODI1M2YyNzc4NTM1OTMzNzIxNmRiNzI2MTJkMTk0OTE2ODUyOTBiZGEyZGNkNzhiM2ViYmVkMDcifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/tab/TabComponent.kt#L80-L85",
+          "version": "repo-lines-v1:sha256:9144e79f56274e058bf15e614ecde8cb9b36087331f3e90141d48db20d7781d8:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGRjZjIwNTc1ZTU4OTk1ODg1NTU5ZDJhYzNjNDNmMDRkYzFjNzBmNTU3NTVlNTU1ZTBkYzMwODcxNzdmN2ZkZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2I5YjZmMDZlYWM5MzJmYWViMTFlNWU0NWI2NDIxZDM5N2I5ZWI1ZWQ3Mjk5MDZiZjI1NWI2ZWVmZWQ5MWEyMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmQ4M2Y3Njg4MWM2ODQzOGEzOGEwNWY5NGY4YTIwMWVlZmM3YTA2ZmIxNzI5ZmIzYjBlNjU4ODE4ODk3YmNjZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDEzODdhZTBkODJlYjJmNmYwOWE0MzFmZTdjZWYwMDRiN2Y4NWZjNDQ3OTk1NDI5MWUxYTg0YjQxY2I4YTgxZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_f9dbbc59677c4f75bff6c073a980d982",
+      "statement": "For valid initial selection and content lookup, callers must provide a non-empty tabs map containing currentTab: the component initializes with tabs.keys.indexOf(currentTab) and later indexes tabs.keys with the selected index without an equivalent fallback.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/tab/TabComponent.kt#L130-L134",
+          "version": "repo-lines-v1:sha256:e57968ce73d35395fb8730f8a279f972543cc57f81ec7aa929d71351283071a3:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmU4ZDk3OWEzYmI2NTgzZjI5YmFiZmVmYmU0YzhiNTAwYzEwNzE5YmM5Nzg4ODA3NjIxOWFhZjc1NTNkMDM4YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDJiN2FhZTkxYjI3ZjM5NjA4MWUwZWYwOTIyYTY0YTRjOGE0NWQ5NjMxMWQ1MWEyNDU1OTdhYmFjMmQyNGEyMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2UwZmQ0M2E2MGFlYmI3ZjUwNDM0OTM0YjkzY2NkMjYwNjQwZThlNzlmM2MxMjRiNzdjNmVmZDAxY2VjMjU0OSJ9"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/tab/TabComponent.kt#L46-L54",
+          "version": "repo-lines-v1:sha256:e88979d57b92edb39cfa6af1da6a5fae9c37e861a2a619e330384f608b4ec224:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmFmODQ3NDBlMzRkMzJmODBiODEzNjQzMzI1YTg2ZTM4OWFkNzU3MWY3YjE0MWJmMDBmMTIxNTk0NzI3NDBkYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGUxYTM4YmYxNTk2MDJmZmQ3NzM3ZTFkMmM1MWJiZDQ2ZGNlNjg0NWE1ZjAxYTUzYmUxZWExMzBlZGZjN2M3MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzc1NTQ1ZGU5ZTA5NjBhNzY4M2VhYjIwYWJiOTVhZTY1YmVmMzYyNjZlODYyMWJhNGRhMjBiNmM4NDg0YWUzOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjQwNWMwYWI4MjUzZjI3Nzg1MzU5MzM3MjE2ZGI3MjYxMmQxOTQ5MTY4NTI5MGJkYTJkY2Q3OGIzZWJiZWQwNyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_224efc345cc54b6fa651a2b4ed11568e",
+      "statement": "The tab row and content are children of a Column marked as a semantics traversal group.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/tab/TabComponent.kt#L130-L134",
+          "version": "repo-lines-v1:sha256:e57968ce73d35395fb8730f8a279f972543cc57f81ec7aa929d71351283071a3:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmU4ZDk3OWEzYmI2NTgzZjI5YmFiZmVmYmU0YzhiNTAwYzEwNzE5YmM5Nzg4ODA3NjIxOWFhZjc1NTNkMDM4YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDJiN2FhZTkxYjI3ZjM5NjA4MWUwZWYwOTIyYTY0YTRjOGE0NWQ5NjMxMWQ1MWEyNDU1OTdhYmFjMmQyNGEyMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2UwZmQ0M2E2MGFlYmI3ZjUwNDM0OTM0YjkzY2NkMjYwNjQwZThlNzlmM2MxMjRiNzdjNmVmZDAxY2VjMjU0OSJ9"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/tab/TabComponent.kt#L56-L61",
+          "version": "repo-lines-v1:sha256:8eb36199016373aa1f035974d467bd03108d42f4ee57fc7b0a89fffa4c1e4e3c:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTUyMmM0MmNkMTljNmQwM2Q4MDhjNDUyNzIwNTUyODI1YjdlYTFjNWI0OTFiMjE4NTExY2FjNzQxNWNmOWQ5YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODBmYjVjOGIxNDJiNDJjMmUyNDRjNjM0NmRmMDk0NzQ5NGQ2ZmE0ODZhODFiNmFmMzQwYTg3ZDU2ZmUwODk5ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWJhYjNlNWJjZDQ4MWM2MDY3ZGNhODMxMjhlZWViNmViMWIxMGMwNGM0M2ViN2VmM2YwZjdkNzY4NWRkN2U5ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2ZlYzQwZGZhYjc4MDI4MWMxNmVmMDg2NTBlOGQwZDc1ZTlhMDY2YjlhYzE3NGY0ZjQyY2JjMzcwNDliODJkOCJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-21T15:20:50.152Z"
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:87c5bbe82d4d01233caf9e3a0de7da92b9ec66f8efb962abd832c4e68071ae18",
+  "claims": [
+    {
+      "id": "claim_8e2cf7143ef94213b8c030c6c9a7c06b",
+      "statement": "Core Android modules apply the `core.data` and `core.presentation` convention plugins through `coreLibs` catalog aliases, and the dependency build registers those IDs to `CoreDataPlugin` and `CorePresentationPlugin`.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/build.gradle.kts#L1-L3",
+          "version": "repo-lines-v1:sha256:026d119d297f4f25475761f03d1cf663e2b8fae62307b0269928aaaf298af9a1:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDQwNDAxMDMxNWJkYmIwZmVhMGZkNmZmMDIxNGQ4YmM5MjFjZTI4MzZkMWNjNmJjYjg4NDlmMzU3NmNmNWE2NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzI5Y2Q1ZmQyMDFlYjg1NmNjMTQwNzc1NmI0ZTMxMjcxZjNiYjEyODdiYzA2YWU0MGRiNmRkMjFjZTRiY2RkNiJ9"
+        },
+        {
+          "resource": "repo://core/dependencies/build.gradle.kts#L44-L52",
+          "version": "repo-lines-v1:sha256:3a226bf15f4be702bc288159566e26b7519087c5dd29eec926a6533963a1f760:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzFjNDE5MTNlZjFjMTMwZWY5MzVjZTVlN2EyZjg3YjExMzVjNmRhNmQ5OTdiZDkyZWIwOTZhMjg2MDE2NWI1OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZiMDQ0OTE0Njk3MjJlODM2M2E5NGU0MDQ0NTM4ZTAxM2EyYTIxN2UzNmIxZTU2OGJhNjBhY2I3YjRjOGYyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzg5OTU4NjRmMGU4NjExMTc4OGQ4ODMzMWRmNWU0ZDA5YTQ1YjI1YmIxNGRjMDA0NDY3M2U1ZDgxYjFhNzU3ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTYxOGMyOGQyMjRlODk2YjY0NzlkNWI4ZTgyZTk3MTJlZWEzNGQxNTQ5MDQyNWY0MzU0MTQxZDIyNDUzZWIwZiJ9"
+        },
+        {
+          "resource": "repo://core/dependencies/gradle/libs.versions.toml#L123-L124",
+          "version": "repo-lines-v1:sha256:70ef94fa8992777c118d7e6cae555821c3b14532ed19407f0903517ead4d9d4c:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzhiZTMyYWNiMzM5YjdmYTFiMGQzYjMxYmYzOGMyOTA5YjJlMjIyNzJmN2EzYjhiODBiNGE2NjcxMWM3ZTFkOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWQ3YTVkOWU4ZDY0ZmE1ODBiYzAzZWY0NWQyZGI3Y2VkZjU0MjkwY2Q2YzQ0MDQwZTQ3OTYxZTgxMWUxN2NiMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOThiNzU4OGVlYzE3MzRlYjk4YjRjNTFjMzgxZjhlOWNjNTdmZTYzZTk2ZTBiYzdjOThkMzY0MzlhNTc0OWE3OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjQyZTJmNGJhMWE3Mzk2MDY5NDFhNWMzZmJlZjA4NDE4Njg5YTNhNjA0ODBiM2I2Y2VmM2Y2ZGQwNTk5N2EyZSJ9"
+        },
+        {
+          "resource": "repo://core/dependencies/settings.gradle.kts#L16-L19",
+          "version": "repo-lines-v1:sha256:c308f6e6329825822a49521e3b6834633c2b3fe43fc11e0b813abb54d37296c6:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGI1NDliZjFlMTVmMTkzYjBjYWRmOWNkYjNhNDVmODRlMzIxODNiYzI4N2FlZDgyMjQwOWJiMTYxZTI4ZjAxMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZiMDQ0OTE0Njk3MjJlODM2M2E5NGU0MDQ0NTM4ZTAxM2EyYTIxN2UzNmIxZTU2OGJhNjBhY2I3YjRjOGYyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTE2OWNhMTBkMDhmNDYzMmE5MWQ3ZmE1MTdkZTZmOGNiZWZhMTU1MmUyOWI2YjlkMDczY2EwMDRmYTkwZjZlZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTllNzYzNTVjZjExOTk0ODBjM2Y5OTgzNmIxNDg2Yzg0MWQ4OTFmYWFkOTA0YzYwOGUwOTMwMjJkMzc1N2FlZSJ9"
+        },
+        {
+          "resource": "repo://core/presentation/build.gradle.kts#L1-L3",
+          "version": "repo-lines-v1:sha256:0feb200db345e19fb8b5c8657ea55174d62f47fb361dcab38021183798cdd024:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDQwNDAxMDMxNWJkYmIwZmVhMGZkNmZmMDIxNGQ4YmM5MjFjZTI4MzZkMWNjNmJjYjg4NDlmMzU3NmNmNWE2NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmQ5ZTAzMDM3MWMwZTQxZGMyZjg1YjE3ZTI0MDE1NzhmZDM5NmU3Mzc5YjAwOWFjNDQxMzRjMTEyZmNmZTE0ZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_90d8fa29830d44a6be62081baee27833",
+      "statement": "Both core convention plugins configure library compile/min SDK, a fallback namespace, Java compatibility, Kotlin toolchain, and test fixtures; the library helper does not set target SDK, and modules provide their own namespace, with the data module also declaring its instrumentation test runner.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/build.gradle.kts#L5-L12",
+          "version": "repo-lines-v1:sha256:1ae4950c9c52b1984cba3ae75e17f2e9bd3ac48ffb1a7c8660626c1bd4c95403:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTczMzgxM2U0MDEyZDcyZGVmZDFhMjAyYTMwNTdhZGMyMjYyNzhkNTBjODk2ODY2NDEzYzlkZWE0ZWE0NDA4YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzM3NTRjMDI1Y2VjYTI2ODQzOTZhODNkZTc0NTJlYmVjYTA2ZTlmNTQ4YjFmN2VmZGU4OWFiODFiZDI3ODA3NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGYzODgyYTY4NjQ4MWMwMThhN2ZkNTBmNzc1M2Q3MjU2MTllZTgzNjUyNjBmNDU4MjUxNDUwOGVmNTJiMTk3YiJ9"
+        },
+        {
+          "resource": "repo://core/dependencies/src/main/java/com/core/dependencies/config/Config.kt#L8-L22",
+          "version": "repo-lines-v1:sha256:3f42547a6d9d387651501ac42cde91bf3757503139d9e6e1f3b486a05139ac9f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5MTZkYTdlMjY5MTg1ZTc1ZGE0YWIzYmRhNjhjNmZlMzM3ZDdmNzAzMjQ2ODE0NzkyYjg0MzA0YjU0NTRiNWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImViZDI4NjE5ZDQwYzU3ZWZkYjFlZGIyMjUxNDBlZTJmNTBkZTUzOWFhNjcxMTA4NWViZTllY2RmZDNmMWViOGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://core/dependencies/src/main/java/com/core/dependencies/utils/Extensions.kt#L46-L68",
+          "version": "repo-lines-v1:sha256:55483d8e00454cce5a4a1360e87343c3c589b027a182e496d85ce8e6e9ef3e58:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY1MzIwMTc3MTc0ZDUxMmE1YTJhYWE3NmNiN2MyYjRhMjliZjc0YTNiZDIxMzc2NzIwYTI4MmI0NjhkMjNlOWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI1ZDIzNGM0OTE3OGI4NDRhZTlkNDJiMDEwYmI1Zjg1YmM3ZGM3MmQ4NTJmOGNmM2ZmN2U5MDI3ZDlmZjJhZWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc1OGIxZTI2OGE4Y2MxMTg5NGZjODVlOWJiZGZjMmZmZjcwY2I2YzMwYWRjZDc4ZGQ3YmJlMWY2YTZjMjY4YTIifQ"
+        },
+        {
+          "resource": "repo://core/presentation/build.gradle.kts#L5-L7",
+          "version": "repo-lines-v1:sha256:8619fceb34e29f076ec24956cf3806f10e1141e3c742fc533b1a5e40576e71f3:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTczMzgxM2U0MDEyZDcyZGVmZDFhMjAyYTMwNTdhZGMyMjYyNzhkNTBjODk2ODY2NDEzYzlkZWE0ZWE0NDA4YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDVhZmQzYmVjM2U5NjY5ZTFhOGMxOTJhYmRhOGMzMDM0MmQ3YzdlMGQ4NTM3MmQ4Y2RhMTU3Y2JiOGIzY2NkNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmUxZGI2OTYwNTJkYzNiNzQ2MDI2Njk5ZGM0NmIzNGU2MTA3ODJlOGI4OTJjNjRjNzdkOWI0ZDhkODc5NDgyZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_f5af090cd03d4be7b4753afb3d960d05",
+      "statement": "Both conventions apply Android library, Kotlin serialization, KSP, Hilt, and Detekt plugins, use shared build-type, packaging, and test setup, configure Detekt, and add common serialization, Hilt, testing, fixture, and Detekt dependencies.",
+      "evidence": [
+        {
+          "resource": "repo://core/dependencies/src/main/java/com/core/dependencies/plugins/CoreDataPlugin.kt#L21-L99",
+          "version": "repo-lines-v1:sha256:13323d2741072d38474948cd3e889ec6a8c04a6a4292b849e1c6d6829c64d515:eyJzZWxlY3RlZExpbmVDb3VudCI6NzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY4OGY3NTgwN2IyNTZjMGM4NTc0MjM0OTAzNzNhZjY4ODhmYjQxZDZkZTlkYjRkZTMzMjMxYmEzZmQwZmVlMjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://core/dependencies/src/main/java/com/core/dependencies/plugins/CorePresentationPlugin.kt#L24-L115",
+          "version": "repo-lines-v1:sha256:4efff65da57b38c419d2a4d50713ad6d30705ee437b8b01b5ec434e5df26111b:eyJzZWxlY3RlZExpbmVDb3VudCI6OTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg5OTM5NmZkZWVkMzc2MjllYmRhOGVlYTM1NTdhNTY5ZmY1YjMwMGM0ZjBmNDBkZDFhYjY1NmNiYTVkOGQ1YTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRlYmU5MzgzYzk0MmFhY2ViYTJjZDc3MTU2YzFhZjQ5NjdmMTYwMjg5MTk3OWU4MGJiYjZlYmRhY2FiNDNmZjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0a69596506584c7ebe505b0ae0fd4233",
+      "statement": "The core data convention adds Dokka and data-oriented dependencies such as DataStore, Retrofit, and Firebase, while the presentation convention enables Compose and adds Compose/UI dependencies plus a dependency on `:core:data` for implementation and test fixtures.",
+      "evidence": [
+        {
+          "resource": "repo://core/dependencies/src/main/java/com/core/dependencies/plugins/CoreDataPlugin.kt#L21-L99",
+          "version": "repo-lines-v1:sha256:13323d2741072d38474948cd3e889ec6a8c04a6a4292b849e1c6d6829c64d515:eyJzZWxlY3RlZExpbmVDb3VudCI6NzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY4OGY3NTgwN2IyNTZjMGM4NTc0MjM0OTAzNzNhZjY4ODhmYjQxZDZkZTlkYjRkZTMzMjMxYmEzZmQwZmVlMjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://core/dependencies/src/main/java/com/core/dependencies/plugins/CorePresentationPlugin.kt#L64-L109",
+          "version": "repo-lines-v1:sha256:b78d991d3410a1734217b62f0962ca17e34b52e0925139dce1c9f7b9df26c30a:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEwNDE4YjkzZGViODhhMTAwZTgwNGRjMTBhZDY0ZDMzM2NhYTAxMWExMmVjNTQ0MDliZTViYzhjZTgzNjFkZTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlhNzk4ZWIxMTE2N2ZiMWJkMTg4YTZhZTFiYWUzNzk3MTJiNzI0MTkzOTdkODEzYjhmMDk0NDBjNmRkYThmODIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_82fcb13be8fd443a8e24e5f01ab0afa5",
+      "statement": "The conventions look up most library dependencies from the shared `coreLibs` catalog; presentation additionally declares Kotlin reflection and the `:core:data` project dependency directly.",
+      "evidence": [
+        {
+          "resource": "repo://core/dependencies/gradle/libs.versions.toml#L1-L108",
+          "version": "repo-lines-v1:sha256:f93678985f1be0fa96c9167a8e0997c105de0b6899d3dd7d19eb17e4f47cb7b2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTA4LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI0OWNmYWNiOGYxZGE0ODVmZTc4MGMxMDJlM2JmZjgyNzU1NjRiZTBjYTg5Y2NlMzk2NjQ4ZGVjNWJlOWM3ZjQxIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIyODYzYzIwZTVhNGM3NmRlZTYxYjllODVjOGZlZjRlYTQ4MDIwNGE5YTU5MDVkZTc4M2UyNDAxMGYxMjhiMDFhIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJiYjY1Yzg3NDZmYzljNWJiZDY0ZWM5M2JhZDZiYTQ2NGNiOWM3YmNiMGYyNmVmOGRkMzY4YmI3YzRjODcwNTVjIn0"
+        },
+        {
+          "resource": "repo://core/dependencies/settings.gradle.kts#L16-L19",
+          "version": "repo-lines-v1:sha256:c308f6e6329825822a49521e3b6834633c2b3fe43fc11e0b813abb54d37296c6:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGI1NDliZjFlMTVmMTkzYjBjYWRmOWNkYjNhNDVmODRlMzIxODNiYzI4N2FlZDgyMjQwOWJiMTYxZTI4ZjAxMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZiMDQ0OTE0Njk3MjJlODM2M2E5NGU0MDQ0NTM4ZTAxM2EyYTIxN2UzNmIxZTU2OGJhNjBhY2I3YjRjOGYyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTE2OWNhMTBkMDhmNDYzMmE5MWQ3ZmE1MTdkZTZmOGNiZWZhMTU1MmUyOWI2YjlkMDczY2EwMDRmYTkwZjZlZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTllNzYzNTVjZjExOTk0ODBjM2Y5OTgzNmIxNDg2Yzg0MWQ4OTFmYWFkOTA0YzYwOGUwOTMwMjJkMzc1N2FlZSJ9"
+        },
+        {
+          "resource": "repo://core/dependencies/src/main/java/com/core/dependencies/plugins/CoreDataPlugin.kt#L28-L54",
+          "version": "repo-lines-v1:sha256:e1d10abba299906eca76a447d78af822ed4db3a895b03415349ba64835a06745:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM5NzViYzUyZDBkMTJiNGZkZjBkYzg1NWI1ODc3NjY3Y2NmZGI3NDRmMDg0NjVjNDkwNzRlYWFiNmU4YTRiNzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAwMWI3ZTFkNWEwMDBkZTM2YWNjMzFkZWM1MzQ4ZDNkZTQ5YmQ0Y2I2NGRjNWFmNGY4YTUxYTk1OGQ5MzdmZWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjExN2Y4NzdkYjhiMjBmNTRjYjE5ZTg2YjBhNjY3OTU2NjQ1ODM0MTMxNzBhZDFjODA4NDY4OGU3MzMzODE3YjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI0NzEyMDE3NDlmZmQwYjZjOWViMWNhOGJkOWFmODkxYjczNDRlZTVhN2E1ZmRlZjcyZjY1YzMxYjg0MmI0YjMifQ"
+        },
+        {
+          "resource": "repo://core/dependencies/src/main/java/com/core/dependencies/plugins/CorePresentationPlugin.kt#L30-L54",
+          "version": "repo-lines-v1:sha256:247036049b30e6b9bf42adbb691c0fd25213b59ee6791b87056d90e0b6f7a269:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRhOTBjNDUxODY5NDg4ZDhiYjZkOGU5OGE4NmM5NTc0NDNiMzQxNWU3Y2VjZGQ4ZThkMWIwMmIxNjlmZmZiNTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMxMmZjYjUyZGJjNjgwZThiNzg5YTdkODAyZDdiZTNmNjcwOTEzMzFmZTQ1Y2U0MWQ4NTRkNjg0ODFiMGNjZjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ3MGEzODNjZmI1M2EzOGJjZWJjZjY0YmRhNTFlMTZkYjU1MTQ5Yzc4ZjFmYzNhYmQ5M2MxMjBlZmEzNjM1ZDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkxZjAzNTViYzNhOTU1ODgzNTU4MzcwMzJjYWQ0ZjI5NWI0ZmJmNjFjNWQ1ODIzMzc0YTI1OTk4ZTJkMDgxODEifQ"
+        },
+        {
+          "resource": "repo://core/dependencies/src/main/java/com/core/dependencies/plugins/CorePresentationPlugin.kt#L78-L101",
+          "version": "repo-lines-v1:sha256:634f423ac79d870ef59e856c28c52792a5e5448e88d197c236bec1c543e9edd6:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxYjk5ZmE0MjJmNTc1MTk0MDUzM2MyNTE2OTdkMjNkOTZjMGMzMzE5OGQ1YjM4YjEyMmYxMzE2ZTczYTk5ZWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmY2NkNzZhZTY0ODc5MmE5Y2ZlNTg3YWJkMDY0Mzc3ZTVkOGE3NDYxOWE0YWIzODM0NWQ1ZTM0YjYzZmI3MmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU0NTFkZDc2NGVlOTIzMDY1NDI0YTIwMGY5ZjFkNWMwMTdiYmNlNmU4ZDA1OGM0NWM2YzkxNGUwYzExMWFlODQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA5Mjc4YmZmNmJlNjE0NWMxMDhjNzcwODdhMjc5ZDZhMGUwMjFkY2ZjMTRjYmVmZDIyMmQ3NWE0NTZkYjlkNGQifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-21T15:20:50.152Z"
+  }
+}

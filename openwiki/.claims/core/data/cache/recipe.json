@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:22aa127a50525729909077150eb329c55a4eb0a8b87f97d7b725d7e262d11faa",
+  "claims": [
+    {
+      "id": "claim_d120f251889549719bd9e98ff32198bf",
+      "statement": "ICacheManager operations are explicitly scoped: callers write and read by CacheScope and key, may delete a key in one scope or across all scopes, clear one scope, or clear all configured scopes.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/cache/manager/CacheManagerImpl.kt#L13-L53",
+          "version": "repo-lines-v1:sha256:4a25ff105676c5584eb8630977b5f4971234ac2caa8312a053a9870ff981c988:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkY2NjNThlNjlkZjJkNDEyNTllNjM1ZTk2OGM5MTkyY2ZiZjg3MjYxNGE0YjRhNDkyZDVlMDAxM2ViNjg4MjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ1MGI0YmFkZGEyNDJmMDcxOWYzNjgyZTM4M2FhZWUxMTQ2MDlhNjFkOWE3NmU1MzlkZDQ4ZmJhNzAwMmI4OTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk1NmI5YzRjYjc0MjY2ODMyZDM5Y2E0MGM3MzcwNzdhMTk2OTFmY2E4OThhZmE2OTQwMDEzMTE0ZWViYTFhMDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI0YTM2NWE5MGVjMTFlOTA0MzI3NTJjZjkzNzZlYzVlZDM2YjgwYmE1ZThlNjg1NGZjZjk4OTcwZDMwNDQ0NjkifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/cache/manager/ICacheManager.kt#L10-L31",
+          "version": "repo-lines-v1:sha256:b7427e0c0e38847cd4b2ad0daa9b9bd8228a547980225353a4458834672f461b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY1MzA3ODkyYTg3MzIyNjFlMDVjMjEzMzI5MjdhMTgwYmQxMzliZjc5MGYwMjdhMDE3ODdlZjQ4ZTgzNDk5OTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2MmVmYzNhOTI1MzM1OTBhN2ZjNzY2MDcxMWYzNjZlNTliODJkODc1YjdhYWMxY2Y1NzEyOTIxY2U3MzY5MGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg1NDcxYjk3ZGEyY2IzNTc2ZDlhZjQzN2VlZTNjM2ZlYWExOWNiYmZkYTY4ZTQ0YTgyNzBhN2E4ODMzZmM5MDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://core/data/src/test/java/com/core/data/cache/CacheManagerTest.kt#L91-L195",
+          "version": "repo-lines-v1:sha256:57301f4debee8c5c5a59aa55c618cf28aba828f0519422c9ec15b1c3585138d2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTA1LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIyNzc0ZWJkYmE5ZTMzMGI4MDIxOTRkNDdiZDA1YjllNzA4ZjE3ZDc2YTQzMGY3YzVhNTE5ZTdhMzVkMTI2NjZjIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0ODkzZjQwZTM3ODFlYjg5NmM4MmQwNDZhMDgwNjdhMTFlMzVjZGYyZjFkZmFmMjZmZWE5MGI4ZGI2Njc2NDEzIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlOGVhZjNlMWRiMjg0ZjZhNmZkNGUwNjZhZTJmYjY1NGFlNjhmZGZjZjNlN2U0ZGNhNGMyZGQyMTRhNDliOWQwIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJmMTI4MmVlNjFkMzY5OWMzNzVlNzA1NWEyZGZlNGU4Zjg1YWE2ZGJmMDg4NjRkYWIyNWFjNGE2YTU3NTk3ZjFiIn0"
+        }
+      ]
+    },
+    {
+      "id": "claim_8ae6d31041ce4ab2b4a4d10d51727676",
+      "statement": "The configured MEMORY_CACHE uses an in-process LruCache and DISK_CACHE uses Preferences DataStore; the disk scope encrypts the serialized value, cache entry, and key with ISecurityManager using AES.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/cache/di/CacheModule.kt#L35-L59",
+          "version": "repo-lines-v1:sha256:5fc089f05da1e80027ebe98c209c1b622016354a170f108758690f943e3e81d4:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YzE1Y2ZlZDJjMzk2N2RjMzY1MWFkZWExNWIzYjMxZWE3ZDAxZGFmZGI2M2E2NDIzYjRhMWM2ODhiMzYwMjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUxMjdjOTZmNzE4YTdhYmJlNWZiZmRhODY0MTdjYjYzOWRiMmIwYzhiODAzZTBkODczNmQ5YjIyZjI2NTgxMzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA4ZDFmYTU5ODkyNDBiYzcyMTY5ZmNhOGFiMDQ0MzAwZGIzNmQzMTc5MzY4NmVhMWU4MmUwZjkyYjJiZGYwY2QifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/cache/scopes/disk/CacheDiskScope.kt#L26-L31",
+          "version": "repo-lines-v1:sha256:858f55edd24baeea73400f919f97d2a5dd14a3e615870964d20724e2452022e5:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTNlYmUyMWU0OTE4NDUzYmE5MzY3MjJhZTg4Yjk4YWVhNjJlNmI1ZjJjNTg1NDExOGU5ZDRjNzQ3MWQ5ZmEyMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzU5ZTI0ODM2OWUyZGU0MTczYzgwNGFjMjEyYzZhYWMzMjEwYzliZmEyNzBlMzhhYWVkYTRiOTgyNjNkMGQyNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGM2MDk2YWQ4YjBlNGNmMWMzNDE5YjkzOGYzNzI3OWY1MTYxYmVlNGQzOTM2ZjliYmQxYzk5NTY5NzBhYzk4NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODc2Yjg2NjA0N2I5YWRhODM2ZDdmMzE2MjU3M2UxY2Y0YjY5ZTA2ODA4NzllNzc0NTJjNGRkODhhYzBiZWQ0NCJ9"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/cache/scopes/disk/CacheDiskScope.kt#L41-L81",
+          "version": "repo-lines-v1:sha256:b4d9c3aa3b312662ee7a11074990dfccfb7687084861c794cccf0cb6e3fc1375:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjMzYyYmY3MDUwN2U5ZjY1OTdiMTg2YTlkYmE5NDNjYTI3YjNkMzZjNTg4NjNlNjRhOWVhM2MzOGZkN2Q4MzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmNzhjNDE3NTEzNDFhN2M4OTRjN2NjZDZiODg2NTUzNTI5NTMzZTUwNWViZGMwMzI5YTAxNDZkMDg3OGIxMjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU1ODI0NWM0ZGM4MjU0ZGU3ZDA0MzgxZjBiYjZhMTNlODU1MDZmMGMyMDNhMThlNGJmZGQxY2ZlZTJjMTE5ZTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE1NDJlMmM5MzYxZDc4MTE5MTk2NmJmMjIwODIyZDc1YzIwOTY5MmQwZWVlODczOTZlZTQxOTAzNDE5YjBkMTAifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/cache/scopes/memory/CacheMemoryScope.kt#L26-L35",
+          "version": "repo-lines-v1:sha256:769c06d7ce6a129e02aa44db420c4ac951763b8733b249a98f4977598dc90bd6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJlNTRhMTMzZDA2NmY5YjY0NjY4YmRiMGViNDRmNGRiMmFhMzk3MjMzOWY5N2U3OGQ0NzA2N2VkMTdjZDBhMzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVkMGEyMmExZTQ2M2ZjODU1YzBhZWM4Y2NiNzliMzRmZWRiMWZhOGExMDkxNTZjYzIzYzczZjRhMTY3MjQ0NTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE0Mzg2NTljZDAyMWFjOTMyNmEwZTQxNTRiYzJjMjg0ZDA2YzMyOGIzMGZlMjQ3NTZlZDYwNjE3MTZiYzhmZTkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_20a613d7d8df46a79cdded5ebd0634da",
+      "statement": "ImmortalCacheConfig creates entries with infinite duration, while TimeToLiveCacheConfig supplies the entry duration; expiry is checked against the entry timestamp on reads in both scopes, and expired entries return ApiResult.NoContent. Both config types default bypassCache to false.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/cache/model/CacheEntry.kt#L8-L15",
+          "version": "repo-lines-v1:sha256:1b6825a28164ae0597271d8d7e3df6d656c8295e04003a978a472b0aa63ec6b2:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmYzOGU0NmZhMzAzMDU4YmVhN2FlM2MyZWYwNWRhNmU4NmNmM2E4NTQxNDZjNmU3YWRlY2Y4MGVhZTdjNWY1ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTE0MmEyYzU1YTk3NTQ4OWMyNGUxZTY0MTZjNzViYTA5OTU2MzdkNGJkN2IzOTMyZjEwOGEzMDg5ZTRhY2ZlOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/cache/model/config/ImmortalCacheConfig.kt#L3-L6",
+          "version": "repo-lines-v1:sha256:b2bc0e3c8d6e8300df2bd3d3d93a2870e0e32c4dd5eeb32545b110c8ee254600:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTkwY2U2YWM2YjY5NDIyMWI3ODk3Yzg0NzFlNTUwOTM0MDJlMjNhNzFkM2M3NmYxYTM4OGI4NjYwZmM1NDA1OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDE3MWYwMmYzNGNlZWZjZDg3ZWZhNmM3ODU1ODFjYWFhMzAxMzYyMjk5ZThmODEwZGI3OTUzZTI2NDliYWM4ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjIsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzlkZGYyYjM4YjM2OWYzNDQ1OTJhNDg0OGE5YjBlNjJkMDc0YmRiZjE4Mjg4NmJkNjI1ZTA4NDg0MjRhYmJjYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/cache/model/config/TimeToLiveCacheConfig.kt#L3-L9",
+          "version": "repo-lines-v1:sha256:2575a1f67b16aca7111992b90a7a2911a382ef9d10b46019535ef633297f6675:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTNlYmUyMWU0OTE4NDUzYmE5MzY3MjJhZTg4Yjk4YWVhNjJlNmI1ZjJjNTg1NDExOGU5ZDRjNzQ3MWQ5ZmEyMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDE3MWYwMmYzNGNlZWZjZDg3ZWZhNmM3ODU1ODFjYWFhMzAxMzYyMjk5ZThmODEwZGI3OTUzZTI2NDliYWM4ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjIsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzlkZGYyYjM4YjM2OWYzNDQ1OTJhNDg0OGE5YjBlNjJkMDc0YmRiZjE4Mjg4NmJkNjI1ZTA4NDg0MjRhYmJjYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/cache/scopes/disk/CacheDiskScope.kt#L128-L146",
+          "version": "repo-lines-v1:sha256:87ac1ada8a9043e3c4f836a2499e6e2e7ab4ea538a1274917ff4131577ffd2e2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU5NzYxMjEwZjMxNTk4YWYyMmUwNzlhYTgxODE2YmZiMmVmNTc0ODJhOGMyY2E5NjNlYjAwMDY2ZGNkY2QyMDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAwYjM3ZjQ4NWQ5NzBhNGQzZmZiYjQyNDc0MWM0ZDY3YzQ2ZTRkM2QxMGQzYzAyNDk0NTRhY2FkNTNhZTgwNjgifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/cache/scopes/memory/CacheMemoryScope.kt#L67-L82",
+          "version": "repo-lines-v1:sha256:fd97e12ab406b4d685ac887932c1d474d578d46f3cc77c6ff7f279d897a9a258:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdhOGVkMmI2MzIyZjUxYmYyNmVhMzcyNWU2OGU3YmFlMjU0NmVkZWM2ZTFmNGFjNDExNjE5OTFiYmIyYmIzOWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA0MWYzYTU1YTY2YWY2ZDdkNmJiODAyNjIxZDA0MDIyZmZhYjY3ZmYwYWZhNDNlNjAyZjk5ZmI2OGY1OWNmMDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkzYzhhYzlmMmIxZjBjMmVhYTRmNGJlMGIzODJjNTdkNTgyYTBiOTBkNzI4NGUxNzM0MzEwYzBiOTI3NDVmODgifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/cache/utils/Extensions.kt#L14-L24",
+          "version": "repo-lines-v1:sha256:26dd696dcfad860a9cef26103e7ca3fdc5559e5aadad88b2430396ca1732d871:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5NTc5MWYyZjNhNWYyYTc1NWQ2OWNiNmE1NWY0NDNiZWFjMzgyM2IxY2Y4MTdiNThlYTExODhkMmNiMzQzMjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNiN2MzMzg5NWU2YTU5MjljYmJlOTQwNGNiYzI5YjllYTMwZjMxMjVlYWQ1MTE4ZWJiNThjODQwMjk4MmMwM2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc3ZjFlMjJlZjUyMWI1NWM2MTAzZjYwYzAwNTNhZWI1OTlkYTI0NTM4ODU3YmE5ZmRmMTA0YTc4ZTQ1NjYyMWIifQ"
+        },
+        {
+          "resource": "repo://core/data/src/test/java/com/core/data/cache/CacheManagerTest.kt#L198-L219",
+          "version": "repo-lines-v1:sha256:a21be9f452d904636575777fe8119aa08b4553965bf4d384d04b1c38fa340a04:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkNjYwN2FkNjE3YjllMTI2YWI2YTI3MDgyYzVhODQ5YzIzMTc4MzgxNTk0YzUyOWZkNTBiYTQ0YzQ0YWIxODYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU4ZWFmM2UxZGIyODRmNmE2ZmQ0ZTA2NmFlMmZiNjU0YWU2OGZkZmNmM2U3ZTRkY2E0YzJkZDIxNGE0OWI5ZDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFlMzIzM2RiY2JlZDgzYTRjODU4MmJmYTBmM2RjZWZlYWE0MWI3YWFjNmU3OTMyMjA2YjM5NjM3NjMxNzFkZWEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1e42ff4928cf40bc9140c62debb28853",
+      "statement": "Both cache scopes serialize values and decode them using the requested KClass, so reads must use the same key, scope, and expected data type as writes.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/cache/manager/ICacheManager.kt#L16-L21",
+          "version": "repo-lines-v1:sha256:9db7ab785fa0a609bae8ab065f9298c7fe311a19f1eb339fbc0bafd8fe1e63ec:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjJlNmRjNmQ3YzAwYzQzYzE0N2ZkNGJhNzk2NTUwYzVmNWUzYzIyNjJkMmZjNGMyOTAwOWE5ZmZkNzZhYjE5OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmJiMjBlMzVkNzgzNDgxNjM0ZjJjNmU4OTY1MWIyZmY5OWE0ZTljYWY2MDI3NjU3ZmRlMzJiNjg2NWI0NzdiMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWVjMTYzZDg1YTU1ZWM1ZDE5ZDc0MTRhMDkyZTRjNzJmMjkxMTdlYjVmNzdlN2QwNTFjYmZlMzFkYzc1MGM1NSJ9"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/cache/scopes/disk/CacheDiskScope.kt#L41-L81",
+          "version": "repo-lines-v1:sha256:b4d9c3aa3b312662ee7a11074990dfccfb7687084861c794cccf0cb6e3fc1375:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjMzYyYmY3MDUwN2U5ZjY1OTdiMTg2YTlkYmE5NDNjYTI3YjNkMzZjNTg4NjNlNjRhOWVhM2MzOGZkN2Q4MzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmNzhjNDE3NTEzNDFhN2M4OTRjN2NjZDZiODg2NTUzNTI5NTMzZTUwNWViZGMwMzI5YTAxNDZkMDg3OGIxMjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU1ODI0NWM0ZGM4MjU0ZGU3ZDA0MzgxZjBiYjZhMTNlODU1MDZmMGMyMDNhMThlNGJmZGQxY2ZlZTJjMTE5ZTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE1NDJlMmM5MzYxZDc4MTE5MTk2NmJmMjIwODIyZDc1YzIwOTY5MmQwZWVlODczOTZlZTQxOTAzNDE5YjBkMTAifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/cache/scopes/disk/CacheDiskScope.kt#L92-L147",
+          "version": "repo-lines-v1:sha256:ddb7cde97c548ed505a203802c1bdaf7a4cc424fa66f666809d41b49032f4221:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdhOGVkMmI2MzIyZjUxYmYyNmVhMzcyNWU2OGU3YmFlMjU0NmVkZWM2ZTFmNGFjNDExNjE5OTFiYmIyYmIzOWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA0MWYzYTU1YTY2YWY2ZDdkNmJiODAyNjIxZDA0MDIyZmZhYjY3ZmYwYWZhNDNlNjAyZjk5ZmI2OGY1OWNmMDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU3YTcxZTc2N2QzZGRlYjlkYjUxMTVjZjMzZWVhYTU2NDRjYjA0Njc3NWU3NjliNDQxMTcyNDczYjBjNjQ5MTIifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/cache/scopes/memory/CacheMemoryScope.kt#L38-L64",
+          "version": "repo-lines-v1:sha256:a2345acead76bf5b8c404fe5f50287e78438d885bb0a590b920a28cd492e2748:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjMzYyYmY3MDUwN2U5ZjY1OTdiMTg2YTlkYmE5NDNjYTI3YjNkMzZjNTg4NjNlNjRhOWVhM2MzOGZkN2Q4MzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEwM2FkODc3NWYxNWZjNzRmMzJkNzA4NjA4NTc2OGU3ZTkwNzZjMjg4ODEwNTY4ZTg2NTllZWE3MzQ5MDJlYzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUwMTBmMWMzZWQwMDA2MTNhZGM4MWFjNWRkODliY2I5NjA5YWIyNmE3MTE0ZWUzOTIyNzU0NDkxNDI0Mzg0M2QifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/cache/scopes/memory/CacheMemoryScope.kt#L67-L82",
+          "version": "repo-lines-v1:sha256:fd97e12ab406b4d685ac887932c1d474d578d46f3cc77c6ff7f279d897a9a258:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdhOGVkMmI2MzIyZjUxYmYyNmVhMzcyNWU2OGU3YmFlMjU0NmVkZWM2ZTFmNGFjNDExNjE5OTFiYmIyYmIzOWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA0MWYzYTU1YTY2YWY2ZDdkNmJiODAyNjIxZDA0MDIyZmZhYjY3ZmYwYWZhNDNlNjAyZjk5ZmI2OGY1OWNmMDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkzYzhhYzlmMmIxZjBjMmVhYTRmNGJlMGIzODJjNTdkNTgyYTBiOTBkNzI4NGUxNzM0MzEwYzBiOTI3NDVmODgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8f10186fbdba4537ae7ee430e3c34e49",
+      "statement": "repositoryPattern returns a cache hit as ApiResult.Success without calling the source; a non-success cache result falls through to the source. It caches only successful source results, returns non-success source ApiResult values unchanged, and bypassCache skips the cache read but does not prevent caching a successful source result.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/cache/utils/Extensions.kt#L26-L59",
+          "version": "repo-lines-v1:sha256:20e1ce6157dca415ce705d4fbf0360ce31dec4abd7956acd79aa9cb147beca28:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2Njk2NTEyMjFiZDM5YTNhY2VjZTJhYTJmYWY4YTI5YTg1MTI3Y2RiOTFlZjQ1ODZiZWU1OWUxOTJiOGVkOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFhZGMwMjc4NzQ5OTM1NDU0NGRjMmI2M2QxM2I0YmNjYmE5YjEwNTQ0YmYzMGVjMzM1MTNkNWE2NjcyMTcwZTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/network/utils/Extensions.kt#L69-L79",
+          "version": "repo-lines-v1:sha256:1945bf522b0b5808a39d7ffcba00f0ffd947e540f8a68ed2c60ffd5f5a9545e4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAzZDYwNmY0NWVjN2UyOTEzYTliMWUyYTIyZjAyY2EzNDRjYmFmNDhhOTgwYjMwMTYwYmExZmFmZDI4YmVmMzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAzY2JlOGZhYTE4OTJmMjIwM2Q1ZGRkZDAzNGNkZGIyNWI1NzU5MTlkMDUzOTBmZDE3N2ViNTFhMmE4ZjBlZTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU3ZWQxNmJiMmI4NmMxZWY5OWIxMzAyMzE3Nzk2ZmI5NTE0NDM2ZjkxOTc3OTNiMTZjZWM0NTJiZGFkZWZmZmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE5MzdiOWQwNWM4MGQyZjNiNDE2YzViNjlhOWRhODZlNzExYzQ3ZThhMjQyM2EwODRlNjM3Mjg1NzQ2NWU4MjAifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/network/utils/Extensions.kt#L8-L18",
+          "version": "repo-lines-v1:sha256:ca0fcfb9e93beba32191e4b00fd6b3b36d76a08c0d85656707eff84e09de0fda:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc1MDdmOGI5OThkNTE5MmI4ODAyMDY1NzI1ODE3ZTRiZmQyMjNkNWMyNDkxNjgyNzY3YWQ0ODQ4ZDA0NjRhYmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcyZGViMGIyMmYzMDViZmVhNzFhM2ExNjI1MjlkZWFkMjRhNTVkM2Y3ZTY2NmUwODI5Y2M1NDhhNDllMThhZDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJjZDNkYzNiMGU1YjExNTgxZGY5ZWE1NjcxNWQ0NjRhYzliYWFlYmRhZDA2YzVlZDI5OWI3NzI5NDM5YWE1OGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc0MGM4MmExNTgwN2RlMjM1NjM5NjcyMzJjMTVlZjA3N2QwODBmODhlYzkwOTY2ZWRmMGY5YzE2OThmZDA1NTEifQ"
+        },
+        {
+          "resource": "repo://core/data/src/test/java/com/core/data/cache/CacheManagerTest.kt#L222-L266",
+          "version": "repo-lines-v1:sha256:dd7c40d043b90fa12af91c66a1adea359a4a122473daf758fcb6894378adfbbb:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhNzNmYzg3OTRhNDlhZTkzZTA1YzFkOWVhNWFlM2I3OWYzYzBjYzE4NzNkNDdkNzg5OTE5ZWFmODk3ZGVjN2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU4ZWFmM2UxZGIyODRmNmE2ZmQ0ZTA2NmFlMmZiNjU0YWU2OGZkZmNmM2U3ZTRkY2E0YzJkZDIxNGE0OWI5ZDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-21T15:20:50.152Z"
+  }
+}

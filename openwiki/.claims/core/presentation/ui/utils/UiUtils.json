@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:476ddbc9526e23af1e2f712024b57e597e75cf32dcc0a06f8e14fc240095f490",
+  "claims": [
+    {
+      "id": "claim_f79d6bc78e324bf8badaf33400be01ff",
+      "statement": "ComposableLifecycle delegates activation to LifecycleStartEffect, defaults to LocalLifecycleOwner.current, forwards its keys to the effect, invokes onComposableStarted when the effect starts, and invokes onComposableStopped through onStopOrDispose when it stops or is disposed.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/utils/ComposeUtils.kt#L12-L29",
+          "version": "repo-lines-v1:sha256:2f6c8cc22740a5e301a97c14271e79ff66adaab73b58c5567049af8026ced26e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJlOGQ5NzlhM2JiNjU4M2YyOWJhYmZlZmJlNGM4YjUwMGMxMDcxOWJjOTc4ODgwNzYyMTlhYWY3NTUzZDAzOGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRjMmVhMGM5MTczYTkwMGUwYjc4MjkxYzNlNTZkZmUwZmEzYTIyNGYyMzdjZTViZjM3ZTNjOGNiYjBiMTljMzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk5MWQ5ZmI0MTBjYjA4N2YzOTAxOThiMTFjY2I1YTc1YzgzZWQ3NTg2MDVmNjUzYTk4NjhmMTM4MzUwMTFmYWYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_95ab58a78d8b4ca08ec1c5273da918c6",
+      "statement": "Screen, dialog, and bottom-sheet navigation destinations install ComposableLifecycle and forward its start/stop callbacks to the corresponding navigation entry using the active ViewModel.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/navigation/model/utils/NavigationGraphBuilderExtensions.kt#L130-L146",
+          "version": "repo-lines-v1:sha256:1c5358e51e111935c41ef93267c208b4ed67196848e5bfe39b62d4fd529acc00:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMxYjQ3ZjFlZDljMTQwMTNjYWRmZDBlMTk3NWViYWY3ZGU5YzE4YjAwODA4NDUzMTkyNmJmYTc3OWNiZjIwN2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFjNGE0YmRlNGFkMWJkMjg0ZmMxYzEyMzY2ZWNkNmQ5NGE4MDNkNDQxOGViNTlmNWE4NWIyZDZkY2Q0NDRlZjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM1YWU3MDY0NTJlOGNjNGQ4MTI4NTAzZWQ3NzZjZjdkMzU1NTIzOWM0ZGU3M2FkNTdhNzZlZmUxNDliYzc4NjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFmNzM3OWRhOTZlOWNjMTM4ZGI3OTQ4MWI0MTE4YWEyYmIyOTZiN2UxOGExZDE1ZjU4YjQ3ZDY1ZmFlYWNlYTIifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/navigation/model/utils/NavigationGraphBuilderExtensions.kt#L169-L185",
+          "version": "repo-lines-v1:sha256:6f06c50c89b4191773a9b7fc26521d707f7f51c17f540223911b8bb3de39b1cf:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMxYjQ3ZjFlZDljMTQwMTNjYWRmZDBlMTk3NWViYWY3ZGU5YzE4YjAwODA4NDUzMTkyNmJmYTc3OWNiZjIwN2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFjNGE0YmRlNGFkMWJkMjg0ZmMxYzEyMzY2ZWNkNmQ5NGE4MDNkNDQxOGViNTlmNWE4NWIyZDZkY2Q0NDRlZjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM1YWU3MDY0NTJlOGNjNGQ4MTI4NTAzZWQ3NzZjZjdkMzU1NTIzOWM0ZGU3M2FkNTdhNzZlZmUxNDliYzc4NjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM1MDg2YTliMDRmOWJhYTAwMDkxYWRmZjcwM2FmNmIyOGMyNTRiMmZlZWY2YTA4MjNhZWViN2EyNzJiMDFiZjQifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/navigation/model/utils/NavigationGraphBuilderExtensions.kt#L86-L100",
+          "version": "repo-lines-v1:sha256:8c10b366a8c0d0ae134338a7a2dcb4a6df73fad705c78cff5298f6966076ef70:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2MzQ3YmM3NzBkNWJhYzYzZTZlYzc3YmJkZmYyYmJlMjNjY2E3NjRmMWVlYmM0YTY1NmE1OTUzOTMxM2Q5N2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFjNGE0YmRlNGFkMWJkMjg0ZmMxYzEyMzY2ZWNkNmQ5NGE4MDNkNDQxOGViNTlmNWE4NWIyZDZkY2Q0NDRlZjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlmOTEyMThmMDkzZDJlNmI0ZWM4YWUwYTU1MzQ2MDI1M2VkNWZlMjk0NmJhMmZhMTcwMDFlMWQ2NmJhYjM5MTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM1MDg2YTliMDRmOWJhYTAwMDkxYWRmZjcwM2FmNmIyOGMyNTRiMmZlZWY2YTA4MjNhZWViN2EyNzJiMDFiZjQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ed0e034ea60d402195d508aef6823660",
+      "statement": "rememberFlowWithLifecycle wraps its Flow with flowWithLifecycle, defaults minActiveState to Lifecycle.State.STARTED, and remembers by flow and lifecycle only, so a change to minActiveState alone does not recreate the wrapper.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/utils/ComposeUtils.kt#L32-L41",
+          "version": "repo-lines-v1:sha256:53d8b90c2006c367cb0b21ad6b1bafbcd91ce6a12325dd72e8eed178bb8be2b1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI0MDIzNDYzYzk1Njc2ZDE2ODE5MDBhMGQ5M2IwODUyNzcwZTE4ZjI2MmQ1ZDYzZjE3NzY0YzUyZDdhOTFkMTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBiZTg1ODRkMTMyYThmOGQ2M2FlMDk4OGIyM2VlOGFkMTk4NWY4MjZiYjkzMWJjOTY4YTJlODMzZTFkYTI2ZjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_988c8a9c883b44bab38cc9012acf475a",
+      "statement": "accessibilityFocusTarget runs a key-scoped LaunchedEffect that clears current focus, waits for delayMillis (50 ms by default), requests focus, and returns a modifier with the FocusRequester and focusable attached.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/utils/AccessibilityUtils.kt#L31-L53",
+          "version": "repo-lines-v1:sha256:136b31ee4accaee21c7cb6cf90549850e9a3d47e12e0def05a98b239a7273582:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJlOGQ5NzlhM2JiNjU4M2YyOWJhYmZlZmJlNGM4YjUwMGMxMDcxOWJjOTc4ODgwNzYyMTlhYWY3NTUzZDAzOGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEyZmFhOWFmMzFlY2U4NTdiM2MxNzgyOGE1Yjc3YzQ1NGI0MWI3NWY5OWEzZjAxYmZlMmEwOWM5NjFlYTBiYjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5ZjkzMDgzYzE5NzEyMWI5ODI3MDBiYThhZmFiZDE3MjJjZjFkM2U3NDA0NTA5ZTgwZWZhMjcyNDdmNjJmMDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5538170b3f9442988e4d3730718620b5",
+      "statement": "isKeyboardOpenAsState listens to LocalView global-layout changes and marks the keyboard open when the root-height minus visible-frame-bottom exceeds 15% of root height; it removes the listener when disposed.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/utils/KeyboardUtils.kt#L13-L39",
+          "version": "repo-lines-v1:sha256:afb7f3b40156b87f9543f37f1ce2e0a53da5c553745cb5ffb57543d53bd4cbfe:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI3NmRkMWFjYTQ1Yzc5MjM3MDgwM2M1MjkyNjFkNDk2ZGM4NmJiNzUzZmM3ODUzNjk0NzhjY2FmOTYxNWY5ZGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1MDdhYjlhZTJjZTg2NTBjMWRhODBiZjM4NmY2MzEyOWM5NjE3NWY2ODk3MDM3ZTI1Y2ZhZDg5MGJlYjUzYTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZjMTA5Mzg1YzcwYWIzNTNiNWZmYWRiYjEwN2NiZTQzOWMwMTZkNGYwYjlhNTMzMWYwZGRmZDQ3M2I0ZTcyYTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3a6b01c3999c4ec486d71c8a08ea96e3",
+      "statement": "The Boolean conditional modifier helpers append the selected composable modifier branch, while thenOnNotNull applies its callback for a present value and nullable then accepts separate callbacks for present and null values.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/utils/Extensions.kt#L20-L67",
+          "version": "repo-lines-v1:sha256:f42b953959decb378e79bec1000d224d6cc8d767de035c8e2c4a827c6e3810e5:eyJzZWxlY3RlZExpbmVDb3VudCI6NDgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE1ZTA2ODNmNmQxM2IxNjZiODk4NjQ2NGM3NDRmNzg1OGFmYzA0OTY5NDc3NjAxZjM1MGRlYjRhYjU3YzFlZGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzZWU2ZDM3ZGYyN2EzMWRkNGNiMjdmNTkzNTFkZDAwZDc4YjE0ZWJkY2Y4YTdhN2YxNzM5NDAyNDg1M2I1ZTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY5NmYyZDhhZmExYzZmMjEzMmU1N2RmYzYwZWVhYmViNTQyNjNiZTg2YzJlYTI4ZGM0M2VmMWZhMWU4ODA5MTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUwYTQ5MWY5NmM3ZjIwYTg0NDBhMTIwODNjZmUzZWUyNGZkMzJjMjBjZTcwYmEyYzQwMDhjMzQ4ZThkOTQ3YjgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_49e5fc414ca54ec2a74112e44906f193",
+      "statement": "The nullable thenInternal falls through to onNull when a non-null condition has no onNotNull callback; because thenOnNull supplies only onNull, its block also executes for non-null values.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/utils/Extensions.kt#L51-L54",
+          "version": "repo-lines-v1:sha256:838d0a4c40648277ad0eb3815b6679bc38fa7a7edfb5f1d018af45705cb6d9d9:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmRhYjg2NGY0YzZmODNjYWEwYjIyMGYxNzhiNDgxZGM0NjU1ZWIwZDY1N2RmMTk5N2Q5MDUxN2EzMWExYWY1YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTUxZWRhMzViMTg3Zjk4MjM4OWY5ZTk2OGVlZWI1YzQ2MWI5ZjBmODkwMmIwMWIzYWY3NGY1YjVlYTEyZTU0MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTliNGFjNzlkZmNkMTQyOGRjMDY1YzdiZmUwMjFkNDI0ZTk4ODE0YmY1OGY1MzFkZjRkYmE2MTQ1ZWQwNmE3OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2Y5OGMwOTM0MWM4NDE1YzBiMTU1OGE5Mjg3OGFiYTllZTFjZWIyOGNiOGJhMTUzMjJhYWJmNGI1MGVmNDc0ZCJ9"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/utils/Extensions.kt#L75-L80",
+          "version": "repo-lines-v1:sha256:a5e427c8cd58e0c0be66fcd71e598e5580dd401b60beaa2668662b5f97d69581:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGI3MjAxNTY1NDk3NDM3MjJhMWMyYWJlZDliOGIwNDgwMjhmNWVkNTEzMTQ3ZTI3MGFjMDRlMzdmMTRiY2MyNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODYzMjNjMDAxMzdhN2JiMDhlYjcxMDQwYzRmZjk3ZGJiN2UzN2ZiMDM5OGVmMGE0YjM0YWYzYTg4NGUyMTA3YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGZiOTViZjYyMjVlNWIzYzQzNDEyYWYzNzkwMmIxMGJkNDEyMGNhMTdhYjVhOWIxYzNmNTVhODhjMmUwOTk0ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2Q0YjllOTJmN2RmMWRmYTE2NTkwOTNmYzBmYWRkZGJjZThjOGNhNDZlM2YwNDUzNjUxYjQ5YmM4NTE1YTA4MiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_51231127c7474f6bb571ab91be170223",
+      "statement": "Conditional modifiers are used for distinct UI outcomes: StepperComponent outlines unreached steps, NonLazyGridComponent assigns collection-item semantics only to actual cells, and checkbox/toggle rows append borders only when their styles provide one.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/form/fields/select/checkbox/CheckboxComponent.kt#L61-L78",
+          "version": "repo-lines-v1:sha256:3fd5cf23b67036d186d52ef7417c58b63ddd6b28f4503a7c620a6ee8c82499ed:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4YzYxNGMwNWYyNTc5ZTQ3NTdhMGQxNTJhYzgxNDQ3NzJiMjMyYWM3OTUxMGY2ODYxYjVlNTBkYjM1NTg5ZDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkYjNmMzI1NmY1MTUxMzFhNmVkMDFiM2I1NGYwM2M5NmZiYzc4ZTc5Nzg4ZDI2ZWI1N2M2NzJkM2Y2N2U5ZTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEzN2RmY2Y2NTkxMTI0NzcyN2Q0YjQ4YTg5MjBjZDQ0NmMzZDY1NTc0MTJkZWVkNGQ1ZTI3NjVkYWFiYWUzYWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjllNDdmODBmMWYyYzk1MDBkNDNhZWU1MWYyZGVjYzE3ZDE0YThkM2FhMDY5NzVmNzM1OTA1YjI2YWU2ODhjNjgifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/form/fields/select/toggle/ToggleComponent.kt#L55-L72",
+          "version": "repo-lines-v1:sha256:55d98c3a96b52e27e4491494f3aa811eeb5bdec23111173b87979d7e859d4cab:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhZDZjOGVhYTg1M2RmYjcwNzIwNTFhNWY1OTYyOWJiNzZmMDJkMTMzMDQyZjY0MTQzNDNmYTAxOWFiOGU2ZDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRjNTJkOGJlNzIyYjdjYWQwYjQ1NGYxNzJjOGUzNTIzMGNjMWQ0YmU2OWE2MWE3OTc2MDdkMzYzMzdhYTdjY2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNlODEzNjAyYWQ0YjU1MzMxN2UwNzc2MjEwMjIyYjk1OGUxZGRmMWVhNjA5YzYzNmMzMjQ4ZWUyMzY2YTE4MTcifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/list/NonLazyGridComponent.kt#L56-L73",
+          "version": "repo-lines-v1:sha256:a5639f22b07b02144f886edb1d56cb95a4715f8c11d5a98ee65d153b45891468:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkNWNjYThkZjVjM2Y0OTljYzMzMTgxZWY3ZTI1MDNhZTEzOTUxNGM3ZWI0MzJjYjNiOTQ1YWUyZGYyZmFiMWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg4MzJhMzZmZjFjMGRjOTA1NTNjOTEzYzM4YzEwYTdjMDZjMmU0YTA1Njg4NTFkZGQ5NmI2ZThlNDE2NGE3YmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZmNjY1OGM4MzdhZWQ2NTdjOWIzMWMzNzc3ZDBiMzgyZmM0ZjMyMTI2MWUzNmI3ZmVmMGE5MWM3OGRkMjQ4ZDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdlYzY5OWNmMTk1NmFhMGZhMGUwNjMxNmU3NDZjN2E0YWExMWJiMmY5MTdkMDVlMGJkY2YzN2E1OWQ2YzdjNGIifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/stepper/StepperComponent.kt#L91-L107",
+          "version": "repo-lines-v1:sha256:6bd320844c6a0d36d9535e903ee87518de352c30bfc458d2629eeda018b96b30:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk4NTNlN2FkNjczYmFjYjgyY2MzMzU1YWUxN2QzZjk5N2I0MDY5MDc4NGFmZjI1ODVmZTE1YTE4ZWZjZWQ1MGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZlNTVjMTNjOWNmMzRhZmJkZDc1NDJlOWMyOTBkNGQ2ZWZmNDA5YWE1MTk3OWUxZmJhY2ZlNjJjNWU5MjJjODAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI0MzU2YTlhNmI3YWZiYmE4YTVkOWUxZjdlMDIzYThlYmM5ODBkNTM1ZTEyMTFkOTNlZjg0ZmU3OTNmZjVhZjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk2NzM3MDExYWUwNmM1NjM2ZmYxYjU0NGUyZTk3MzQ0ZTk3NDVmODg0ZTNhYWEzZWI2YWI0NjFmNmYyNGExNjUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f47733b8a1694b44a440b63d38cdd769",
+      "statement": "ignoreHorizontalParentPadding increases a child's maximum measured width by twice the rounded horizontal amount and places the child at the origin; TextFieldComponent uses it on supporting content.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/form/fields/input/text/TextFieldComponent.kt#L128-L144",
+          "version": "repo-lines-v1:sha256:3772bc07dfde1c62edf9b72d016c5e329139bd208dcd28351082c3e8be6979c6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MDMyZTk2NGQwOTMyMzUxZTVkMTg1MjY5MjgxYjE3MWEzYTA5YjA4YjI4NmU2NjFlYTQ3MDMyM2M4MmViNGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU4YWFjZDVlYTc0Yjc2N2MzMTc4YmQyZGU5OWU5NzFhZGJiZTk4ZTM5NTU3Yzg5M2FiYjA5NGRkOTIwNGQ1NWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM5NWJlYmE4NGYxMzA5MjY3Y2FlODg5M2VlMzFiODA4NGE1NjY1N2Q1MzdlMTZiMTJiOWZlNDIyMmNkZDg5ZjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgxMTQ3MWQwNWYxYjg4Yjk0NzQzNWE3ZjdkMzZlYWJiOTE4MmM1YmRjYzM2ZDJkZjczNjFjMWJjZWFkNzA4MzQifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/utils/Extensions.kt#L85-L103",
+          "version": "repo-lines-v1:sha256:ff8b2182c3c47833ea090b8d52caf031b3fbd4587c2a406448f94e293fd41ea6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk5ZTQ2ZjI1MmJiZmJkNDExNDE5MmI5NWZhNWI4NTdkMjY4ZmM0OTkzODZlZTM5NmRkMjM0YWVlMzY4YWVjYmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMyNzE2MGY0NTE2YmZiODlmOGRhMzg3Y2RkZTI2MWY0MDlmYmJkMDkzOTQ0NWEzOTZjNDk0YTFkMjMzMzlhNzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI1MmQ1ZDI2YzRiNjRhZGM0ZDBjMTI0NmM5ZmE3MTI1YzBjMGQ1MTZlYzgxZjQxYzM4ODk1ZDkzYjVkYjY0ZGEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_06088001a2414f4b851e8243f1c58048",
+      "statement": "The dp/px conversion helpers resolve conversions through the current LocalDensity.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/utils/Extensions.kt#L12-L18",
+          "version": "repo-lines-v1:sha256:27693c326bd6ca8552d464502b50bb9f7d147fe41045ab0b58a080c09701d8a7:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZThkNWJiNjBjZDc4MThkMjk1ZDhlZGZjMTIwMTFkZGM3MDhlOGNmMDdhYmQwZWNmZDhkYzdhNTBlNjM5ZDM3NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWY1YmUxOWMyNTQwNjI5Y2NjODZmZmI5OTUxZGEzZDE2MTM0ZTRjNTkwMjFkYjE2N2I4YjA5N2U4MWUyMGQzZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjNmOTVhMjg2YjllNDk3OTZmMzNmMzJkZTc5MGFiMGI4YzhjNmYyZjM3OGYyYWNhMjM4OTQ5OGNjYThkN2I3YiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_9481f2cec4344a5c87fa7dcc315c183d",
+      "statement": "inputToAmount returns zero for an empty string and otherwise constructs a BigDecimal from BigInteger(input) with fractionDigits as its scale, so non-empty input must parse as a BigInteger.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/utils/Extensions.kt#L105-L116",
+          "version": "repo-lines-v1:sha256:4823f419dc62f7e668445f100325f8996a9377a867742ad85f6edc88781a35d1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJhZmFhOWQ1MmFlMzM3MDExMmMzNjE5NDYyY2I5Mzc4MmQ2MGE4OWI0YzkyNjlmYWUyMDkwNTM2YTE4MTk3YjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5ZTc2MzU1Y2YxMTk5NDgwYzNmOTk4MzZiMTQ4NmM4NDFkODkxZmFhZDkwNGM2MDhlMDkzMDIyZDM3NTdhZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYzMWNhN2ZmM2E5OTJmMzZlNTg0Yzg5OTQ0ZTFjOTcwN2YyYTM3NWViN2IxMmQ2NzAyMmY3YWEwMzc4YWJlYzMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c9f1565ba4f5409cae457576d069e5b9",
+      "statement": "splitByDecimalSeparator formats using the requested locale, fixes fraction precision to the explicit value or locale currency default (falling back to two), uses RoundingMode.DOWN, applies an optional positivePrefix to non-null numbers, and returns separate integer/fraction strings; null input produces dash placeholders.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/utils/Extensions.kt#L118-L159",
+          "version": "repo-lines-v1:sha256:a7c05546536c0a74939e11699a08e1d1b2a4ba027948fa66781400dcc744015e:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVjODBlYWQ4MTAzODI0NjI3YzA0OWY2NTU5NDY5M2Q2MGJmZjkwNzVlYTQ3NTk0ZjZjMDg5NDBkZGI2NmYwYTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkMjQ4NDJjNjRkNjNiY2Q3MGU3OWM1Zjk2ZDczODNkY2Y2ZmUxZjlhN2UzYmVlZjM5MmQ0OGY4MGNkY2UwZDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU5NmY4Y2IwODNmYTgwMGE0ZGNkMjk2OTcyMmQ3YjkyNjg2YWRkOWViZTM2NTU0OTJmYTY3MmIxYTdjZWQyNDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2fde433907c14188b01983215f4fd0c2",
+      "statement": "AmountComponent uses splitByDecimalSeparator to render the integer and fractional portions separately, while the amount-field preview demonstrates inputToAmount in a state transform.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/amount/AmountComponent.kt#L35-L82",
+          "version": "repo-lines-v1:sha256:97ff9e9843e060ae6d69536d93af0e3ec480ede0becd54584b2e3d3bdcc12ae2:eyJzZWxlY3RlZExpbmVDb3VudCI6NDgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdmYmU3OTAzNDEzZWQ2MzIxZmMzYzEyYzRmMWRhZDVlMDc0YWMwMWNkYWZlZTU3OTViMGFhMzlhOTg1ZjFkNzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxODlhYWIwMDE0OWFhMzFlYTg2N2I0NDAxODI5MmM5YTcwYjkyMjhjODZiZjlkZTkzNjJiYjIwMGIwZjIzYTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg4NDc1ZjJjNzBjODA3YTdkOWFjMzcwZWYwODAyYTZkYmFmNmJlYzg1ZGMxMDZiNzBhNzQ2OTY4YTc2MzY0NzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ1ZGJhMDRmYjZlYTdlOTYzMzZhODJjZmZjYjgwNjM1MjdjMDk0MGY4YjU5MjJhODE3YjQ2MTczYWYyMzhjMDYifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/form/fields/input/amount/AmountFieldComponent.kt#L105-L119",
+          "version": "repo-lines-v1:sha256:9bc42b31182a78619012b3407f752d0e2bdc36d312e9d4b61997fa57c13d7812:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3ZjkzMzI2NTZhMTc1NGZjOTMyMjQyZTE5YTgxYzdlMzBmODg5ZDRjZjVkZDk2ZTYwOTY2OWMzZWM2OWIyNWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk3Yjc5OTZkMTY5Yzk0ZmY4NTNhNjUwNmFlOTdlZTc3MjFjNmIyZmQwMmY2Njc0ZTMwMTcyMjU1MDU3MTBmMWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJlNDAwY2RmMGFmN2UxNTNkOTdkNmQ2MzUwY2RiYWM2MTJmYjhjZWIzNDM5ZmUxYjk1YWM5Y2NiOTdkOTNkYWMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e406c0ed0444413981b0a6fa045ec779",
+      "statement": "BorderIndication tracks press, hover, and focus interactions and invalidates drawing on changes; press draws a 0.3-alpha black overlay, otherwise hover or focus draws the configured border and a 0.1-alpha black overlay, with press taking precedence.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/utils/BorderIndication.kt#L58-L119",
+          "version": "repo-lines-v1:sha256:9b005c351f4cddf0d2abc93bbd8fdec7fa0de50093fb90ef41ac2f14e48655ed:eyJzZWxlY3RlZExpbmVDb3VudCI6NjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZjNDhkZmIxYzI4ZDg4MGE3YWYwMmU0NDk3MzcyMzZmNmI0YWQ1NDRiMjk1ODIxZWZmOGM2OGI0MGZhNzA4NzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5ZTc2MzU1Y2YxMTk5NDgwYzNmOTk4MzZiMTQ4NmM4NDFkODkxZmFhZDkwNGM2MDhlMDkzMDIyZDM3NTdhZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6ee0ced156ad47fe946a383547e9314a",
+      "statement": "Bottom-navigation styling creates a BorderIndication and supplies it to selectable tab and clickable action modifiers.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/bottomnavbar/BottomNavBarComponent.kt#L183-L200",
+          "version": "repo-lines-v1:sha256:9807de0ab51506646be8347ae29e378052516411de72acfd0fcae38d63eacb06:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhZDZjOGVhYTg1M2RmYjcwNzIwNTFhNWY1OTYyOWJiNzZmMDJkMTMzMDQyZjY0MTQzNDNmYTAxOWFiOGU2ZDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYzdjYThlYTlhNTkzMTE1ZmMzN2YzMjk4ZDA3N2RhNzY3Y2Q0YjE1YzhhNGVkMzU4YmE5NGMxMDc3Mjc5NzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY4MDljOTI4OTVhYTQ2NDg1ZThlMDhlZGEwMjdhZjA1NjY2MDk2NGQ2Mzk0MjAxNTkzOTNlN2I2NzEzZjA1NGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVjNjkxMzc2MTdmMTQ5MDc5MzIyMzM5OTRiMjRmM2I4NjRjZmViZmUxMTA1NDY3MGMwMTNjZWQ5YzZmYmI0ZjkifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/bottomnavbar/BottomNavBarComponent.kt#L268-L282",
+          "version": "repo-lines-v1:sha256:f08918552cf342e858d7bf46bb3195a24d15c31aa85ccc6a02d6ef45c10de89a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImExOGUxYjkxNWRhYWFiM2M3YmQ0ODAwZmJkNWRiZTZhZTUxZTM2YWJlNmUwYTcxNTAxNTA4ZWFmZjZmYzQ5NGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhZDZjOGVhYTg1M2RmYjcwNzIwNTFhNWY1OTYyOWJiNzZmMDJkMTMzMDQyZjY0MTQzNDNmYTAxOWFiOGU2ZDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkwZjMwODI5ODJkYmMwYmRiNWUyY2UyM2JiZmE0M2FmNTE0YWVhOWNlY2NlNTdmZGU2ZjE1NjA5OTYwMjkwNzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBkZjBhZmVhOWIyZmU4MTEyYzFjNmZmNmMyOTNkODFkZmI5YzIxMmNkZGU1NjU2OWVjNGI5NzM1NzU4MDM2MTEifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/bottomnavbar/model/BottomNavBarStyle.kt#L33-L43",
+          "version": "repo-lines-v1:sha256:8c7e3f7f17e7e17356bfaadd9c5c2b4d5aca08d0145898f788b3f8672c94b169:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmMzQzOWE2NjlmMGZiMTIyNzQyODY4YmQ5NThmOTM5NjQwZDgwMDNjOTAyNzA4OGE4ZGY3YjA2OGM5M2UxZmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MDMyZTk2NGQwOTMyMzUxZTVkMTg1MjY5MjgxYjE3MWEzYTA5YjA4YjI4NmU2NjFlYTQ3MDMyM2M4MmViNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk4NDhkODlhZTAxZWYyMjcwMWU0MjE0NDFkZmUyMWJlNmEzMzMxZmE3ZGM3OWJiYWIzNTI5YTA0ZmI5YWRlNDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRhODQzMWVkZWU5OTM5MDhkZjQ3MDdkOTcwMWI4ZTZlZDZlMmZlMDY4OGZhY2ZiNTBkMTEzNTQ2ZWQxOGM3MWIifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-21T15:20:50.152Z"
+  }
+}

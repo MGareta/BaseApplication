@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:e1248a2787f30f5e0f12ea76308e1d1373eeb73fba1e96ba2426e415966e5d93",
+  "claims": [
+    {
+      "id": "claim_2fdaa0f6a824445fa5628dcd40d2b149",
+      "statement": "The Navigation 2 model separates typed route identity from graph and presentation registration: `INavigationDestination` is the route marker; `INavigationGraph` provides a starting destination and optional forward/pop transitions; and `INavigationGraphEntry<DESTINATION, VIEWMODEL>` binds a destination to a `BaseViewModel` subtype while supplying a `KType`-to-`NavType` argument map.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/navigation/model/destination/INavigationDestination.kt#L1-L6",
+          "version": "repo-lines-v1:sha256:f1d0b86c086ad49f3220d3069c2d2c2da81bbd87a98341b9f3911925acc063f3:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2JhMDc2MWE1MGU3Y2FjNTZkOGUwOTRhMzk4ZThiOWMzZDNkNTVlMTUyMmI2YjEzMWFmN2NmNWZmNzVlOTc3YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGM3ZGQ1OThiN2JlZGQzNzg1MTY3ZDRlZDk5ZmVjYTQxZThlZjkzYmIyODM0MWJhMjk5ODEwMzQ4YThmMDg3NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/navigation/model/entry/INavigationGraphEntry.kt#L10-L12",
+          "version": "repo-lines-v1:sha256:1ab81795c8071fad9eb48664fc067cffdbb70cad0b31baa13d52171b370622e4:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzFjZmNjYjFiYTc2NjViYmM2ZjkxNTk0NDRlZjU4OGEyZDBiZGJlNzYwYjkyZDBhMjFjMDI0YjUwYjEzMjM0ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjJlNzM4YTQ0YWMxZjcxODI1NWEyNTczYmNhNTViZDgzNGU4YzFjOWM3MTY2NDhhZGFjNzBiNThkZjIxYjYyOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/navigation/model/graph/INavigationGraph.kt#L9-L20",
+          "version": "repo-lines-v1:sha256:ab2996b9baf0fa7d4c62da98df53f437ed230ad7b5f16e4712a6116c6b3f4da9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzNDBhNDkxNzEwMWMyMjEyMzJiODMxYzc4OGQwZDZjMTcyZTczNmQ2MjBkZTFjY2M4Y2IzNjkxYThiM2I3YzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIyYmU1OTZkODAxZjUwMDU1MjEzYzdlODM3ZDliZDk3NDJmMmEyMWYxYzYxYTgzNjVmNTllYmQzYmM5ODU4NmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUyMmNjNWYwYjlmMTQ0OTdhMGY0NTgxN2I0NjgyZTY4YWY2OTgxYjdlYjBmMTFlMjBkYjU1NjRhMmY5ZGMxZTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8f0209a046ef4f55afdf115fd7f183cc",
+      "statement": "Hilt supplies the graph factory with maps of graph instances and destination-entry sets keyed by class; `NavigationGraphFactoryImpl` joins those maps by matching class key and retains only keys that have both a graph and entries.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/navigation/di/NavigationModule.kt#L15-L27",
+          "version": "repo-lines-v1:sha256:afa80b6bceba55d32f1e4597b8b29fda639973b948f25b3eaeebf087051979ab:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdkNTcwMzczNzhiYmQ4OWY1YjI2MWM4MTUzNzlkNDY0ZTU0OWY3MzdlZTkzMzU3MDhkYTc5OGNmYTI3MjAxZmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNmNzhlZGIxZjNlN2JjMWE0MTAzNTJiZTJkMmI1Y2NkNjA1MTYzMThhN2IzMmVkZDg1ZWEzOWFmY2NjNjcxMWQifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/navigation/factory/NavigationGraphFactoryImpl.kt#L8-L19",
+          "version": "repo-lines-v1:sha256:6cdd7df07b22bdea60d473ecee37f52ee0ec5f579ab8560e4c8391f3e6a40180:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkNzk1ZjhjMmI0ZWJiOTdmY2FlNzdjNTVkY2RjZGNjNzc3OGY1NGUyYmU4MWQ1NzEyNWEwZWZmMTM2YTQxZTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU4MWY4MGVlZDAyNzg0MTM4MzdjZTIyYzIwNmUwYTc2Zjc3YmFmOTI4YzJiNWMyZjEyZGI2ODMzNDgxMzEzOTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjljOTE3ZDAwNTNjNGYzN2U4Njg5YWE0NzQ3ODk3ZjlkNTdjZTk4YTA2MzAyMWU5M2QzMWNlYjEyZDFmNWI0YjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMyMDU3ZTU2MjE5YzgyZTk0YmQ3ZGVhY2MzZmFmMTQwNTU4NzhkZWFhOTlhMGY2NTY3M2JhYTM2Y2RiNmE0YTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cdf83aa3705a4167a9450c864471423f",
+      "statement": "The factory enforces exactly one launcher graph, throwing when none or multiple are registered.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/navigation/factory/NavigationGraphFactoryImpl.kt#L21-L36",
+          "version": "repo-lines-v1:sha256:4ba228f43f717820a0b7e7211a56ca3781f06aaaf1da1ff25f59708421727b3c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5N2U2MTcwYWIxNGQ3OTg4MzQ3OWRiY2ZjN2VmY2E3MzA5ZDZkNDA1Y2M1Yjc4ZWFkMDg0M2QxOGJmNGZjZDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNhYjczZWFjMTA0ODc2NTdhOWY1NmRkMDI2YTFkZTFkMGJhZGZiNWJiYzMwNjU0ZDg5NzhiOTBiNGYwMDMwOTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI2NTYxZWFjZTM1YjJjZmFmMzVkZDhlOTE2MzU5MTFiMmZjOTVkMTY0YzYxYzMxMzhiOTkwOWYxMDgwY2E1ZTkifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/navigation/model/graph/INavigationGraphLauncher.kt#L1-L6",
+          "version": "repo-lines-v1:sha256:5c836f11b2660eeeb8f993c4ac22aec674adc8a58388b63d635b72ce04f905ac:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTYwMWI3MjAyMjMyMTc4ZjdlNjI3MjhiNmY3NjEwZmVkOTgyYjZhODFhMjNmMDUxYzllNmE0OGY2Y2JjYWVjMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjEyYzE5OWQyOGEwNjViZDIwMjYxYTljMzI3ZWFhNWRkYWJlODk0YTkwZTcwNjc0MDBhZTY2MTgwNmFkODQxNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_286c68688049416f86b378d7c6a56a9d",
+      "statement": "Bottom-navigation graphs are marked separately and provide order, icon, label, notification-count state, and an `isFab` flag; the factory filters for those graphs and determines destination membership by matching the supplied string against reflected entry supertype arguments.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/navigation/factory/NavigationGraphFactoryImpl.kt#L38-L51",
+          "version": "repo-lines-v1:sha256:854293322ad4588b1016fa904ff305c0fe9f8f31a6fe74a46ed93a8726671c7c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMyMDUwOGU4MDkxODAwZjNlZDdjYTRiNzlkNjc3Y2MwNDdkYTFmMjJjYWFiODM2ZTUzYjg4NjE3YTA3ZDU0MmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MjJjNDJjZDE5YzZkMDNkODA4YzQ1MjcyMDU1MjgyNWI3ZWExYzViNDkxYjIxODUxMWNhYzc0MTVjZjlkOWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRkMThlOTBhNDYxZTg5NjAzYzBhMTZjN2Q2NTZkMmY3OGJjZDgzMTJlZTc2YTk2OTI2MjM5MTQ3MGJiNDdjMGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVmODg2YjQwYzgyNDk4ZWIxMGU3OTcyZGRiYjQxNmEyYWE5N2JlNzZmMTlkN2U2YmNjNDJjODlkMjA1YjhlZDQifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/navigation/model/graph/INavigationGraphBottomNavBar.kt#L7-L19",
+          "version": "repo-lines-v1:sha256:72633ed332cf2c44509c1df265e65356f7fd7311bb0db7a0980c8d7aba790504:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhNmFjMThjN2VhNmI5N2U2ODBhMzExNzYxYTQzMjBlZDZhZDY5YjUzY2M5NTgxYTgyNjg2OThmZWZkYTdjYWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ2MzI0OGIyOTk5YTE3ZDgzNmUyNWUyNDkzMzhjOTMzNGNjMWE3ZTBhMDFiZTVkMTM4NzJiYTg1ZjkyMTRkNmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_04530657bc534f6eba83373cbd31bec1",
+      "statement": "`NavGraphBuilder.addGraphs` registers nested Navigation Compose graphs using each graph's starting destination, graph class as route, and graph-level transitions, then dispatches entries to Compose screen, dialog, or bottom-sheet builders.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/navigation/model/utils/NavigationGraphBuilderExtensions.kt#L28-L54",
+          "version": "repo-lines-v1:sha256:94c447f7351c232ddfd06a8bacdf6a2251bd0c54c6e25b91ec6757ee2ee80c59:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4NzdjNjUyYTRiOTZjNWFlY2ViNmZhNThlZDg0NTkyZjkxNjRkYTU3YjhkZmJkNzVjY2Y5ZDc1NzFjNDhlZTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlZDQ5MTc4NjZiNDEwMGI4YmRjZGJmNDZmNTg3NzNiNzNjOTRhZTc0ZDlkNTlmMGVlZmY3NWZiMTg0ZGNmNDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU3MzQ4ZTBlN2QyZTQ3ODZjNzlkYTZiZGU4M2E3ZGY3MjJlZWIzZTJjZWNmOWZlMGYyNGZkOTJmYzhhZTlmOGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIxY2ZjMmQzZWRlMGUyYTdiYjdjZjJlODdkNjU3Nzg5MzdmZTU2ZDZhYTFhMWI5N2NkNTAzNzIzODQ1OTE1M2EifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b19381890e70445a9b9b7174224e688c",
+      "statement": "Screen, dialog, and bottom-sheet entries share typed `Render` and start/stop lifecycle hooks; screen entries additionally define transitions and size transform, dialogs define dialog properties, and bottom sheets define secure-flag and partial-expansion settings. The corresponding builders retrieve the graph-context ViewModel, invoke the entry hooks and render method, and apply the presentation-specific settings.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/navigation/model/entry/type/INavigationGraphBottomSheetEntry.kt#L11-L25",
+          "version": "repo-lines-v1:sha256:5b7e6ef8c2e5cecd69294bc04871fe61dd61690e0263e8a03cd9a18ce42cd006:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2YTQ2N2I5Njk0NjlhNzI3MDg2ZDZkMmQ5MWRjZGNhMDE0ZmNkMDYyMDc5NmI3NjMzODJiMGE3MmRlYTNjMDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY1Y2ZkNTNmZDY1NjY5Mzg0MGY2MjM0ZjAyZjg4MTVlOTgzYmQ0ZTU5OThhYTNkZmE4M2ExMjMzODU0MDYzZWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/navigation/model/entry/type/INavigationGraphDialogEntry.kt#L11-L23",
+          "version": "repo-lines-v1:sha256:d3ff8b1f65d6732313999f6a2c1f70d3d6db7faf5eaee6e3000a3a147e3e2bfb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAyM2RmY2E1MWNhNWYwNzAwMzMwOWI0OTQ5ZGE3MDA0NWFjM2E0YjkzOGZmOGEyMjNmOTc4OTMzYjgyZDNmMGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY1Y2ZkNTNmZDY1NjY5Mzg0MGY2MjM0ZjAyZjg4MTVlOTgzYmQ0ZTU5OThhYTNkZmE4M2ExMjMzODU0MDYzZWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/navigation/model/entry/type/INavigationGraphScreenEntry.kt#L15-L34",
+          "version": "repo-lines-v1:sha256:1cc7be513b6ec43b66c96eedcf3ea153ff0cda72230eedbbe653f02651736f5b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjNmY4MjZhNTI5N2E5NzFmNTgzYzcxNmEzYWRhMDMxMTRmYzA4YjMwMWFmOWZmMDQzNDk1YjFiNjM3NGU2NGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM0MDY5ZTA0ZjU1MzI4MWEzZjE3ZTkyZmQ1YjBlMTc4ZGVmNzY3ZDE1MmJkNjljOWJkNmFjOTYzNjc3YzQzMTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY1Y2ZkNTNmZDY1NjY5Mzg0MGY2MjM0ZjAyZjg4MTVlOTgzYmQ0ZTU5OThhYTNkZmE4M2ExMjMzODU0MDYzZWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/navigation/model/utils/NavigationGraphBuilderExtensions.kt#L56-L192",
+          "version": "repo-lines-v1:sha256:c970e257732d584823d21b17daa838191dc89fb6374595a32cf2e30c9d341dae:eyJzZWxlY3RlZExpbmVDb3VudCI6MTM3LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIxMmI4ZTEzMjJhNDI2NTlhMjRlZDg3MWRiZTc5OGEwMjIwZjNlYjc2ZTYyODVmMTY5N2E3ZjI4ODM1YzRlZmViIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIzMGMxZjE4OGYxNDJlZDdhODI0NjgwYjIwNzE3MmM1NTE5YmM2MTRhNDhmZGE3Y2YxNjdlZGI4ZGRmNzk5NTZjIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI5MTk1YmI2NWE0YTM2YjFkZDhhYjQ2MzJkNTZhOWNiY2EyMDczYjRlNzFmM2Y5NWQyZjFmYzEyNmExZWEwZjgwIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI1MWFjNDgzYWQzZjMzNzEzY2UyYTI4NzRkNmM5NmVmYWE1NWY0ZjI1YjUyZmQxMzg0ZjRlYWUwMWQyMThhYWRmIn0"
+        }
+      ]
+    },
+    {
+      "id": "claim_7be037a2156e40499e6cf2c3b0cc8f3a",
+      "statement": "The graph builder resolves entry destination and ViewModel generic arguments reflectively from the entry class's first supertype; it requires the ViewModel's immediate superclass to be `BaseViewModel` and validates the destination marker, throwing `IllegalStateException` on invalid types.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/navigation/model/utils/NavigationGraphBuilderExtensions.kt#L194-L232",
+          "version": "repo-lines-v1:sha256:855acfd017f44b5d0d22c8aad5f569d4a6e18799820106c5276eb4786839af68:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU2YWE2NDg4ZDRiYzc5Y2VlMjEwNmVmMzMxODljNWUzNjRjNjBkMDFjODg1ZTk5MTZlMDlhMTA0MGIzZTI3YmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_183ff6cf29384678b610cfc860682f77",
+      "statement": "`BaseFlow` obtains the ViewModel store from the graph's `NavBackStackEntry` and uses a Hilt factory; it keys retrieval by the ViewModel class's simple name and calls `loadInitData()` only when that key is not already present in the graph store.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/base/screen/BaseFlow.kt#L17-L50",
+          "version": "repo-lines-v1:sha256:619d922dc7ae6d658ecd7738e7e89d55a8ea695db55178627a9dfc103a72c1a3:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJlOGQ5NzlhM2JiNjU4M2YyOWJhYmZlZmJlNGM4YjUwMGMxMDcxOWJjOTc4ODgwNzYyMTlhYWY3NTUzZDAzOGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkzNGJmYTJhMjBmODMxNmQwZjI1MDJkYTg5MjNmNDVmNTk2NDJiYTk2MWVkNDEwNGZkYzVjYjNjOWNhNzg1YTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZkZTY5ODU5Njk4ZWMxMjA3YWVjYmQxZWFjNzk5MjEyMmI4MDJhZmJkNGUwMGFhMjc5N2JjYmVhYmU3NjlhOTcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_08460579dbb04e359db67165a9198a73",
+      "statement": "`INavigationManager` exposes typed navigation, navigate-up, current-entry pop, and pop-until commands; `NavigationIntent` represents these as sealed intent variants, including navigation options and pop inclusivity/state settings.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/navigation/manager/INavigationManager.kt#L7-L16",
+          "version": "repo-lines-v1:sha256:4020dc97c3fab8f0b716417c35dcd02a41db9719369c03d2cb02208b83cc3e4d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhNmFjMThjN2VhNmI5N2U2ODBhMzExNzYxYTQzMjBlZDZhZDY5YjUzY2M5NTgxYTgyNjg2OThmZWZkYTdjYWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYyYWJmZDNkMzg3ODU5NWUzMzc1OTUyZTQxNDhiYzM1ZWI4NjcyYTY3NmNjOTIxYjVmMTQ5ZGU0OTMzYjA4YjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/navigation/model/directions/NavigationIntent.kt#L8-L23",
+          "version": "repo-lines-v1:sha256:b3734263132361121ba57bfa8a9d2e0fd99e091df96896a72bede3c11a39feff:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwY2M1ZDljZTU2MTE5NTc2MmNiYzA5YjdjM2IxNDAzMjMzMzBlMTJiYWM3MzA4MTQ1YmI1YzFmNTlmNzU1YjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU1YjlkNmI3YTI4NDU5MTQwMDEwM2Q0NDYwMjYwODJiZTU4ZDdmYjg3NmNhNjllYWY4NGU3MWRlYWMyMmY4OTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b2ddfae31f4141819cfd9cb607ca52db",
+      "statement": "`NavigationManagerImpl` transports commands by `trySend`ing them into a buffered `Channel<NavigationIntent>` and exposes the receive side as `Flow<NavigationIntent>`; send results are ignored. Hilt binds the manager and directions interfaces as singletons, with directions provided by casting the same injected manager, and the manager API itself does not invoke `NavHostController` operations.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/navigation/di/NavigationModule.kt#L29-L37",
+          "version": "repo-lines-v1:sha256:7d368139324a07836121b0b992e06762a592697f1c20dcf18641b24d27c550f2:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTVkMDBiZDUwNDA5YzQxYTcyNTAzZDJhMTdhZjg2NTNhNTI2OTEwODBmY2UzZmY5MjhlYzE3NmMxMTZiNWFmOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTc4M2IwMzg2YjA5ZDAzZTdhZmUyYWFkODU1M2ZmYWQxZGI4MDQ1N2VlZDE3ZDgzMWRkM2Y0ZDA0Y2UxZjRkOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/navigation/manager/NavigationManagerImpl.kt#L10-L43",
+          "version": "repo-lines-v1:sha256:08dca1f5d56a120c97fe17e1ae1e96d1d376541c50b5a139fdd39887d5a31951:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhlMjU0NmVkMDNhZWRlYWZkODRmYTI2YWM5YjlkN2UwZGRlYWJlYzRjNTA2NzY3N2I4ZWY5MDJmNWQ5NzhjMmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/navigation/model/directions/INavigationDirections.kt#L6-L9",
+          "version": "repo-lines-v1:sha256:eba3992a0ac77e61c34e8e546eade4871b80f7845cf71bed4fa9b2d100396276:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWE2YWMxOGM3ZWE2Yjk3ZTY4MGEzMTE3NjFhNDMyMGVkNmFkNjliNTNjYzk1ODFhODI2ODY5OGZlZmRhN2NhZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmFkZDFmOGE1NjVlZjhlN2YxYjU5NGFmNDZlM2E1Njk2NWUxNjVhOGEyOTM0OTliYzU2YmFmODA4NDdkM2M4MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-21T15:20:50.152Z"
+  }
+}

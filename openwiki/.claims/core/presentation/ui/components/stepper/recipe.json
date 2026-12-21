@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:ea3843e833253be77498861e19d574fdeb150e889ffe076e29893d1d72709152",
+  "claims": [
+    {
+      "id": "claim_498e5ffeff114871915d4ebe8fcaa4ec",
+      "statement": "StepperComponent is caller-controlled: it finds currentStep in the supplied ordered steps list, derives segment progress from that position, and invokes content with the supplied currentStep; it provides no transition callback, so caller code advances the flow. If currentStep is absent from steps, indexOf returns -1 and no segment is reached, although content still renders for that value.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/stepper/StepperComponent.kt#L41-L49",
+          "version": "repo-lines-v1:sha256:37f026ce0a9ea9da81f68e16700113309cbe12ff89fb16ca558c99fe1a3e0773:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTIxY2ZlNzJkZDU5NmZmMDczODRjYjc3NDZiODNiMDA5MDc0ZjYwY2E3YThlOGZjNDRlODhlZWFkN2E3NmIyOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDQ2YmY1NTcxN2Q3YmY5MjhlZGVlM2IzZWIyODRiYTg1YThjNGNkNzZiMjgxZjZjNGE2MDFmNDQyMTRkMWJiMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODc1ZGYyMWI3NmRhZDkzZmE1MmE5OTI0NTg5MTliM2ZjNjk4MmUwN2EwM2VmMGY2YjZhZGEzYmE2Zjc4MDEwMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTQ5MTc1YjNmNmU1MWRmYTEwODNkZTY1M2IyOTc1NDlhOWVlYmNiMDgxMWVjZmFiMDVhOGE0MDNjMmRjNzdlMCJ9"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/stepper/StepperComponent.kt#L82-L121",
+          "version": "repo-lines-v1:sha256:6e5a060da1e53906edb868dae8da5e1ecf0492a7f027f5860c7b6544afa7027e:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgxNTUyNWFjZTBhM2IzZjhlYzZhNTkwOGUyZjM4NmMxM2M3MDhhMjYyY2M5OWY2ZjZmNjE4ZmJkOTkxNDE3Y2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA1YzJhNDgxOTFlNWY3NGQ1YzVlNmJmOGYyOTFhMDY1OTlhYWM4ZmM0ZGExZTczYjdiYmRmMDI3NzQ0NmY0N2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYzMDk4MTY4NWU1NjU5MzM3NzhiMGU1YTQ5OTlmMDgxMjZhYzk3Y2RkZWFhYjE0ZGM5M2Y4NzA1OWFkZjU1Y2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE5ZTc2MzU1Y2YxMTk5NDgwYzNmOTk4MzZiMTQ4NmM4NDFkODkxZmFhZDkwNGM2MDhlMDkzMDIyZDM3NTdhZWUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_564b6bf4f44e482d932df6052a576217",
+      "statement": "StepperComponent marks its container as a traversal group and builds its content description from the one-based current position and total number of supplied steps; the default English resource reads “Step %1$d of %2$d, progress bar.” Consequently, a currentStep absent from the list yields an announced position of 0.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/stepper/StepperComponent.kt#L53-L68",
+          "version": "repo-lines-v1:sha256:6be28289054207a9e0ec55c2f8cb7167fa88fcdcc29fe58ad47d53199d9ed9f2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQwOTNkY2UwMmZhM2U1YzBiOGMxYzg2YWM2N2U4NzYzZTNhMjQ5YWFhZDAxZjlhOGVkZTJkNjcyNzE1MGJkNzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU0OTE3NWIzZjZlNTFkZmExMDgzZGU2NTNiMjk3NTQ5YTllZWJjYjA4MTFlY2ZhYjA1YThhNDAzYzJkYzc3ZTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI0YWRiNGE2NWFiNzU0MDBjM2FjMzg3ZmQ1NzI5NTVlNzhiNTY2MTA4ZDU2OThkZDg3NjRjOGM4MWUwZmE1YjUifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/res/values/strings.xml#L15-L15",
+          "version": "repo-lines-v1:sha256:6aacbe2f3eeb5b1c762376a4a73090259965c12f83190fcce058238644080cae:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmFhY2JlMmYzZWViNWIxYzc2MjM3NmE0YTczMDkwMjU5OTY1YzEyZjgzMTkwZmNjZTA1ODIzODY0NDA4MGNhZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmFhY2JlMmYzZWViNWIxYzc2MjM3NmE0YTczMDkwMjU5OTY1YzEyZjgzMTkwZmNjZTA1ODIzODY0NDA4MGNhZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTk5ZTA0MDIxYmRiMDYyMjNhODEwN2IwNjBlYTJhMjA4ZGJkYjE1M2ViYTRhNGY3MmRhZmYxOWE0MTNlNDRlMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGVjNWM3NTE4MmU0MTQzYjcwOWU2YjgwYTljMWYwNjRjMjAwZTRiMDI0NWViNTRhYWNmOGVlNDkzMTE5ODJiZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_aa79b76bf5674290a416d202ced51bde",
+      "statement": "accessibilityFocusTarget makes its modifier focusable and associates a FocusRequester with it; its LaunchedEffect runs on composition and when key changes, clears existing focus, waits for delayMillis (50 ms by default), then requests focus.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/utils/AccessibilityUtils.kt#L32-L54",
+          "version": "repo-lines-v1:sha256:683f638c874e6e7e12c5115212573d7f7cbf5a71cd6144c5fbca1fba7e0993c6:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRhNDQwNWI0ZWZmOGUxNGQ5ODg3NGViOWY4MzA4MTBjMGM1NTljNzQ4YmM3MDRmZGViYTY2NGRhZDU0Zjc1ZmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUyN2EyMWM4MzEzNDUwOGZhYjM0YjEyMjMxNWVjNzU2OGJiZmY4ZDkwNWQyZjUzNDA5ZWU4YzU0OThmZDcyNzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-21T15:20:50.152Z"
+  }
+}

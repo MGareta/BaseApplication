@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:f5309f63945c9fc41440590fa05977e3cb21e0ba559ef4f783d3e659ccce24b6",
+  "claims": [
+    {
+      "id": "claim_eb957a2faabb4405881f0418686d64ce",
+      "statement": "SessionManagerImpl keeps the Active/Inactive flag separate from cached credentials: startSession starts the timer, marks the session Active, and stores the user/token pair as SessionData in MEMORY_CACHE; getCurrentSession reads the cache without consulting sessionState; invalidation cancels the timer, marks the session Inactive, and deletes the cache entry. The cache key is UUID-derived.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/session/manager/SessionManagerImpl.kt#L42-L95",
+          "version": "repo-lines-v1:sha256:083d903ab355ceaa70195260c116e7eced7e0a53da64cb34a7c4e956f10fbab1:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBjMDhkYjc3MzBjNWRiZjNhMmU4YWYxZjZhOWI2NjNlYzQ5ZGJjN2U0MTMzNDdhNmVkZTUwNGViYTg2Yjg4YjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/session/model/SessionData.kt#L7-L10",
+          "version": "repo-lines-v1:sha256:b464aebba3e143d205f032c0a3bd0adc42e4b09cbda77207ab456fd8ca7cd650:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzJmODI0YjUwMmUwZmYwMTE4ODU4OWQzN2Q5MjBiODFhMjI4ZjkyOTQ2ZmRkMGNjNjE0ZjE0MDJhYjg3MWQwYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmE1ZWM1MWQwN2E0YWMwZTk1MTYwODcwNDQzMWQ1OWEwMmIyMWE0ZTk1MWFjYzEwNTA1YThkYzQwN2M1MDFlZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzA1OTY1OTNkNTI0MDM1ODgxM2I0ZmNmZjJkNjlmMDNjMmI0ZjZiNzNhMDU1OWU3YTYzZjNmNjZlZWUwMWY2ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/session/utils/Constants.kt#L3-L7",
+          "version": "repo-lines-v1:sha256:7e93040dffd54ede9995933935a8464fbcad0d04b1d50c51fc474ae69046c9fb:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjNjMTFlNTZjY2I0ZTgxYWU4NjUzNDU1ZGQ3NTE1NzZlOWU3NGVhZWQ2YTY5N2Q0Y2FhOGZkOWJhMzc3OThhMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjIsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTg1MWFlMjZmNjIxN2IzNDUyOGE1MzQ1MGEwYTk5Zjg3MjA3OWM3ZmUzNzA2M2FlMjQwN2E0YTQxN2I5OTI2YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_5616661860cd4415a7419ae61603ce82",
+      "statement": "The session timer is configured for a five-second timeout with a three-second tick interval; it sends Warning on a tick at or below the warning interval and TimeOut when finished. Restarting is a no-op while inactive and cancels and restarts the timer while active; timer callbacks themselves do not invalidate the session or clear its credentials.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/session/manager/SessionManagerImpl.kt#L15-L41",
+          "version": "repo-lines-v1:sha256:68ed63be0d763b956be6fd9916ac6944b15d624201087b8fed3f897cada821ad:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmZmYyNGU4ZTJhZGY0MzUwMzIzZTZhOTQ4NjEwNGVlYTk1NzkyM2E3NWFkYmMxZTAyM2Q5NzNjMDA4NzcwYzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MjJjNDJjZDE5YzZkMDNkODA4YzQ1MjcyMDU1MjgyNWI3ZWExYzViNDkxYjIxODUxMWNhYzc0MTVjZjlkOWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImExNjNmZTc4NzcxZjNlYWUwZDEwZWFkMDkwMGUxNGE0MmJhODU4ZWU4NGYzOTcwYTUzOWY3ZTEyOTU3M2ExMDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk5OWJkZWZlZWFjYTYzNDBlMDI5MGRjODZlODg5Yzg5ZDVlMTg5YWE1YmE0NGI1ODViM2I3MDczNGY0YTYyZDgifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/session/manager/SessionManagerImpl.kt#L69-L83",
+          "version": "repo-lines-v1:sha256:70fc597c933effb749208c6df0aaf68b716b170a9d14f96184d1723bb6e5f486:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2MjgyYWY3ZDQ0MDQ1NDQxYjZlNDU3MzI3NGUwMDVhZDAyZDQzYjg2YjM2NWNiZmM2NzgzNmJlMGE0YmFjMWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI4M2E3MTE5NjIzMWFjMDhjNmMzNmFlZjIxMzc0NmYwMzk5ZDU3MGM2ZGY5NzhhMWUwOTc5NmRiZDJiNWM1MWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYxOWZhYzE3NmRjYWVlNGI4Y2VmZWJlOTA4ZGRiYmExZjE4ODIyZWRlZmI5ZDI2Zjg0OTgxNzEyOGVlZmZlODMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_04d8b584a37540c1b7223e932393dac0",
+      "statement": "Session credentials use a non-expiring memory-cache entry, but the bounded LruCache can evict it; a missing entry reads as ApiResult.NoContent, and sessionState is not reconstructed from cache contents.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/cache/scopes/memory/CacheMemoryScope.kt#L27-L57",
+          "version": "repo-lines-v1:sha256:0ab9fd0ed01fc5818334337dcd6b5e6facf94fedcb294b1e0cde73ff23879dba:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkNjM5OTQ4NmMzMjU1OTNkYzE1MTc1MGJjZjVkZTc3YjQ2NzAxMTE5ZTU1ZjhiYzZhNzFkNzI1NzhhMDU5ZDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc1OThlODY3NGI2ZmZhMDRiMzY0ZWIyYWU0YzM3MWZjNjFlMTM3MmVhMDRiOTZmODNhNTkxNjZlODMzN2Q1ZjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFjYjgwMzk5ZWM0ZGJiYmJiMmNjMmVmYjUwZjMyNzVkMTQwM2RjZWNhNmQ4ZDMxNTYwZDIzYmY3MDM0MWE2ODYifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/cache/scopes/memory/CacheMemoryScope.kt#L71-L82",
+          "version": "repo-lines-v1:sha256:80047c1871a948a459824f8265ce7b4689664b14ae975bf54dd33efbff907b72:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE4MmZiMDM1YTQ1NDM3OGRkYmVhM2Q4ZDNhNjMzYjU2MTMwMGE0YjQ5YjM3Njg3MmNiZGU0YTZkZjk4MGZhMjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjViNWFiZTFjNmQwNTUzYWVlMTFhNTkxMTk1NTcyNWQ1NmFlN2ZlMjE4MDIwYzEzOTQyN2RhYWM4M2MyMjIzNDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkzYzhhYzlmMmIxZjBjMmVhYTRmNGJlMGIzODJjNTdkNTgyYTBiOTBkNzI4NGUxNzM0MzEwYzBiOTI3NDVmODgifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/session/manager/SessionManagerImpl.kt#L42-L95",
+          "version": "repo-lines-v1:sha256:083d903ab355ceaa70195260c116e7eced7e0a53da64cb34a7c4e956f10fbab1:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBjMDhkYjc3MzBjNWRiZjNhMmU4YWYxZjZhOWI2NjNlYzQ5ZGJjN2U0MTMzNDdhNmVkZTUwNGViYTg2Yjg4YjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_be213184fd8e43d0a7e72e1641cfd0b3",
+      "statement": "Timer commands are sent through a conflated channel, so a newer command can replace one still pending; the BaseActivity collector also applies distinctUntilChanged, suppressing consecutive identical command values there.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/session/manager/SessionManagerImpl.kt#L21-L41",
+          "version": "repo-lines-v1:sha256:e03f05471bd0bf0f269c239e9f54f877b193a55048222721a376f22bf5d4fa92:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0OWZlMDExNmZlZTM4MzYyNTNmM2QwMjg0ODhlMmM4ODAxMTMzZDQ3ZDFjNTAwZmIwNjU3NjVjODE4MzZkNzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MjJjNDJjZDE5YzZkMDNkODA4YzQ1MjcyMDU1MjgyNWI3ZWExYzViNDkxYjIxODUxMWNhYzc0MTVjZjlkOWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIxYmJiNDVhMWQ3M2RiNWQ5YjU3ZjA0Y2RkMGI3Nzk0MDQ2YWFhZTAxYjlkNzU4MDdmMGM5MjIxNDZlOTdiYjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk5OWJkZWZlZWFjYTYzNDBlMDI5MGRjODZlODg5Yzg5ZDVlMTg5YWE1YmE0NGI1ODViM2I3MDczNGY0YTYyZDgifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/base/activity/BaseActivity.kt#L81-L93",
+          "version": "repo-lines-v1:sha256:a1751e2f7a65199204c829bbcd633526f0c0a03a101d5f1760f0b2c08de2e30e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmMzJlNzU1MDgyNDA0ZDE3NGZjNGIxZGJlYzgwOGJmNmRhYjdmYWUxMGUyMzNjOTkyZjhjM2M1YTdhMzk5NTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1NDJjYTljMTA5ZTU3ODE1ZTBkNWNkNmJkNzEyYTY5NDg4NDc1NjU5MDg5OGNjYjU4NWM3OWVhOWZiN2YzMjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZjNDdhNDQyMGVhM2M0MWNiZmEyMDAyMWIzY2UyMjc3MGI4M2VlNWRkMzg0YjBiZDg0MDFjZjMyN2ZlMmU1MTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUyMTlkYjgxN2NhODNkZjBmN2IyODBhOGQ4N2EwMGI0MDZiNGJkODk0NDM1MmIwN2I0YWE1OTJmZjU2ZmZlNzUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_fa65af5c8ecd4b3b8d2614bbac470cea",
+      "statement": "BaseActivity consumes the command flow, routes Warning to the overridable warning callback and TimeOut to the timeout handler (which invalidates by default), and restarts the session timeout on user interaction; the manager only performs that restart when active.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/session/manager/SessionManagerImpl.kt#L69-L83",
+          "version": "repo-lines-v1:sha256:70fc597c933effb749208c6df0aaf68b716b170a9d14f96184d1723bb6e5f486:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2MjgyYWY3ZDQ0MDQ1NDQxYjZlNDU3MzI3NGUwMDVhZDAyZDQzYjg2YjM2NWNiZmM2NzgzNmJlMGE0YmFjMWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI4M2E3MTE5NjIzMWFjMDhjNmMzNmFlZjIxMzc0NmYwMzk5ZDU3MGM2ZGY5NzhhMWUwOTc5NmRiZDJiNWM1MWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYxOWZhYzE3NmRjYWVlNGI4Y2VmZWJlOTA4ZGRiYmExZjE4ODIyZWRlZmI5ZDI2Zjg0OTgxNzEyOGVlZmZlODMifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/base/activity/BaseActivity.kt#L170-L187",
+          "version": "repo-lines-v1:sha256:8231e6316550b2f3a6f726170c741be57d5f7104d502eebfba753b76d311602f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdkZWQ1N2NkZjYyOGU3YmNmYjdkNzY2MzJhOGQ3MTQ4NzM0YzA0MWJjNjUwMjBkZDg5NmJlZjE4OGE3YTIyMTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/base/activity/BaseActivity.kt#L81-L93",
+          "version": "repo-lines-v1:sha256:a1751e2f7a65199204c829bbcd633526f0c0a03a101d5f1760f0b2c08de2e30e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmMzJlNzU1MDgyNDA0ZDE3NGZjNGIxZGJlYzgwOGJmNmRhYjdmYWUxMGUyMzNjOTkyZjhjM2M1YTdhMzk5NTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1NDJjYTljMTA5ZTU3ODE1ZTBkNWNkNmJkNzEyYTY5NDg4NDc1NjU5MDg5OGNjYjU4NWM3OWVhOWZiN2YzMjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZjNDdhNDQyMGVhM2M0MWNiZmEyMDAyMWIzY2UyMjc3MGI4M2VlNWRkMzg0YjBiZDg0MDFjZjMyN2ZlMmU1MTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUyMTlkYjgxN2NhODNkZjBmN2IyODBhOGQ4N2EwMGI0MDZiNGJkODk0NDM1MmIwN2I0YWE1OTJmZjU2ZmZlNzUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_24d8aeb80bea491eb88b9a6f0f1b8f83",
+      "statement": "Hilt binds ISessionManager to SessionManagerImpl as a singleton in the SingletonComponent and supplies the cache manager as its dependency.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/session/di/SessionModule.kt#L12-L23",
+          "version": "repo-lines-v1:sha256:634aa555fe9e719d983f969ef4153278e3d455c40158294b0f64a1beccd5ecdd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5NTVmNTFkN2UyOTIxN2MxMTk0NmJhMDA4NWNlYTVkYmZlOTAxZmE3MWU2ZmM5NjIxN2JlN2Q3OTllYTkzZjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVjODkwMDIzNGQwODcwNjU5YTI0ZWM0NTQ0MzA3ZWJiY2IxM2FjYmQzNGE5YWNlOTQzMjExNWMxNTRlYWQ4MTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-21T15:20:50.152Z"
+  }
+}

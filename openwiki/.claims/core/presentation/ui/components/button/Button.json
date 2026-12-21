@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:f9d1d8a65c149158a7bf60cae3bb5f45d48dd4f846db3d1f7d3e3c42900537cc",
+  "claims": [
+    {
+      "id": "claim_d25917c55b734eafbd20512e0378f1f9",
+      "statement": "Block button presets use theme-backed heights of 40, 48, and 56 dp with unspecified width, body small/medium/large typography, style-dependent horizontal padding, vertical padding, and icon-slot spacing; custom sizing accepts caller-provided DpSize, PaddingValues, spacing, and TextStyle.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/button/block/BlockButtonComponent.kt#L61-L72",
+          "version": "repo-lines-v1:sha256:89d087481c9e88010498eb369eb2c4eceb93341c39bd1bb40abda194a53e9728:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY4NGQ4ZjY0YjhiMzdkZmI5YjZiOGQ5OTI5NmQ1NTFjMGY3NjA0NzQzMGYwMGU5OTkyMzIzM2MyOGQ4MDhkMTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhNGYxODQzZjgzOTFjMjliYzBiMmUzMDAyZDlhYTM3ZDkwNmNkYmU4M2Y1ZWMwNjE0ZWM1Y2YxYmI2M2ZlMDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRjMWIyNjM1MzgxNjM1NTU5Yjg3M2RkOTU3ODk2MzI2OTI5YWY4ODM4MjY0ZWUyNDVkMDRhZmE1YWE2ODZmNjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ4Njg0MDIwNjcxNTFjNDUzZmM5Nzc3YTZmZmRmMDFjNWUyMmEwNjMzNDIyM2QxMzdkMmMzN2VlM2I4MjllM2EifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/button/block/model/BlockButtonSize.kt#L12-L102",
+          "version": "repo-lines-v1:sha256:4f5583a88d256d1ad9bd33f978e81006cec4a103dc3dee85a338acfece7ae176:eyJzZWxlY3RlZExpbmVDb3VudCI6OTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZjYTAxOWQ1ZjU5NjcwYjNmZmZkMjRhNGUyOTMyY2MzMDgzMDk0YzU0NTc0YWJlMjIwNWVkZjE2NGVkMzNkNjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ5M2U3ZGVlMDUzMDFlNjk5YTM2Yjg0MDNkOGRhOTBhMWJjNjIyN2MzNzI0NWM0YmNkNzQ2MzJiOTBkOWNjMzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/theme/dimensions/dp/target/TargetDimensions.kt#L7-L9",
+          "version": "repo-lines-v1:sha256:8eecd18f50ae7b3dc46ef731fc3ffd9f5915250402dc53395ca0b641a5ecc22b:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGFjOWI0ODVjYjdlN2EyNzM0MzY5MjJiMjA4Zjk2ZTM5NmUwYTIyMzQwZWZmYTJhZmE5YWYzYTZjNzMzMDYyNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDc1NzUxODc4ZTVlN2EyNDlkNTY4MTg0YzkyYTRlZWU4ZTI1ZDJlM2VkODhjMzc1OGI4ZDUxZGQxMDI3MzEyYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDBiMzBmNGI1ZjQ3N2Q5ZTE2NjRjNTFlYjg0ZWZmNTY5OGQ2NmZjZjY2YTIwYzI4NDMxZjVmMDVmODE3ZWE1MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_2f4a8dbbb6d24256964bab3428129ce6",
+      "statement": "Icon button presets are square 40, 48, and 56 dp targets with internal padding of 12, 12, and 16 dp; callers can instead provide a custom size and padding.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/button/icon/model/IconButtonSize.kt#L8-L70",
+          "version": "repo-lines-v1:sha256:d15fc1033fa31ed1e280621f8090ceb34523cea8871f3a253fb85e2b7e3a5227:eyJzZWxlY3RlZExpbmVDb3VudCI6NjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1MzQwZmE2NjNmMTUwYWEwZDc2ZGYzYTRiYmY5M2EyZjgwOWJkYTNlMDY0NjY0ZWU4ODkzMjRiNTMyNDk5NzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU5NGI5ZDQzNDkwNGQzZTliN2I4NWM4M2Q2NTZkNzEzMzE4MmM3YTNjNTE3YWE2ZDAwMDhhYTgxZDZhODAzNDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/theme/dimensions/dp/target/TargetDimensions.kt#L7-L9",
+          "version": "repo-lines-v1:sha256:8eecd18f50ae7b3dc46ef731fc3ffd9f5915250402dc53395ca0b641a5ecc22b:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGFjOWI0ODVjYjdlN2EyNzM0MzY5MjJiMjA4Zjk2ZTM5NmUwYTIyMzQwZWZmYTJhZmE5YWYzYTZjNzMzMDYyNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDc1NzUxODc4ZTVlN2EyNDlkNTY4MTg0YzkyYTRlZWU4ZTI1ZDJlM2VkODhjMzc1OGI4ZDUxZGQxMDI3MzEyYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDBiMzBmNGI1ZjQ3N2Q5ZTE2NjRjNTFlYjg0ZWZmNTY5OGQ2NmZjZjY2YTIwYzI4NDMxZjVmMDVmODE3ZWE1MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_a7335732c5d84e1e8db57406dcdd5020",
+      "statement": "Block and icon button style models use the same primary, secondary, and tertiary palette rules: enabled primary is filled with accent/on-accent colors; secondary is transparent with accent content and an active border at rest/press; tertiary is transparent with accent content and no rest/press border; hover/focus add an on-accent border; disabled primary/tertiary use disabled colors without a border, while disabled secondary remains transparent with disabled content and a disabled border.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/button/block/model/BlockButtonStyle.kt#L137-L178",
+          "version": "repo-lines-v1:sha256:249bde9741c5262cc95cecffff7f7e7c9a03af057ce89462ad49e72e380c43f3:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZWM5YjY1MzYzYTExYjZiMjhjOTQ3NmUwNDFiZTMzZTc3NzM0NDFhNGFkZTRiZGYzYzRkMzA1ZWU2NDA2ZDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdlNTFlNGI5OWI2NTljMGU2NTgyODM0NzIwMTliOTI3MzdkYTJlMWQ3MjU0MjIxMmRmZDU1ZDJiZDIyNzI1ZDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/button/block/model/BlockButtonStyle.kt#L52-L89",
+          "version": "repo-lines-v1:sha256:8bdf4e29dd0f5b066b90c3d783e1713f294aae85825dfc4232788d76a1c3edac:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkNDUwMWNkMTk3MDcwZmQwZWFiMzhkY2IzODljZTY2Yzk2NTlmMWIxMzIxNDQ2Y2Y2MTU0NmVlM2NjYTk4NTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MjJjNDJjZDE5YzZkMDNkODA4YzQ1MjcyMDU1MjgyNWI3ZWExYzViNDkxYjIxODUxMWNhYzc0MTVjZjlkOWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZmZDhjYTRmZmY2ZjVjZDk0MDJlYTJiMjZjZjc4MTBmNTBmNjRjN2NiYThlZDcyNmJlZmM1NDgzZDQ3NjkwNDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQwZTU0ZTQwNTZjMGVjYzNlZDMzMzNkZGZiZTllY2FmMTM2Y2E4MmRkODI4YWUyMDEzMDAyMWRkN2JkYzVlZTMifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/button/block/model/BlockButtonStyle.kt#L90-L136",
+          "version": "repo-lines-v1:sha256:757fbd9a7389e39207e8ce13c124c1817aa765fed11c6bbbf84c9dd2f2ae49e1:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ4YzczMzJhNTMwYmU1YjhhZjMzYmI5OTRjMzIwNDQ2ZTlmYzRjNjc3ZTE3YWU2YmJkMzFmZjFjYjg1ZTdlM2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MjJjNDJjZDE5YzZkMDNkODA4YzQ1MjcyMDU1MjgyNWI3ZWExYzViNDkxYjIxODUxMWNhYzc0MTVjZjlkOWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdlNTFlNGI5OWI2NTljMGU2NTgyODM0NzIwMTliOTI3MzdkYTJlMWQ3MjU0MjIxMmRmZDU1ZDJiZDIyNzI1ZDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZmZGE2MjYxMGIxYjUzYjQ0MzcyYjkxZTQzMWY3ZmJlODBjMTYzMmJhZjg1ZmM0MWNkMWZhZDJkZDg4NDI2OWQifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/button/icon/model/IconButtonStyle.kt#L137-L178",
+          "version": "repo-lines-v1:sha256:d49ec071b3b4beba710939b446fcd6bcb0b5fde5dbb8b91a52f201459f3f5238:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImExYjhkYTk0NTEzYWY5OWIxNDg1NjhjMDIxMzE4OTc1ZTliY2NmMzYxMTAyYjlmOTYzMWQyNjIxNDM1MzgwZmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdlNTFlNGI5OWI2NTljMGU2NTgyODM0NzIwMTliOTI3MzdkYTJlMWQ3MjU0MjIxMmRmZDU1ZDJiZDIyNzI1ZDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/button/icon/model/IconButtonStyle.kt#L52-L89",
+          "version": "repo-lines-v1:sha256:66b589120ee28b1a66a41295c3c5f82999795ab7c1c9ef865e9548ce903dc221:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4OWZmNmIxYjZjNTFkN2E5MzM3NWZkMmM2MzA4MDhkZTE3M2UzYzRkNDVhZGY3MjM2NmQwOWQ4NGRiYmE5ZjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MjJjNDJjZDE5YzZkMDNkODA4YzQ1MjcyMDU1MjgyNWI3ZWExYzViNDkxYjIxODUxMWNhYzc0MTVjZjlkOWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI1YTg0MTVkZjY1ZWMwNDEyNDI3MTdiNzA3MGZlMDMzZWUyZTYxOTUwMWUwYjAxMjBkZTIzNzI2MTg3NzVmMzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE0MDA2NTg4YTk3OTJlZGI1ZGJkNTc2YTU1YjNhNDdkYTZhMjFjMWQwYTQ0MDM0OWE5ZmZhNmE0MGIyODJkMzIifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/button/icon/model/IconButtonStyle.kt#L90-L136",
+          "version": "repo-lines-v1:sha256:136c787ea4f5ccfbb057c7fa9193fa963e683eb4f064a29ee27a200df06c2e3c:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3Yzc4YTEzZTQxYzhhNTUyMmI4Y2ExOWUwZjc5NDEzZDNiODBjYWIxNDJiNzFmNjEyZTI0YTQ4ZmFmZDMwNjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MjJjNDJjZDE5YzZkMDNkODA4YzQ1MjcyMDU1MjgyNWI3ZWExYzViNDkxYjIxODUxMWNhYzc0MTVjZjlkOWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdlNTFlNGI5OWI2NTljMGU2NTgyODM0NzIwMTliOTI3MzdkYTJlMWQ3MjU0MjIxMmRmZDU1ZDJiZDIyNzI1ZDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM3NTM1ZDQ5Y2E3YTg1MzRjMTQxNzAxOWE1NjAzMDhhMmE2MDE2ZDBiOWU2MzZiMTNkYzA5MWE0MmFjNjFkMTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4a6878220d95422b867ee305367a3216",
+      "statement": "Block and icon buttons observe hover, focus, and press through remembered interaction sources; style resolution gives disabled state priority, then checks hover, focus, press, and finally the resting appearance.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/button/block/BlockButtonComponent.kt#L46-L53",
+          "version": "repo-lines-v1:sha256:bca9b38ea6acd2ca1497592fcc590e22bfe04759a04fad7c22d23045c478c106:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2YxNjNmNzc4NmM0MmNhODg5MjcwZjc1M2E3ODA2MjY0MjZjMDNmOTczYTA1YWRlYWVkZDRmYTRkMjcwZjBkNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzBjMWYxODhmMTQyZWQ3YTgyNDY4MGIyMDcxNzJjNTUxOWJjNjE0YTQ4ZmRhN2NmMTY3ZWRiOGRkZjc5OTU2YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDMyNDVjZmZiNjE5YmVjY2NhMmNlZDUwYWNlNWRhYjVjMTQwZTdjMmY1NjFjODBkOTQxY2ZjNTMxOGQ0ZDg3MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDNhOWRmZjk5ZGQ2MjQ3MjU3YjY3ZmVkZmUwMzNhNzI0OWEzYWQxYTQ5Yzc3OTYyOGJmYjNmMDE0NDc0NTk5NCJ9"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/button/block/model/BlockButtonStyle.kt#L32-L89",
+          "version": "repo-lines-v1:sha256:17633392b701993cbb35e0ccd7f3a53baeedb931e2ada7c57322e2a53bb3d376:eyJzZWxlY3RlZExpbmVDb3VudCI6NTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiMDA0NmMwNzExMDdlYjdhMTBlMmIxYzU1NzU0NDUxMGJjZTYzNmJiMDI3ZjcyOGJjYjJiNDg0OTAyZTExZGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MjJjNDJjZDE5YzZkMDNkODA4YzQ1MjcyMDU1MjgyNWI3ZWExYzViNDkxYjIxODUxMWNhYzc0MTVjZjlkOWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM2NGE3NjUwMGUxMzMxMTA0MzdkMDc2ZTA1YjJlMDg3OTY2MjkxMTdlNjhjZDNhMWI4MjYzMGJmNDcxNTBiNjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQwZTU0ZTQwNTZjMGVjYzNlZDMzMzNkZGZiZTllY2FmMTM2Y2E4MmRkODI4YWUyMDEzMDAyMWRkN2JkYzVlZTMifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/button/icon/IconButtonComponent.kt#L36-L43",
+          "version": "repo-lines-v1:sha256:65c27ded701914e7f46146a574d67d21a7e7268722b99a79844a4b9fbd1ca3c8:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWYyMTYzZjVlM2U3ZGU5YTk1NjU4NWMyZWRmNTVkNjMxYzkzMzJjMzliZjk1ZGQ1M2IzNmZmZDc4ZTBhYzljMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTFiZDJjZWEwNGE2NTcyY2UwODU5MDU2MjU5ZDMxN2RhZDhlZjZiMmY0YjA2MGZjZmM3OThiMzUzNWEzYjQwNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzE4OGE1MzdjMTBlYTAzODljMmI1ZmM3NTg4MDkwODMyOGFkNDM0Nzk3NWY2MzBhZjMzNjJkZmI5MjVhY2FmNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWNjZjJlNDhmYmFmNDllYzEzYmFhMDhjNDkyYTU5Y2NhNTAxYjU1YTg0NWZmZDI2OWZlYzk5MGY2MjViMjAyYiJ9"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/button/icon/model/IconButtonStyle.kt#L32-L89",
+          "version": "repo-lines-v1:sha256:3f1f3cbba6a7c994defbfc37334dc7420dccfd19d0339194e5ce2b3ad4df77d6:eyJzZWxlY3RlZExpbmVDb3VudCI6NTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiMDA0NmMwNzExMDdlYjdhMTBlMmIxYzU1NzU0NDUxMGJjZTYzNmJiMDI3ZjcyOGJjYjJiNDg0OTAyZTExZGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MjJjNDJjZDE5YzZkMDNkODA4YzQ1MjcyMDU1MjgyNWI3ZWExYzViNDkxYjIxODUxMWNhYzc0MTVjZjlkOWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI4MjU1NjJmZTk3MTE1ZTlmODUzNTQ2NzAyOTg4YWMxZDliNmRlMDk0YzVlMmE2NjQ0ZmYxMGZhZjA5MGUxOTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE0MDA2NTg4YTk3OTJlZGI1ZGJkNTc2YTU1YjNhNDdkYTZhMjFjMWQwYTQ0MDM0OWE5ZmZhNmE0MGIyODJkMzIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3d9b74b434eb4f7bad4d0c9ce2a0a0eb",
+      "statement": "Both block and icon button callbacks are gated by the supplied enabled flag; the icon button also passes that flag to OutlinedIconButton, whereas the block button keeps OutlinedButton enabled and enforces disabled behavior with its own callback guard and semantics.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/button/block/BlockButtonComponent.kt#L36-L96",
+          "version": "repo-lines-v1:sha256:867f478f1ac714f311de37de9f1b7e40771f1c369ffa2fef5d18031cff63452c:eyJzZWxlY3RlZExpbmVDb3VudCI6NjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE1YmViMTZmYmU4MWE2M2Y0ZmQ4ZTIxYzhkMmEzYTYyYWQxNWVjYThkOGEzZTVhYWI0OTJlMjE3YmEzOTk4OGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJjODZlN2M5MjE5NjE3MGU5NzJlMjFhM2QyMjQ3ZGEyNTgwYTg3MzFiNDE5OGJkMzc5MjdlMDA3ODRkMTEzODAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkyYTAxZTY0NDcwNjQwOGI2OTQ4MGU5MjJiMDc1ODQwNjBhMDJlYWNlYWE2MGIyY2M2ZWQyNjg0Yjk2NjIyNWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBjYmEwMjdmZGRmNjA4YWJmMTUyOTMzZDkzMmVkZDUwZmI4ZmExMjljMDFlNTU4MjM4NTA4M2NkMWI5ZjczMTAifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/button/icon/IconButtonComponent.kt#L26-L82",
+          "version": "repo-lines-v1:sha256:9e2819f6ca0af6f32ff2b48ac8af9d4b02b551cc08267c73d4457b5f361374c6:eyJzZWxlY3RlZExpbmVDb3VudCI6NTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5NWM0YTZmNWVlYjdiOGU0NzVlOTYxZWQ0MTY1YjY0ZmRkMzg3YWE1ZTQ2NDY0ODRjZDM1MGJjMWVlMWRkYzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxZjAwNWFhZjgwNTJmYjIxMWJlYzYwMTc3OTIxYmVmNzJjYmE2NDkwMmFiYzlkZDc5ZWQ1MWIzNmE2ZGVjM2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM0NzliZWFkMTViNTlmYjkyMTllODE5MGNlYTAxMzE2NDUxNWI5ZDA3YmM0MWVjNGNmNGVlMTg5NTUyMzBmZmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY2OGEwYjViNzMwYjZiNjIxMmM1Y2Q1YWY1NzkxZjllYmNhZjc1NzhlNDYxNzg4MWRlZTUxZmVmNmI0OWQ0MDkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2551c98106da4845be8424d5ebe5994d",
+      "statement": "When disabled, block and icon buttons merge descendant semantics, mark the control disabled, and expose AccessibilityState.Click.disabledReason as stateDescription; icon buttons pass contentDescription to the icon, while block button icons are decorative and the text labels the control.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/button/block/BlockButtonComponent.kt#L64-L82",
+          "version": "repo-lines-v1:sha256:d8a524d79dd3929aa4b15161446d45ad9241c0a76111419a0613bbc07f3d8c32:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmYzE2NmYyZDljYmVkN2ZiNGQ1NWNlMmRjNDk5Zjg5NmRmZjg4YmFjNDAxZmYwMzZhMzk2MzdlM2ZjN2M4MDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg3ZTczNDYxMWNkZDJmMjEwMWVjMDQ5NjkyY2UwMDNlMGMxNDIzNWVkMDcxNzE3NTBhYmJlN2NhNmYxOWRkZDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRmMjE2ODY3NzZhNWM5M2QxZmYzYzU2NjhjZWIxYjgzYTJmZDU5ZWI2M2UyMmZlNjhiNmVkNmRjNGJkNTc0ZGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ2MjgzZGQwYzk0MDQ5ZTM5NDY0OTBmZDE0Nzc4MTJjMTUzNDMwNjc1NWYwOTljNjU1NjFkNjI2OTI2NTVhMzIifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/button/block/BlockButtonComponent.kt#L98-L145",
+          "version": "repo-lines-v1:sha256:85884db1bad7e778a36ccdfc9ec9a16478196bbfb8d4cca71bdbb65137109727:eyJzZWxlY3RlZExpbmVDb3VudCI6NDgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmMGVmODYyMzA0ZjM0Y2MyYzYyMzE1NTkyMDIyODA2MzcyZjZjZWFiYWMxNDI0NTNlMzNjNTIzNjE2ZGY3MjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIyNTMyMGY5OGZmZGExYTY0NjE0MTA2NTQwMDZlNTMzYzZiNDk4YTA1MzBhNmI3MGZlYjY4MWYzNjYzM2NjODMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE1MmE0YjY0YjI5Y2VlYTQ3YjViZGY0MjMyMWVhMjc4ZjJlNjBlYjJlNGU1MzIyZjE5NjE5ZjJhMGU4ZWU1NTUifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/button/icon/IconButtonComponent.kt#L44-L91",
+          "version": "repo-lines-v1:sha256:64b2fb3ff477c6137341cd3cd0249f887855b18300dbffe445b03998e8d6e411:eyJzZWxlY3RlZExpbmVDb3VudCI6NDgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4YzYxNGMwNWYyNTc5ZTQ3NTdhMGQxNTJhYzgxNDQ3NzJiMjMyYWM3OTUxMGY2ODYxYjVlNTBkYjM1NTg5ZDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY4ZDA5OGE4ODRjYjZjNzJlY2JlNGFjN2EwNDhjZTBiYmMxMTRmN2FjM2VkMjIwNWM3MjFjNzI5NWRiZmI4YWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYzYzE1ZGQwMTgyMTQwY2U4ODdiYzJhYTNmNTJjYmQ4OTlmYzAwNzQyYWU3MTQ4ZmMxNGE2NWM3ODJkNTQxNTMifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/utils/AccessibilityUtils.kt#L15-L22",
+          "version": "repo-lines-v1:sha256:9541f6808946e06f58b44253ce7f1d25ba6ece7abfe8311d59919bf50ab3d579:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWNiMWYwMWU0NjYxNzY2ZjNhMjQxY2YxODZhYmJjNGUyY2E0OTFkNTkxNjAxOGY1NTAxYzE4MDc3ZmNmYmJhZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzI0MTFhZGJkZmRhNmI2ZGYyZDU1MzFiY2VlZTU0MTA0MGQ3ZDY3MDc0OTVmMzU5MmZjMWE4NDlhNDZhNTViYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjU4MjY1ZDE2ODkwZTM0OGRkMDhmNmJiOTI3NTc0ZThhZDAyNzZhZGRiZTA3MjcyZTZkMzZlMDViZmJjZDBhNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGY5NGIzN2FmZjgxZGE2NjM2NGQ1ODhlYTZiNGI3ZWZkYTY1MGMyNGNjNDhiZGM5YTI1YTdlNTBjMWE2NWQ2ZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_5a7ee9fb8d904ac0b93b1d003b6cea0d",
+      "statement": "HyperlinkButtonComponent renders plain text when its map is empty; otherwise it sorts keys longest-first, matches escaped whole-word expressions, makes matches clickable underlined spans with focus/hover/press styles, and leaves unmatched text ordinary.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/button/hyperlink/HyperlinkButtonComponent.kt#L24-L127",
+          "version": "repo-lines-v1:sha256:151ec0d5db714b29d848ae5fd5f2b40e4aae967ffd769f6eec3716a8288c7334:eyJzZWxlY3RlZExpbmVDb3VudCI6MTA0LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI0MDQ0ZGQ2NTYxNmI1MmYzMmIwM2M1YWM3NDhjMzkxOWM1NjNjMWE3NzgzNzI3ZTFmNTA5N2EwMzIwN2ZhOTBjIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIzMGMxZjE4OGYxNDJlZDdhODI0NjgwYjIwNzE3MmM1NTE5YmM2MTRhNDhmZGE3Y2YxNjdlZGI4ZGRmNzk5NTZjIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIyMmRjNWYxMjFhZDY0YTFjOTk4NDBhZTVlZTNiNTQyMGE0ZmVjZmQ4ZGExM2RjMzFmZGVlNjkyYzljMDdlZGJhIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlMmE5ZGQyOTNiYzFhMzRmYzYzZDBhNWNhYjRhYmZjNDJhOWQ1YjcwZDExN2NmYjQ2M2UxNzZlMzkyODA5MTU2In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_e6f2c2980c894b088a4366bbd801de5d",
+      "statement": "A matched hyperlink passes its HyperlinkButtonType to the caller's onClick; the component does not invoke an Action's stored lambda, open a Url, or provide an enabled parameter, leaving action handling to the consumer.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/button/hyperlink/HyperlinkButtonComponent.kt#L24-L31",
+          "version": "repo-lines-v1:sha256:95562d9e9e9f1872e342f80c787c9e9fcfec9492810c0d091b6f466e2a249db2:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDA0NGRkNjU2MTZiNTJmMzJiMDNjNWFjNzQ4YzM5MTljNTYzYzFhNzc4MzcyN2UxZjUwOTdhMDMyMDdmYTkwYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzU1MDdjYmYzZDQ2MWM3NzM5MWE3YjliOTZiYzU5ZjFjNDliN2M1ZTE4NjgxZWQyYWZjZmRmNTk5NGE1YzlmYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjJkYzVmMTIxYWQ2NGExYzk5ODQwYWU1ZWUzYjU0MjBhNGZlY2ZkOGRhMTNkYzMxZmRlZTY5MmM5YzA3ZWRiYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzhjN2VkOGI4ZTY2ZTNiNDUzNTIyZmE3ZGQyNjhhYjNkODFiNDA1ZDhhZjEwNzVhYzM4ZWM1MGE3YjI3OTY4ZCJ9"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/button/hyperlink/HyperlinkButtonComponent.kt#L81-L96",
+          "version": "repo-lines-v1:sha256:0ea77f19c9e99ede4ecc75fc1faea57c743bc35ee514b1e6e8623a695589b9ee:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwOGU1MGVjOWQ4YzIwMzEyZDUwZGZjNTJkMGRlNTIzYWU3NGExZTA3NWQwYTUwYzUyZTliYWM3NDIyOTQyMGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQyYTUxNTdjMDc2ODM0MjBiZDRjYTJhODFkMWU4ODc0ZGFkMjY0NDJiZjhlMGU1OTU3NmEyNWE3ZGU0NzkzYjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg4OGI3NDFlOTJlODYyZTZhN2FjYjdmNDRjMWI2OGI2ZjM4YzAxMzZiMzRhNWVhMjZhYWM3YTA4ZDM5YmFlZGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI2NjkwNDUzNDRhODA4ZGU1NWFmYjU3ZmI1NTM1NjhhMzQyYjU0Y2U3NmRmOGU5NTc3NmMwOGM0NzMzYjhkNzkifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/button/hyperlink/model/HyperlinkButtonType.kt#L4-L8",
+          "version": "repo-lines-v1:sha256:a40128e71107fabafdd27cfaf895a78bf4f3c60b10626816d3ecfe8bad0c68f6:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzA5NWVjZjE1NmZhOWYyYjIyZjM0YmFjZmU4MWIzZGRjMzM5YmQ0NGEyYmQ2ZTljMzYwNGFjOWY1ZmZkZmNhMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_d87bfce76c76457fb9f6491a046a17f6",
+      "statement": "HyperlinkButtonSizeType offers Small and Medium theme body typography presets and a Custom TextStyle; it controls text appearance rather than target size or padding.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/button/hyperlink/model/HyperlinkButtonSize.kt#L8-L40",
+          "version": "repo-lines-v1:sha256:75b1eea2b7e171bbc88b1ae94ae08b54517cebaa2e2a6d80f2f05a444754e445:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmMDg4OTRiNTY0MDY3NjZmNWQxYWUyZjMyYjFkYjhiMDliMjU3NzczYjRiZGE0MzU1NDlmNGZlNTViZDA4NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc2OTUyY2YzOGRlMjMxNGI4ZDJlODIyOTVkYmFiN2E3Y2M1ZDEwYWFlZGU4ODkzNGM5YWVlYTZhOWQ3MTNkOWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM3OTRkMDJhODEyMTk0NGQxNzZkMjY1ZTliYjljYzU5ZjZhYjg5MGJjYWRmOGFlZmRlYmRiYmI0ZjJlYTg0NDQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0d3e9dcb46574156ab37d8b5422a6418",
+      "statement": "BorderIndication is a separate interaction drawing helper that renders a press overlay and hover/focus outline with an overlay; BottomNavBarStyle constructs it, while block and icon buttons resolve their own interaction appearance through button-specific style models.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/bottomnavbar/model/BottomNavBarStyle.kt#L10-L43",
+          "version": "repo-lines-v1:sha256:b2881465fef6c097c703eebf79360847db2fe237044c02c575d70df0280db5ef:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1NmJkYTlkMGYzZmRiZDY0MGU1ZWI1ZGVmNzk4MWFhY2ZiNDE1ZDEyMzNiNzM3NjczOTZjZGFiMWUzMDdmNzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MDMyZTk2NGQwOTMyMzUxZTVkMTg1MjY5MjgxYjE3MWEzYTA5YjA4YjI4NmU2NjFlYTQ3MDMyM2M4MmViNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQzYzk0YTFmY2MxNDdlOTIwM2Y1Njc5OGEyZjA1YTc2ZWU5YTQxMjdlOWI0NjIwNjM2ZDAzZGFlYmEwMzgxZDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRhODQzMWVkZWU5OTM5MDhkZjQ3MDdkOTcwMWI4ZTZlZDZlMmZlMDY4OGZhY2ZiNTBkMTEzNTQ2ZWQxOGM3MWIifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/button/block/BlockButtonComponent.kt#L46-L96",
+          "version": "repo-lines-v1:sha256:76e6156bcd939fd2e1349c3ae0db9f4325b6697e7f584a47ff71ba5331eb6fde:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmMTYzZjc3ODZjNDJjYTg4OTI3MGY3NTNhNzgwNjI2NDI2YzAzZjk3M2EwNWFkZWFlZGQ0ZmE0ZDI3MGYwZDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJjODZlN2M5MjE5NjE3MGU5NzJlMjFhM2QyMjQ3ZGEyNTgwYTg3MzFiNDE5OGJkMzc5MjdlMDA3ODRkMTEzODAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQzMjQ1Y2ZmYjYxOWJlY2NjYTJjZWQ1MGFjZTVkYWI1YzE0MGU3YzJmNTYxYzgwZDk0MWNmYzUzMThkNGQ4NzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBjYmEwMjdmZGRmNjA4YWJmMTUyOTMzZDkzMmVkZDUwZmI4ZmExMjljMDFlNTU4MjM4NTA4M2NkMWI5ZjczMTAifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/button/icon/IconButtonComponent.kt#L36-L82",
+          "version": "repo-lines-v1:sha256:ed1f9926bb72e6bd69db5f27e0ee9aeb8bc03a8cf019d2bd150619fd27b85dea:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVmMjE2M2Y1ZTNlN2RlOWE5NTY1ODVjMmVkZjU1ZDYzMWM5MzMyYzM5YmY5NWRkNTNiMzZmZmQ3OGUwYWM5YzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxZjAwNWFhZjgwNTJmYjIxMWJlYzYwMTc3OTIxYmVmNzJjYmE2NDkwMmFiYzlkZDc5ZWQ1MWIzNmE2ZGVjM2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMxODhhNTM3YzEwZWEwMzg5YzJiNWZjNzU4ODA5MDgzMjhhZDQzNDc5NzVmNjMwYWYzMzYyZGZiOTI1YWNhZjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY2OGEwYjViNzMwYjZiNjIxMmM1Y2Q1YWY1NzkxZjllYmNhZjc1NzhlNDYxNzg4MWRlZTUxZmVmNmI0OWQ0MDkifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/utils/BorderIndication.kt#L58-L119",
+          "version": "repo-lines-v1:sha256:9b005c351f4cddf0d2abc93bbd8fdec7fa0de50093fb90ef41ac2f14e48655ed:eyJzZWxlY3RlZExpbmVDb3VudCI6NjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZjNDhkZmIxYzI4ZDg4MGE3YWYwMmU0NDk3MzcyMzZmNmI0YWQ1NDRiMjk1ODIxZWZmOGM2OGI0MGZhNzA4NzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5ZTc2MzU1Y2YxMTk5NDgwYzNmOTk4MzZiMTQ4NmM4NDFkODkxZmFhZDkwNGM2MDhlMDkzMDIyZDM3NTdhZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-21T15:20:50.152Z"
+  }
+}

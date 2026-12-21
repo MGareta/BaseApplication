@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:ccc1a067a47b8029d60b9b2356360f7b7600f6824962d9c4be919280bb921924",
+  "claims": [
+    {
+      "id": "claim_69ec756c8c354941941bd00a114208ba",
+      "statement": "BaseViewModel defines typed ViewState, ViewEvent, and ViewEffect roles; it owns a lazily initialized StateFlow updated through reducers, routes SharedFlow events to its handler in viewModelScope, emits effects through a conflated Channel exposed as Flow, and uses viewModelScope for its use-case runner.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/base/viewmodel/BaseViewModel.kt#L15-L60",
+          "version": "repo-lines-v1:sha256:cedf49fb7bd14a1495ac6cbbe35088b52f22bd120fae74b3edfa2807fee6b4db:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAyYzE4MDAzMDQyNmI0M2QwMDBjYjg1NmM4ZDhhNDAzYjRhZTYwMmQ4M2MxODg5ZTYwNDgwOTE2YjM4ODM4NmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcyNzNmNzEyZmFiMGViYzgwODZjZDEyN2E0NDFlN2ZhMDdmZjg1Yzg5YzBmNWRhOGY4MmZmNTNkYTlkMDA0ZDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMwYzk5MDcwYzIyNjI2YjcxZTNhZWY2NDhjYTA0ZGQyM2YzODBlMDRmNzViODdlNzcyZjlhMzY0NDhiZGNhZTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk3MWEyNDVlZTZmOWE4YzQ0MTViYzIzN2I4M2I1ZjNjOTg2NmNiNmU3YzMyYzFkMGRjMWZlODIzNzE0YWQwYzEifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/base/viewmodel/IBaseContract.kt#L3-L9",
+          "version": "repo-lines-v1:sha256:48b4d79cc51139e8aa21e81bc7ff461d84ac6606b3d93f4598e67c29da0750d3:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTFiOTkxOWM3ZTZlZjVlYzY0NWJjYjJiNDEwNjQ3NDAxZGQyMDQxZDk3N2Q3OGIxYTk1NTA5NGZmZjM4NTIxMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjIsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjMzZDU3NTBkMzg5MTM4NDg2YjAyODA1MzQ3OWIwZjU0ZWFiZTk0MTY1Y2E1MTZkMGI4M2ZmZmI0ZjA3ZjQ4NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_f96155eed3604dbfbd00c9325ced1a92",
+      "statement": "UiResult distinguishes Success data, Error message, Loading, and NoContent; getOrElse and getOrNull map only Success to a value and treat every other variant as failure or null.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/base/model/UiResult.kt#L3-L11",
+          "version": "repo-lines-v1:sha256:87f020efe0b63b3a221eecd3afa5198d76313addabf1c1cbf7a9699603df2cac:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODVkMDc1YTQ2NjM1NWFiZmE2MjUyOGZlOGZlOTQxZDExM2VkZGI5Y2I3YWUzNzFjOGUwMzI4OWJiYjE5ZDg2OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjIsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmM5YjkzZTM1ZWJlNGNlYWMxZjMyNzgzNzRhMzI5MTRiZmIwYWRkMTVhNzBmOTRlZDBiNmUwOTBkMDgxZmRjNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/base/utils/Extensions.kt#L9-L20",
+          "version": "repo-lines-v1:sha256:132ef89b9eddfe5115a5ed609f8fe16118981ea283db0a61361f841c8aea7a7a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzN2UxZTljNmM1MzU2ODg0YjlhOTdkZTM3OTEyMzdmNzEyODBjZTRjMDZmMjExMzk3YTAzZTczODVmYjQxZTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmNTU4NzUzMGUyZDQ2N2RhOWMyMjViMDIzODZiNmNjZDUxNTg2ZWZhMjMwOTU2MjVhNDRhYTI1ZDg5ZmRkZGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYxMjU3ODFlNDhiNzcwMTQyYjIxZDIxNTdlODhhOWJkZjA3NGQ0N2ZiNmYyNmRmMWRiOGI4NzMxOTcyOWMwMGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5a14675e759345139ee2c6c0f25bcb4c",
+      "statement": "BaseFlow resolves a Hilt-created BaseViewModel from the navigation graph entry's ViewModelStore using the ViewModel class simple name, calls loadInitData only when the instance is first created in that store, and reuses an existing graph instance; this NavHostController helper is separate from BaseActivity's Navigation3 NavDisplay path.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/base/activity/BaseActivity.kt#L113-L132",
+          "version": "repo-lines-v1:sha256:c0cbd1113e09d1bc0fd391fdfb1e36ea9b49d74d48864be04c11a53772526d26:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyZGYxNmQ3N2M4NTliMDk3YTYyYmZkZTk2OGU5YzNkNDFkYWY1Yjc3NTlmOThjZDQ3NTZhYzYyZGYzY2UwMmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5NDY3MzhiYTY4NDczMDdjMTg0NmM4MzMwMTAzNTBhMzI5YTMxN2NkOTU5OTk0YzQwYTFiZDkxMTJlZWZjMGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhkN2VlMzgyNTkzYjFjMWEwMjlmYmM3ZWJjMThmNDlhYmZlN2U2NDQwNGYxMzY5NGYzOTY5NDcyOTc0YzYwNzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlkMTQ5NjZjZjg2ZTUyYjdiZWU2OWZjYTgyNjg0MGZjY2NjZDk5OGMyYTlkMjQ5N2RmODA0MDExYzQxNDRmNGYifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/base/screen/BaseFlow.kt#L15-L50",
+          "version": "repo-lines-v1:sha256:5d955bda5898f6e22408439c031209e2d15d0acf663d18c59008155aa1f8a57e:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkxZGI0NjExMTNmZTNmOTFkMjFiMjMwY2M1NjY0ZTZmODQ0MDJiYzU2NWM3M2MwODIwOWJjZjFlMTQzOTAyNmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE3ODQ2NzVkNWM0OWNhOWY1NDNlM2FiMDc5MGQwNmI3MzM2ZDZiODFlMTQxNzA5Nzc1NTk3NzA5M2Q0ZDM1Y2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZkZTY5ODU5Njk4ZWMxMjA3YWVjYmQxZWFjNzk5MjEyMmI4MDJhZmJkNGUwMGFhMjc5N2JjYmVhYmU3NjlhOTcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_de0cf40c3ba84dcf978812e4b4d3a146",
+      "statement": "BaseActivity's Navigation3 setup shares ViewModels by mapping entries to parent graphs and providing each graph's ViewModelStore as LocalViewModelStoreOwner; NavigationGraphManagerImpl observes back-stack changes and clears a graph store when no remaining destination belongs to that graph.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/base/activity/BaseActivity.kt#L113-L132",
+          "version": "repo-lines-v1:sha256:c0cbd1113e09d1bc0fd391fdfb1e36ea9b49d74d48864be04c11a53772526d26:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyZGYxNmQ3N2M4NTliMDk3YTYyYmZkZTk2OGU5YzNkNDFkYWY1Yjc3NTlmOThjZDQ3NTZhYzYyZGYzY2UwMmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5NDY3MzhiYTY4NDczMDdjMTg0NmM4MzMwMTAzNTBhMzI5YTMxN2NkOTU5OTk0YzQwYTFiZDkxMTJlZWZjMGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhkN2VlMzgyNTkzYjFjMWEwMjlmYmM3ZWJjMThmNDlhYmZlN2U2NDQwNGYxMzY5NGYzOTY5NDcyOTc0YzYwNzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlkMTQ5NjZjZjg2ZTUyYjdiZWU2OWZjYTgyNjg0MGZjY2NjZDk5OGMyYTlkMjQ5N2RmODA0MDExYzQxNDRmNGYifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/navigation3/manager/NavigationGraphManagerImpl.kt#L159-L178",
+          "version": "repo-lines-v1:sha256:aa8faa94826876a3e1993649b6bf2f5bb936bac5a99349fb722bc44d442ae740:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhN2E5NzkzODA5ZGZlOThjODFkNzVhOTMwYTUxYTA3MTVhNmEwODJjNDI1MmI4ZjMxZWM4ZmJiNzRiODNkOTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY5YTYyODlmNWM1MmVkYzY4OTBjZTk5MmU1MGYyZmMyOTNmMDVhYzE2ZTY1ZTI2NGI3MmMyMDEwZjdiOWVhNjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQxMGIzNmFhNzRhNTliY2Y0YTg4MTg1ODM3ZjY1OGFmYWYzNjQ2ZWZmMmJiMTZjMzkyOGQwZTkzMzVlOTQ1ZDIifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/navigation3/manager/NavigationGraphManagerImpl.kt#L59-L66",
+          "version": "repo-lines-v1:sha256:87e10418a782b39e571b8f7103c2146122d87691da343d64c856939f8597c22c:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzlhOTk2YTM5MmQ2ZDIyYmZhYTY0MWQ4ZDJlYjJiYjZiNDUyMmQ2NDVhNWM3NmQzMjA3Y2ZkYjcwYTIxYTljMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTA0YWMyNzliYjA0ZjY4ZGYzMjU5YTRiMTAzYmQ2MzQ4NGU1NTBlNWZhYWM2NGJmZDUzYTE1NmVmNGNlNzk0ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWExNmIxNmVkMGZkOWVhYWI1NGU2NzNhODk4NWJkMDc3ODg4MTIxZDBlZjkwOGIxNWU0N2Y5ZjFiYjBhOGRiYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTk5YmRlZmVlYWNhNjM0MGUwMjkwZGM4NmU4ODljODlkNWUxODlhYTViYTQ0YjU4NWIzYjcwNzM0ZjRhNjJkOCJ9"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/navigation3/manager/NavigationGraphManagerImpl.kt#L85-L95",
+          "version": "repo-lines-v1:sha256:642ce9df43ed69196fe01b62bb2d3a41f6315c70166135a06b867122c08a358c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVmMTU5ZGMyN2U2NDRmZWZlZmI1Njg4MjAxOWEyMmI2ZTIyYWU2ZWI2YjMyY2Q2NTJlOTFjM2E4MmVlZGUxYjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5Y2JiYzY1NDY5ZGIxY2EyODQyZWZkOTdkZjdlZTJjZTZjYzE1NzE0ODJkMDFhMThiNzkwYTEwYzdjNTEwZjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdkODg0M2FiOGNmOGNkMTFlMjY2ZDI5ZGRiNTBlYjgzYzg0NzAxZmZmNGZmY2NjOTQzZTAwYWIzMTdhY2FmMTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM5Y2ZkMmY5MGJjMTBhNDg5ZDBiMjcwNGYwYTVmM2NkMzFhOGRjNGRlZjQ2ZWRiZTNlMmRiY2Y0ZWI2OThmN2QifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/navigation3/model/entry/decorators/viewModel/SharedViewModelStoreNavEntryDecorator.kt#L73-L105",
+          "version": "repo-lines-v1:sha256:ed76c7043b707fa4863f5647c605860c5d607fa50f4a2774f7180047052d8afd:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3OTNiZWY1YzJmZmRhNmNiMDYxNDdiZGYxMWJjMzcxNmMxN2M4MjZmNWM5MDcyZDE2NzdlNTEwM2RiYTMzNTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEzN2E0MWU4Y2VhOWY0ZWIwNzllNDkwMDA1MjI0NDY3ZWEwOTI2M2Q2NGQ1ZDdkYzJjYWQwZDZiNTA1ZTI0ZjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZhZmJhMDUyN2MzOTUzYzRiNmUwZTViNTczOWJhODM2MTJmODA1M2JjZGM5NDY2NzMwMTkzY2QxZDU5MGI0MDgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d8c1e98f0a474cf2b1d63f09dd8222c2",
+      "statement": "BaseActivity follows system night mode and enables edge-to-edge system bars before installing content, then hosts its Navigation3 content inside Theme.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/base/activity/BaseActivity.kt#L60-L80",
+          "version": "repo-lines-v1:sha256:29c08122e056eea1bdd196c95b400508b4fae2b7022da88ca2650d2b5c3184f2:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJiZGUwYTdmM2Q2YTljOTcyNTI0M2Y4NGE2NDc1NmJhNjJmN2QxMjhlN2I2OWVjMTRhMTQ4NDQ4NGU3NzgzYjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRkNGM3OGE5ZGU2M2RmNGM3MjNlNDk2NjUyNmRjNWIyYWFjZDcyYTBjMDMwODc2MmVmYThlODQ4M2VhZTc2Y2IifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/base/activity/BaseActivity.kt#L98-L132",
+          "version": "repo-lines-v1:sha256:ccbd10dc33583dbc31a0cc6f57a7c4f664cc48946dc0bee02773c37f0b3164cd:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNkZWRlZDMzMDg0M2NkZmIyMzA3M2RlNTYxODhkN2ZhMWQ0MGY1YjYzMmQwMmJkZWRhZTdlZmUwMzJlY2MyYzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5NDY3MzhiYTY4NDczMDdjMTg0NmM4MzMwMTAzNTBhMzI5YTMxN2NkOTU5OTk0YzQwYTFiZDkxMTJlZWZjMGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQxNmY0MmEyZTMwZDJjNGM5NjgwM2UzMmRmOTk3N2QzMDVkMzkyMWYyNmFmNmI5MDcwNGY5M2FmZGUxNmJmNTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlkMTQ5NjZjZjg2ZTUyYjdiZWU2OWZjYTgyNjg0MGZjY2NjZDk5OGMyYTlkMjQ5N2RmODA0MDExYzQxNDRmNGYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b9dda7ed05514e72b102851a54032143",
+      "statement": "Theme derives its palette from system dark mode and contrast, provides LocalPalette, LocalColors, LocalDimensions, and LocalTypographies, and preserves density while setting Compose fontScale to 1f.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/theme/Theme.kt#L42-L79",
+          "version": "repo-lines-v1:sha256:7ef00276decb847024f6088815b6c535ede1b27836976026f93382a3a1734869:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMxZjU5NTEyMjM2ZDUzY2M2Y2M2NTQ3NmQzMmZlNmQ5OTE4M2ZiMzYwM2QwNmM3OGE2N2UyZTA1MTBjYzAwYjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBiZTg1ODRkMTMyYThmOGQ2M2FlMDk4OGIyM2VlOGFkMTk4NWY4MjZiYjkzMWJjOTY4YTJlODMzZTFkYTI2ZjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU2YmY5MzQyNGM2MWQ2OGIxYzA4NTg1ODlkMDcxZTAxNmM0YWVhNTg5NDVjZGM0MWFjOWNmMzAyOTRmZTMwZTUifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/theme/Theme.kt#L82-L133",
+          "version": "repo-lines-v1:sha256:c924e019f723f2d4b44940b108cd57a6092ddbdc85b9dd317997d42b719bd7ef:eyJzZWxlY3RlZExpbmVDb3VudCI6NTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ1NWI3ZGNiMjY5YTk3YmM2MDQ1OTU1NzJlY2RiYWJjMGZmNzQ0ZDU1N2UyYjZhZGQ0OWE5ZWE4MGY2YzQyYWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5ZTc2MzU1Y2YxMTk5NDgwYzNmOTk4MzZiMTQ4NmM4NDFkODkxZmFhZDkwNGM2MDhlMDkzMDIyZDM3NTdhZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjllMDdkNDU3NTVkOWQzYThlM2Q4OTEyYTJiMzk2YTAyOGQxZGZmZTAxYmZjOTM1YzI2ZGMyYzA2Y2I3MzA5ZGUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8914351e5c964c3f93398bfc343d36ee",
+      "statement": "BaseActivity collects ISessionManager commands in a Compose LaunchedEffect, dispatches Warning to the required onSessionWarning callback and TimeOut to the overridable onSessionTimeout hook whose default invalidates the session, and requests timeout restart on every user interaction.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/session/manager/ISessionManager.kt#L14-L24",
+          "version": "repo-lines-v1:sha256:f6564e003eb656f16b1e62acf28a4b7fc4bfe2d818844658d8b2aebafd1809b4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjllMTFiMzYwZGRmYWIzYzc4NDc1N2VjOTMzZGYyOWUyNTVmYWM2NGQyMWM5N2ExZTg1NmM0NjZhZGE0YTAwNjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/session/model/SessionCommand.kt#L3-L7",
+          "version": "repo-lines-v1:sha256:0b82c6ba1753f22b1b64e9357c0a65f4c5c03e6d3b7278b17ce83d18fe2f348b:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWQzNWU2NDhiMGQ0ZGI3OTk4Y2FiNjg2YzlhZTE2YWJiNzU1ZGNlMDMzYWI3YzVkMjY2ZjAzMzM0NjliZjUwMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjIsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGYyNmM4NjZiYzJhMGVmNzFlN2YwMGE0N2JkY2U2MjA2NTM4ZTNiNDA2MjBiNWFhNDk5NjdkN2ZkMTc5MjMzOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/base/activity/BaseActivity.kt#L170-L187",
+          "version": "repo-lines-v1:sha256:8231e6316550b2f3a6f726170c741be57d5f7104d502eebfba753b76d311602f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdkZWQ1N2NkZjYyOGU3YmNmYjdkNzY2MzJhOGQ3MTQ4NzM0YzA0MWJjNjUwMjBkZDg5NmJlZjE4OGE3YTIyMTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/base/activity/BaseActivity.kt#L85-L96",
+          "version": "repo-lines-v1:sha256:acd16e10d10077b8913878a94140d35c753370323ba28af66426c9f8a2ccd261:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4ZDNhNTgyMmM3YmM4NzIwMTkyYjY0NjAzYzZlNWQ1YTUwNTdkY2JiMWJhMjdhNWJlYzFkNTE1ZjRkNDNkMzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MjJjNDJjZDE5YzZkMDNkODA4YzQ1MjcyMDU1MjgyNWI3ZWExYzViNDkxYjIxODUxMWNhYzc0MTVjZjlkOWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkyZDg3MTc4MDMwNWQ3NDc1MTAzMzViNjU2ZmJmZThiOWEwZmI5OTgzNjhhNTYzNzhkOGUyNDM4MTg3OGNiNTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI0MDhmMzM4MTYzZDlkOWYwZTI5ZTIxMmZjYjdjNWZjOWYzNWIwNzc5YmQwNGI0NTM2ZmY4ZjNlMTg2NDYwZjUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6d41bdf507784efd8b93f4da1391acfe",
+      "statement": "BaseTest injects Hilt and installs an UnconfinedTestDispatcher as Dispatchers.Main before each Android test, exposes a TestScope-based test helper, and resets Dispatchers.Main after each test.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/androidTest/java/com/core/presentation/BaseTest.kt#L17-L40",
+          "version": "repo-lines-v1:sha256:8ffbad20f351debce3e177913c8ce96c0f659d330fefe38963d6966f416bd005:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE1YzYyYTIwOWVmMmRhY2ViMDQ2ZDUxOGRlYWU1Y2MwOTk1YWIwMWJjYzNjNDc1NWQwODhkODBmMGI3ZDI4NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMxNzMzNWJhYjJlYWViZjUwNTc2MzhlMTA5NDkzNzVhNGJhM2I1ZjNlOTljMzA0MmNhODliYzkxYjM3OWM2ZTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-21T15:20:50.152Z"
+  }
+}

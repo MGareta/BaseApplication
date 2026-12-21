@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:92171843bee2fc2ce2efbbc7b92c6412449d60894d1e888af88d855efe6c94d0",
+  "claims": [
+    {
+      "id": "claim_58c9aaaa073149a18dafad2f590a43a9",
+      "statement": "`IActivityResultManager` exposes a generic suspend `requestResult` for an `ActivityResultContract`; `ActivityResultManagerImpl` returns `null` if there is no eligible current activity, otherwise registers the contract with the activity result registry, launches new requests, resumes the caller from the result callback, clears saved-state data, and unregisters the launcher.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/activityResult/manager/ActivityResultManagerImpl.kt#L24-L60",
+          "version": "repo-lines-v1:sha256:8037b5a6e45e673e4283ea530228d649790e1e4ee5d5a460b6d7d26672567a5f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlMjBiZTk0ODViZWRmYzlhNzkwOTZmMWQ0YjU1OGUwOWVlYjQ3ZWE2YjIzZDRhNjE0ODBjODljMDE0YjFlNDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiZjU1NGViYTg2ZmQyMjEzNmZiNzI5ZWUxNjYyNzcyMmI1YmE1ZDgwMTU2OGQ4NmRjNGJjN2UzMzI3YjBlMDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMxODk2OGFmYjU1MWFjOTZmNTkyNDI4MzFjZTk5YWI0ZTIyYzI5ZjIwZDk4ZmY5NWY3MWVhOThkNDc5ZDlmZTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJmNWRmZTMxMTI5MmViYmZlNzNlNmJiM2YxNmM3MzU1MjZkMDYzYmNjNTQ5YzY0MzQ1MTU0YjAzNjk0N2E4NDYifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/activityResult/manager/IActivityResultManager.kt#L5-L10",
+          "version": "repo-lines-v1:sha256:c93d35f36b5bb08ed5d48ecb283ab83cb415165ae5d8cb4e9ce8eccac19a3516:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGExNzU3NjFlN2M3OTE4NTk4MTI4ZGMyOWI0NjAxMTFlZDE1MzNiMjAzYWY1ZmU5MWEzM2FlYTI0ZjkxZjQ5OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTBhMzAzNjhjMzJhMDE2OGIxYmZlNDdjMTEyZDkzNWRkMDRjOTg5ZDhkZjU1YTY2MWU2NWU5YmI4ZDUwNzZiZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmMxMGZiNmM3YmJkOTkwZjI1MDlhOWU4NDA4ZGVhNDI4MGNiMmQxMjUyNDg1ZDlhMzQ3NDM2NGMyYzJiM2FiZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_5910b0488b3c40c8a6da5413806a1297",
+      "statement": "The manager saves the pending contract's Java simple name and last generated key index; a later request with the same contract simple name reuses the saved `result_<index>` key and does not launch again, while a non-matching request gets a new atomic key. Completion clears saved-state registration and restored data, and an `IllegalArgumentException` during provider registration triggers clear-and-retry behavior.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/activityResult/manager/ActivityResultManagerImpl.kt#L13-L20",
+          "version": "repo-lines-v1:sha256:b7ae3f1a02d7d337c14ce677b85ac0e5eb0ad17e4ec4e30e78b236db25c3def0:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTdjMDcwNDlhOTcxMzQ4MjFhN2U1ZmMyM2YyYmE3NDVlNDMxZTI4ZWY0ODcwOGNjYmNjZWEzZmJiYTcxNTE1MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWVmNGMxYjdjNWFlZWRlODExZmYyNWU4MzI0NTkxMTVjNzM0ODQwNTYyYjllYzRlMDhhMzhiY2Q2MWU5OTVhNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWU1NDViMDU2NzZhZDYyODViNGI0NGYyYTg5MDViNmE1Yjg4NTc0YjY0ZjRiOWIzZmVjYjhmYWE0OTU1NWQzYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzE4OTY4YWZiNTUxYWM5NmY1OTI0MjgzMWNlOTlhYjRlMjJjMjlmMjBkOThmZjk1ZjcxZWE5OGQ0NzlkOWZlOCJ9"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/activityResult/manager/ActivityResultManagerImpl.kt#L63-L110",
+          "version": "repo-lines-v1:sha256:4576f75775774055286f663797cefd7784cf07cf6f63ddd6d10a4ef91f20ffc0:eyJzZWxlY3RlZExpbmVDb3VudCI6NDgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2NTM3ODgzNDJmZWY4ZDdjNDI1NmZjNDk5ZDFkYjAxMzc0NDhkZTY0N2RlNjAzYjBmNDFlNGE3ZTA4YzY2MjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUyZWQ4NjI3MjRkOTZhZmNiMzg3NWNlYjgzZWI0NTk0NzI3MmE4ZDY5MzQ0YWZlODU3OGQ3ZjY3NjY2NDJiMDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM3OTRkMDJhODEyMTk0NGQxNzZkMjY1ZTliYjljYzU5ZjZhYjg5MGJjYWRmOGFlZmRlYmRiYmI0ZjJlYTg0NDQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ac274ed756e14634beb56fe4872c77ca",
+      "statement": "While a request is suspended, a new activity emission from `ActivityProvider.activityFlow` cancels the previous `mapLatest` operation, whose `finally` block unregisters its launcher; the manager then registers on the new activity using the same key, and its captured `isLaunched` flag prevents relaunch after the initial launch.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/activityResult/manager/ActivityResultManagerImpl.kt#L28-L60",
+          "version": "repo-lines-v1:sha256:9992cc4468fdc56ad44ea316613293c442a5a9599ff3bd646cd4727d94c14e7d:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlNjdiMjMwMmExMDZmM2MzMTVjODhhZTM4YWI0Y2RiMWQ2ZTQ1YjAwNmZlMjk1N2Y2NDVkMGQ0OThhZDNjNmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiZjU1NGViYTg2ZmQyMjEzNmZiNzI5ZWUxNjYyNzcyMmI1YmE1ZDgwMTU2OGQ4NmRjNGJjN2UzMzI3YjBlMDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg0ZTM4YzJlNTViZWNhYzE3OTNkMzg1N2RhN2E3ZTk3Zjc2ZDI2NGQxMzhjYWEwMzNkZDI1NzhmZWQ3NmZkMzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJmNWRmZTMxMTI5MmViYmZlNzNlNmJiM2YxNmM3MzU1MjZkMDYzYmNjNTQ5YzY0MzQ1MTU0YjAzNjk0N2E4NDYifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/utils/ActivityProvider.kt#L26-L33",
+          "version": "repo-lines-v1:sha256:25808dd11e89be3178274e9f3eb1263a3a4e756d19df635e6a2fd1cf9e6c7549:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzZjNzg5N2E1ZDQzNzAwYmY4ZDc4ZDRhOWI5MjQ4MjdmMjgwOWUyNjliNjkyNTkwYTc3NTgwMjg0MzVhNmM5OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmIxYzkzOWJiMWRmNDgzOGFlZmNjMGVjMWY5OTc0ZDc4MzVjYWVhZjk0YTk4ZWIwNzBjZjM0NWU3MTUxMzM3OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDllYTI4NDkwNzllNjdmOTVjNmIyMmZmOTNjZTk0ZmM0NGU1MjJlOGUwOGRlZmJmMWYyNDFhM2JiYzJhZjBhMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzk5OTQwNDIyM2M3YTMxY2MzZWE2ZWM2MTdkN2VmNjQ4YTg1YzQ1ZTc4NGVhZTBlNzBmZWY2NmE1YzkwZTMyZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_1d90b5a6ce6c4d5a941251a50b09045f",
+      "statement": "`ActivityProvider` stores application context and tracks the latest eligible `FragmentActivity` through a `WeakReference`; it updates the activity on creation, start, and resume, filters activity access/emissions to at least `INITIALIZED`, and registers lifecycle callbacks during `init`. The presentation module's `CoreApp.onCreate()` calls that initializer.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/utils/ActivityProvider.kt#L14-L43",
+          "version": "repo-lines-v1:sha256:2edcd84f710bea28b4f92c9b7414906ecdbe6c0e7907686dd48e594a106b26f3:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyYzAxMjFlYzllYzhjZWQ4ZTE4NzI4MWRkYTdjZGI2NjUyYzc1NWUwMTEwY2I0MTQzY2YyMDkwYTViNTliMzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI3YmEzZGNhZGFhMTc1MjFjZjRlY2E3YTc2NGJkNGVkZTAzZjE5NWQwNjQxN2YxMjhkY2JkZmY3NGNiNjhkYWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjczZTA5ODliZWI5YWY1MTQ2ZWI4YjY3MGMwYjZiNzEwN2QxY2RjNTk1MjM0ZmI5OGI2YWQwMjVlNjc0Y2FiZDIifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/utils/ActivityProvider.kt#L45-L63",
+          "version": "repo-lines-v1:sha256:6c8f21f1668db01f400a0d6a8ab70f289eaf59abbfd04f0de46cf8626efde48c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlkYmU0MWYwNWVmZGEzZGE0ZGMwYWY1MzA3YjE0ODA4OWExZDljOGQ2MDliODdiMWE3MWIxYmYzMjg0Nzc1NmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY0OTM0YjA5YmFkNWRhODZlOTEwNDNjODczY2NlYTQ2Mjc0NWM2ODIxYTIxMDFjMmIyMTk0ODhkNWE3NTQyNTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIxZDI4NWRkMjQzMGNkZGEwYjBlMjI0OGU4NDQxYTg4ZTA3MTg0ODFhOWUyMmY1YTkyNWI1MjU5NzMyMWM0NzEifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/CoreApp.kt#L5-L11",
+          "version": "repo-lines-v1:sha256:1bfc88c6f59b665315f5cfd922b8ccf264223a2ed4006923a69d8cf5fee74f8d:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDNjNzY0OGFmYmYxNjIzMTFmODc2NWUxZWUyMmNjY2JiOWZmYzk1OWZhNDZjNGEzMTRjMTg2ZmExZTEyMWMwYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_5402921895bd4d50b2fdeea339c4802f",
+      "statement": "The Hilt activity-result module binds `IActivityResultManager` in `SingletonComponent` with a `@Singleton` provider that constructs `ActivityResultManagerImpl`.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/activityResult/di/ActivityResultModule.kt#L9-L17",
+          "version": "repo-lines-v1:sha256:016402649b8697f7ecca55a4859a7188d9ccb5a87f6ca07744ab960cdd11d92e:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2U0MmU5ZjBmOTBiYTkxYmM3OWYxOTM5NGI5OGUzYWZiMzkxMjA2ZWU4N2I1YWMzYTg4NTU5ZmNjOWZhOTc4MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjJlZTE5ZGExZWM0NDk4NzU5YTZkYTk4M2Q3ODNlZjI0ZWI4YjZiNTlkNjQ4ZWRlMGJhMzczM2M2MTkxYzk0ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDA2MzhlMjRiMjYzOTk5MmNlNzExMGJmNjNhNDVkMmJhMDJkM2U5MGFkMzMwNTI1MTVmY2NmMjc3OGI3NTVhMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_55adc2c1c738454da6fa9ac8342069a5",
+      "statement": "The typed extension functions adapt Android permission, image/video capture, contact/content, document, intent-sender, and activity-launch operations to their corresponding AndroidX `ActivityResultContracts`, passing the arguments in each contract's expected input shape.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/activityResult/utils/Extensions.kt#L10-L42",
+          "version": "repo-lines-v1:sha256:bd981d1345628910f1095f41a591ef655f0d13486b69f7cfd3db43d64304432c:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQyMGYwMzRmMzJiNTdhZTBmNDlhYzAzMDM0NjE3OGNiMzRmNmEyOWY1N2JkNTJmOWQ0NWE2Y2I4OTUwMDJkMDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVmNjdjZTNhZjA4YjBiMDZhNWU2ODA1YTE1N2U3M2M3ODU1MDI4Y2YwODAyYTQ1MTZhMWExOWQ0NzBjYjM3YjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFiODIyMDY1ZmVhOGY1ZDY1MTI3MzFlOTU1NTMyNDNiMzc0OTc5YWQ1N2NmMzVlYWRmZTk2ZTIyZGZlOGMwMTMifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/activityResult/utils/Extensions.kt#L43-L75",
+          "version": "repo-lines-v1:sha256:2c88e4a7a62948d0f2261934269d3c060cc7f6266f579656e04f2107ab803915:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYwYTk1ODRjYzM5ZDhiMjk2ZTc4OGY2MjUxZmYzYzlkMzMzYjIzM2U0YzcxNjE4NGI1YTI4ODNkZTAxZDAwMzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcxY2I2YjQxYWZjYmM4NWNmOTYzNTQzNmM2MzEyMGEwYjA5MmM4MWNlYzk0MzUyOWQ0Zjk1OTM0YzJmMjlhMWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJmNmY4NzljZjllYjVlZWFjYWYwMzQzOTRhY2M0MDlhOTU5Yzk5NDMzNTIwZGMyYmU4Mjk5ZGVhZTg4ZmRiYWUifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/activityResult/utils/Extensions.kt#L76-L104",
+          "version": "repo-lines-v1:sha256:a4dc4f054260236c90fe330069aceb2b9c29838748997876ffbfeb2fa3b3cee0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhZmJhMDUyN2MzOTUzYzRiNmUwZTViNTczOWJhODM2MTJmODA1M2JjZGM5NDY2NzMwMTkzY2QxZDU5MGI0MDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVlZDM0MjNjY2U5MzEwODUwOTMxZjdmOTkxYTIwMjFjMjVkN2MyZTUzMTM1M2JkZjljNTNmNjEyMGMzMjgxOGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_eee8b809d0c54a5f9c1faade7960fa06",
+      "statement": "Only selected wrappers normalize null results: permission and picture/video capture wrappers return `false`, while multi-content and multi-document selection wrappers return an empty list; nullable map, bitmap, URI, and `ActivityResult` results remain nullable.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/activityResult/utils/Extensions.kt#L10-L42",
+          "version": "repo-lines-v1:sha256:bd981d1345628910f1095f41a591ef655f0d13486b69f7cfd3db43d64304432c:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQyMGYwMzRmMzJiNTdhZTBmNDlhYzAzMDM0NjE3OGNiMzRmNmEyOWY1N2JkNTJmOWQ0NWE2Y2I4OTUwMDJkMDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVmNjdjZTNhZjA4YjBiMDZhNWU2ODA1YTE1N2U3M2M3ODU1MDI4Y2YwODAyYTQ1MTZhMWExOWQ0NzBjYjM3YjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFiODIyMDY1ZmVhOGY1ZDY1MTI3MzFlOTU1NTMyNDNiMzc0OTc5YWQ1N2NmMzVlYWRmZTk2ZTIyZGZlOGMwMTMifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/activityResult/utils/Extensions.kt#L19-L29",
+          "version": "repo-lines-v1:sha256:1788414e6995ff7fa3923b0e42d28aa505ee82859c2763974735b51a0c2aeb44:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM5NmM1OTgwNjlkZTE3MGZhOGI5YTFiNjY1Y2FjNzRkMTVhM2U1Njg5ZTQ4NTIwZjY2YTQ3OTg0MGJlYzk3YzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5MzhkN2ZlYzdiMTYwMTEyYzZlMDQ5ODlmOTc3NmZiN2I5ZmM1ZjJkMmIxMGQxYTIwOGE0NGE2YTFiZjQyZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE4MWI4ZDQ0NGJmNDhlZjg4ODA3MzE5ZTk0MDg1ODRlN2QzNjJhYjdmNWU4MTBjZWMzN2U3MDE5YWNmYWQyYzAifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/activityResult/utils/Extensions.kt#L45-L77",
+          "version": "repo-lines-v1:sha256:da85d8c950b280f5a1737bf4e6eee7d30689643008ad904c2371d0c63bdea3ae:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc4N2I0OWEwZTQ3Yjg5NmMxM2YzZDA1Zjk5ZDIwZDRlNWRiMTdkNmY4YjMwMjNlZmFmOTUwZTdiMTBhMTFkMjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY4M2NlMWYzNjNhYzE0MTNlNWIwZWNmMmFkNDNiMThlNjA2ZWJmZDg0YTRmOWI0MWMyNTJmMTIxNmNlNTQxNDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiNzQ4MmQzMzM0ZGI0Y2EzYTYyMmVlNzNmMGZhZTBkNDMwNzBlN2Q2MTczODJmNjRhOGVkOTI2ZmE0NzlmMWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI5NDRkMTI3NmVjZjA3MzU0ZGFiZmFiNGM0YjRmZWNhYzJiNGY3MzMzNTkyOGE3NjU3OWRhM2FkZTY3NjJiY2IifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/activityResult/utils/Extensions.kt#L80-L104",
+          "version": "repo-lines-v1:sha256:ad07111c2bf1b22b65e6fb9ece4db629f12968d16aacaaf6f291e1db9df7404e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlOTc1ZTc5Y2RlNmNiNjE0ODMwYzI3ZmM0ZGMyM2Q4ZWRkMGFhMDM1YjgxY2VjOTEyMTliZjBiM2FmM2I4NDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhZmJhMDUyN2MzOTUzYzRiNmUwZTViNTczOWJhODM2MTJmODA1M2JjZGM5NDY2NzMwMTkzY2QxZDU5MGI0MDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM3Zjk4YzM2ZDQ4NzNkMmIyY2U4YTA5NmM5YTBhNzJlM2ViMGU3NjE5MjNmOTllZWI4ZDYyNDVmY2FmZjMwNjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_dfa8e6cc3f184c7c86bd554d86ebc182",
+      "statement": "`ActivityResultTest` uses a mock `IActivityResultManager` to test wrapper contract selection, input forwarding, and selected null fallbacks rather than exercising the concrete manager's registry or saved-state recovery; the shared `BaseTest` configures Robolectric/Hilt tests, initializes `ActivityProvider`, and uses an unconfined test dispatcher.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/test/java/com/core/data/activityResult/ActivityResultTest.kt#L147-L281",
+          "version": "repo-lines-v1:sha256:b6b308f44d7041421399399c2a627e0ee1433f45ca363e27b6728f4b735a444c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTM1LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIxODNhODNiOWFkNTVjMGU2NTRmODNmNDI4YjgxZDY2ZTMwZTc1NTgyOWQwNGU3ODg1YzYzMmEyODBhNTFiOWIxIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI5YmVkNzgwZjI0NjQxM2QyMWI2ZmExYmE0ZDBhNjdkMzhkNGQ5OWQzNjAzMDc2MzI5ODg2MGY0MjIxNTFhMTkwIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        },
+        {
+          "resource": "repo://core/data/src/test/java/com/core/data/activityResult/ActivityResultTest.kt#L35-L64",
+          "version": "repo-lines-v1:sha256:1ac16ee13f0d2bc2f16c09a89196eeda59f6a33c2ac39f2299feebf3a7d08d83:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyMGFhOGI5MmJmNWUzNTY0ZTNkMTM4OWU1NjcwNTc4YTIxN2I5ZGIyNzZkZjc4MjQ0YmVmN2ZkZTk5ZjU4MTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcyYTE0Y2Y5MTMwMTI0MWYwNDRlMjc0NDVjNWQyMTRjYzY3OTk4ZTA4NTQzODc2YWM1Njk0NjQ3ZWNiYzcyNTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIwZmJmMGRiYTk5NmY4MmFlNTkwNTg4MTQ2N2UyOTg4NTZkMzkwN2M5YjE3MzhhOTk0NGZjYjZmMWJjMDI1MjcifQ"
+        },
+        {
+          "resource": "repo://core/data/src/test/java/com/core/data/activityResult/ActivityResultTest.kt#L65-L146",
+          "version": "repo-lines-v1:sha256:1078266070fd22bf71be5a56c96740e79c8c3bb7b466cf4fbf5c6fc9b71e8d3b:eyJzZWxlY3RlZExpbmVDb3VudCI6ODIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyYWE0NDAyYmFmZDY4NTUzMmM1YzE0M2FiYWUwNzI1NmY0MDk0OGY3YzlhNjNjYTJjNjEzNDc4NjdjYjhkOWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYyZDYxZmM2NzM0N2Y2MjU5MTU5YTgxZDRmMDUxODc0NmFjZjk5Yzk1MmE0NzAxZjE5MDRlZDk1MmY3OGE1ZDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU4NmQ2NDZjMzY4YzllNzM3NTA4ZjUyNzRkZTAyZTY5MDRiMzMzYTlhZWZmYWE2YzgxZGQ0N2U5Nzg4ZTUyNTAifQ"
+        },
+        {
+          "resource": "repo://core/data/src/testFixtures/java/com/core/data/BaseTest.kt#L27-L54",
+          "version": "repo-lines-v1:sha256:a0afc5128b8136c4ebec52254d3640f34c0be0d7a337985f96a6ea5df4192db7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRmMDhiZTBjMWIyOWFjM2MxMjM2NTFmMDVjNTRjMWFmNzI4OTVmZDE1ODUxNTJkZjBlOGNiNGU0YjFhNGZjZGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ3NjA2OGY0ZTBjMDZhNTk5ZTVhNTM5ZjViMjIzMGJlMDkyZWEwNmRmM2RmYjRjYTMyN2E2ZTVkMmNjYzJmN2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJhYTM2YjdkM2Q4YWZjNTQ2YTFmZjRlMjE4ZTgwNDIyN2RiNmY5ZTc2NWIyMmVkYTZlNGUwY2Q0ZjcwMWM0OWIifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-21T15:20:50.152Z"
+  }
+}

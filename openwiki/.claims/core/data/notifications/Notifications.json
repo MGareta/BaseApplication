@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:25d07389cb23e3942e4c45d668106b3ab9e93a764e930556f6108d38c6080a11",
+  "claims": [
+    {
+      "id": "claim_44029d66f1cd41f3bb6306d1d289a965",
+      "statement": "The data module declares POST_NOTIFICATIONS, and on Android 13+ enableDeviceNotifications requests it through IPermissionManager and returns the resulting PermissionStatus in ApiResult.Success. PermissionManagerImpl delegates the request to IActivityResultManager, maps a grant to Granted, and maps a denial to ShowRationale only when the current activity reports that a rationale should be shown; otherwise it returns Denied.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/AndroidManifest.xml#L10-L10",
+          "version": "repo-lines-v1:sha256:8164ef7aff9df970a1384377f87ab7d2872adc51d9ff1184b530693c34bae44c:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODE2NGVmN2FmZjlkZjk3MGExMzg0Mzc3Zjg3YWI3ZDI4NzJhZGM1MWQ5ZmYxMTg0YjUzMDY5M2MzNGJhZTQ0YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODE2NGVmN2FmZjlkZjk3MGExMzg0Mzc3Zjg3YWI3ZDI4NzJhZGM1MWQ5ZmYxMTg0YjUzMDY5M2MzNGJhZTQ0YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjE3MmU3N2NjMzExMDYwNTVhM2FkNWI2MmFmYzdjYjU4MTA3NWUxOTE1ZmE1MDM0ZTczMGEyZDBhNjgyNzQzMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2M2ODY2Y2FmYTQ1ZWY4ZDg3ZTIyYTcwYWE5ZmU5MjQ0ZjAxZWY4NzEyYjg5M2RmOTFiZDI1NDBjMjNkYzU2NiJ9"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/notifications/manager/NotificationsManagerImpl.kt#L18-L27",
+          "version": "repo-lines-v1:sha256:588692790a2b18e93d062921360f29ff43d3ec6f01176407eedf591c55cbfb39:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYyNWQ4NTgxNzFjODQ0ODViYmY1MjE3MWEwZmU0OWRjZDk1ZGFkN2MwOGViYjc3YTFiNzg3NTExNzFiNzAwZGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJhZmMyY2NkNDk1ZDE5YjExNWY5NTZkZGM2MTMxNDVmYjk2MGMxZTc5NjI1NTc1M2JlYmUxMjZiMzlhNWM1MDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNlMDk0NTNjMThmZDQwMjIxNmY5ZjIyZDc3YTdjMTgyNWRhMGI1MzlkMDYzMmMyOGM4Y2Q4ZTEyMDc3ZDFiN2UifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/permission/manager/PermissionManagerImpl.kt#L27-L51",
+          "version": "repo-lines-v1:sha256:a97c0d7d21f159303ff4488236b06e60c917110805d9a93508e9b60deb682b92:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZiNTRkMjFmMmNhY2NkMThhZDM5YzEzM2NiNzExN2Y3OWMzMDU4Njc4NWZlNjgxOTU2YjU3NjUzZDNlZDhjZGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4NWRhMDc5NTBmNDU5ZDAxYTlkNTk2OGQ1ZjUyYjQ0NjM4OWJmMTM0MjQyZmNmYWQ3OTJjOTE3MjVmNDhiMTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY5MWU4NmRlMzdkYTM2NTg4NTU2M2FhYWI1MDIzZWZiYmJlMzAyNjVlMTNhMjhiZDhmMGIxNzJkYmRlNWZmM2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQwMTM3ZDUxOWY1Zjk4NzlkYjI5YWIwOTAyNTZkMjRlODQ0OGU4ZWQ4ZmFlYzFmYzY3NTRmMzJkMDViOWExMDcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_202c392998b245e0843c5d9764dc16a5",
+      "statement": "areDeviceNotificationsEnabled checks POST_NOTIFICATIONS on Android 13+ and returns that permission state in ApiResult.Success; on earlier Android versions it returns true without querying the permission manager. The concrete hasPermission check uses ActivityCompat.checkSelfPermission with the application context.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/notifications/manager/NotificationsManagerImpl.kt#L29-L41",
+          "version": "repo-lines-v1:sha256:d77b80a6eb629240bffd58e80b35eab10fe929a35e2ebf062c7a0f37f739009a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE3ODczMWNlYmJkNDBhMmI1YzdmNGRkNDhmMjZmM2Y4ZDNmYTkzNmY3YThjOGM4ODZkMzZkOGQyNDg2OWY5NzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZmMGQ3NTk1MGRmMGZmOWEzZWU5NjYzOWRjYzhmZjVlYWVkYjQwZDY4MmJlYTkyNjIyYjUyMGRkODg3ZDkzZTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI0MzczMTczMDc4Njk5ZTVlYWFhN2I4Y2YwMWM3NzVjODQwZjE4MWY3ZDZlMWU0ZWRmODNkZjg0NzliYWVlNmQifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/permission/manager/PermissionManagerImpl.kt#L20-L25",
+          "version": "repo-lines-v1:sha256:70551fa1c3566b0d8a8e5bdf7b93c612d3662bcc9a77e858daefe67c2e7517c7:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmNjYTQwM2YxOTNiYjhkMjJhNzIxNjZhNDk2MWZlZjdhNjBjOWRhMDlmNzIyOGE1MzdhOWEwMmY4YzA2ZWRjZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjQ5ZWM3N2ZkNTZiMTlhMTEzYjc0Y2U1OTY4MWFkZTg0MDBkMTA4NGY1OTA5MjU2MWZhMmE0Y2JhZjJiNGVlOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2M5ZmRiOWIwN2ExZjEzOGRlNzg1ZTZlNjg0NTU3ZjZjZDE0NTc1NmY3MmM4NzI4YzRjMTU5Mjc0MmYxYmNkMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTIwMGUyNmY0YmUzNDVhYWNmNjU2YjI1OWZiOTI2YjYwYTdmY2Y1NzRlOWI2NTdlZmYxMGI0YjFkZTAzZTUyYiJ9"
+        },
+        {
+          "resource": "repo://core/data/src/test/java/com/core/data/notifications/NotificationsManagerTest.kt#L64-L89",
+          "version": "repo-lines-v1:sha256:a759caf6412a432ac5ef5d3fc9eb17c44a0df4635cc2af29f3c17b60905a20d3:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZWFhOTdhYzY4YTk0ZmI4ODI0ZDMzZjllMWFiNmFlZDA5NmE5ODUwNzZmMmEzOGYwNGI0MTViOGQ4NmEwNjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM0OTZiMjRjZmRiNjg4YzgyNjY3YjJiYjcxNjJmOGVlYWRkOTU2MmNjODdkYmUzNGRmMzU2MTY3OGY3YTQ2NTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBlZGQzNDBkOGM0MjU4ZGJiM2Q5ODViMzQzZDNhOWU2NjE1YTM2MDkzYWU5OGY4YTBmNTc0NTAwMzUyYjNhNzIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f0cf5eab72a84d22a97515f804724f72",
+      "statement": "erasedNotificationFromStatusBar finds the first active notification whose tag matches the supplied id, cancels it using that tag and the notification's numeric id, and does nothing when no active notification has that tag.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/notifications/manager/NotificationsManagerImpl.kt#L43-L58",
+          "version": "repo-lines-v1:sha256:f8454f7ba42390d5b689a94ed38ea8c88f8675c5063f2da6f6fff26add461684:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxNzVjMGI0Y2U0YTU2MjA5YzIzYzUxNjAxNTIxNGM3NDJjZWUwYzUzOTc5ZTg0ZTQ1NTcyMmUxYmQxMjBkMDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZmMGQ3NTk1MGRmMGZmOWEzZWU5NjYzOWRjYzhmZjVlYWVkYjQwZDY4MmJlYTkyNjIyYjUyMGRkODg3ZDkzZTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://core/data/src/test/java/com/core/data/notifications/NotificationsManagerTest.kt#L91-L144",
+          "version": "repo-lines-v1:sha256:6cd9a2bbceafb5d03abf5747f0bc9d33280924b9f02c9897b5ebc627039e108b:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmMWVkYjE2YTUwNjEwNzdkNTY0MGUyZGQyNzhmZTdjZGJlNjg3OWE3NmY5ZTU4YzRhOWRjODMxMDhiMTU5YmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZlYzY3OGVmNGEyODhkMjU0OGQ4ZDNhMThlOWY5MzY5ZWU4ZjljZTAxNjUxNTBmYmRiZjQ1NGU0Yzc5OGJlZTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a9c0233507ab4ea4a68471e8b2ab51c5",
+      "statement": "The Hilt notifications module provides INotificationsManager as a singleton and supplies the application context and IPermissionManager to NotificationsManagerImpl.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/notifications/di/NotificationsModule.kt#L13-L26",
+          "version": "repo-lines-v1:sha256:719782bdc42aa2c0fc0b3ce519cde1496a11ffc739ce53392ca64cc8f923e3b6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgwNmMxNWRiNzg5MmJiNmM2NWU5NWVhODczNTczNzQ1YThkYjIzZDQ1NDFiNjE0ZTg1ZDBlMjM3MDA1MWQ3ZjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-21T15:20:50.152Z"
+  }
+}

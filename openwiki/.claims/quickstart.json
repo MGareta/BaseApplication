@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:be8a2b326819976d02bd46827eff6901b6fd09cc0581a0fd26b47c4f643002ae",
+  "claims": [
+    {
+      "id": "claim_b69472a1dd5a466fbcc4cd00f3884884",
+      "statement": "The core dependency build registers the `core.data` and `core.presentation` plugin IDs applied by the respective core module scripts, and the core presentation convention plugin adds `:core:data` as an implementation dependency.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/build.gradle.kts#L1-L2",
+          "version": "repo-lines-v1:sha256:6d4a754781ff6fadd91dbdb5e8e5e5c8063f59064ae829694baccfebfaf930fd:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDQwNDAxMDMxNWJkYmIwZmVhMGZkNmZmMDIxNGQ4YmM5MjFjZTI4MzZkMWNjNmJjYjg4NDlmMzU3NmNmNWE2NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjZjZjQxNGE4NTc5YjZkYjdhMWJlMTdiY2ZmYzM1OWQ4NDM0MjlhNTQ2OTJmMjE2YWM2NmM5MGNhMDY0ZjdjNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWE0NzcwYWEzYTIxNTkxMzUxYTAwYTI1NDA4ODU1NjU0YjA4ZjljYjQzN2FkNWQxOTZiODY0YTE1YzhlOTZiZCJ9"
+        },
+        {
+          "resource": "repo://core/dependencies/build.gradle.kts#L43-L52",
+          "version": "repo-lines-v1:sha256:e8ac501db5489c317a46006043e70923a4377c41c1525a86acb98f231179342b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFjY2ZiNGE1MmQ0ZTFkNzNlMjg1NzMzNTE1OWVjZmVkZmNjMzQ3YjBmNGY2YjIyOWJkYmEzN2FmMzEwOTgxOTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE2MThjMjhkMjI0ZTg5NmI2NDc5ZDViOGU4MmU5NzEyZWVhMzRkMTU0OTA0MjVmNDM1NDE0MWQyMjQ1M2ViMGYifQ"
+        },
+        {
+          "resource": "repo://core/dependencies/src/main/java/com/core/dependencies/plugins/CorePresentationPlugin.kt#L77-L80",
+          "version": "repo-lines-v1:sha256:b0da24053882e00f0c18b150bb2a9013e8989055ffb4d130e921e75ac380860b:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjA1MWUxZDkxZmI1YmNmZWNiMjgzYTVhNmIwYjkyNDA3MmNlNWRjMDU2ZTYxYjE4MDFmMzZiZDJhZjY5ZjZjOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDkzOTA2MWU4NmIyMDlkMzU4MmE5NWRmZmZkZWVjMWQ3ODBlODllMTkzOTI2ZTUwZTBhYmMwNzA4Mzg4NWMwNiJ9"
+        },
+        {
+          "resource": "repo://core/presentation/build.gradle.kts#L1-L2",
+          "version": "repo-lines-v1:sha256:7d0e9b81afd6da4c2796b1dbe114b468a42f41ba95e2085363f6d39d59a4ea0c:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDQwNDAxMDMxNWJkYmIwZmVhMGZkNmZmMDIxNGQ4YmM5MjFjZTI4MzZkMWNjNmJjYjg4NDlmMzU3NmNmNWE2NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzgzNjJlOGMxYzQyNDI5MzUxNDE2ZDg3MTg5YTdlMmU3Y2U3YTIzM2JmNjJkNDNlM2NiNzBkMGZjN2Q3ZDQxYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWE0NzcwYWEzYTIxNTkxMzUxYTAwYTI1NDA4ODU1NjU0YjA4ZjljYjQzN2FkNWQxOTZiODY0YTE1YzhlOTZiZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_14f16042ca9c4068b80ecc23e4daa9ff",
+      "statement": "`CoreApp.onCreate()` initializes `ActivityProvider`; the activity-result manager uses its current activity and activity flow, while the permission manager uses its application context and current activity.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/activityResult/manager/ActivityResultManagerImpl.kt#L18-L50",
+          "version": "repo-lines-v1:sha256:1eb1f733904dc90b4ebd0804ca0aded16601f582c01e1a76be2f60fbf8b8f58f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU3YTVmZmEzZTA5NWRmMDViNmIzMzMzODcxYWJhMWMxYjNlMjVhYjNkYmYxZDQ5MmYxNTRjMmNjMmIxMjJmNTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYxOTQ0Y2FhMGIxNzczYzYxYTc2YTZiYTFjODdjYWRiMTk0YTVkYjdjZGU3NTdjMDhjZmMyYmUxMzUwY2YwYzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY0ZmQ4NzhjNjkwNzZmMjNhOGRhZDZiZDFhOTExYzFlZDViODFlZDdmNmQ1YTE5YTljZmYyNTYwYjExNmY1Y2QifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/permission/manager/PermissionManagerImpl.kt#L13-L53",
+          "version": "repo-lines-v1:sha256:1044c0a521aa483bb2953eef3a203fbc9d570b78fbe025a1372d5b66861a0cc4:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2YTZkNmZiOWFkNjA5MmUxNjIxNjg0YTVmMDBkNTgzNzY2ZDA3NmU2Y2NiMTYzYmU2MjNlYmMxZmIwNzY1MzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3ZTdmOWFhMmRiMmE4OWQzNTZiYWJmYmJmMWFhMDE2ZTU3ZDI0MzZkZmMyZTEyOWFkMDFlMDZkOGQ4ZDVmZGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNlOGM3ZTQ1MGNhYTZjZjhkN2E2ZGM5NDU0N2VkZTY4M2EzOWJmOWNkOTYzNGFhNGI1NWZiZWZjOTFkMTAyNmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc5ODk5ZmI5NWJiZWJjNWZlZWUwOWUyOGMxMGJiODY3ZTFmOTk2N2U1ZTU4YTMzN2QxMmFmNmNjMzZiYmYxMjYifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/utils/ActivityProvider.kt#L23-L45",
+          "version": "repo-lines-v1:sha256:282908f425caef2155ed7254ce839a904a82aed2c7a69b0766f27c4ecfd511ba:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlZjY0MTNhZDQ0OTlmYmU4NzE2MzQ0OTE5MGFhZGYxY2NmZjgwYjZhZDU3OWY2ZWZmYzdjZDYwNDY4MmYyMWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlkYmU0MWYwNWVmZGEzZGE0ZGMwYWY1MzA3YjE0ODA4OWExZDljOGQ2MDliODdiMWE3MWIxYmYzMjg0Nzc1NmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg4NzgwYzlkNjE5MTJkOTI3ZTg3ZWVlMmM1NDYyZDhmMmYxMWRlYmY5MDE2MzRjYmYwNzI1YjdhOTFiZjU1ZDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJjNGQwNmU0MWFlMGJiMDAyNjAzYTRlNjMyMTRjNDZlNDU4Y2QwYTZhYzBjOThiMGM5ODc1MjEwNzI4MjdlODgifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/CoreApp.kt#L5-L10",
+          "version": "repo-lines-v1:sha256:ccfcce287b653698e971796072cc81b4d919f13b15f1b7ed798a9fd60834aeac:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmYyM2UxZTdhMTE1OTRhZTYwNGQ2ZWUwNmQ0Njc2NTc2MjM3ODg0MTZmNDA2YzIzOTAwNjdiMDhlNDk0MzVmMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDNjNzY0OGFmYmYxNjIzMTFmODc2NWUxZWUyMmNjY2JiOWZmYzk1OWZhNDZjNGEzMTRjMTg2ZmExZTEyMWMwYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzc5NGQwMmE4MTIxOTQ0ZDE3NmQyNjVlOWJiOWNjNTlmNmFiODkwYmNhZGY4YWVmZGViZGJiYjRmMmVhODQ0NCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_4d9f0a55f7624f948865e228eadb071a",
+      "statement": "`SessionManagerImpl` maintains session state and emits warning/timeout commands; `BaseActivity` collects those commands, restarts the timeout after user interaction, and its default timeout handler invalidates the session.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/session/manager/SessionManagerImpl.kt#L19-L91",
+          "version": "repo-lines-v1:sha256:277be558dbaf4bac5112a6a2baf8aa7b7be0e1f1dd6110cd1ae980dfb47ff4ed:eyJzZWxlY3RlZExpbmVDb3VudCI6NzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZjN2RlNWFmM2UxMjFlMDhjZDcxODA5YmJhOWVkODc1YWYyZTU4YjYyNDgyNzE3M2NhNjMwOTg3ZTYwYTk5NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRjZjY1YTdmMjEyY2JkNDZjZGJmNWEyOGM2YWZhMzkyZGVhNjk2YTY3NTgyZmM0YjkyODg5ZTE0NzczNWIwNmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE0OWM2NGY4ZDMyOWExMWQ5NzM2N2M1OGYyYjBiNjYzZTg5ZGQ3YjkzMmFmYzg4N2RiOWViN2E5ZTE1MGQ5NDcifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/base/activity/BaseActivity.kt#L169-L188",
+          "version": "repo-lines-v1:sha256:607654dffa62e4e902331ea5f605851083cb5d94eb50c818249b6b7e67db6157:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MjJjNDJjZDE5YzZkMDNkODA4YzQ1MjcyMDU1MjgyNWI3ZWExYzViNDkxYjIxODUxMWNhYzc0MTVjZjlkOWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUyN2QxYTUxOGQ4YjI2MDI2YWFmOTQ0MjQyOWZhOTQ4ZGQ1YmVkY2Y3MzljYjgwYThmMjFhYWFiNzI1MzY2MTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/base/activity/BaseActivity.kt#L85-L95",
+          "version": "repo-lines-v1:sha256:574afcabe30988e35aa9c4ea3b2e34169b866b7cf18e64a6cca80fb2a2c2ccc0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4ZDNhNTgyMmM3YmM4NzIwMTkyYjY0NjAzYzZlNWQ1YTUwNTdkY2JiMWJhMjdhNWJlYzFkNTE1ZjRkNDNkMzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhkYjMzOWMxN2Q0Y2M1NGU3MGM0ZmNmZWNiNjExYmI5ZTdkMzYzZjI1YjE4ZTA5MjNhMWQzMDZjYzk1OTI0ZTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkyZDg3MTc4MDMwNWQ3NDc1MTAzMzViNjU2ZmJmZThiOWEwZmI5OTgzNjhhNTYzNzhkOGUyNDM4MTg3OGNiNTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEzOGI3OWE3ZWQyYjhhMzIzMjUyYzM4NmY1OGM1OGVhOTY3NzMzMTUyZmExY2I1YjU2MGM1MDQzYmU5MWU5MjQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9935f83da10a452fa211e56c8b9f9971",
+      "statement": "`BaseActivity` hosts Navigation3 using the graph manager's back stack and registers navigation entries through the graph factory, so runtime graph and back-stack work routes to core presentation.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/base/activity/BaseActivity.kt#L81-L132",
+          "version": "repo-lines-v1:sha256:5e58cd244ae483945726b7e56e9f082dcd3f5ae82e5471d1b8c30b6aac1b5b24:eyJzZWxlY3RlZExpbmVDb3VudCI6NTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmMzJlNzU1MDgyNDA0ZDE3NGZjNGIxZGJlYzgwOGJmNmRhYjdmYWUxMGUyMzNjOTkyZjhjM2M1YTdhMzk5NTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5NDY3MzhiYTY4NDczMDdjMTg0NmM4MzMwMTAzNTBhMzI5YTMxN2NkOTU5OTk0YzQwYTFiZDkxMTJlZWZjMGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZjNDdhNDQyMGVhM2M0MWNiZmEyMDAyMWIzY2UyMjc3MGI4M2VlNWRkMzg0YjBiZDg0MDFjZjMyN2ZlMmU1MTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlkMTQ5NjZjZjg2ZTUyYjdiZWU2OWZjYTgyNjg0MGZjY2NjZDk5OGMyYTlkMjQ5N2RmODA0MDExYzQxNDRmNGYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7407b243c7584a9db14f78659f7feafa",
+      "statement": "The `:common:navigation` build applies the `feature.presentation` plugin alias, sets namespace `com.common.navigation`, and declares an empty dependencies block.",
+      "evidence": [
+        {
+          "resource": "repo://common/navigation/build.gradle.kts#L1-L9",
+          "version": "repo-lines-v1:sha256:d26dbf4b6b940fffd83baa836ce1e5a28a2f7b2400c1a060754b519e2e801a07:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDQwNDAxMDMxNWJkYmIwZmVhMGZkNmZmMDIxNGQ4YmM5MjFjZTI4MzZkMWNjNmJjYjg4NDlmMzU3NmNmNWE2NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGYzODgyYTY4NjQ4MWMwMThhN2ZkNTBmNzc1M2Q3MjU2MTllZTgzNjUyNjBmNDU4MjUxNDUwOGVmNTJiMTk3YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-21T15:20:50.152Z"
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:7ee317c7153fb089a06ab377b4bdb2c3dba672eba79e96e56a98107f3d91a552",
+  "claims": [
+    {
+      "id": "claim_754477db81fe4d78b9741651c14dcc9c",
+      "statement": "FileManagerImpl stores managed files under the application’s context.filesDir, routing only application/pdf to the documents child directory and other MIME types to filesDir itself. Lookup searches the selected directory for the first file whose basename matches the requested name and returns NoContent on a miss; save appends the MIME-derived extension when available, writes the supplied bytes, and returns an exception if the selected directory cannot be created.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/file/manager/FileManagerImpl.kt#L101-L105",
+          "version": "repo-lines-v1:sha256:517e39df1a87a14b40a061d2c46e393f15944f50eed2ffadad3db110c3e8a90f:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmEwZjY1NzRmZTEwMWIxMzU2YWJhZTZhOTIzYmQ4YmJjNzQyYzBkMDczMGUzNGE1ZDQyYzJmNTVkN2Q4ZjM5OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTUyMmM0MmNkMTljNmQwM2Q4MDhjNDUyNzIwNTUyODI1YjdlYTFjNWI0OTFiMjE4NTExY2FjNzQxNWNmOWQ5YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDYwODNkNTAwZmFkODhlMzlkZDY2YTE1ZGQyNzk1Nzk1MjcyYzUzMDIyZGI5MDA0ODA5N2Y0Njc0NWQxOTIwMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGE0MGZkMTRlMTBlZWNhZTVhZjMxN2U2MDQ3OTMyZjNmNTUzMTM4M2E5NzM3ZWZmNzNjN2MwMDUxYjI4OTQwZSJ9"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/file/manager/FileManagerImpl.kt#L42-L55",
+          "version": "repo-lines-v1:sha256:9e27042147902949219739725c12087802c3ccdb8a5cfa56d697c753fe23d925:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3MGQ4N2JiODAwMDVkZjU5ZmYyZGFkNTVhYTA1NzM1NGMyM2ZiZGY0Mzk4MzllNDdkMmE3Zjk5YWQzNTAyN2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRhYzQ1Nzg0NDhjN2ExNTc4MTcwNzU3NDYzZmUyM2U0MzU0YWRhZTdhZDEyYTI3MDBiZjQ2NzdjMmE4ZWQxNDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI2YThhNzFlM2JmMmQ2MGEzN2EyMzU4ZjM1YWE3YmUwYmE0NTQ1MjQ3NWIzYTlmOTFkYzgzNzM4NmMwNjFlOTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJhZmM1NjZmNTdlM2MwM2JmODU5ZjkwOGVjYzNkYTE0YTI4OWRlMWYwZDcwZjY2M2IyYzE0Yjg2YjlmNTMyNTkifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/file/manager/FileManagerImpl.kt#L57-L68",
+          "version": "repo-lines-v1:sha256:640329418c10e53d8e717147e3beddedbbca578ae9f09f30128f96c4e2f8f450:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMwNTE4ZTg2YzE4NGUzMjBiNGVkZGViNDEwNmZmYWNkZDAzNzY1N2M0MmI5M2MzZDM4Mjc0ODcwMTY1MTAyNmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA1ZjMwMjU3ZWMyNzg2OTMyOGE5YTE5ZDk2YTE4ZmI0NTIxMzFiNTRlZWU2ZGNmY2QxMTY2MzZlZjYzNGM2NWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA3MzdiYTdkNDcyNzk5MTk0MTM1MTAyNTkyYTUyZDhhNTc5M2RhYTFiOTU2MTkyY2QxNmQ1ZGE1ZGRhNDNjZjkifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/file/manager/FileManagerImpl.kt#L90-L123",
+          "version": "repo-lines-v1:sha256:7e81689c009443cebf9a21a1c9d33e2a5ba304ee83399531cfce90b88fc8abe9:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBlNzBhNGIwNjFlNmI0ZWY5MGJjZTg1Y2M2M2RlZDg2ZDI5ZTc5YzhkYzNhZThiYTVjZjUyNWU2ODkzNjQ4M2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImViZWJmMjZmYjgwY2UyYzRiYThiM2EyNjVhN2RlM2Y0MWEwZGQxZDMxYWI5OGNlZmExN2IzMzU1OTg2NzU0M2MifQ"
+        },
+        {
+          "resource": "repo://core/data/src/test/java/com/core/data/file/FileManagerTest.kt#L36-L89",
+          "version": "repo-lines-v1:sha256:984bf1aa2b5a00ab0cd902c9cb86a7c1a5ddf95b6e9c3ade5db2211272caf173:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA0NjhiMDk2MzNiNTlkYWYzZjFlMDMyZTBmYmZjOTY0MWUzNmRlNDM0YmY3YjYwYTMyODU2MGYxOGM3YWIyOTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9952ed026c664e9b8c15968b07535095",
+      "statement": "File lookup and saving check READ_EXTERNAL_STORAGE and WRITE_EXTERNAL_STORAGE respectively, requesting a permission when absent. On Android 13 (TIRAMISU) and later, any non-Granted request result is coerced to Granted; on earlier Android versions only Denied stops the operation, so ShowRationale proceeds. PermissionManagerImpl maps an unsuccessful permission result to ShowRationale when a rationale should be shown and Denied otherwise; the manifest declares the legacy storage permissions through SDK 32 and enables requestLegacyExternalStorage.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/AndroidManifest.xml#L4-L14",
+          "version": "repo-lines-v1:sha256:dc5adc332557a0920c77535a115b5d814dd66373dc6843dc14876dcb2837c0f2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ5MjA1ZTUxOWViOTE1MTVkYmZmYmVjYmM5YzNiZDQwYTcyNmI5ZTkyMDIwOGRmYTMwZDViZDRlODNkZmJjMjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgwYWYxMTgzYmE4ZTA3ZWE0YTYyNDgxMWFiMjA0NzlkZGY1MjM1NzUzZDYwNjhkZWY4MTA0ODdjOGEwMTY1MGMifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/file/manager/FileManagerImpl.kt#L26-L40",
+          "version": "repo-lines-v1:sha256:bca21977fa07a0cc58de5661e089a09d90523c347bf0f94538f9bbc2cc0fcfe2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwMWI4MTMxNjgwM2M3ZmRjM2Q0YmIyY2E4MDY3ZjBlNWU4Yzc3OGQ2OTQ2NzM1ZGQ5ZWVmZDBjZDNmNTVlYzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRhZjFiY2IyY2NmZmJjMTBmYTdlMmVmNTNmMTA1YjljNDcwMjQ4YTdmODdhMzdiY2M5ZDI1NzYyMGEwYmRhYmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAwNTBmZTk2MDU5ZjlmMjJiZDE4NTg0YzdhMWZmOGZhY2I0ZTBiZGMzMGU2MzczYThiNWIxYmU0YjI1NmQ3MTYifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/file/manager/FileManagerImpl.kt#L75-L89",
+          "version": "repo-lines-v1:sha256:69d49f3ac04f54a3e6da9d8e8e3b3661a0f3889079f04fbc3c87fd4db0877ccc:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEyZmI4NDM0MmRkZTQ2NmI2ZWZiZDlhY2EwZGE0MzExMTAyMzVlZGJkOGNkMDMxM2QzZDFkMmQwYjgxZGQ2NDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRhZjFiY2IyY2NmZmJjMTBmYTdlMmVmNTNmMTA1YjljNDcwMjQ4YTdmODdhMzdiY2M5ZDI1NzYyMGEwYmRhYmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAwNTBmZTk2MDU5ZjlmMjJiZDE4NTg0YzdhMWZmOGZhY2I0ZTBiZGMzMGU2MzczYThiNWIxYmU0YjI1NmQ3MTYifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/permission/manager/PermissionManagerImpl.kt#L24-L48",
+          "version": "repo-lines-v1:sha256:c8b99ff801233a01e94d3f4c06c46fa48d509159098f7b9b2229533f85e021da:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMyMDc0NzYwYTljODAyMzM0OWYzYjdmOTI0ZjU1YWExZTcwZTlhMWEzNDM4NDU3MzIyYmU3N2QxOWEzNGNhYTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkxODBhNTNlMGQxZGRiOTBkN2EyMjUwZWEzOTc2MmI0ZmRjM2NiNmQzODNmMmIwNjhhYWQzYjE1ODAxNzRjNWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQwOWRjNWQxZDM0N2I1YjM5Mzc0YzRhODk1ZDUyOTBiMjMwZWY3NTNiY2JiNDczYmI2NGYwMWY4YWIxZTEwZTYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7248e5d3d68045c1ae0d6ed628e8f6e7",
+      "statement": "The data module provides IFileManager as a singleton using the application Context and IPermissionManager. Its FileProvider is non-exported, grants URI permissions, and is configured to expose the files root; FileManagerImpl creates returned content URIs with FileProvider using context.packageName.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/AndroidManifest.xml#L14-L24",
+          "version": "repo-lines-v1:sha256:5937c9044d127b31f7c08231f0d058b4b655a3d13f16892b41623ea93dd6f8c6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4NzUxOGJmZWFmOWZjYjBlZmFmMDJlZjcyMTBmODUxOThiZjAwZDc3MjFiNmJmNThjZGVlZjQyYTYwYjhhNmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdjNjg2NmNhZmE0NWVmOGQ4N2UyMmE3MGFhOWZlOTI0NGYwMWVmODcxMmI4OTNkZjkxYmQyNTQwYzIzZGM1NjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJmMTRhNTFkOGY1NmIxMzI1MGMxNTk0NTQxYmYyZjA5ZjMxNDVkYmU5ZGE4NTkwMDQ1YTA0MmRhMWRhOGIxNDEifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/file/di/FileModule.kt#L17-L27",
+          "version": "repo-lines-v1:sha256:f9a493295d78ab0b4e590ad2815c2c5e666e67f6dc18d5d017f9688b30d2790d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY4Y2M3ZWU4NDQ5ZTdmYTVhNWM2NTViZGE4NWMwMDc3ZGVlYjQzYjk1ODgzNzBmODc0NjkwMWUzYjAzYjEwMjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/file/manager/FileManagerImpl.kt#L125-L136",
+          "version": "repo-lines-v1:sha256:be530ccf14bb747cfb1cd4fa6698cadda169e3048218fdeaa37584263e396ac8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMwNTE4ZTg2YzE4NGUzMjBiNGVkZGViNDEwNmZmYWNkZDAzNzY1N2M0MmI5M2MzZDM4Mjc0ODcwMTY1MTAyNmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRhOWY4NmQyOGU3ODRmOWZkMzFmYjcyZDE1ZjYwY2JjZWFhZmRkNjY5Y2JkNWI2ZGE3ODg4YTAyMzMyMWViYjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/file/manager/FileManagerImpl.kt#L57-L68",
+          "version": "repo-lines-v1:sha256:640329418c10e53d8e717147e3beddedbbca578ae9f09f30128f96c4e2f8f450:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMwNTE4ZTg2YzE4NGUzMjBiNGVkZGViNDEwNmZmYWNkZDAzNzY1N2M0MmI5M2MzZDM4Mjc0ODcwMTY1MTAyNmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA1ZjMwMjU3ZWMyNzg2OTMyOGE5YTE5ZDk2YTE4ZmI0NTIxMzFiNTRlZWU2ZGNmY2QxMTY2MzZlZjYzNGM2NWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA3MzdiYTdkNDcyNzk5MTk0MTM1MTAyNTkyYTUyZDhhNTc5M2RhYTFiOTU2MTkyY2QxNmQ1ZGE1ZGRhNDNjZjkifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/file/model/FileData.kt#L5-L9",
+          "version": "repo-lines-v1:sha256:9e7a93666d0fc769df985ea059532d6d5aa7573f5d184e45874b3cd909bb0d1a:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWU5MTFiYzMxYzJjOWMzM2UxNWIxODUwMWU5YmJhZGFmNmI4YzZhODk0ZjUyOGE4ZjJhNTA4ODEwYzY4ZjczOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmFmYmEwNTI3YzM5NTNjNGI2ZTBlNWI1NzM5YmE4MzYxMmY4MDUzYmNkYzk0NjY3MzAxOTNjZDFkNTkwYjQwOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODczN2U0MDRmNTM5NjI2MjgzM2I2YzU3M2RkZjkwOWQyMDZmZmNjNDFhZDJhNzQ3MDA5YmRhMjA4NjEzYjMxNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://core/data/src/main/res/xml/provider_paths.xml#L1-L6",
+          "version": "repo-lines-v1:sha256:9551cb32f054c72840021e240cf12f064c4a08800396c7cf813b162a599d9663:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDM4ZGZiMDkwZDdiMTkxODI2Njk5MDhhODkxMTg2MzY4ZDRhZjViMDE5YTllNzE2OGU0YzA4YzkyODI3YjU0ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGZkYjljMjk3NjY0YzZmZDE4YzYwOWY4NDEyOGJkYjNjYWViMThmMjIwZTZjNzQ5MzI1NmNiYTRiNmI5Nzc4YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_453e346ae2cb492397f3fac5851b0580",
+      "statement": "DownloadManagerImpl resolves MIME from the URL extension, falling back to the caller’s extension (default pdf), and asks FileManagerImpl to find a local file first. It returns only a successful local lookup directly; every other lookup result leads to a repository download, whose response bytes are passed to saveFile through the result mapping.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/download/manager/DownloadManagerImpl.kt#L17-L55",
+          "version": "repo-lines-v1:sha256:99febd516e575422f26977686b757b62c7c9f540cbe04550d10f4ba511526262:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZhODUxZmE4NTVkYTQxMmVjYjA4ZGZiMTdmZGY1ZTYxZjRhYTdhNjc4OTFkZmE0OWM2NTI1MDYyYzIzMTJhMjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFkZjFjN2Y4ODAyMDc4NDc0ODA1NGExMGEyYjFiNjMzOWZkOTQxMGZjNGJkZDRkNTY5N2RhYzg1OWY1MWFjOTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/download/manager/IDownloadManager.kt#L7-L14",
+          "version": "repo-lines-v1:sha256:326a768d7ea7e31ca665a7f04cc58d0cd461f737be21b0b552a599abc6754b1a:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjMyZjcyODlmMTk1ZWMxOTQ0NGVhOTMzNjFjMmQzZjI5MTE0YWY2NTRjYzI5ZmIzY2M2NDIxNjU3ZjQ5OGZlYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-21T15:20:50.152Z"
+  }
+}

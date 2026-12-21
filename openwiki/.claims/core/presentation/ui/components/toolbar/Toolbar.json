@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:42fde7050c7bd293b5b83402c8d0ef42e9afe3767201644251edd07e97a82e0a",
+  "claims": [
+    {
+      "id": "claim_2a969649f11f44d3b6360a43998e62b3",
+      "statement": "ToolbarComponent receives its scroll behavior separately from its content family. ToolbarFamilyType provides only a single composable for Default or expanded and collapsed composables for Animate, so callers define title, navigation, and action layout inside the supplied content rather than using dedicated ToolbarComponent slots.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/toolbar/ToolbarComponent.kt#L52-L71",
+          "version": "repo-lines-v1:sha256:5ae478bc9e97258ecf68615c8183d9fe4d8dd428d53fb2c3ee7c545dbbc66718:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZiMjE2YjA1ZDA2YjI4ZGIwNDdlMWM3ODBlMjYwYjA4MWFiNDI4OGFmMWM5OGQ1ODE0ZTFhOGQzMDRiNGIyZTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjZmNjMwYTQ4ZjUyNWNjNzJkNDllNzI3MzBhYTA4OWIyYmViMDc1NWZjMTdjZDBmY2U4MGE2ZmU5MzUyYTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY0NTlkNjBjMzdlOGU2NDI1MDNlMDdhZjcwNTk0ZTc3MjBhNGUxNDM1ZDIwZWM2NzFiODBmYTY4ZmM0NzZlZjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjliNzgwOTJjNjRlZTY1YmRmNDEwOWY1NGZmY2RmOTc4Y2E5YTQ3ZmIxZjMwNTk1ZWVlZTNhMDdmZDUwOTNkODIifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/toolbar/model/ToolbarFamily.kt#L8-L16",
+          "version": "repo-lines-v1:sha256:388e77aabd352284ab7dae5e25c0117c97883e85c2b4c92b075f59cdb5d3cce0:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2I2OGMyNGVhZDYzY2RmMWUyZGIzYjZmOTRiNzM0NmVjM2JlMzc0N2Y5MzliNzEwMzNjZTAzN2Y3ZTlmYTM5YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWUwOGY2MmYzMmUyYTAyM2RmOGQ5ODJiMDMxYzFkNjE4MTZiYTBlNDVjMDVlOWU0MGM5N2M0MTg5ZGJhYzE1MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_aed0c219f5404e88a3d3503db887d2bc",
+      "statement": "The toolbar families derive their collapse ranges from different measurements: Default uses its single measured content height as the full collapse distance, while Animate separately measures expanded and collapsed content and uses their height difference; Animate also switches accessibility semantics between the two representations as collapse progresses.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/toolbar/ToolbarComponent.kt#L141-L187",
+          "version": "repo-lines-v1:sha256:0d3830490c34cef5368560b3324747b3afb8ecf537a8d99d128ce6147c17e978:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhZDZjOGVhYTg1M2RmYjcwNzIwNTFhNWY1OTYyOWJiNzZmMDJkMTMzMDQyZjY0MTQzNDNmYTAxOWFiOGU2ZDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk3NDhlOGY1OTc2ZWIwZjIyMDVmM2I4ZmQ3NTU0ZjMyNDRjY2M5ODI4MmU0Y2EwYzM1ZDVlN2ZmMWU0YzJlMDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJhYTU1YjQwZWM5MWQ0NzRmMjdkM2Y3MGExYTQ1ZWUyMWY0M2I5NjAxZWI0YWYzYTRlMTdjN2RjZjE1MDE2NzkifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/toolbar/ToolbarComponent.kt#L241-L315",
+          "version": "repo-lines-v1:sha256:bec287ef006f898f0d7343e49caaf95d3b2f04d8df689918315de8af8e9a8a02:eyJzZWxlY3RlZExpbmVDb3VudCI6NzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJlMDFhODI5Yjg2MjRjNDdhMjFiMGE0NDUxODg0MjdlMWVhYWYzNTk4MDAxZWUzZDc4MzIwYjg5YWYyMzk5MjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMzNTVlNGRlM2QyNzEyOWNiMmQzMTVhNmI3MmMyNDY5MzNiNzUxNDc3MTBjMmZjMjk0ODc0MzNhMmI3MDhlOGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ4YzNmYTE2YzZjODRlMDdkYjgwMjU1MjFjZjEzMDNjODYyODQ0Nzc0OTRiZmQyOWZmYjY2NTVkZTVlN2IwZTkifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/toolbar/ToolbarComponent.kt#L349-L427",
+          "version": "repo-lines-v1:sha256:bc34e011f5388be25e1cf20bbca3fdca8d8cbbc8b947255dc06020c5dd35ceb5:eyJzZWxlY3RlZExpbmVDb3VudCI6NzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUzYjNkMjk1YzY0MjYzNWI0M2YxYmVmMTY5NmExODcyZjFmYzNhYTQxNTQ0MDQ5NDNmNzk4MjAzOTdhNDFlOGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhMjVjZjBjN2U0Zjk3NWFmZWIzYThiYTZhYjc2MGFhZDYwOWRjODc4OWI4MzlkMjA0YjMzMzk0YWM5OWY4YjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVkZTYxODY3ZDlhNjkyYzljNjE0ZjI1MTNjNTExNjgyZGU1ZjIyZDAwMDcyMjdhYTE4MGNmY2FiOWFkYTlmNTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVmNmRkYTBmYTE3MjAyY2JjNTZjNzdjNDllMTNkYjhlYzJiNzg4ZWQxMTA0YzRmMGI0NWQ1NmY2MWFiNmNjYzQifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/toolbar/ToolbarComponent.kt#L73-L112",
+          "version": "repo-lines-v1:sha256:663492c7c33403539f6e0ffa534e064e15d1e0773e07dc8278eaf87890197f7d:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MjJjNDJjZDE5YzZkMDNkODA4YzQ1MjcyMDU1MjgyNWI3ZWExYzViNDkxYjIxODUxMWNhYzc0MTVjZjlkOWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmMWU1NDQ1ZTE3MmIwZDU2YzMyOWYwMDhlYmYxNmJjYzM4N2VhN2MyN2ZmYjU3NmEyYzQ3Y2MzMzM4ZTQwOTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM3ZGIyYTM4MjAwZjkyZjMzNTc0NjY2Zjc4MzE3NzVhMDNkNzJjN2Y4ZTNjMGZiNzZmMjc1MzAyODE3YzQ4NTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQwYWYyODI1MjRiNTg2ODQ5MTU5MDkxZTQ4ZDgxZGE0M2VkMTEyMTQyZTllZWI5M2UwZGYwYzUyMWI3ODk4ZjMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_da528dc830c34a069f5a32f486fc6007",
+      "statement": "Enter-always behavior applies available vertical pre-scroll to the height offset in either direction, updates the offset and content progress during post-scroll, and settles after a nested-scroll fling; its canScroll predicate gates the scroll-event updates.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/toolbar/behavior/ToolbarEnterAlwaysScrollBehavior.kt#L18-L79",
+          "version": "repo-lines-v1:sha256:7f196020fefba97742bd804ee59fcd953220963facb56b693506d187c210baea:eyJzZWxlY3RlZExpbmVDb3VudCI6NjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIxMDkyZmUzMzc5NDcwYjFkY2U5Yjk5OTYxMGIwMzIzZjllY2ViM2Q5YjgzY2M2ZmM0YTE4MmRmYWRlMTgwODIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYyZjIyMjkzMzkxNTY3YzBjY2ZiZDhjOTY0NDc2MjI5NzMwMTg3OWQyOTdkYmUxZGQ5NTc1OTE2MzE0YzNjNjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e480625c221943df85ea237833abf950",
+      "statement": "Exit-until-collapsed behavior applies upward pre-scroll to the toolbar, processes further upward movement and restores the bar from available downward movement during post-scroll, then settles after fling; its canScroll predicate gates scroll-event updates.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/toolbar/behavior/ToolbarExitUntilCollapsedScrollBehavior.kt#L18-L95",
+          "version": "repo-lines-v1:sha256:e213c6df3c50678e8630b68ebc41fe648ba61e8eb7a699e66d3e70a4460dd61b:eyJzZWxlY3RlZExpbmVDb3VudCI6NzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIxMDkyZmUzMzc5NDcwYjFkY2U5Yjk5OTYxMGIwMzIzZjllY2ViM2Q5YjgzY2M2ZmM0YTE4MmRmYWRlMTgwODIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJlNDdmNjhjZjQ5MzUzZWNiYmRmYWYwOTYxZDFhNjI5OTY2ZDM0M2QwYzBlZjZlYWFlMmM0NjljMmQ5NGI3ZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_dd7e422bbeda485ca0dca3dbf27fee46",
+      "statement": "Pinned behavior never changes the toolbar height offset and supplies no snap or fling animation; its nested-scroll callback only maintains content-offset tracking, resetting that offset when downward movement reaches the start.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/toolbar/behavior/ToolbarPinnedScrollBehavior.kt#L15-L43",
+          "version": "repo-lines-v1:sha256:1f31db81f835c71c178de21ba58440e78c83be87ee3c2244215872a16f305262:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3ZGUyOWNmNzIzMzU4Mjc4Nzc4NGE1YTI5OTk2ZWQyNTBkNDlmNWQyNjM5YThiZWY0OThmNjEwZTE2MmNmZGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg3ZDFkMTMyNDQ2YjM2ZjhjMjAwZDczNGRiYWY0YTYzNmM2NzAzY2E5Y2Y3N2I5ZjExNmM5OWY0YjZmYWYzYzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1323c65cdd6d4dc6b1888961ad35c3a4",
+      "statement": "The composable behavior factories create saveable toolbar state by default and expose canScroll; the two collapsing policies default to spring snapping and spline-based decay, while the pinned policy has no animation specs. The shared behavior interface exposes its state, pinning flag, animation specs, and nested-scroll connection.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/toolbar/behavior/base/IToolbarScrollBehavior.kt#L10-L20",
+          "version": "repo-lines-v1:sha256:93e060562757bfdf8135b8b1393a9d6331445d858c9811ad9f4ec1d391c77761:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhNmNiYjRhOTU3M2YzMzkzZjBhOWU0ODg0ODQyNjlmMGJlZjE0MjU2M2U4OTY0NmJjZDE2ZGMxMzRkNmIzZDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc1YTk1MmYwZGRhOWRhZWI0YzQ3ODQxYzBlZDA2ZDNmNzgxMjdhM2I1MjY5MjQzZTA1OWFlMTFjOTg4MTA0NGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJmNzIyZjMxN2Y0NzFiODZmZDUyYmI5MDVhY2QzNGNhYWM5NmY4YTBiNGJkZWZlZTBkNDVmMGEzN2MzMzRmZGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/toolbar/behavior/utils/Utils.kt#L17-L49",
+          "version": "repo-lines-v1:sha256:e741eeddd09da3b336233f5c3b9cdf960795955bc24a6afb7747f53da164f208:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc0OTkzODg3NmEwZjAyYjM4ODJhYjAzZWUwNGE3YmFkYWQwNzdkM2NhMjQ0YmUyZTk4NjkzMzU3MTQ1NTlmZTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhZmJhMDUyN2MzOTUzYzRiNmUwZTViNTczOWJhODM2MTJmODA1M2JjZGM5NDY2NzMwMTkzY2QxZDU5MGI0MDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFkYWExNDdlMmQ2MDY1NDViMmZkNjdkMDc2MGExYmQ3OGIwZTIxYTExNzM5NDFjMWJkMjU2ZDU1ODdlOTU2Y2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/toolbar/state/ToolbarComponentState.kt#L13-L24",
+          "version": "repo-lines-v1:sha256:fe580b41aa11aa7b65dda1cc293fd7ab6268d5b888bc7271f8b096976458dced:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4MGEyZWEyMDliOTM1MjFhYjgzM2I2MmIwYTk4MDA1M2ZhZWJmZGIyMmIzZjk0ZGU1MGU5YzY2MjA2OGUyY2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYzNGE5YzE2YzI3Y2MyZjkwZDZjM2U2Nzg4ZmEyMTI3MGY2Y2EwOTRkZDc2ZWU5YWM0Y2ZlYjNmZjIxYjk3MzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI3ZDZhYmU3YTlmODU4YzE3ZDdmMjExOGZiNjZkNmUwNDM0MDBlMjU3ZDkwNTQ1OGJlNjBjYjVkZGMzMTRkZDAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6fbaba3b86db467f99932e2912fb648b",
+      "statement": "ToolbarComponentState bounds heightOffset between the configured negative limit and zero, tracks measured heights and content offset, and derives collapsed and overlapped fractions; the default saver retains the offset limit, current offset, and content offset.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/toolbar/state/ToolbarComponentState.kt#L27-L87",
+          "version": "repo-lines-v1:sha256:b5433ff12029c5945f051525d4709be5b4bcceb916a2f40854979ee380d1686f:eyJzZWxlY3RlZExpbmVDb3VudCI6NjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0OWMyZjJjODlhOTIxMjk0NDEwMTE5ZmM5YjFjZjRkZTZjZGE4ZDc0YTg2OWZjZjZjNjgyYzZlODA2MDY2NzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU5NmY4Y2IwODNmYTgwMGE0ZGNkMjk2OTcyMmQ3YjkyNjg2YWRkOWViZTM2NTU0OTJmYTY3MmIxYTdjZWQyNDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d1d1a718f9634dc8b492c2b693c17331",
+      "statement": "Non-pinned toolbar layouts add a direct vertical scrollable modifier, while scrolling content must also attach the behavior's nestedScrollConnection to participate in nested-scroll coordination; the component preview demonstrates this separate content wiring.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/toolbar/ToolbarComponent.kt#L189-L203",
+          "version": "repo-lines-v1:sha256:54a6c01b48ba979a9ca877cc42f045ccd695cb2fd749a8a839fc0358b6ef29e4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY1MzA4NTYxMzlmMDg0MTAzMjgzM2NkNzQxM2I4MzQwYTY3ODRiMGI2MjBiNzJlZTU3NDM5YmE0NzNlYzRjMzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU3YjRlMWYxY2FjOWJmZDZmZDBiMzUwODY0ZjY1Yjc5ZTcxZmQ5M2YwZWEyMWUwOTFkNDdkNjNhMTg5MGU1NjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU3MDllMGU0YjNkNWI4NjcyZDgzYTBkODQwMzIxNTBlYjdhMzZmNzc4OGQwNDlhNDRjZDExMWRhYjI0YmFiNmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQxMGZjMmQ4ZmNiMjgyZTJkMWFkODhiNmQzNzhmNzk5MThiN2NjNmFmMmRiZGY5NmI0OWZjNzhhMGUwZWNkMGUifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/toolbar/ToolbarComponent.kt#L416-L430",
+          "version": "repo-lines-v1:sha256:f64eda3c18f8b0dddb42451d1f42f0aa19fb8d628547fa04f5e13a04ba1e93df:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MjJjNDJjZDE5YzZkMDNkODA4YzQ1MjcyMDU1MjgyNWI3ZWExYzViNDkxYjIxODUxMWNhYzc0MTVjZjlkOWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYyMDE0M2I1ZjBlNTIwYzExYmFmMDhmMmU5MzU5YjNmNGRjNjdlYTdjODEyZDMyYmE3Yjg4MGEyYTVjYTIwZGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM0YTA1ZDczYzYzNTM3MTdlZmFiYTY3MzE4OWMzYmEwNzEwYWUyYzNmNzRjZjAzODg1NTkwYTQ5ZjJjMDQ1ZDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAzYTZhNjA2MjNjMTM3ZmU2YjNjMjU3MzM4OTAxNTFhNmU2MGUwMWJkMzgxYWViMDYxY2U2YmI5NDQyZmIxNzgifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/toolbar/ToolbarComponent.kt#L533-L577",
+          "version": "repo-lines-v1:sha256:2adc9feeba077ac71042b7b44e2bef1d60dce21d8336d7aae6ec5f9829e3f592:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyNGNhMjZlMWJjMGFmZDMxMmIyODE4ZDBiYzNiY2U4NTg5MTg4NGIxZmE1NWVjMjg0ZDEwNDU2Zjg0OWE5M2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAzNjNlNTY5OWJmMDkxOGJmMTk3OWI3ZTk5M2NjYTg1OGE1NGM1YTE4YjI3NjgxN2ViY2YxZDE3NGVjMWU0ODMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIzNDA0ZWQ3OTM4NWRkMDgwMjQ2MjU1OTBmMGFlZjVjMmQwNTRiOThhMzRkMGFiYzJkNGIyMDE0MTZhNzg1NzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjExOWU2YjQzNmQxMjU1NzNiNGQ5YTIyMDBjY2I0NDQzYWM5ZDRhZjRjMzAxNzU0NzMwYmJlMDViNzM3YWMzZTIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f9076a9629884b0c90aabc96640932a0",
+      "statement": "The collapsing layouts settle after direct toolbar scrolling ends, and enter-always/exit-until-collapsed settle after nested-scroll flings; settleComponent applies configured decay and may snap a partially collapsed bar to its collapsed limit.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/toolbar/ToolbarComponent.kt#L169-L183",
+          "version": "repo-lines-v1:sha256:b46e0e93bf3c55ecb5e403393c9754c16293e3fde5ecf4b36e4ec549f3a2cd72:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQzNDkzNDY1NTIwMjZhNDc3ZTQzZTIxNjkzNWU5NWRkYTRjNWZmOWI1MmQ0MGY2MDMwZjA5ZTlhZTYyYmYzMWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2MTQyM2U2OTYwNTg4MmQzYjdjZTgyNzcwNWI1OGUzMDQzMjYxZDQwYjcxYmJkZDc3NTIxOGY2MmViYjU3NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEwMjg4ZGNiMjgyNDIxNzM3NTRkYzU1N2UwZmMxYzZlODVhNDI2ZmI5YWNkNDk4MjUzMjBmZjQxYmQ3MjljNzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZmNjE0ZGJjMGY3ZTAzNzU1Yjg4NDVkMjQ1OGY2ZDNlYjMyNWZkOWIyODEzNzU2MGVlYmM2NDMxNGMxZTRmNTQifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/toolbar/ToolbarComponent.kt#L397-L414",
+          "version": "repo-lines-v1:sha256:9aaade364912a013d70a7f93393ff62afa37a5ad077655263d3f1a5ac6a79380:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFmNWUyN2I4NTM0ZTQ3OWFiZjQwMjIwZjE2NTc3NGYzOWExMWIxNGY4ZGYyMGZmYmNiM2FhZWY5NDlkMDJmMDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNiZWU4NmNkMjQxMTEyMmRiYWYxOWYxOGE0ZGNiMzhiOGRiZjE1MzYzNjQxNDY2YjE4ZWU3MDFlMmViNjNlNTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE1NmM5M2VlYzMzMTE2NGJjMWExOTEzNjRhYmQyOTE4MzM0OTI4MWU1NGEyMTM2ODIyMTkzYzA3ZjVmMTRlMDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE3NjFiZjRiZTFiMWZjOTM5NDEyZDdiNjhhY2VkZmUyNjNjMWNiYzIyMjMxMjEyZGYzOTA5YzcyMjljZDE2ZWMifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/toolbar/behavior/ToolbarEnterAlwaysScrollBehavior.kt#L67-L79",
+          "version": "repo-lines-v1:sha256:404b7b4355b576b3f323599f67bda38320a13bb3c95ddbe6559639181ec22343:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZkMmM5NzU2Yzg1NjM2YTgyNjdlMTVkMDg0OGEyZTIxNTVhZWFkNWVjY2E2Yzk4N2EwOTgxZGRjODkzYjBlMWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY1MDIzZTdmY2ZhODU1YmU3ZGM4ODgwMDhjYWY5ZTI3NzAxODllNjY2OWNlMjQzNjIwYmQ3ZjE3MWNkZTkxMGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/toolbar/behavior/ToolbarExitUntilCollapsedScrollBehavior.kt#L83-L95",
+          "version": "repo-lines-v1:sha256:404b7b4355b576b3f323599f67bda38320a13bb3c95ddbe6559639181ec22343:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZkMmM5NzU2Yzg1NjM2YTgyNjdlMTVkMDg0OGEyZTIxNTVhZWFkNWVjY2E2Yzk4N2EwOTgxZGRjODkzYjBlMWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY1MDIzZTdmY2ZhODU1YmU3ZGM4ODgwMDhjYWY5ZTI3NzAxODllNjY2OWNlMjQzNjIwYmQ3ZjE3MWNkZTkxMGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/toolbar/state/utils/Utils.kt#L13-L76",
+          "version": "repo-lines-v1:sha256:f43b38de9cb9ad63ad21b86bad289d47cf7cafeb708d80119eb799f7c353ed03:eyJzZWxlY3RlZExpbmVDb3VudCI6NjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhNWEzMjMwMTg2Njg3MjI5OWY0MDQwNDEyY2E2Yjk4MGEwNjJjOGRhMjk0NGQ3MDU5Y2ExNTRhYTY5OTgzMDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI4ZjVmMzcxOTcwZDY2ZmFlNmU3N2ZmOGFhN2FmMTFhNzA0NzU1ZTRiYmY4MzBmNGZiNjk0YjZhMjhhNDRjMjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5904d23b7e5f4050b0a4b4537ffe4cbe",
+      "statement": "The default toolbar animates its shadow from the theme's border0 dimension to border2 when overlappedFraction is positive, and overlap progress depends on the state height limit and content offset.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/toolbar/ToolbarComponent.kt#L354-L362",
+          "version": "repo-lines-v1:sha256:656a703c97cf41f298ae3dfc0cd1bf668c6abe38efa6474c107878d5dd577a3d:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTc3NGY0ZmFmZGEyNDNjMmUwYTkyZmY0MjNmYmQ1Y2FmMDg0NTA2NWI3N2QzN2RlMTI0ZTU2Y2RlYjUyM2JjMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzUzYTdmY2MyNjVkYjM4ZjYxMmEyMjliNDg5NjUyMTY3ZGRhYzEzNzc4MThkYTgwODZlODBlZDJhZDgxZmQ4MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmFmZWY0YmEyOWY2MTI3NzQ0ZWI2NTM0ZDk0YzFhZDQ5ZDg5M2Q0MGZlYWU3YTgzOTNhZjFiOTFiZmI5MWQ3ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGVlZWNiZmEwMjc4ZmQyYzMxNDliMTVhZjhmZWY5YzA2NjJiZTczMDRlNGQ1ZWIzNDlkZDk2YzliZGU3MjNmNiJ9"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/toolbar/state/ToolbarComponentState.kt#L56-L68",
+          "version": "repo-lines-v1:sha256:de92f05ef54714a1e7887eebb9ca0205a0756dafdeb46e05903e8a0303923899:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MjJjNDJjZDE5YzZkMDNkODA4YzQ1MjcyMDU1MjgyNWI3ZWExYzViNDkxYjIxODUxMWNhYzc0MTVjZjlkOWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MjJjNDJjZDE5YzZkMDNkODA4YzQ1MjcyMDU1MjgyNWI3ZWExYzViNDkxYjIxODUxMWNhYzc0MTVjZjlkOWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjczOGZiMjA2MDNlMjU1NGZjMWVhN2IyODUyNmUwZjJkMWFmMTIwOWQyZTQ5YjY2ZjcwMDUyNDY2NDJmZTFkNmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU2MzU5ZmQ0MWNkMGI1NzQzMzg4MjNhZGMwMzQwYTAyYzJmMjZhMTllNTdlNzNhYTU5YjI1MWI5MThlYmJhMDkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_50f75f8d637444dea0a1400f4b2a2fe3",
+      "statement": "TopNavBarComponent is a separate Material 3 CenterAlignedTopAppBar with a title, an actions list, and optional back and close callbacks; it emits caller actions before the optional close control. It does not accept a toolbar scroll behavior, while its preview attaches pinnedScrollBehavior's nested-scroll connection to the scrolling content.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/toolbar/ToolbarComponent.kt#L52-L71",
+          "version": "repo-lines-v1:sha256:5ae478bc9e97258ecf68615c8183d9fe4d8dd428d53fb2c3ee7c545dbbc66718:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZiMjE2YjA1ZDA2YjI4ZGIwNDdlMWM3ODBlMjYwYjA4MWFiNDI4OGFmMWM5OGQ1ODE0ZTFhOGQzMDRiNGIyZTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjZmNjMwYTQ4ZjUyNWNjNzJkNDllNzI3MzBhYTA4OWIyYmViMDc1NWZjMTdjZDBmY2U4MGE2ZmU5MzUyYTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY0NTlkNjBjMzdlOGU2NDI1MDNlMDdhZjcwNTk0ZTc3MjBhNGUxNDM1ZDIwZWM2NzFiODBmYTY4ZmM0NzZlZjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjliNzgwOTJjNjRlZTY1YmRmNDEwOWY1NGZmY2RmOTc4Y2E5YTQ3ZmIxZjMwNTk1ZWVlZTNhMDdmZDUwOTNkODIifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/topnavbar/TopNavBarComponent.kt#L30-L87",
+          "version": "repo-lines-v1:sha256:d1c919a4ab7d006f3e2226ab80efb3f73073a5c12d036d25264535638ca707f8:eyJzZWxlY3RlZExpbmVDb3VudCI6NTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmNDY3Y2M4ZDFmOTZjZjk0MmVkNGYxZTRkYjhlMjU3NGZjZjVmZDI2NWI2YjFlNWY4NDUwNTJiODYxY2UxODQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIzYjI3MWYxYzA2ZTM0ODFiMDIyM2FlYTY5ZmVkZDgxNTExYmI0YzY4OWRmNmQ3ZjAyMWUyYmUxMGZmOTllOTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkxMjA4YTY3ZmRiZjVkNmFlMGMyZGQyMmVlN2ZjMWExZDJiZWEwMzVmZjllMjA3M2IxNGY3OTllNzFjNTgxYmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEzOTllZDJmNWI4YjQyOGU4NThjNWE2Y2M2YWFmOWE5NDJiNWM1ZTBjNzJkNjg1NDkxYTEyNmZmMmM4ODg0MmUifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/topnavbar/TopNavBarComponent.kt#L95-L131",
+          "version": "repo-lines-v1:sha256:87fbe036ce743e2587a234dd48e0a559f2cbdeb1acb222f816f440a8e92ccb43:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlYWRlM2JlZDRhNjU0YTg4ZmFmMjhiNTFlZjAwODcxMjkzMzAyNzE5MjEzODM1NjMwNWJkM2IzZTlmMzc3NGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE1MmE0YjY0YjI5Y2VlYTQ3YjViZGY0MjMyMWVhMjc4ZjJlNjBlYjJlNGU1MzIyZjE5NjE5ZjJhMGU4ZWU1NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_891424516d8a4e338300a8b706c7e7d9",
+      "statement": "Theme provides LocalPalette, LocalDimensions, and LocalTypographies to its content; toolbar shadow rendering consumes LocalDimensions, TopNavBarComponent consumes palette and typography values, and toolbar content can read the same locals in its own composables.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/toolbar/ToolbarComponent.kt#L354-L362",
+          "version": "repo-lines-v1:sha256:656a703c97cf41f298ae3dfc0cd1bf668c6abe38efa6474c107878d5dd577a3d:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTc3NGY0ZmFmZGEyNDNjMmUwYTkyZmY0MjNmYmQ1Y2FmMDg0NTA2NWI3N2QzN2RlMTI0ZTU2Y2RlYjUyM2JjMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzUzYTdmY2MyNjVkYjM4ZjYxMmEyMjliNDg5NjUyMTY3ZGRhYzEzNzc4MThkYTgwODZlODBlZDJhZDgxZmQ4MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmFmZWY0YmEyOWY2MTI3NzQ0ZWI2NTM0ZDk0YzFhZDQ5ZDg5M2Q0MGZlYWU3YTgzOTNhZjFiOTFiZmI5MWQ3ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGVlZWNiZmEwMjc4ZmQyYzMxNDliMTVhZjhmZWY5YzA2NjJiZTczMDRlNGQ1ZWIzNDlkZDk2YzliZGU3MjNmNiJ9"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/toolbar/ToolbarComponent.kt#L512-L548",
+          "version": "repo-lines-v1:sha256:af8331590a1e437f9b222352b5c63e6b436311cf4bd327f24f4bf993a8e594ba:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE5NjczYWNmNGE1MGZkZTJjMWFmYTcxMDJmMDViMTNlNzNmOWM5MWRkYzIzMWFhMzI1NmM1ZGYxMTRiNDk3NDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJlMmMwYjU2ZmZkNzYxMjI1YTIyZmVmZjg3NTVjY2FjNDY1YjM5NmFjNTUyMGZmMDMyMzdkNGZhZWY0NTZmOTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ5M2I4NzFlOGFiNjRjNTg5NmJjMzgyZjc5MGVmOGQ3OWI5ZDY5YTU4ZDNhNjI0MDA2YjZlMGJlMjkyZDEyNWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVjMjYwNDFhOGNmYWFjYWEzYTU2MjBkMDczODgwM2YyYjBiOTNlOTI5NmExZDI0OWMxNGMxNjBlYTQyYmQwNDEifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/topnavbar/TopNavBarComponent.kt#L38-L88",
+          "version": "repo-lines-v1:sha256:18e06b53c15364893a0e764fde3410544c517298d924a1c589d75ca4cc1cfee7:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc0MGI2YzAwYTA2ODlkODgzMjQ4ZTY4YjkwOTgxYmQ4YTFjNzc5YjRkMTdhYjA1YWU3YTliYWU2YzIxOGU5ZmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ4NzY1YzQ5ZjJiZjgwODhkYjZhY2YxYzA1YjgzNGI2NzNjYzVmZTYwZDk3MjgxODIyYTU0NzUwZjFhZTYzYzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNmYzYxNmUzYjYyODA2ZmM0NDI3OTc2MDU5NTJlMDYyZjE2YTYxZjBiYWI5NGYxMzg4ZjBkOTc4NzFlNzljODUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY1OTZhYzEzMjQzOGRlZjQ1MWI5NTFkMWFiZDU3NDkxZDBmYjFhYWMzMTU3MTk0NTcyZmE2YmQ0OGZmZGQ0YWYifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/theme/Theme.kt#L26-L75",
+          "version": "repo-lines-v1:sha256:dd9f6c04669a95b8cdb03581035a59c8d889f55479b99de526f82c44e92b8d49:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwZmE2MTBiNmQxMjljYmQwMjg3NzlmNDM4NDM2NTdjODg2ZDM3NjRhZWM1MDQ4YjU3OWI0MjU2ZWIyZGFhMzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkZWFjNmM0OGI4NTcxYjZmZTlhY2Y3MzFjMjYzODliZmI2OTczYzU5YjdlNzhkNmE1ZjE2Y2ZiMjRkZTI1NmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhkZjYyMzYzMDNjYzNlOGQ4ODkwNzYwNDAwNTljNWEwNDU5YTViOGUxMmY4ZDdhN2RlMjZiYzI3OTQyOGY1OWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZjMjUwNmNkNjFkYjU4NWIyMTczYWM2ZDJiM2Q5OGE2MjkxMDFlOGU1ODVlZmYyNTA5NzU2ZGZmYjE5NjY3MDIifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-21T15:20:50.152Z"
+  }
+}

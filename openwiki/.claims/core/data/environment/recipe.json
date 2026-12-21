@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:d5caeb5c3915dd593bc6294cf6df2e50e69578ee723e79bda5289cff11734fc4",
+  "claims": [
+    {
+      "id": "claim_daa6d06da02d47f0af5ea8f85b33a8a9",
+      "statement": "Environment is a sealed set of DEV, UAT, and PROD variants; each has a default apiUrl and allows that URL to be overridden.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/environment/model/Environment.kt#L4-L24",
+          "version": "repo-lines-v1:sha256:07074ea28e5984b6186ed2e5a9dcda85ed9772c5444e7cdf6a2a3244cc3ceb54:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjMWU3NDY0OGYzYmM2OTg2MTAwZTRiNzY5ZTYyNjQ2NTQwOGEwMjA3Njc2ZWRjMTRhMjgxODJjZTQxNGYzNmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI0ZTcyZWY5NmQ3ZjM0NDk2YjNkNjU2MDE4NzA1NDQzM2U4Y2VkMmU0OWQ4YWU4NjM0MWExMWU4NTE5YjdhNWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0608f9978be74519a0a0f150c7668a55",
+      "statement": "The Hilt singleton IEnvironmentManager uses a mutable EnvironmentManagerImpl initialized to DEV; tests verify the default and assignments to DEV, UAT, and PROD. The manager implementation selects this value explicitly rather than reading a build variant.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/environment/di/EnvironmentModule.kt#L14-L17",
+          "version": "repo-lines-v1:sha256:bc86daed7c4fa7c88951b6fed24e66a4089a744ddf583ef3c88fe049f189acbf:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzk0Y2RjMGNiNWFmOTZhOGNkZTYzNGQ2MTEwMTc3ZmVjOTIwNzkxYWMyNmFiOTJlZDExMWZjMzczMjYyYzYyZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTNjZGE3YzhkMjRkMzYyOWE5NjE4YzVmMGI0NmI0NTcwYjliZjY3NzU1NzM2NjFiZDUwYjNkY2E1MTE4ZWIzNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/environment/manager/EnvironmentManagerImpl.kt#L5-L7",
+          "version": "repo-lines-v1:sha256:ee6db15060bbce35acb268a1198b243f66732e37aa674e20433d7647192b7e2b:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDI1NDFmYjFjMjViYzIwMDk1YTg5MTM5YWUzZjlkYjgwOGI2ZTRkODg2OGYwZWU4NDE5NmE5Y2QyOTkyZGFiZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTY3MzBjNTIzNDk1NmU3NzY5ZjBkZTk1NjRkZTE1OWQyZGIyMTFkNmJmOWFjZDE0MGNiMjk1ZTA5NTAxODBkZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjFjNDQ1MTQ4MzgyM2FmYTYyOGUwNTIxMGZjZTNmYWZhMWFjMjE0NWQ1NjAxMDc0Y2NlMWE4YzMyMzJjNDBmMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/environment/manager/IEnvironmentManager.kt#L5-L7",
+          "version": "repo-lines-v1:sha256:7d257f15d12ca41d50b876de5721c5108268d1297e4f31e31539b4af3bfe6b55:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjM3NmY4MTQwNmVmMWNmYjgxZDhiNjA5NTlkZGIzOTJmZDJiODQ2M2UzYzJmYzY3OWJkNjI3YTMzY2U1ZGZhOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGVlZGQxOTU1YzkwNjdlY2Q3ZDA4ZTc4NzYwNzgwZThmNGQxYmU5OGU3NDNkNGJiMThkOTJmMjljZTY4ODhkMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjFjNDQ1MTQ4MzgyM2FmYTYyOGUwNTIxMGZjZTNmYWZhMWFjMjE0NWQ1NjAxMDc0Y2NlMWE4YzMyMzJjNDBmMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        },
+        {
+          "resource": "repo://core/data/src/test/java/com/core/data/environment/EnvironmentManagerTest.kt#L18-L42",
+          "version": "repo-lines-v1:sha256:bb7d26438a095b9edf4bd25f423e7521cc46b8e954ba777c7dd25ee2fc504a9a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMyYzlhMmYzYjNjOGM0YTRlNTZhN2IyNTE3ZDFhODhkNmJhYjFlZWJjM2MzZDk2OTVhNTMyNTAzZGQyYzA0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdmZjU0M2QzZTg2ZTZiZWExMGFjODI4ZWQxMTY0YzdmY2YyYzM0MmMzYzE1ZTM0OTk0ZDI4ZjM0OTc5ZWFlNWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM3OTRkMDJhODEyMTk0NGQxNzZkMjY1ZTliYjljYzU5ZjZhYjg5MGJjYWRmOGFlZmRlYmRiYmI0ZjJlYTg0NDQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_57150ab656534bae9df9e3bf4755f91f",
+      "statement": "RetrofitFactory creates a RetrofitBuilder whose Environment overload uses environment.apiUrl as the Retrofit base URL and whose String overload uses the supplied URL; both create the requested service, and tests verify both URL routes.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/network/di/builder/RetrofitBuilder.kt#L14-L45",
+          "version": "repo-lines-v1:sha256:90a43cfaff18d2aa4f69686b99380337468056a3905296ea31f58d1ecf2ab3bf:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRhY2U1MmMzYmUyNjUzZDJmZDExZDQ5N2E4MzRhNmY0M2Q4NjhhN2E0NzE5OTIzZDYyOGM3MGZmYjY2MmZiMWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJkODU0YjJkNjRmODRiODcxNDUwNDM1YjA1YmRkOTM5MzMzNTQxMTZiYThiNzQyYjY4MzVjMTdkMTExZWY0OTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE2ZGY4ODI3NmZhZDVkNmEyZjkxM2UyYzEzZmU2MDhmNGUzNjBiYTUzZTdiNmI0MDI0MGZiYjhkMDllMzA2MGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI3Y2EyMGFkYTY2MmFhZTNhY2UyZWU0ZmJmYmJjMTNlNWNkOTQ1N2YyYWY5OTZhYzNlZjUxMmJiYjUxNmIwNmIifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/network/di/factory/RetrofitFactory.kt#L6-L10",
+          "version": "repo-lines-v1:sha256:6a63d87e6fb814c21cc1d9b48af09346b5b84e2665318581177337caf4c64752:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGUwOWRmMDBiM2EyZGVlMDg0OWZlODk0MDE5YjIzN2JhZmE2ODFhMDY3NDA4YjU1NGI5ZDFhODY4ZDA5Y2Q5NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODlmNTc2ODIwZDc2NmU0MDAwOWYxOGY0YmRkNzhlYzZlNmMzNTJiNDUxYjg1ZTE4MzYzMDZiOTkxYzNkZTUzOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://core/data/src/test/java/com/core/data/network/NetworkTest.kt#L135-L160",
+          "version": "repo-lines-v1:sha256:b4ea53aa7a4c8e573207463940171faac13579b88d196a3bbe37c34b808a4ac0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxYThmYTM1NDU1ODFmYmYyMGI2MGYwMDM5YTc2YTY2NGNmMjVhZTVlYjBmMzNlMzE2M2EyZjIwYTA0MGY0NTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU4ZWFmM2UxZGIyODRmNmE2ZmQ0ZTA2NmFlMmZiNjU0YWU2OGZkZmNmM2U3ZTRkY2E0YzJkZDIxNGE0OWI5ZDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgyZDI0Yjc1NzFkYWU3NjNjMDk0YzhiY2EwYTliYTc5YWNjNzFjMGYwYWQ5MjI4NzFlZmI0Mzg3Mjk0NDMwZTYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f16c3c46f78f4352a216f03d0652c212",
+      "statement": "DownloadNetworkModule passes environmentManager.environment.apiUrl to the RetrofitBuilder String-URL overload when constructing DownloadApiService.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/download/di/DownloadNetworkModule.kt#L14-L26",
+          "version": "repo-lines-v1:sha256:988744c5ea194c6e028e0e01a6c252d13edca6b32440e22d0114200be9577027:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRiODZlN2U5NWFmZGZhOGRkZWQ3NjljNzY3MmVkNDE4MTRmNzJjOGUyZWRlNWYwOTM5NWJmYmY5ZGY2YTFhZmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzNTBkMjZlNzk4YjYwYzFmYzA5OTg5Zjc4MDI4ZDNlYWRmYmNmNzg0MTZlMTljMTMwYWEyYWMxN2Y1YzZmZDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVjYzIxMjEzYzVhYmIyNmExMTRlM2U2OTdhNWM5OGUyNDJmMGMxMzY3NGYwOWMzMjYyOGEyZjVkOGI0MDRlZDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM2Zjg5MjlmZTU4NTVhMmZlNjA2Yjc2OTBlZmI1YzdiYTFmMWFkMzQwOTlkNmVjYzczNmZhYmNhNGYxNDM0MzUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_16a854f62a804c33b00e0fbf09d575f0",
+      "statement": "When a non-empty interceptor list is supplied, RetrofitBuilder adds those interceptors to a new OkHttp client based on the injected client for that Retrofit; tests exercise custom interceptors on both build overloads.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/network/di/builder/RetrofitBuilder.kt#L14-L60",
+          "version": "repo-lines-v1:sha256:9d7cdee5b7e4b551aff1a7ad55b5044bc50929b5d96887c91fdb5ddb0a435739:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRhY2U1MmMzYmUyNjUzZDJmZDExZDQ5N2E4MzRhNmY0M2Q4NjhhN2E0NzE5OTIzZDYyOGM3MGZmYjY2MmZiMWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE2ZGY4ODI3NmZhZDVkNmEyZjkxM2UyYzEzZmU2MDhmNGUzNjBiYTUzZTdiNmI0MDI0MGZiYjhkMDllMzA2MGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://core/data/src/test/java/com/core/data/network/NetworkTest.kt#L163-L207",
+          "version": "repo-lines-v1:sha256:dc5a427a7c1451bdaac1d3f07d19323ff0491d29557f4f01040be8e1460defd0:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRjNDM2ZDgzYjc1YTJlYjEwNmFiZWQ4OWVmNjQ2NDQzNDU0MGQ1OGVkZDBhMTE0ODg5NDNlMThjYThjNDc5ZGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk0OTI4YzY2OGNmNDExYjQ2YjA4ZmI5YmZmYjlmYmJlZWRkMDdkNmUwYWNkYTgxMTJmMzA0YTg3ZjFjNTlhMGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU4ZWFmM2UxZGIyODRmNmE2ZmQ0ZTA2NmFlMmZiNjU0YWU2OGZkZmNmM2U3ZTRkY2E0YzJkZDIxNGE0OWI5ZDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU4ZWFmM2UxZGIyODRmNmE2ZmQ0ZTA2NmFlMmZiNjU0YWU2OGZkZmNmM2U3ZTRkY2E0YzJkZDIxNGE0OWI5ZDAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d97cc28becb042de8a3b6ea93362ba5a",
+      "statement": "NetworkModule provides OkHttpClient as a singleton and selects SSL pinning by comparing the manager's environment to Environment.PROD() when the client is provided; changing the manager afterward does not recreate that singleton client.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/network/di/NetworkModule.kt#L44-L60",
+          "version": "repo-lines-v1:sha256:54b8b12f5b0c2d3f52062f6731420edf160b4c20a1ad1ea9f8ec93dfb7a6ae1a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1ZDAwYmQ1MDQwOWM0MWE3MjUwM2QyYTE3YWY4NjUzYTUyNjkxMDgwZmNlM2ZmOTI4ZWMxNzZjMTE2YjVhZjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3NGJiMzhlOTE5Yzk5YWM4NTBiMWE1OGMzNTI4YzY0ZjU4YjE0MzE0ZWZlMjU4YmVjYzg0NTE1NTI3OGEwNjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM0OGEwNTZjYTBmY2M4MzQyNTQwNTRlMTdkNjFhNGVhMTMxODcyODMxMDhmYTdiNGYxNzMyZjQxNjMyMjU2NGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ2ZjVlNDk0YWY0OGNmZGExNzA1Mzg0ZmU3YjY1ODFkMmRlYzNiOTQ0NzM4MTgwYmZjZWE4NjI1MjdmYTIwODQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_07d0c44090a84152833137181be7ac27",
+      "statement": "Because PROD is a data class whose constructor includes apiUrl, a custom Environment.PROD(apiUrl = ...) is not equal to the default Environment.PROD() used by NetworkModule's pinning check and therefore follows the non-production SSL path.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/environment/model/Environment.kt#L19-L24",
+          "version": "repo-lines-v1:sha256:39975c32004cdf153e8c7bf57339a8fd40496dba8e63e271b99d07fc06987571:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGU2ODg3OWRlNDE3MDRjM2VjYTFmNTJlZjQwMmJlYzYyYWNhYzVjOTFmZGVmZDM2YzVlNzZlZTJhMTJmYzk1MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTc1YTA4ZDdkNzg2Y2UwMmE5OTQ5MDk5MTBhNTBkN2U2YTA1YzU5YTcwNWY1MGZhMDFiMzMyYjUwMjcwNTJhMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/network/di/NetworkModule.kt#L53-L57",
+          "version": "repo-lines-v1:sha256:58c14bddd18d276509470a04c93026d48d3ff0faade123643a6b7c08f47cbb60:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2YzMjM2Y2VmZDMxOGZhNDgwMzgzZTBhZjc3MThiYTUwNTdkMDc2NzhjNDc2ZDI2ZmE4OTIxYTY3NDdkMWE4ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTUyMmM0MmNkMTljNmQwM2Q4MDhjNDUyNzIwNTUyODI1YjdlYTFjNWI0OTFiMjE4NTExY2FjNzQxNWNmOWQ5YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzU5ZmVhMWZkMDMwNTkyOGFlNDdhYmNmZjhmNmUxMjJmMDQ4OGRkYmE5OWI3NTlhZjUyMGM5ZTBmODEzY2Y4OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjQzNDY5ZDYwNGVhYTZjYjZlZmU3MGE0OGUzMjBkZTE3YzU0ZjI4MWVlYmY1ZDU5YmU3M2Y3YTI0NmRhY2UxMiJ9"
+        },
+        {
+          "resource": "repo://core/data/src/test/java/com/core/data/network/NetworkTest.kt#L73-L80",
+          "version": "repo-lines-v1:sha256:8780f36498e6b1d2a3bcb6d2e0cd72f5bec15c40590e587156bbcb70baaece10:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDAwYTE5N2IyMzc0NzI0NmU2M2VmNWVjNzM3NTEyZjI1NDE1ZDBmMDE0YjUyOWE5MjJkNTBlMWRiNDYyNGRkYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGNmMDllYjBjNTc0NGZiOTczMzFiOThmZjNmYmYwNWE2MDJiYTNmN2Y2N2U1ZGE1YmU5MDk1MDMzZjYyNTgyNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZThlYWYzZTFkYjI4NGY2YTZmZDRlMDY2YWUyZmI2NTRhZTY4ZmRmY2YzZTdlNGRjYTRjMmRkMjE0YTQ5YjlkMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjg4YzllZmI3YmRhNmUwZWI4ZTYyOGE1OTFjMTU1MDc4MGIzNmVkOTAzNWRjZjY3MDZjNDc4Njc1MGE3ZGIxYyJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-21T15:20:50.152Z"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:c917c50647cf977bfc461aaba4c33e296e43d7d3e1a90a3f3d17548d9dea2e36",
+  "claims": [
+    {
+      "id": "claim_b0d983d8157e40ee83f6a1c774076f0b",
+      "statement": "BaseViewModel binds CoroutinesUseCaseRunner to viewModelScope. withUseCaseScope launches one coroutine in that scope, invokes loadingUpdater(true) before its try block, launches each suspend Unit block as a child and joins the jobs, then sends caught Exceptions to onError and invokes loadingUpdater(false) followed by onComplete from finally; it does not collect block return values.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/base/viewmodel/BaseViewModel.kt#L21-L23",
+          "version": "repo-lines-v1:sha256:fa2ee73f4c244264af436002beb7be172f866287a9b2afe00d60e54620e67ec2:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTQzNTllZDk2YjVjNmIwN2FhN2MxYTM3ZmZhNzU3MzcxYjBiZDYwODQ2MjY0MjQ2ZDUzNGY4NGFiOGUyZWY0NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDk5OTk5ZjI3YzZjNGUyM2U2YTE4MWM2MTgxNTA0OTJiMDdiMDQ3NjNiZjBiOTUwNmVjNDZhZDYzYWIyZGFhMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjA4Y2QyNDY2NjdhMzIzMDQ5ZDY1NDI3ZDdkZTEzNzU2NDExNmI2YWNiYmE3YTdjMTJlYzJhZTBlYzYxNzA2MCJ9"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/coroutines/CoroutinesUseCaseRunner.kt#L21-L43",
+          "version": "repo-lines-v1:sha256:fbd92ea103992b3555b81db13b440dfc50081af2c5c503a675c3660e199361cf:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwODVkYjZiMzAwNjY4YWI3NWIzM2U3ZmY4OTUwYjA1OTRkMjE5ODdiMGUyOTZiNmU5MDY1ZjZiYTIwNGUwMTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBlMmUyNWIxZmM4MGNiMjYyMDU5MzM4MGJhNzZjOGIxOWRkYzcxM2QyODA0Y2RkMTM3ZmMzYmE3MGZhZGU2ODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU3NzFmNDdlMmExODkxY2JmOTllNGZhYTA3OGM1OTQwYzAxMGIyYWI1NGU3MWVhNGI0NWRiNzgwMmFmNjAzNDgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7cde42fbef574a00b6b9e73bea637117",
+      "statement": "withUseCaseScopeLazily maps returned ApiResult.Success, Error, Exception, and NoContent variants into UiResult state, requires caller-provided UiResult.Error mappings for both error variants, and exposes the mapped value as a StateFlow in the runner scope using WhileSubscribed and an initialValue that defaults to Loading. ApiResult.Error carries an HTTP code and optional response, ApiResult.Exception carries a Throwable, and exceptions thrown by the block or mapping callbacks are not caught and converted by this helper.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/network/model/ApiResult.kt#L3-L18",
+          "version": "repo-lines-v1:sha256:47eeb2c023237da6b3f94587f74cf7043cbcaac5cd0a6c2ca50f3518456fe76b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMzZGM1NzhiYWZkNjkwNDQ0Mzk2YzBiZjgwYjZhOTFkODk0NTI1YjE4M2Y0NDVlMDI4NmJhMDQ3ZWViNmRmN2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE1YWM4YWYzODZlNDY5NTNhNWRkOWEzMDllMjFiMDE0Nzg1MDA4YjUxNjI5MjNkNDIzYjMzNzRjMTA3YjVjM2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoyLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMzNDU3NDE3MDRlNDY1NjA3MjlmNTc4YjAyZDcxYzYzOGM3MzBkMzQ2YmM3NzdlNzAyY2ZlNWJhNTdhYmVjOGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/base/model/UiResult.kt#L3-L10",
+          "version": "repo-lines-v1:sha256:e0d702a55b2b63884f3a0307fa2259a3ea42b9ce47f9f0e8f4dae7f444587961:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODVkMDc1YTQ2NjM1NWFiZmE2MjUyOGZlOGZlOTQxZDExM2VkZGI5Y2I3YWUzNzFjOGUwMzI4OWJiYjE5ZDg2OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTIyNDMwM2E3MTM0OTI2YjExOTI4NzdmMjgzYjVhMGQ0MTIzNTJhN2Q2MWVhMGRmYWY4M2Q3NjBjMmRlYTRlMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjIsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmM5YjkzZTM1ZWJlNGNlYWMxZjMyNzgzNzRhMzI5MTRiZmIwYWRkMTVhNzBmOTRlZDBiNmUwOTBkMDgxZmRjNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/coroutines/CoroutinesUseCaseRunner.kt#L45-L67",
+          "version": "repo-lines-v1:sha256:f511f80fdc38596ff22c41c9874212b77ea1d8683078c5778d64c726711a70fd:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhhMjRlNzk2MjExNTNlODJmZjAxMDA0ZjhjZDVhZDNhMjQwZjc2YjhjNDBjMzliNTQzODM3NmNlMTc3ZGI5YjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJmM2UzN2Y2NzljZDY2NzAyYjcxZjNmOThkN2IyYjYyZTAwMGEzM2FkYjQ4OTE1NDdjNjZhOTJkNDEyNGIxNzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJhYjBjMWUwYWFiNjllNmEyMmNiZjNlOWFmMWQyNjRjMmQ2OWI2NTEwNDc5YWRmMWZjYWY4NzJlNzZjNzA0ZTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5386d7f00e3e410c84d14ad9fea5de2b",
+      "statement": "withUseCaseScopePaging adapts PagingResponse results into a cached Flow<PagingData<ITEM>> through a Pager and PagingSource: success uses the returned data, the request key as prevKey, and a calculated next key from pageId (identity by default); NoContent emits an empty page without a next key; API Error and Exception invoke optional callbacks and return LoadResult.Error with a new generic Exception, while thrown Exceptions are retained. The paging source returns null for refresh keys and key reuse is disabled by default.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/coroutines/CoroutinesUseCaseRunner.kt#L67-L122",
+          "version": "repo-lines-v1:sha256:88f5a23e110510e84196209374d371ec5074084a9ad951ffb5b8405a61f6ef7c:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhhMjRlNzk2MjExNTNlODJmZjAxMDA0ZjhjZDVhZDNhMjQwZjc2YjhjNDBjMzliNTQzODM3NmNlMTc3ZGI5YjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE0NmI2YzQxZTJiNmI2OGJlODk2NjQzMjg3YTdkYzlmYmJjYzk1ZGIyMTI5NjU4OTVkOGNiMTg0ODc3NzhmNWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/list/model/PagingResponse.kt#L3-L3",
+          "version": "repo-lines-v1:sha256:7900bf371ca2a621a7d1b27663e87aa2c8d72ee9742bb366febea953f94b5a0a:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzkwMGJmMzcxY2EyYTYyMWE3ZDFiMjc2NjNlODdhYTJjOGQ3MmVlOTc0MmJiMzY2ZmViZWE5NTNmOTRiNWEwYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzkwMGJmMzcxY2EyYTYyMWE3ZDFiMjc2NjNlODdhYTJjOGQ3MmVlOTc0MmJiMzY2ZmViZWE5NTNmOTRiNWEwYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjIsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTI1MWVjMTY2NDAzYzM2NDM4OGY3ZjViODM3ZDdjOTIxNmM4NjAyOWNiODNiODJlYWIwOGNkMGVlYTY4ZWM4OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_3eb524faa25241f99f904c4e9f90fd0e",
+      "statement": "PagingComponent.kt currently contains only commented-out code and defines no active composable; the runner's paging adapter returns a Flow<PagingData<ITEM>> instead.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/coroutines/CoroutinesUseCaseRunner.kt#L67-L75",
+          "version": "repo-lines-v1:sha256:f4a3cc579e29bce91551c322c5c5e627d98cfde890ee787167ef9969e0d9a474:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGEyNGU3OTYyMTE1M2U4MmZmMDEwMDRmOGNkNWFkM2EyNDBmNzZiOGM0MGMzOWI1NDM4Mzc2Y2UxNzdkYjliNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTAxNzA5MjU3MzQ1OGViOGI2YTY5NjY1NmZlOWE4YzhlOWU2ZGE4OWM0MmQ5MjhhMzI3MTllNDgxY2UwYWNmOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTQ2YjZjNDFlMmI2YjY4YmU4OTY2NDMyODdhN2RjOWZiYmNjOTVkYjIxMjk2NTg5NWQ4Y2IxODQ4Nzc3OGY1YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjgzNjZmOGFkNGE3Y2YwYTU2MDc5YjBmMWExNGQ4OTAyMzBkOTcwMDExY2UwNGQ2ZjNkMzVjMzk0ZjNkYWE2YyJ9"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/list/PagingComponent.kt#L1-L76",
+          "version": "repo-lines-v1:sha256:0ee520cafc90da603e0f601c3a50249a459b74bc6318acd9828c7d50a7a77c80:eyJzZWxlY3RlZExpbmVDb3VudCI6NzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc3MDQ1YWQyMDE2YjYzNWY0MzhlM2IwMGNjOWI5MmEzMTIzMmY0NWFmOWQ4YzEyNzk0ZGJiZWQwMmIxM2Y3ODEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcyMjViMGNjYTIyYTI2YTlmOWQ2MDFhNTZlOWU5ODA2YWZiMjQ3MTI0NzBjMmZkZTdkMDlkNWZiOTE0OThiNmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-21T15:20:50.152Z"
+  }
+}

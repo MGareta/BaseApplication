@@ -1,0 +1,220 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:089d3f599cf3a47ff3e590e69e0e72e5cf8cb3b269c52b2d849ef841f91e654f",
+  "claims": [
+    {
+      "id": "claim_3ad097e7c288476a8d0278f01bc4b46f",
+      "statement": "The Navigation3 factory includes only registered graph keys with destination entries that implement `INavigationGraphBottomNavBar`; `BottomNavBarComponent` sorts them by `order`, separates regular tabs from `isFab` entries, and passes `order` through as collection-item column coordinates.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/navigation3/factory/NavigationGraphFactoryImpl.kt#L111-L115",
+          "version": "repo-lines-v1:sha256:b4d9b38104a6abd8899dc8bc9410d8e2d217b3c26029f59a14bf37889b4a4f49:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTliODc1YTkxYTM1NTNjZjQ3YTBkZjNmNTE3MGJlMDU5MzM0ZDkxY2VhZTc2ZWU5YWVhYzRkZDAwYzQ5NmJlNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzU3NWFhNDUwNTJlMjA2NDA0M2EzMDk1YjM4OGFlNTFkMzA2MjI1NDIxNmU5Mzc5NmVhMjVlZGI4ODc3MTdmMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWU4NjgzNDdmNjU3OTczNTdjMTk1MmE2MzU3MjU1NjQ5ZDM0ZGY3YjFhMTNiZWZjMGE2ZjZkODNmZDAxMzM4MCJ9"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/navigation3/factory/NavigationGraphFactoryImpl.kt#L62-L75",
+          "version": "repo-lines-v1:sha256:89a2842064dcd5932b855f57a0338546e6b62cc1d6f84aa8b6dcace60efa06b3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc4NjVmZWY1OTZkNTRjOTFhNWFkYzFkYjdmMjFmYzdiNWQxNzAyZDZkODdkNWYyZGRiYzNhZDI3YTM4MmYxNTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczN2M3ZmU0MWVkZDk3YzdjZTkyOGM4ZTM2N2Q0MTEzZTYxYTFkODk3NDdhYjcyNWU0ZTA4YjE5NWViNmVkMzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM4NTQ1Nzg3N2RmMDgxMWQ1YTViN2ZjODg0MDM1YmY1MzI4MzI5OGVjZWUzMDFjOTgyZDFkNDEzMTM2N2VhYTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVlMmI5ZTIxZmRjODZmYzJjMmVlNDQ3MjE4NWQ2NzY0NjdiZGQxY2JmMmUyNGI0ZGM2NDRhYjFhYmIzMzI1NDcifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/navigation3/model/graph/type/INavigationGraphBottomNavBar.kt#L8-L19",
+          "version": "repo-lines-v1:sha256:f4274e5d62682d24c404827bddbf705d503160ffef4b0e696413d99b422bafda:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiMDkxZTIzZWZmNTg2NmI5NDFkMWEwMmIwNTE4YTY0OGYxMWZmNDI3OWRjMzIyMjYxMGRmMDEzMjdiMGU1OWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJhOWNlMjY2Y2ZkODJjZGE3M2YzMmI3YmI2ZWJkYjI5Y2RmMDA2N2NiOWI5ZmRhMzMwNGJmN2NhMmM2ZTA5ZjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/bottomnavbar/BottomNavBarComponent.kt#L204-L214",
+          "version": "repo-lines-v1:sha256:2fbb7aaab47ead3d8078e849dd341893fa0dae3f99c01fae6d576dd4bbf5ffd4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhZDZjOGVhYTg1M2RmYjcwNzIwNTFhNWY1OTYyOWJiNzZmMDJkMTMzMDQyZjY0MTQzNDNmYTAxOWFiOGU2ZDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5OWQ4OTRlNjg4YTdhYTU4M2YyM2U1NWY1ZTc3NDEyZmEzMDlmOWQwZjE2NTJmOTQ4ZTVlYjY5NTAxMmQ2NGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVjNjkxMzc2MTdmMTQ5MDc5MzIyMzM5OTRiMjRmM2I4NjRjZmViZmUxMTA1NDY3MGMwMTNjZWQ5YzZmYmI0ZjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFjNTQ5YmZkYTI3NGQwYTY5NzJiODQyNmU1ZGZlODVkMTRiNDllODdjNjllYTBhZDlmNGVlMGEwYjk5ZmI5YjEifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/bottomnavbar/BottomNavBarComponent.kt#L290-L305",
+          "version": "repo-lines-v1:sha256:2bf54ac6b5e08c841069ae8e882924b92e5d860721ea2c872e9c4da6a638267f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyY2E4M2IxZDYyMmZiMTg5ZGU5MTBiMTYyNzUzZjA2ZDA3M2NlMzFkZjBlNDVkNDhiMzUzYjJmOTA3M2VhMWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyMDNhMzI3OGI0ZmYyMDFkNjFmY2NhM2NlMzM5MmQ2YmJjNGIwMDJjMTFkYzE1N2Y4MjY5MmMxZWRkZmRhZjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZmYmMzOTFlMWQxMmZhYjJhMTkxZTM4ZWNiY2E3ZjA5MTU4YjE4OTBhZDE4OWQ5YmJhMWExYjNjYTc2MmU2YWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQwYWYyODI1MjRiNTg2ODQ5MTU5MDkxZTQ4ZDgxZGE0M2VkMTEyMTQyZTllZWI5M2UwZGYwYzUyMWI3ODk4ZjMifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/bottomnavbar/BottomNavBarComponent.kt#L67-L149",
+          "version": "repo-lines-v1:sha256:3016233e91280b8e03185bb8fcba9587dad2353820f6b59f6f98a91877367c48:eyJzZWxlY3RlZExpbmVDb3VudCI6ODMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEwNDU3MWM5Y2E1OTQyOGFjYTk0MjUxNjI4Y2U5Yjg1Y2MxZDNiMWYyMDgyZTZlMDQ2M2I4MTk2Y2VhNTZlNDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MDMyZTk2NGQwOTMyMzUxZTVkMTg1MjY5MjgxYjE3MWEzYTA5YjA4YjI4NmU2NjFlYTQ3MDMyM2M4MmViNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE4ZjBhNzk5YWYzYWU2NTIxNjgwZDU5NzI1ZGVmN2QxOGZmMTBiMDAwZTdkZDBhMzIwZjkyNTU4NDVjNDBhMTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI0YTM2NWE5MGVjMTFlOTA0MzI3NTJjZjkzNzZlYzVlZDM2YjgwYmE1ZThlNjg1NGZjZjk4OTcwZDMwNDQ0NjkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ed94ba9cb68c4bb3a57e46cc3f419f45",
+      "statement": "The component computes its sorted navigation graph list inside a keyless `remember`, so changing the input graph set alone does not recalculate that list during the same composition.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/bottomnavbar/BottomNavBarComponent.kt#L67-L72",
+          "version": "repo-lines-v1:sha256:69d7aa49b17359f31eca1ac22344167678f9606bb0c85bc46d26e309151acfdd:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTA0NTcxYzljYTU5NDI4YWNhOTQyNTE2MjhjZTliODVjYzFkM2IxZjIwODJlNmUwNDYzYjgxOTZjZWE1NmU0NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMThmMGE3OTlhZjNhZTY1MjE2ODBkNTk3MjVkZWY3ZDE4ZmYxMGIwMDBlN2RkMGEzMjBmOTI1NTg0NWM0MGExMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDJlYTQzMGUwNjQzMTkzNzA5ZDQ1YmM2YjU2ZGJiZDQ1NWI2MjA5NzcwY2U4ZDRmNmU4ZjgxZTQxOTk3ZjIyMCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ae72605a80bf44de9aebab2cfd60d58b",
+      "statement": "`BaseActivity` derives the selected graph from the last back-stack destination; the factory resolves a destination class to the first graph containing a matching entry and throws if none matches, while regular tab selection compares each graph with `selectedNavGraph` and FAB entries are styled unselected.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/base/activity/BaseActivity.kt#L142-L161",
+          "version": "repo-lines-v1:sha256:de166dccc56c83e62ca41d93a6a806e9e75e7e78918be29e46ba958171ecfdaf:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZjZTkyOWUxN2YyODJhNzAxYjNiZjFhOGY4ZTIxOGJlOTM4MmI1ZmIyYmFmNjE3ZGNmMTY1Mjk5YmY1NGIxMTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVlYTA4MWMzOTYwMTkwM2RkZmQ3ZjZiNDZlMzQzMWE3YzQyNTNjNzlkNjkxMDJjMzc3MGZhYzE3NmU1ZGY3YzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBmMTNhOTQxNWQ0YWMwZDM0ZGIzNTNkOTQ0NzUwMTVmNTM2ZjkyMzIxZDljY2M1Y2Q3ZGQ4ZDBmMjExYjc3Y2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdmMGExZjU0MTQwNjVhYWRjNGEyOWMxNWU3NDAwOWY2ZDdiYjFmZDc2MWE1NDJkOWMxMWUwODUzMGM4NDBjZGEifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/navigation3/factory/NavigationGraphFactoryImpl.kt#L179-L186",
+          "version": "repo-lines-v1:sha256:f61f5f135d673c5d1b8043cc6020c37f73301b02163278060b2c700cb7dc11cd:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmRlYWYwNDczMWI1Yzc2NTY1Y2QyY2YyZjc5OGMyMDUzMzdjMzZjMmMxMWY4YWI4NGI2MWQ0MjAxYjI3M2M3YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDcwOGViOTk0YTljNTEyODYwZjQzMWFiYzQzMmYxOWMyNjY2ODE2ZGJjYjJkYWUyZDBjZjQzODQ3YWM3M2YxNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/bottomnavbar/BottomNavBarComponent.kt#L181-L203",
+          "version": "repo-lines-v1:sha256:ae1c6cd7c48905935f69f358393af07eb82f19691e603412b872c97611b18225:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzMjYyYzgxMGZhMmNhYzQ4MDMyZTM4MzRkNzYxY2M1MWYwNDI5M2U5N2UxNDMwZTcxZTJhNGZlNTM2YTdkYTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU3YjRlMWYxY2FjOWJmZDZmZDBiMzUwODY0ZjY1Yjc5ZTcxZmQ5M2YwZWEyMWUwOTFkNDdkNjNhMTg5MGU1NjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVhZjFhMWU0ZGY5ZTMwMGJhYmNmMmQwNGU3OTkwODYwMWMxMGNhMjNkNjJiOGUwMzk1NTZjZDdhYTA5NTc2YzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY4NjQyM2IwMDgzZGJkOGRhOWY4ZGMxYzA1OGUyY2Q5MzVkYjY5MDZhMzc5NGEwMGM3MjhjOWZjYTI3N2MyZDUifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/bottomnavbar/BottomNavBarComponent.kt#L253-L267",
+          "version": "repo-lines-v1:sha256:169aede400a3770526d0745417a49c01848662b785ff14b7e9093005c7e53612:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkNmRhYTE5ZjAwNGUwY2I0ZTA3MTZhNjQ0OTg0ZTNhMGI1ZDhjZTg0OWNhMWJlNmJkNWM4YThhNTEyNDk3ZjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY4MWEwN2VkYzUyMWM3NzM1OTQ3ZjIxNzBkYzM5NThhMDhjN2E1NzcyMmNlYjUxNjhkNmEzZTQ1NTljMTg2NzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg2NGFlOWRiZWZiNjdkZTA5ZjU5Y2E4YzUwYWUxZjExZmUzYTg1ZjYxMGFiZjkyMDgzZTA2YWJhNmM3MWU5ZjEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7a667372ece249a599be1c243ce0080b",
+      "statement": "Selecting either a regular tab or FAB expands the bar and invokes the supplied graph-selection callback, but `BaseActivity` currently supplies an empty callback, so its bar does not navigate when an item is clicked.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/base/activity/BaseActivity.kt#L156-L165",
+          "version": "repo-lines-v1:sha256:9a5995dc55834871502ac712950b401ad6a3b93e40beea7c2fddca1695e669c4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjViYWI5NDJkNjAxM2Q5YjZhODMwNDE0ZWI2ODYxNmY2ZjJlMzRlZTZlZGU3ODkzMmI4MTBhMjQ5ZTM2YmExOGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU3YjRlMWYxY2FjOWJmZDZmZDBiMzUwODY0ZjY1Yjc5ZTcxZmQ5M2YwZWEyMWUwOTFkNDdkNjNhMTg5MGU1NjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRlODlhOTI2YWY5ODczOGI3NTk1YjgzOTAyZGYxNDkxNzdhZWE1OWMwYTI1NWJiYzM5NThkZDFiMDA2MjY4NWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUyN2QxYTUxOGQ4YjI2MDI2YWFmOTQ0MjQyOWZhOTQ4ZGQ1YmVkY2Y3MzljYjgwYThmMjFhYWFiNzI1MzY2MTIifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/bottomnavbar/BottomNavBarComponent.kt#L127-L149",
+          "version": "repo-lines-v1:sha256:72a92c9de7149cda68981cd802dcf99b5cce889c455f488ccd325d0ac3121037:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhkYjMzOWMxN2Q0Y2M1NGU3MGM0ZmNmZWNiNjExYmI5ZTdkMzYzZjI1YjE4ZTA5MjNhMWQzMDZjYzk1OTI0ZTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MDMyZTk2NGQwOTMyMzUxZTVkMTg1MjY5MjgxYjE3MWEzYTA5YjA4YjI4NmU2NjFlYTQ3MDMyM2M4MmViNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdiNDE3ZmUyZWM1ZDNmZjg1OTg0OTkyM2U3NDhhMjgxNWUyYzAwMmZhMjU1ZGI4ZTY1MjZjOWJiNGM3MzMwZGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI0YTM2NWE5MGVjMTFlOTA0MzI3NTJjZjkzNzZlYzVlZDM2YjgwYmE1ZThlNjg1NGZjZjk4OTcwZDMwNDQ0NjkifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/bottomnavbar/BottomNavBarComponent.kt#L181-L203",
+          "version": "repo-lines-v1:sha256:ae1c6cd7c48905935f69f358393af07eb82f19691e603412b872c97611b18225:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzMjYyYzgxMGZhMmNhYzQ4MDMyZTM4MzRkNzYxY2M1MWYwNDI5M2U5N2UxNDMwZTcxZTJhNGZlNTM2YTdkYTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU3YjRlMWYxY2FjOWJmZDZmZDBiMzUwODY0ZjY1Yjc5ZTcxZmQ5M2YwZWEyMWUwOTFkNDdkNjNhMTg5MGU1NjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVhZjFhMWU0ZGY5ZTMwMGJhYmNmMmQwNGU3OTkwODYwMWMxMGNhMjNkNjJiOGUwMzk1NTZjZDdhYTA5NTc2YzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY4NjQyM2IwMDgzZGJkOGRhOWY4ZGMxYzA1OGUyY2Q5MzVkYjY5MDZhMzc5NGEwMGM3MjhjOWZjYTI3N2MyZDUifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/bottomnavbar/BottomNavBarComponent.kt#L270-L284",
+          "version": "repo-lines-v1:sha256:0b03b0f205fbe96dc5c5ef483d484211d8e063cce48730c4928bea9a8b1ac04c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhZDZjOGVhYTg1M2RmYjcwNzIwNTFhNWY1OTYyOWJiNzZmMDJkMTMzMDQyZjY0MTQzNDNmYTAxOWFiOGU2ZDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE5MDEzMTJmNTIxZjkyNDA0ZDViMmRmNzYwZWYxYmE3ZTBlY2I3MDM1YzVjMzk0NDEyYzM0N2RmYzlmZDE5MzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgyMzFhNTdhODQzOWExYjFjNjJmMDRjNzkyNzU0OWRhY2I2MmNhYzA5NzVjY2ZmZGY4NjcwZDIwMTAwNGJmYmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdiNzdmMjkyYWUzMWEyY2M1NGM0YjQyZmM2NDgwMTk5Y2ViNzkyYzcxOTNlMDg1OWNmYWVlODhjNDQ5MjZmN2YifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_26f58bbf1df042ecaf92a2375db971d7",
+      "statement": "The bar exposes a one-row accessibility collection; regular items use `Role.Tab`, selected-state semantics, graph-label descriptions, and hidden duplicate label text, while FAB items use `Role.Button`, graph-label descriptions, and no selected state. Collection-item positions use graph order, and the collection column count includes FAB entries.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/bottomnavbar/BottomNavBarComponent.kt#L181-L237",
+          "version": "repo-lines-v1:sha256:e75575dd8adcb25de3dbd07c4f3eefe09988e561fdb498b7e943496aa80f7ecc:eyJzZWxlY3RlZExpbmVDb3VudCI6NTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzMjYyYzgxMGZhMmNhYzQ4MDMyZTM4MzRkNzYxY2M1MWYwNDI5M2U5N2UxNDMwZTcxZTJhNGZlNTM2YTdkYTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MjJjNDJjZDE5YzZkMDNkODA4YzQ1MjcyMDU1MjgyNWI3ZWExYzViNDkxYjIxODUxMWNhYzc0MTVjZjlkOWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVhZjFhMWU0ZGY5ZTMwMGJhYmNmMmQwNGU3OTkwODYwMWMxMGNhMjNkNjJiOGUwMzk1NTZjZDdhYTA5NTc2YzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE5ZTc2MzU1Y2YxMTk5NDgwYzNmOTk4MzZiMTQ4NmM4NDFkODkxZmFhZDkwNGM2MDhlMDkzMDIyZDM3NTdhZWUifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/bottomnavbar/BottomNavBarComponent.kt#L258-L306",
+          "version": "repo-lines-v1:sha256:b7d3bda1267596b2a0ce280f4fa6392a3f293f580f84840649e3bc3ca51a84d4:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiMTdhYTQ3NmIzNjRhYzMwNGZlZTRiNzlmNzhlMDc0MzFhZjljYTcyOTQyMWQ3Yzc2NzUxYjBlNGI5NzRlZGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxMDM0ODFjNTdkMGYwZGMwZjc2Y2QyY2M4YjM2MDRjNGU4Mjk2ZGE0MTIyYWRkMTllODE3NDVkYzdlMzMxYTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ1NzdjODE0NmZhNzk2NmM0YjJiMmE5NjVlM2I3MWQ0YWU1YjVhNzA2MTRiODIwMmRlZDI3OWViZDVmYjhjNjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc3OTNmZWQzOWIxYjNkZDQ3OTZiNTYxZTE4MzYzOGQ0ZjM3MTIxMWRkOTc0MGY0NzU4MmI5YmZjMDA0NGUzYWEifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/bottomnavbar/BottomNavBarComponent.kt#L89-L100",
+          "version": "repo-lines-v1:sha256:463a3e3fd7c3d86f5668d2950a2e7f4a96980436ecef926f1679945c18a7b253:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkMWUyNTk2YzgzOGIwNjExYjQwMzg0ZTRiZmEwOGRiMTMyODgwYzBhZTI0YTM5ODk1MjFlZjQyMjUzZmY3MWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwNjQ3ZTFhYWNiN2Q5NWYwNTU4ZGUyYjkyMzhmZGU0NmY0NDJmNGRiZjQwYzEzZDJjNGUwMjM0Nzk5ZmE1MjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgyOTAzZGM2MjlmOTBiMGM1M2IyMWNmYTZkYTZjNzVkYjE4YWQyZThiYjRjYWJjYmFmYjI3MjFlNjc3YWJlZDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI4NmY1MTg3YTY2Mzk4ZDdjNTU2ZTA2MmRlNDI3MmY2MDMxYWQ4MDNjYmI0ZWU3YTQ2MzdmZDg0MzhhOGZlYWEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_fa7f92fb66b547cabf4d80c4002620b7",
+      "statement": "The regular-tab style is theme-derived: selected items use the accent background, unselected items use the base background, and both use the theme's on-accent content color and border indication; the regular tabs sit in the pill container and FABs are rendered as circular icon buttons.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/bottomnavbar/BottomNavBarComponent.kt#L102-L125",
+          "version": "repo-lines-v1:sha256:c3a5d607acd7c898045c29205d66351050d9e091984e12806034d64c41fd478a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZhMjBhMzkzNmY3ZDgxMmU1OWQ3OTIxZWE4ZTVhNDQ0MjI1Y2ZiM2E3ZTVhN2ExMjg2M2M4NDg4ZTU0NTEzMGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFlZTE1OTgxNzdhOTc5NTdkNTljYzFhNGIyNzI0MzQ1NjkyN2U2ZmE3ZjE1ZWQ3ZWYxZTIzZmEzNzZkYzljYzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAwMDQzZGEzNGYwZTVjYzQzMWY3NGMxZDZkY2Y5MzcxMDNiYTEwOThlYjFhMDhiM2U5MzkzMTdiNDNmNjVmNDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVlZDAzYzBjNDI3NTJlNjI3OThhOTM2OGFjNzU5MTBlZmExMjA3NzI3M2QwYjEyNmVhZGRlYTU4NmE4YmE3ZDIifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/bottomnavbar/BottomNavBarComponent.kt#L254-L278",
+          "version": "repo-lines-v1:sha256:8c950d1be79ecf09cebd3d05f256b88c07627ee522a4cc4e08bdfdb0396e7bd4:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImExYTNjYmZjYmE3ZGRiYjZkMDNlY2EwNmU0ZGM1NTYzZmUwMDFiZDJiYTFiM2UxYzY4YzNiYmM3YjRiYWI0MGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU3YzgzNWExZWFkOGFmNzhlMWZjZTY3NzZhNmJmZjUyNmZkZDZmMDE1NmNlNDE2Yjg3YTUwNThiY2E5MzAxMDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI1NjUwZjI5YzRhZjU0NjFkODZlMDU4YjdjMjY2Mjg1NmNmNDYwOWViNDZkN2Y4MWY3MTYzZGQxYzU4OWMwZGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEzOTg4MjkwMGMyMDY4OGY2OGU4ZjM5YzI1NmI5YzQ5YmMyNjIzNWFkYjNjNTQyZWVjNDk5MTE5NDgyMTllOTYifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/bottomnavbar/model/BottomNavBarStyle.kt#L21-L45",
+          "version": "repo-lines-v1:sha256:06e7f15658bb2ed6a320f71c48bf563786102353481fd17ed254ec1d46ee6229:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3ZWY2MDNlNTA5NWRlMDdmNmZlY2I2YThiNzY0MTY2YWYxNTJiMWFjNDFkNDE0NzljMTZhMmZhYTJkYmRiZTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjNmM2ZjM2Mjk4MDlkZTZhNjBjMzE2MDUwOWIyNjAwOTVkZDVjYWY3YjU1YTk3ODk3YWNkYjg0MDBmYWMyMjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_be778cd1ac5b4d9abea91e731a052997",
+      "statement": "Although `INavigationGraphBottomNavBar` exposes `notificationCount` as a `StateFlow<Int>`, the bottom-bar component does not observe or display that count, so this component does not produce notification badges.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/navigation3/model/graph/type/INavigationGraphBottomNavBar.kt#L14-L18",
+          "version": "repo-lines-v1:sha256:4844506b35474a1fc7f946f987c908f00d9dbb6476f9e796b34c273d58af866b:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjk0NzQ4YjVlMGIzNzQ4YTg0N2IyYzdjYmRhZTc0OTJhYzY2MjYzOWJiNDFmNjViZTRlZWI3NmUwOGNjMDdiYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDI3MjhjMmI0MzZhZWNhYjYyNDA1ODhkMWM3YmVlNjljZTE5MzllZmMxZGZiYjU2MDgzMzVmYjRiYTc3NGUyMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmYzODdjMzk0YTBhZWFlYjY5YWU0YTAyYzllYTE5MzQ1ZGE0NTZmMzI1ZDRhM2M1YWRkOTdjM2RmMDE1YTljYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/bottomnavbar/BottomNavBarComponent.kt#L157-L237",
+          "version": "repo-lines-v1:sha256:83d8fcbb9a27427078710540c0a599e161422ab4115eba41570f74b44f8e2cf2:eyJzZWxlY3RlZExpbmVDb3VudCI6ODEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlMTQwNTllMTVjNDEyMzY0NmI4YzE1M2Y2NzIxOGJhZWIzMDA0NmE0YjRjMGM2ZThkZGVmZGNiNzQ1NjM1NWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MjJjNDJjZDE5YzZkMDNkODA4YzQ1MjcyMDU1MjgyNWI3ZWExYzViNDkxYjIxODUxMWNhYzc0MTVjZjlkOWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYwMzhlN2NmMDYwNzhjNjJiNmNlZGY1NjhkODM4ZjllN2M5ZWY0MGMwOTMzNzQzYjQzZGJiOTJiMWEwMDlhOGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE5ZTc2MzU1Y2YxMTk5NDgwYzNmOTk4MzZiMTQ4NmM4NDFkODkxZmFhZDkwNGM2MDhlMDkzMDIyZDM3NTdhZWUifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/bottomnavbar/BottomNavBarComponent.kt#L244-L306",
+          "version": "repo-lines-v1:sha256:fd7ea189258e8335ae9e3a659727693f7818c9f51e1b4e371d2a5e2ee01e558e:eyJzZWxlY3RlZExpbmVDb3VudCI6NjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlMTQwNTllMTVjNDEyMzY0NmI4YzE1M2Y2NzIxOGJhZWIzMDA0NmE0YjRjMGM2ZThkZGVmZGNiNzQ1NjM1NWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxMDM0ODFjNTdkMGYwZGMwZjc2Y2QyY2M4YjM2MDRjNGU4Mjk2ZGE0MTIyYWRkMTllODE3NDVkYzdlMzMxYTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVlNDMzNDdmMDllYzg1MDA4ZDU0MTEwZGE0YzRhYmIzYjU3OWYxMDEwZDQ4MmYzMDYyYTYwZTFiNWYxN2NmMzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc3OTNmZWQzOWIxYjNkZDQ3OTZiNTYxZTE4MzYzOGQ0ZjM3MTIxMWRkOTc0MGY0NzU4MmI5YmZjMDA0NGUzYWEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_23c959c958044659bd1082b75a047720",
+      "statement": "`BottomNavBarScrollConnection` changes inline state from consumed vertical deltas in `onPostScroll`: direction reversals reset accumulation, threshold crossings toggle the state according to `BottomNavBarInlineBehavior`, and `Never` ignores scrolling. The remembered connection defaults to expanded, `space48`, and `OnScrollDown`; the bar crossfades between expanded and inline presentations.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/bottomnavbar/BottomNavBarComponent.kt#L73-L89",
+          "version": "repo-lines-v1:sha256:66732c220f85422beacc7dc721cbc6fb48fb81cc0bd151a1e68f51dcfcdaa269:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkMWUyNTk2YzgzOGIwNjExYjQwMzg0ZTRiZmEwOGRiMTMyODgwYzBhZTI0YTM5ODk1MjFlZjQyMjUzZmY3MWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI4MGQ5ODJiOWM3NWVlYjNkYWYzZGE2ZGQ0MGQzYjgyYTc0YTBiODQyOTcxZjFjZTExZjk3ZGY5YmM2ZDQ1NmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk0MjA1MjA0YmFkYTdlNzA2ZjhjMjc4ZjRkMDA4Zjk2OGJjZjZkMWFiYjk1ZDhkODAyODczODM5YzQyMjRhODUifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/bottomnavbar/scrollconnection/BottomNavBarScrollConnection.kt#L16-L86",
+          "version": "repo-lines-v1:sha256:4a46353a9518e71e5624f56b43bf4e8b564a4556376012469d83eb865504ef5c:eyJzZWxlY3RlZExpbmVDb3VudCI6NzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlkNTA0ODYxNDQ4MDRiMjM0YWNhODY1MzI3NmI3MWExMDcxY2M4YTQ1OWFjNzBkMDZjMWVlODQ1MzMxOTllZjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/bottomnavbar/scrollconnection/model/BottomNavBarInlineBehavior.kt#L3-L7",
+          "version": "repo-lines-v1:sha256:64bf8cc054b21f956613e8208128b717f6ff51a1e63cc99b3fa3840c33a8da6b:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGRkNWE1OTFiZjA5NzkxYjkwOGEyMmI2ZTEwMzQyYjEzOTUzZmFkNTBjYzQ5MGQ4ZDIzNDdkY2RhZWJjMzZkMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjIsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjhmNjRlNWY2NTAzYmUwMjM1YzE5MThlMGYwMjdjY2UwYzVlMzFlOTMwZjA3ZjY5ZWE5NTcwMWMxMjRhNjk3NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/bottomnavbar/scrollconnection/utils/ComposeUtils.kt#L16-L34",
+          "version": "repo-lines-v1:sha256:236645902953483592ffb3c70e76bbaecf955072b0fcf3b1e337104e2e8ac4b0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJlOGQ5NzlhM2JiNjU4M2YyOWJhYmZlZmJlNGM4YjUwMGMxMDcxOWJjOTc4ODgwNzYyMTlhYWY3NTUzZDAzOGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2MWYxODI5NGZkODg2ZTc1ZTAwODA5YmE2ODhhNzM1OGU0NGZlNzZmYzNmN2IwZTRhYzgyYjgyZTZiNDhmMWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ3MDczZWI2YzYyYmYzN2RhNThjYWMxZmUwMmExZDNjYjJmZWEyZDNhMzY2YzFjM2QzYmQxNmI3OWM4MzI2OWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRhODQzMWVkZWU5OTM5MDhkZjQ3MDdkOTcwMWI4ZTZlZDZlMmZlMDY4OGZhY2ZiNTBkMTEzNTQ2ZWQxOGM3MWIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6d70e37e49204fbf8e35190dff408e71",
+      "statement": "`BaseActivity` owns a remembered bottom-bar connection and provides it through a composition local; the component measures its height into that connection, and `bottomNavBarPadding()` animates content padding to the measured height plus its default extra gap.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/base/activity/BaseActivity.kt#L99-L109",
+          "version": "repo-lines-v1:sha256:8c9588d625d7ffacb0fe2e3389c52c029d74f318a27e2c3de4e0d7443da003ea:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNiMjliMjM1N2FlMzgzZWVlODE3ZjAwYTVmZjFjOGEwZjRmMzlmMGExY2MzMTMyMzQ3YmY3ZTMyOTNjMDhjOWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3YzAyZTYyNDYyNWU1MTVkYzVhNGRkYjcwYzFmOTQ0ZTM0MTc4OGY4ZThmYWI1NjUyOTZjNTk0NTE3ZThmYmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEzOGI3OWE3ZWQyYjhhMzIzMjUyYzM4NmY1OGM1OGVhOTY3NzMzMTUyZmExY2I1YjU2MGM1MDQzYmU5MWU5MjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhkN2VlMzgyNTkzYjFjMWEwMjlmYmM3ZWJjMThmNDlhYmZlN2U2NDQwNGYxMzY5NGYzOTY5NDcyOTc0YzYwNzYifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/bottomnavbar/BottomNavBarComponent.kt#L75-L80",
+          "version": "repo-lines-v1:sha256:6057c361c2d212b30800fed55469ebcc63361b70fb3d43837a4387911638ff76:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjg0ZDhmNjRiOGIzN2RmYjliNmI4ZDk5Mjk2ZDU1MWMwZjc2MDQ3NDMwZjAwZTk5OTIzMjMzYzI4ZDgwOGQxNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzgxMGY3N2M5YTdlNjE5ZTUxNDdmZTExNDEwMjc5MjE1NTdkODQ0NzViOGZjOGY3ZjI0YjgzOWQ4YjNlN2FlZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGY1MTk0ODgyMGRmMDgyMTYwZWMxYWNhMTkxMDY4MDRhOTM5MGQxNTkxMDUwM2Q1MTIxZTRlZjQ5NjY2MGY5NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjg5ZTM1YmYyZjE3YzU5MjE1MWE3MmQ2ZjlhZjUxMzkxMTRmZTA4ZGM4ZjNjMzExMDVmNDNhNDAwYWNhNjQ0OSJ9"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/bottomnavbar/scrollconnection/utils/ComposeUtils.kt#L40-L51",
+          "version": "repo-lines-v1:sha256:e44a7f8ca53d8b309f070e67f366163df898d07e63fbd54cd566dec2e6c7879b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgwY2UyNjU5NmQ2MTEwMjk3NWZkMDI0ZTgzYzQyMWI3YzJmNWNlZjNlMWQyN2NkMzJiYTY2YmFmNTE2ODE1ZTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlN2Y1ZmZkZGNlMzFhODQ1NTY4YWQxMTZiNzExOGFiZjZmODM3NzU4OWQ1NzkyZGI5OWJkYzE0YTdiMjAzNGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBiZTg1ODRkMTMyYThmOGQ2M2FlMDk4OGIyM2VlOGFkMTk4NWY4MjZiYjkzMWJjOTY4YTJlODMzZTFkYTI2ZjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d0fc545d38824407a197e1c6361e97ab",
+      "statement": "Scroll-driven inline changes require a consumer to attach the provided connection to a nested-scroll chain: `BaseActivity` provides the connection without attaching it, the component does not install a nested-scroll modifier, the connection reacts in `onPostScroll`, and `bottomNavBarPadding()` only applies padding.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/base/activity/BaseActivity.kt#L99-L110",
+          "version": "repo-lines-v1:sha256:18b7d8e4a41f5c6e0d45250545cb4a51924ba03846a9da29013d78af6e6c4d0f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNiMjliMjM1N2FlMzgzZWVlODE3ZjAwYTVmZjFjOGEwZjRmMzlmMGExY2MzMTMyMzQ3YmY3ZTMyOTNjMDhjOWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhYzEwOGVkMzY3MTY2MWEzMWM1MWNiMzFlNjJkOWZjYWMyNzE0MDEwNzA4NTMyOGIzOWY0MGEzN2Y1OTRiYWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEzOGI3OWE3ZWQyYjhhMzIzMjUyYzM4NmY1OGM1OGVhOTY3NzMzMTUyZmExY2I1YjU2MGM1MDQzYmU5MWU5MjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAzMGY2ZWVmNDY5ODRiMmY5ODc5OGIwYTIwZTllYzY0YjU1YWUzOGQxOTM4NDI1MTE3Yzk3ZGQ3NjBlYzA2YWEifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/bottomnavbar/BottomNavBarComponent.kt#L58-L82",
+          "version": "repo-lines-v1:sha256:177ec471c1655e852ae6c3db84f56725ce6e2f20ee6d565cb6a1830e2077544a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAwZTg1N2I1NTEyNjhmZTZjNTE2ZmU4YzIzM2ZiZGViZjIxMGZjMWU4MDVjZjg2NjY0Y2VkODhmMWFkOWVhN2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQwOTNkY2UwMmZhM2U1YzBiOGMxYzg2YWM2N2U4NzYzZTNhMjQ5YWFhZDAxZjlhOGVkZTJkNjcyNzE1MGJkNzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQxZGE4ZTg2ZjdiMDI5OGM3MWNjZjkxMDU2OTEzYWNiM2JmYzNjMTllZTdlYjU0YTczNzRhNmM2OThhNzE2NjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU2NWYxN2QzN2JlNGI3MzdiZjYwMWVkZjEzYzE1YjVmOGMzZWEwMDVhMzcyODI2OTI0YThmZThlNGM3NGQ2NTgifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/bottomnavbar/scrollconnection/BottomNavBarScrollConnection.kt#L42-L54",
+          "version": "repo-lines-v1:sha256:2bc99cb58483c56371d7946f102e873bb7e04471a1c6e03ac797d7028b56698c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMwMGNmMmZlZmM2M2E4NWFmZDQwNzQ1MDhmM2VjNTZjZjAyYWUyYTFjZTdlYmRlYTU1OWI2YTFiYjI4MTdhNmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJkMGE2ZDQ4ZWM3YzYwODllZTcwMzU5NjkxMGVhMGM1ZWU1YWRhM2I2YjM4NDM4M2M4MGRjODIzZWI2YTIxOWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhmYmMzYWQyMmZjNDE2ZDhjOTYzYzkzNmUzYWQ4M2U0ZGUyZWNlNmM4YzhjN2FjZDkyZWY2MTZjZWNlYjc0NjMifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/bottomnavbar/scrollconnection/utils/ComposeUtils.kt#L40-L51",
+          "version": "repo-lines-v1:sha256:e44a7f8ca53d8b309f070e67f366163df898d07e63fbd54cd566dec2e6c7879b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgwY2UyNjU5NmQ2MTEwMjk3NWZkMDI0ZTgzYzQyMWI3YzJmNWNlZjNlMWQyN2NkMzJiYTY2YmFmNTE2ODE1ZTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlN2Y1ZmZkZGNlMzFhODQ1NTY4YWQxMTZiNzExOGFiZjZmODM3NzU4OWQ1NzkyZGI5OWJkYzE0YTdiMjAzNGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBiZTg1ODRkMTMyYThmOGQ2M2FlMDk4OGIyM2VlOGFkMTk4NWY4MjZiYjkzMWJjOTY4YTJlODMzZTFkYTI2ZjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c1d9d60b68964999aca89c00c19a1277",
+      "statement": "`BaseActivity` renders the bottom bar only when the graph for the current destination implements `INavigationGraphBottomNavBar`, places it at the bottom with navigation-bar insets, and uses a vertical slide transition when the target graph changes.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/base/activity/BaseActivity.kt#L142-L167",
+          "version": "repo-lines-v1:sha256:1c2b8e03960a83811a01279ae0162c8e21c3bd48b87979626aca34868e9c4500:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZjZTkyOWUxN2YyODJhNzAxYjNiZjFhOGY4ZTIxOGJlOTM4MmI1ZmIyYmFmNjE3ZGNmMTY1Mjk5YmY1NGIxMTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhkYjMzOWMxN2Q0Y2M1NGU3MGM0ZmNmZWNiNjExYmI5ZTdkMzYzZjI1YjE4ZTA5MjNhMWQzMDZjYzk1OTI0ZTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBmMTNhOTQxNWQ0YWMwZDM0ZGIzNTNkOTQ0NzUwMTVmNTM2ZjkyMzIxZDljY2M1Y2Q3ZGQ4ZDBmMjExYjc3Y2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZjZThkMTM3ZmE0NGFjNjY0OGIzYTRhNmY1NmY1MGJhYmE2NzczNDE0NWQwNDc0YTRlNTU1Njk3ZmQyNmJlYzgifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-21T15:20:50.152Z"
+  }
+}

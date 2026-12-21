@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:eafdfd7e8734d3df0e840bf3ef35620ceb6c3a51be8b88ebe1ec53645c8e8a58",
+  "claims": [
+    {
+      "id": "claim_c188c637c0664785aab5774a11519edd",
+      "statement": "`AlertComponent` separates presentation family from appearance: it dispatches `AlertFamilyType` to top-trigger, message, or modal renderers, while `AlertStyleType` is resolved independently against the active `LocalPalette`.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/alert/AlertComponent.kt#L47-L84",
+          "version": "repo-lines-v1:sha256:0010399464f928739419303d00cd01a9ecacd99e1c8d884cb2b1aadc29d410e9:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxNWQ1YWQzYjY2NmViYjU3NTFmMWU4OGU2NzViMTk0MTUxMGZlN2ExNWU1NTE3ODlkMGJiYzVjMDYyZDA0OTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkyYTAxZTY0NDcwNjQwOGI2OTQ4MGU5MjJiMDc1ODQwNjBhMDJlYWNlYWE2MGIyY2M2ZWQyNjg0Yjk2NjIyNWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBiZTg1ODRkMTMyYThmOGQ2M2FlMDk4OGIyM2VlOGFkMTk4NWY4MjZiYjkzMWJjOTY4YTJlODMzZTFkYTI2ZjEifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/alert/model/AlertFamily.kt#L7-L19",
+          "version": "repo-lines-v1:sha256:77cba8e28cb5f9dad9cd2be94ca3319b015bc958dd3a15566a792fd4b46a0f0d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgxMzFiZjcyNDdmZDBhOWVlMDEwZTE1NWIwODM5Y2U4Y2FlODFkMzFjZWEyYWY4ZWEyODdkYjI2ZDkxY2YxNDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhhODQ4ZWJhZGFkNzZjNzM4ZjU4ZmI0MDUzNzYzZDQxY2Q1MmJhNzZiM2NlZmE1MDQxZTBkOWJiOGYyNmI0ZmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/alert/model/AlertStyle.kt#L10-L33",
+          "version": "repo-lines-v1:sha256:bb3521f0ae6f00f6f19dc21198659766d1be07f56e933560ba99fa9754ebbce8:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImViMGE4NWM3ODhmMGY1ZGFlZGQ1Y2I5NGVkNjRmYmRhNjkxMzQ3ZTk4OTk5Mjc1NTdkMmM2M2QyM2VhOWQ0NjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImExYTNjYmZjYmE3ZGRiYjZkMDNlY2EwNmU0ZGM1NTYzZmUwMDFiZDJiYTFiM2UxYzY4YzNiYmM3YjRiYWI0MGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRlNjRhZTNkOWIwZTRiYTg0MGRlZGUwY2ZkZGEwNjYxMTllNjVkNTYyMjU4ZDFhN2RlMzEzMjRhOWM1YmZiODEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIyMDU4Y2E2MDM2MjE5NGNkZmE1Y2NiZTU5MDgzY2IzMjQ4MDVjZDkyYjM0MWVhZmM4NjYwNjFkZDRjM2FkMTQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_99411389de914f16aef1613d7776c05e",
+      "statement": "`TopTrigger` and `Modal` render `Dialog`s positioned at the top and bottom of the window respectively; `Message` renders as an inline bordered row.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/alert/AlertComponent.kt#L208-L242",
+          "version": "repo-lines-v1:sha256:1bd59931f219554699e687f6bf7a641a54d11662d972afa04d8418561724412c:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYzZTdkMzU5ZTA3MWIwZmI1NDljNzhlZmNiNTdmZGUwZmZkMzJmZmE3MmQ1NzRlMGJiYWI3ZjVkYTE5OTkwMGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEwMTFiNGI0YzZjOGIyODA4NTBkYjJkNzc4ZTQ1MTQ0ZTg5NjMyMjA5NjBlZjY4MzM3MTRlYjIyMjIxMjI3YzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBiZTg1ODRkMTMyYThmOGQ2M2FlMDk4OGIyM2VlOGFkMTk4NWY4MjZiYjkzMWJjOTY4YTJlODMzZTFkYTI2ZjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIyOWE1Mjk0Y2Q3MmM5OGNkMWE4YTE3ZDIzMmE0NWIwM2JiNGRhNmIzZGFiMDU0NjllM2ZmN2VjMDIwMTgzNjkifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/alert/AlertComponent.kt#L317-L331",
+          "version": "repo-lines-v1:sha256:c8d07bcfa965546d7683c35f72eb6f8e9aafd41650a9e638ca62a2d34f328d52:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIxOWRjNzUwYjhlZjdhNjQ3ODI3NDBlN2QxNjhhMmEzNjc0YjUzNTcyNGZkMjYxYTEyYmRhNjQyZTYyZThkZGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQwMDEwNWUwYTY4NTIxYzNkMzMyNjE1MzkwZTg1OWUzOWNmMjQxMjc0YTdkNzgxZDE5NmEzYWRhMDdiMTBmZDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVjYzMxN2I0YWQwYTI4YjFhNTVlNzhjOTczOWU5YjNmYWIxMWJmODdmMDZiNWI3YzZlZTQ5YmE2N2Y0ZjAxZGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBhMjJjZWU3YTgwZWUxOTgxMDZjZWU2ZGRlNDhhN2EwNGE3MDkxNzdlMjMxZDhjMjI2ZjQxZjYzMmVmZTA3MWEifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/alert/AlertComponent.kt#L97-L110",
+          "version": "repo-lines-v1:sha256:73c72333d059c0a493180d2126f17cda1c58686e47e501f8818fef6a8a7ce5b9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIxOWRjNzUwYjhlZjdhNjQ3ODI3NDBlN2QxNjhhMmEzNjc0YjUzNTcyNGZkMjYxYTEyYmRhNjQyZTYyZThkZGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4NjAxODYyYjIzMjI2ZGM5ZmUwMWQ5NmUyNzA5YjdiYmY4NTllMzI4ODBkODYwMWY5MDdhYThiNmNhMzM1ZGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVjYzMxN2I0YWQwYTI4YjFhNTVlNzhjOTczOWU5YjNmYWIxMWJmODdmMDZiNWI3YzZlZTQ5YmE2N2Y0ZjAxZGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM4NjAxOGVhZGY4NGM3NGZjM2I5NzM0Y2Y3ODczNzgxY2Y3ZDYwMDNiOTYxYTU5MzM1NTc4MGZkZmU1ZTc4NGQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0a9bf9ab1636480ca1cac362aa7679e1",
+      "statement": "The two dialog families send platform dialog dismissal and their explicit `Close`-button click to the same caller-provided `onDismiss`; `Message` exposes no built-in dismiss callback and only offers a caller-provided trailing composable, so visibility and removal remain caller-controlled.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/alert/AlertComponent.kt#L190-L202",
+          "version": "repo-lines-v1:sha256:0b5fee9b226ea69a1c39e9b04ea4faea553a21ae2aab28e3dac2a040b80c3d75:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQzNTI1ZmNiYzhmYmQ5MjU2YTU4NmViOTMzMWViNGRjNGUxYzMzMjZlMjAxNTA5ZjE2N2RiYzc0NTMyYmMyYjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MjJjNDJjZDE5YzZkMDNkODA4YzQ1MjcyMDU1MjgyNWI3ZWExYzViNDkxYjIxODUxMWNhYzc0MTVjZjlkOWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgyNTMzNTMwMDE5YWIzMzNkNzE0OGIxNjU2MTE2NTlmMmQ4MjE3ZDdlOTNhMjgzNjM5N2MxZTlhM2Q2N2RiMjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk3Yjc5OTZkMTY5Yzk0ZmY4NTNhNjUwNmFlOTdlZTc3MjFjNmIyZmQwMmY2Njc0ZTMwMTcyMjU1MDU3MTBmMWQifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/alert/AlertComponent.kt#L208-L306",
+          "version": "repo-lines-v1:sha256:81b51e43be0d40ecf8db3a5309dd12b34ca538eac99ebb51236c4c240893f7af:eyJzZWxlY3RlZExpbmVDb3VudCI6OTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYzZTdkMzU5ZTA3MWIwZmI1NDljNzhlZmNiNTdmZGUwZmZkMzJmZmE3MmQ1NzRlMGJiYWI3ZjVkYTE5OTkwMGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBiZTg1ODRkMTMyYThmOGQ2M2FlMDk4OGIyM2VlOGFkMTk4NWY4MjZiYjkzMWJjOTY4YTJlODMzZTFkYTI2ZjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYyYWU1NTc2YTg0ZTE1YTAwMzBkZTZlZTk0M2EzMzQ4OWNiMmIzOGRjOGI4OTlhMTEwNWJlYTE5NTQ2Nzg5NjIifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/alert/AlertComponent.kt#L317-L320",
+          "version": "repo-lines-v1:sha256:9b3f6dbde4a895b77c32e0ae70dd777d3358000ad5e5687b1a6eaf8fc04acb84:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjE5ZGM3NTBiOGVmN2E2NDc4Mjc0MGU3ZDE2OGEyYTM2NzRiNTM1NzI0ZmQyNjFhMTJiZGE2NDJlNjJlOGRkYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTY4NzIwODEyMmRkZGEwZjIwYWExYTdiNzE5MmE0OTc4YzM1OTI1ZDA4YThmMTc3NzNlNDVlMWYzZTZiOTYyMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWNjMzE3YjRhZDBhMjhiMWE1NWU3OGM5NzM5ZTliM2ZhYjExYmY4N2YwNmI1YjdjNmVlNDliYTY3ZjRmMDFkZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjU2MTZkODFjODY4NzlkMDUzOGE0NGE3YmViZjc3YjU1NmU0YmRjM2EyNDA4ZWQ4OTI4ZjFkOTc4MzI3MmI1NCJ9"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/alert/AlertComponent.kt#L386-L404",
+          "version": "repo-lines-v1:sha256:74f9c3c1acd6a96d70faac9a0fd945d30fc437b470b3eb13abd6fd0f019ce168:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMxNTkyMzA5MTNiMTBjZGU1NDI3Njk2MjBlMzEwN2NmZmU5YWJlZjliZDUxOGIwNTQ4OTJlMzJhODRmYzNkOGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQwMDEwNWUwYTY4NTIxYzNkMzMyNjE1MzkwZTg1OWUzOWNmMjQxMjc0YTdkNzgxZDE5NmEzYWRhMDdiMTBmZDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU1ZjdjY2RmZDJmNDIzNWVkNzc2ZjQ0YzQ3ZjRiMzUxNWM3OWVlMDYwMmVjZmVmOWExYWM3MjEyMTlmNDJjMDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRjNDBmMGQ1OGYzNGExYzBmMjA1YjhkNmE4NzZlY2QzOGM0ZjFkOTE2NjRjMDQ2OTI3ZDMyOWY0MmY4ZDgxMzQifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/alert/AlertComponent.kt#L97-L100",
+          "version": "repo-lines-v1:sha256:9b3f6dbde4a895b77c32e0ae70dd777d3358000ad5e5687b1a6eaf8fc04acb84:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjE5ZGM3NTBiOGVmN2E2NDc4Mjc0MGU3ZDE2OGEyYTM2NzRiNTM1NzI0ZmQyNjFhMTJiZGE2NDJlNjJlOGRkYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTY4NzIwODEyMmRkZGEwZjIwYWExYTdiNzE5MmE0OTc4YzM1OTI1ZDA4YThmMTc3NzNlNDVlMWYzZTZiOTYyMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWNjMzE3YjRhZDBhMjhiMWE1NWU3OGM5NzM5ZTliM2ZhYjExYmY4N2YwNmI1YjdjNmVlNDliYTY3ZjRmMDFkZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjU2MTZkODFjODY4NzlkMDUzOGE0NGE3YmViZjc3YjU1NmU0YmRjM2EyNDA4ZWQ4OTI4ZjFkOTc4MzI3MmI1NCJ9"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/alert/model/AlertFamily.kt#L7-L19",
+          "version": "repo-lines-v1:sha256:77cba8e28cb5f9dad9cd2be94ca3319b015bc958dd3a15566a792fd4b46a0f0d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgxMzFiZjcyNDdmZDBhOWVlMDEwZTE1NWIwODM5Y2U4Y2FlODFkMzFjZWEyYWY4ZWEyODdkYjI2ZDkxY2YxNDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhhODQ4ZWJhZGFkNzZjNzM4ZjU4ZmI0MDUzNzYzZDQxY2Q1MmJhNzZiM2NlZmE1MDQxZTBkOWJiOGYyNmI0ZmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c359c50d4a2643c39ec1e63064ac8cc8",
+      "statement": "`AlertComponent` requires a title but accepts nullable text and content; each family invokes content after its textual body, while only `Message` has a trailing composable rendered after its body column.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/alert/AlertComponent.kt#L164-L190",
+          "version": "repo-lines-v1:sha256:3f55705fbdaed2bf4115d0f6f810262aac7288839c4e490b818c67813e612828:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxYWM3YmEzNmE2ZjhkMjRkOTk3MTYyMGM0ZDFhYjc0MDQwMDY5MjhmYmYwYzQwZWQxNzVkNjBmYmQ2MTBlZDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQzNTI1ZmNiYzhmYmQ5MjU2YTU4NmViOTMzMWViNGRjNGUxYzMzMjZlMjAxNTA5ZjE2N2RiYzc0NTMyYmMyYjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM4ZDU0YjZhMDFhODkwZDMwYzI5ZTE3MDI4ODQ0NTM4MzE1MDhhNmVjMmUyYjRiZTc5MzZkYzY3M2VhNzc5YWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE5NDYxODJlOTQyOTM0MWE0N2M1YTMzNWVkZTc2N2U0MzRkZjAwMWI3ODUwOGZlMThkMTI1MGFiMDZkYTY0MDUifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/alert/AlertComponent.kt#L286-L306",
+          "version": "repo-lines-v1:sha256:22925f04de66c777d895ff60006960b51a194d51daddc7a7bfe27c5f1399d570:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEyMDk4NmU3OGE4YmRlMDVhNTczMWJiNjZiNWFmZDU2MDRiMDgzYzNjNGVhZjgyZDg2MjUyMTBmMDQ1OWFmN2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYyYWU1NTc2YTg0ZTE1YTAwMzBkZTZlZTk0M2EzMzQ4OWNiMmIzOGRjOGI4OTlhMTEwNWJlYTE5NTQ2Nzg5NjIifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/alert/AlertComponent.kt#L405-L430",
+          "version": "repo-lines-v1:sha256:55bc2cf2e702d57cab2d2eff1f2633f772a6a2f37e4f53be8527bb720584b5ba:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjNjQ3OWNjMjMwNDQwZmQ0MWU4MjI0MjE4Njc5Njk4NTU5ZDI4OTNiZDY3YjQzODBhZmFiODExYjM4YTU1YWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBkNWRjNWRiMDI5MDZjYjYwZWFiYjlkOTU0NWYyMzhhNDQ1ZGIzZWMyNzU0YjU3MTc2ZGM2NTY0ODUxMTQxMzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQyMTRiMGJiZDM4MDAzZDg3OTNkYjhkYjZkZDQ1NzhlZTE3MWIyZWMyZGQ4MjI1ZmRkMjM3NTRiOGE3ZGJkZWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZjZThkMTM3ZmE0NGFjNjY0OGIzYTRhNmY1NmY1MGJhYmE2NzczNDE0NWQwNDc0YTRlNTU1Njk3ZmQyNmJlYzgifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/alert/AlertComponent.kt#L47-L54",
+          "version": "repo-lines-v1:sha256:fcaf6772197be16e63ce0afbc31a5f227ba033c4f73b0362a6c12b51fa0e0978:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTE1ZDVhZDNiNjY2ZWJiNTc1MWYxZTg4ZTY3NWIxOTQxNTEwZmU3YTE1ZTU1MTc4OWQwYmJjNWMwNjJkMDQ5MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2YxNjNmNzc4NmM0MmNhODg5MjcwZjc1M2E3ODA2MjY0MjZjMDNmOTczYTA1YWRlYWVkZDRmYTRkMjcwZjBkNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTJhMDFlNjQ0NzA2NDA4YjY5NDgwZTkyMmIwNzU4NDA2MGEwMmVhY2VhYTYwYjJjYzZlZDI2ODRiOTY2MjI1ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTYxY2Q1OGQ0MjZlMjRmMDk4ZTYyMzY1YTg1ZmRmNTQ1OGM1MjczNTlmYjYwYjgzNTQ2Y2RiZDUwZDNiMzczYSJ9"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/alert/model/AlertFamily.kt#L9-L17",
+          "version": "repo-lines-v1:sha256:0c16bb07a0c29b5854b9077faeefbc4713196e8b8f33d583a17c9cbb1bf3033e:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNThhYmYzZjg4NDcyNTY4NDA5Yzg1MDBiMzNhMzk4ODUyZmY0YTlhYzBhOWQ4MGZiNjE5YzE2ZjJmYzY2OGZjZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNThhYmYzZjg4NDcyNTY4NDA5Yzg1MDBiMzNhMzk4ODUyZmY0YTlhYzBhOWQ4MGZiNjE5YzE2ZjJmYzY2OGZjZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDJjOGE0NWM0YzNhZTI2Mjk1OWE4OWJhMTRlNmI2OTBmZjA0MTkwNjFmN2NhNDJkYzA3YWRlZWEwMzg2ZWVjNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDU1NzYzZjIzNjI2YjE1NTkyZTBhOWViM2Q2YzQ4NTg2Yjc2MmYzMzU3NGNiYzg1NDE5NjE1YzM5Yjg0YTNlYyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_7e441affdebc4c79882a951db5329554",
+      "statement": "The four alert styles resolve palette-specific low-emphasis backgrounds and semantic title/icon colors and are remembered by style type and palette; every style currently uses `borderPalette.error`, while optional body text uses the palette's primary content color.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/alert/AlertComponent.kt#L166-L177",
+          "version": "repo-lines-v1:sha256:61305d0f1960bb4c1c59483baf5954102a04d9b9ded2bc9491a57989c087b94d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk0MjYwYTBiMjgxYWM0MDk5MDI1NGFhNWUyOGY4Y2MwOWY0NTkyN2Q2NmY1ODk0MWE0MWUyOTY4OGQwMGJkOGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyMjJjZTMxNDBmM2JiMGY4YzExZmJlMjEyZjk0NDZlZTE1YTU0ZmMzYzJiNjQ4YzJlN2Y2MjBlZDQwMTk5ZWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIyMTQ1MmU2ZjJkMmU0OTdmZDVjMzNiNzJkNWE1NGU2OTg2NzVmZTk5ZmU1MzYwZWUzNGQ4ZTI3NjQ3MjE2OWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxZWQ4NDJmM2FiY2QzNDc1ZTU0Y2IzN2RhZGY0NmFiMGNmMTljOWQ2ZTI3NjYyNDQyOWNlOWU0ZWIwM2Q4NTEifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/alert/AlertComponent.kt#L279-L290",
+          "version": "repo-lines-v1:sha256:4de38bde07f4b9404f7bca79f8947d38ccb7b8dc707ad423a9bfd6cde574f6db:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVlYjQxODkzMThmODZhOGI2ZDA4NmI5YWUyZDhhNjc3ZTZkMmNhMmM2M2Y5NGY4ZDJiNmJmNzYwZWMyZTZlNWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUzNDZjMDdlZmI5YzQxMDQ2ZTA0OGNiNTZmMzIzYjlhNWY0YjhlYWMzYTZmZjMzZDE3MTJlZGE1MmU4YWNlMDYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU1OTk0Mjg0ZTA2YzY1NGQ5Njg1ZWY0MWVkNDNlMjY0MTA0NzA5NWI4MzU5ZGM4MGM0ZDA3NDUzOWI5MzdmNTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ3M2YwMDZmYTFlMzU0ZDk1NmU4NjMzOGQyYWUwMTU5M2M5YjIzN2IwNWU0NWI3NDc2NjE2NDE0OTUwMGRkOGIifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/alert/AlertComponent.kt#L378-L421",
+          "version": "repo-lines-v1:sha256:649b1de89e00ad15cd6ef6489d5d2686e09e23426145d809b15471aa993cd71a:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRmZmZiMjkzNGE4Njc5YTg3NTU2OTY3MjhiNzUyZTNmN2E2MGUzMGMwMjMwMjExYjE3N2JkNWVkNzJhOGQ1MTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJhNmExNDY0ZTg1NWY3NDk4ODIwN2U0ODRkZDU4ODExMzU0YjE0MWMyZThhYjMyZTA0MTU0YmU4ZWI0ZGE2NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFmNmYyYjY5MDUyZjE5YTAyMWVkODVmYTYzY2Q2YmUzMTY0OTNmMDI4YjRjN2QxODIyMWM0MWU2NzYyNTUwODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNlYWM3NmViNjE5OTUxMDNkNDJlZDM1NTgzMDljZjVlZDE4ZTViNDkyZDA4YTA4M2EzZDYyNTRjNWViMGU5OWIifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/alert/model/AlertStyle.kt#L10-L14",
+          "version": "repo-lines-v1:sha256:424cdb1c8aeaf0736935c85e8f67351a9b1ed1fd317a7032988aefb8bead6aab:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWIwYTg1Yzc4OGYwZjVkYWVkZDVjYjk0ZWQ2NGZiZGE2OTEzNDdlOTg5OTkyNzU1N2QyYzYzZDIzZWE5ZDQ2MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODI5MDJkNmVkNWI0MzMzYTA2MzA2MjIzNjQzZTgyODVkMzA1YTAyMDNjYWZkZThjNDYxMzRiOWQwZjE3Yzg5OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGU2NGFlM2Q5YjBlNGJhODQwZGVkZTBjZmRkYTA2NjExOWU2NWQ1NjIyNThkMWE3ZGUzMTMyNGE5YzViZmI4MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjdkNmFiZTdhOWY4NThjMTdkN2YyMTE4ZmI2NmQ2ZTA0MzQwMGUyNTdkOTA1NDU4YmU2MGNiNWRkYzMxNGRkMCJ9"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/alert/model/AlertStyle.kt#L26-L56",
+          "version": "repo-lines-v1:sha256:f08103f32ac4ceaab1e93a3c11e2a09b876cd3bd5a9474724ad04c23554a4005:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNkMzk1MDg2MTMxMmQ2NGM0NmIwY2FiNTEwNzgyN2JkZjBjN2JiMWRjZjMzMTI4YzhkNDZjYTEwZWNkNjUzYTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU5MWRmNjBhMGNjZjJhYjRjM2E2MzZlMDM3NDlmYzQzNTJjNDFhNGM4MDVlNTgzNGM0NzA1Y2YwMTAxMmNjMDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3cf59c4d4b364e27a239778335dd4ddf",
+      "statement": "All three alert families establish traversal groups; `TopTrigger` and `Message` merge title and optional text, the leading icons are decorative, and dialog close controls expose `Close` with the modal close button assigned traversal index `1F`. The renderer does not set an alert role or live-region property.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/alert/AlertComponent.kt#L120-L201",
+          "version": "repo-lines-v1:sha256:8ac97514c2348eea9f2e945f4a6233ba396f2c2a7df0668538d35327cdc8a3ad:eyJzZWxlY3RlZExpbmVDb3VudCI6ODIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliZDY1MDQ5NzJhNjc5NmMzOGU4MjcxYjhhODQ1NTMwNzQ4OGY1MDcxZmQzZmU5MmI4MGVlYWI0YTIxODIzZmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxMDM0ODFjNTdkMGYwZGMwZjc2Y2QyY2M4YjM2MDRjNGU4Mjk2ZGE0MTIyYWRkMTllODE3NDVkYzdlMzMxYTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlkODg5MzJjYzRlMzVhOGQ3Yzc5NzQ4ZjE0ODc3Y2Q1ZWFjNWI4N2JlY2VkMTgxZmJlZGEyMWZkOTY5YTA3M2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA0MTQ4MjE5MjQ4MDkwNzNiYzFjNGViMTczNGZjMmViOTFjYzBhZDNhNWUwYTc0MjRkZmNkODk5MTQwZjdlNjQifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/alert/AlertComponent.kt#L233-L300",
+          "version": "repo-lines-v1:sha256:0845ccfbb45fedbf55e9dadc00b0ce1609d2074979ea12a07cc13b51216a10f0:eyJzZWxlY3RlZExpbmVDb3VudCI6NjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmZmFjOTE2NzY1ZjAwZWJkNTZlY2EyMjg0ZGZkNjYxMjUzMzMyYmQ2ODg3MWZhMzRiZjkxNzFhMTBmYjI5MzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBkMzdlYTM0Y2FjMmE2YTRkYTRiOTgxNWNkMzNlYTNiMjI4ZmE5NmIyNjkzNTA4NTkxZmYxNzYyNTgzMjQ2MDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg5MDc1MDBmYTJkYTZjNGQ0NjJiZGM1ODc2M2MxMjE0ZTI3ZjcwNmUyMjc2OWNkZjcwY2ZlNmM0NTI4OTg2MDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE2Njk5YjZjZmVjZTQwYzUxMjFhNTg4YzdlMTg3NjdmY2ZjMmU1ZGEwNTg2MTNhMTQ3ZGQ4N2MyOTA4ODI1NzEifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/alert/AlertComponent.kt#L340-L425",
+          "version": "repo-lines-v1:sha256:960a5d777d310e567828ba0200ab7901103e213d34dd3458a610cea2636af94b:eyJzZWxlY3RlZExpbmVDb3VudCI6ODYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliZDY1MDQ5NzJhNjc5NmMzOGU4MjcxYjhhODQ1NTMwNzQ4OGY1MDcxZmQzZmU5MmI4MGVlYWI0YTIxODIzZmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJkZjEwNDc4YjMwODZjMmQzNGYwZTViZTFlMTg1MTc5ZWU0ODgzNThkNTBmOTk0OTk2ZjQxOGU4ZjBjZTJhYWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlkODg5MzJjYzRlMzVhOGQ3Yzc5NzQ4ZjE0ODc3Y2Q1ZWFjNWI4N2JlY2VkMTgxZmJlZGEyMWZkOTY5YTA3M2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZkNTEwZTZjNjIwNWM3NzM1OGJlYzhiMzA1NmJkODhkZTBkZDQ5MDZiMTk4OGE2MTlmM2U2Nzg2NGJkMjY1OGQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_32c584abaeae4004b90298c1c8bb8692",
+      "statement": "Dialog close controls use enabled tertiary `IconButtonComponent`s with caller dismissal callbacks and family-specific sizes; alert actions instead enter through caller-provided content. The alert previews demonstrate `BlockButtonComponent`, whose enabled state, accessibility state, and click callback are supplied through the button API rather than alert-specific parameters.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/alert/AlertComponent.kt#L190-L202",
+          "version": "repo-lines-v1:sha256:0b5fee9b226ea69a1c39e9b04ea4faea553a21ae2aab28e3dac2a040b80c3d75:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQzNTI1ZmNiYzhmYmQ5MjU2YTU4NmViOTMzMWViNGRjNGUxYzMzMjZlMjAxNTA5ZjE2N2RiYzc0NTMyYmMyYjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MjJjNDJjZDE5YzZkMDNkODA4YzQ1MjcyMDU1MjgyNWI3ZWExYzViNDkxYjIxODUxMWNhYzc0MTVjZjlkOWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgyNTMzNTMwMDE5YWIzMzNkNzE0OGIxNjU2MTE2NTlmMmQ4MjE3ZDdlOTNhMjgzNjM5N2MxZTlhM2Q2N2RiMjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk3Yjc5OTZkMTY5Yzk0ZmY4NTNhNjUwNmFlOTdlZTc3MjFjNmIyZmQwMmY2Njc0ZTMwMTcyMjU1MDU3MTBmMWQifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/alert/AlertComponent.kt#L386-L405",
+          "version": "repo-lines-v1:sha256:d42ebc498ba0eccc867eea339c1354685bab8fa5d8f5f9ef9b047a1a25770974:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMxNTkyMzA5MTNiMTBjZGU1NDI3Njk2MjBlMzEwN2NmZmU5YWJlZjliZDUxOGIwNTQ4OTJlMzJhODRmYzNkOGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjNjQ3OWNjMjMwNDQwZmQ0MWU4MjI0MjE4Njc5Njk4NTU5ZDI4OTNiZDY3YjQzODBhZmFiODExYjM4YTU1YWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU1ZjdjY2RmZDJmNDIzNWVkNzc2ZjQ0YzQ3ZjRiMzUxNWM3OWVlMDYwMmVjZmVmOWExYWM3MjEyMTlmNDJjMDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUzNTE5OTM5ZTU0MjNhYjQ5ZGQ5NTAxOTIzYWZhYzY0MzA4MTRjOWM1NDY3MWNhNWIzMDZhMzJiYjM4NmVjYWYifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/alert/AlertComponent.kt#L439-L547",
+          "version": "repo-lines-v1:sha256:27278b40ac133dcff9eb54c21a8fdcf9cff4c7ac9e8ba68cf1db7dd23709c51f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTA5LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIyNWI5MWIzZjM0ZDIxYTQ4NGZlNGQwMmFiMjBiNDljZmQzNDQ2YWUyMjg3YWQ4MGE4YzhmYWQwMjUzODA2MWYyIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJkMTBiMzZhYTc0YTU5YmNmNGE4ODE4NTgzN2Y2NThhZmFmMzY0NmVmZjJiYjE2YzM5MjhkMGU5MzM1ZTk0NWQyIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIxNTJhNGI2NGIyOWNlZWE0N2I1YmRmNDIzMjFlYTI3OGYyZTYwZWIyZTRlNTMyMmYxOTYxOWYyYTBlOGVlNTU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/alert/AlertComponent.kt#L47-L84",
+          "version": "repo-lines-v1:sha256:0010399464f928739419303d00cd01a9ecacd99e1c8d884cb2b1aadc29d410e9:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxNWQ1YWQzYjY2NmViYjU3NTFmMWU4OGU2NzViMTk0MTUxMGZlN2ExNWU1NTE3ODlkMGJiYzVjMDYyZDA0OTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkyYTAxZTY0NDcwNjQwOGI2OTQ4MGU5MjJiMDc1ODQwNjBhMDJlYWNlYWE2MGIyY2M2ZWQyNjg0Yjk2NjIyNWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBiZTg1ODRkMTMyYThmOGQ2M2FlMDk4OGIyM2VlOGFkMTk4NWY4MjZiYjkzMWJjOTY4YTJlODMzZTFkYTI2ZjEifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/button/block/BlockButtonComponent.kt#L36-L96",
+          "version": "repo-lines-v1:sha256:867f478f1ac714f311de37de9f1b7e40771f1c369ffa2fef5d18031cff63452c:eyJzZWxlY3RlZExpbmVDb3VudCI6NjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE1YmViMTZmYmU4MWE2M2Y0ZmQ4ZTIxYzhkMmEzYTYyYWQxNWVjYThkOGEzZTVhYWI0OTJlMjE3YmEzOTk4OGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJjODZlN2M5MjE5NjE3MGU5NzJlMjFhM2QyMjQ3ZGEyNTgwYTg3MzFiNDE5OGJkMzc5MjdlMDA3ODRkMTEzODAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkyYTAxZTY0NDcwNjQwOGI2OTQ4MGU5MjJiMDc1ODQwNjBhMDJlYWNlYWE2MGIyY2M2ZWQyNjg0Yjk2NjIyNWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBjYmEwMjdmZGRmNjA4YWJmMTUyOTMzZDkzMmVkZDUwZmI4ZmExMjljMDFlNTU4MjM4NTA4M2NkMWI5ZjczMTAifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/button/icon/IconButtonComponent.kt#L29-L83",
+          "version": "repo-lines-v1:sha256:cd61e794b446679243f4f5f487938e0d4fe8abe56a66bac580a3422dc3b03954:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyN2NjMGU1YzRiY2E2ZjBjODcyZTdjYTJiYTU5NTI0NWU3NGVkNWE1YjIwZDFmODdlZjk4NDhiNTk5ZTE4NjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwZDlmNzM0YmU1YWEwMzkzNWM0OTliNzE0MTEzNTVjZWZhYzJhMmJmNTc5ODllMTI0NmQzNWE3MzUyYzdlOWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkyYTAxZTY0NDcwNjQwOGI2OTQ4MGU5MjJiMDc1ODQwNjBhMDJlYWNlYWE2MGIyY2M2ZWQyNjg0Yjk2NjIyNWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRmNWIyZDFmNTU2NDIxYWI5ZDBjY2M0Y2JjY2FiMTlmODVlODJjNWM3ZjE5NmQxYWM2MTIwOGJlZTE3YjdjNDMifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-21T15:20:50.152Z"
+  }
+}

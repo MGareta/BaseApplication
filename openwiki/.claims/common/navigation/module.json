@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:425e59c4d7466069bed1661a9a3a57917cb9d791f553820e4495ae76da24e7e8",
+  "claims": [
+    {
+      "id": "claim_48c522dc061b40f1b5c1b1abe3b2b666",
+      "statement": "The Common Navigation module applies the `coreLibs.plugins.feature.presentation` Gradle plugin alias, sets Android namespace `com.common.navigation`, and leaves its dependencies block empty.",
+      "evidence": [
+        {
+          "resource": "repo://common/navigation/build.gradle.kts#L1-L3",
+          "version": "repo-lines-v1:sha256:7faed61ad835d41d30975e30219c869ca04e53800a9c8d0bf91b14a353ff0f5b:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDQwNDAxMDMxNWJkYmIwZmVhMGZkNmZmMDIxNGQ4YmM5MjFjZTI4MzZkMWNjNmJjYjg4NDlmMzU3NmNmNWE2NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWI0MWIwNTlmYjk5YWU4MTkzYjgwOWVlM2VhYzBlYjRlMWM0NjkwMDY1ZjE0ZjRjMDY3ZjQ1MWFlNDAzZDU0OCJ9"
+        },
+        {
+          "resource": "repo://common/navigation/build.gradle.kts#L5-L9",
+          "version": "repo-lines-v1:sha256:6452bf3d23d81b681187263c7ac3c9b06535e156b6d876809c15bb07f3869a0d:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTczMzgxM2U0MDEyZDcyZGVmZDFhMjAyYTMwNTdhZGMyMjYyNzhkNTBjODk2ODY2NDEzYzlkZWE0ZWE0NDA4YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGYzODgyYTY4NjQ4MWMwMThhN2ZkNTBmNzc1M2Q3MjU2MTllZTgzNjUyNjBmNDU4MjUxNDUwOGVmNTJiMTk3YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGUyYjNjOGI1N2RjMTcxNzBjNjZkZmJmZjcwZmU1ZTEzNGQxNjFhMThhZTMwZWE3ZGIxZDhiNzFmNzI1NjBlZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_5b4c657f1ffc47caa4093020483eebea",
+      "statement": "The module’s main manifest is empty, and inspection of its allowed source tree found no source files or navigation declarations; its own inspected surface therefore does not declare a navigation API.",
+      "evidence": [
+        {
+          "resource": "repo://common/navigation/build.gradle.kts#L1-L9",
+          "version": "repo-lines-v1:sha256:d26dbf4b6b940fffd83baa836ce1e5a28a2f7b2400c1a060754b519e2e801a07:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDQwNDAxMDMxNWJkYmIwZmVhMGZkNmZmMDIxNGQ4YmM5MjFjZTI4MzZkMWNjNmJjYjg4NDlmMzU3NmNmNWE2NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGYzODgyYTY4NjQ4MWMwMThhN2ZkNTBmNzc1M2Q3MjU2MTllZTgzNjUyNjBmNDU4MjUxNDUwOGVmNTJiMTk3YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://common/navigation/src/main/AndroidManifest.xml#L1-L4",
+          "version": "repo-lines-v1:sha256:0de9e9bfefaf4cd5772c343e341c3bb48fedfb9567629c87b70fa72e2306a185:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDM4ZGZiMDkwZDdiMTkxODI2Njk5MDhhODkxMTg2MzY4ZDRhZjViMDE5YTllNzE2OGU0YzA4YzkyODI3YjU0ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmQwZWJhNTk4ODRiYzUyNzY0NzI0NWY5NmI0YTRlZGFkODk4MTJmZmFkZmEyYmUwNzc1NGZkMDY3MWE1YzNmNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-21T15:20:50.152Z"
+  }
+}

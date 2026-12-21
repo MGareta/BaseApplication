@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:7390b8c0ac3bd346ce4d7454c5045a923db92603b089b434294161b91e6a5347",
+  "claims": [
+    {
+      "id": "claim_49a6c44a3cbc432e8d0b4fae5f7e9f43",
+      "statement": "CoreApp is an open Application subclass whose onCreate calls super.onCreate() before initializing ActivityProvider with the application instance.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/CoreApp.kt#L5-L12",
+          "version": "repo-lines-v1:sha256:87410e180c17a3463d2e8513605e459a4ec7f53b504716a5905c7f1d9ba5d87d:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDNjNzY0OGFmYmYxNjIzMTFmODc2NWUxZWUyMmNjY2JiOWZmYzk1OWZhNDZjNGEzMTRjMTg2ZmExZTEyMWMwYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_33e344d9b0bc44b785cb8c29cf1d13c0",
+      "statement": "ActivityProvider.init stores the supplied Application as applicationContext and registers lifecycle callbacks; the provider updates its weak-reference state for FragmentActivity instances on creation, start, and resume, while currentActivity and activityFlow expose only activities whose lifecycle is at least INITIALIZED. Non-FragmentActivity instances are ignored.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/utils/ActivityProvider.kt#L13-L36",
+          "version": "repo-lines-v1:sha256:0eacad322216ab3a3a9afda728181e3d4a81e726bba224d4c2a71d0bc47e9bf9:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEwNDU1NzFmN2Y0MmQ5MDYzNjFjNjE3NDc1ZGU1Nzg1ZjFkOTkxYzY4YzhjMzM4MTI0YTMzN2I1MDVhZGUwYzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRiMzI3MGUzMWRmMzljNDNkMzAxZDEwYmExMjVkODIzZjEzZjg2OTk5NTgwODgwYjg3OTg0MWJhNTJiMDBmMjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM4NjFhZmVkYTJiYzUwZTliZDUzN2M3ZTM4MWNmZTIxZmU5OWQyN2JhN2YzZWQzMGQyYjFkMGQxNzYyYTZlNmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ4OGVjNTkyNjMzOTdhNWE1YjY2NDM0YzgxZGM2MTAxZmYyYTAzYzNhNjk0ZTFmM2VkMGYzMTQxMDY3YjgzMTQifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/utils/ActivityProvider.kt#L19-L30",
+          "version": "repo-lines-v1:sha256:048c9055a280c71d940b2dab344bdcf08f350ae354ea9851dc0fc011475c329a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE5ZjRlNWU5YjI2NWM0YjE1ZDVmNDQ1M2FlMDhhMjE5Yzc4MWFjNWI2ZjJmMTNmMTY5MmZlNGI0MmIzNDIxNWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5NWIwOWJlYzdkMDY1MmM0NWI1YmJmMzljOTZiOWE1MDM3ODE5YTgyYzVhYjI4MDUxMTY0NDY5MTAzZmZlOGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQwZTFiNjZjZTFkYWQzYmUxNGIyYWU1MTYzOTk4OTY2YjQ3MWQ2ZmY1NDE3Y2U2MWMxOTk4MDY5Yzc0ZWU5NDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE0NDczMjgyZjJhNmJiNzViODgzY2Y3N2EyZmZiYzgwY2VmZjAzMWVmMWMwZTYyZWU3ZmQyNGQ4NjI2Y2FhZmUifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/utils/ActivityProvider.kt#L38-L62",
+          "version": "repo-lines-v1:sha256:582e0fa0e1a5724c480a2e795f293bf96051707a4c163cc1927634dcbdc2a981:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1ZGEzYzFjYzJkNTE2ZjlhOGIwZDM1OTczZWNmZjliZTk0MWQyMTQ4Njc0ZGRlNzA0MTQwZmE4OTRlNzUwZTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUxNDU4NDA3NDAzMjY5NjI4ODBjOTFmYzUyMTY1Njc5YzE5ZTBlYjYzYmI3NzkxYThhNjhlZmNhNGIyMzQyMDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYxOTIyNmRkZWRlMmNhZDVmYjUzMjQyZmEzN2Q5ZGYxYWUxMzhlYzY0NTZhODA3NDU5ZGRhOWNjNWQyNTM1OTMifQ"
+        },
+        {
+          "resource": "repo://core/data/src/test/java/com/core/data/activityProvider/ActivityProviderTest.kt#L21-L52",
+          "version": "repo-lines-v1:sha256:7991e1f085af396fcf204e08a447a8356a6b2da73097d5e5ba7744ab6db66036:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3N2Y4MzMyMzFlM2MyZGUxNTUyOGI5NWUwMDU0NTExYmY5NTkzYzU1YzU3OTRkOGU5ZjFiNGQ5ZmRiZDEwNjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlmZGY5YzE1OTk4Mjc0NzRjMDQ1MjM2NTE4YWQ1NDM0NzVkNGQ4NDkzY2RmOTI1YmM0MGNiMjI3MWI4OGNhNWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMzNTg5ZWIyYzM0MGMyZDMyYWQ2ZDdjY2E1NDNlYTNiNDc0ZmUwNWYxOTY1NDBlNTcwY2VmNDEyNTEwMjgxNGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI0YTM2NWE5MGVjMTFlOTA0MzI3NTJjZjkzNzZlYzVlZDM2YjgwYmE1ZThlNjg1NGZjZjk4OTcwZDMwNDQ0NjkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_499fea98792945df827af1c02e530d3d",
+      "statement": "ActivityResultManagerImpl.requestResult returns null when no current activity exists at its initial lookup; otherwise it observes ActivityProvider.activityFlow and registers the result launcher on an observed activity.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/activityResult/manager/ActivityResultManagerImpl.kt#L20-L43",
+          "version": "repo-lines-v1:sha256:d14129c70136162782ab67430e746b693daa3e4f0f1e88dde864e5442168b4b9:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVlZjRjMWI3YzVhZWVkZTgxMWZmMjVlODMyNDU5MTE1YzczNDg0MDU2MmI5ZWM0ZTA4YTM4YmNkNjFlOTk1YTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjZmY2YzQwNGI4OTg0MmI5NTViYjQ2ZDc1NTI5NWM4YjlmY2YyODQzMTIxZDA5MTY0Y2VhZDZmOGQ3MmE4YTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ5Yzc2NmVlMDU2ZTU4MjE1Y2RiMmExODkyYzBhOTQ1NTk0ZmVhMWU1NzRiZGYxNWNlMzUyZDg2ZTk1NzUxOWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI5MjQwODc4YzU5NDJjM2RkNmJiNGU2NWE5ZmZiMWU0MzkxZTM0OWZhZDE0ZWQ4ZTRjMDU3ZDY3OWFkMTJlZGQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5250be490f0b44f58df20c23142fdbf2",
+      "statement": "PermissionManagerImpl uses ActivityProvider.applicationContext for existing permission checks, delegates permission requests to the activity-result manager, and consults ActivityProvider.currentActivity when deciding whether a denied permission should show a rationale.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/permission/manager/PermissionManagerImpl.kt#L19-L39",
+          "version": "repo-lines-v1:sha256:6c5d8424704f34317212725fe045531eb34c7d495fe2a4487219c1054d2848a9:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFhZGYzMmU2NWQxNmQ3MTljMjg1ZThlOWE4MDk5NDE1MDM0MTViOTk4NGM1YzM0ZjFiMDI1MzBmNWRlOTNkOWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQwMDEwNWUwYTY4NTIxYzNkMzMyNjE1MzkwZTg1OWUzOWNmMjQxMjc0YTdkNzgxZDE5NmEzYWRhMDdiMTBmZDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZhZmYzY2UxNWYwYTUwNmNiMzFmMDNkYWE3YzVmNmZjMmU3YzVmNDYwMTc4ZjJmYjdlOTljNWMyOWViYjY2YjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU2ZDhmOTMxYmU5NzQyYjhhZTczNDEwZTFlNzYwY2NlNTY4YjIwMzY5ZWQxZDc3OWI5ZTdhYjg5YTQ4ZTAyZDAifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/permission/manager/PermissionManagerImpl.kt#L41-L77",
+          "version": "repo-lines-v1:sha256:d4a0246c1203bb1b20b6f844375d232d74499b0c485ddd3c27b6927c91bc28bf:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MjJjNDJjZDE5YzZkMDNkODA4YzQ1MjcyMDU1MjgyNWI3ZWExYzViNDkxYjIxODUxMWNhYzc0MTVjZjlkOWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY4ZDdhMGVjOWQwOTQ0ODU4MjY4NjQ2ZTU3NDViZGIxZmY1ZWVkN2M5NDY1MjMxYmViNjM2YThjZTM5OWZjNzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI0YTM2NWE5MGVjMTFlOTA0MzI3NTJjZjkzNzZlYzVlZDM2YjgwYmE1ZThlNjg1NGZjZjk4OTcwZDMwNDQ0NjkifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-21T15:20:50.152Z"
+  }
+}

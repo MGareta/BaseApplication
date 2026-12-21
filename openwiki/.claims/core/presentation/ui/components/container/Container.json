@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:8f9be35c1852d8ff8cc92fec7736c1c4e0bade796b297377bd790426b0d8876d",
+  "claims": [
+    {
+      "id": "claim_cc419c0de8dd42f69275ef8559c230d0",
+      "statement": "The checked-in ContainerComponent.kt has its package declaration, imports, and entire ContainerComponent declaration commented out, so it contributes no active Compose API or supported usage recipe.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/container/ContainerComponent.kt#L1-L86",
+          "version": "repo-lines-v1:sha256:cb34da891fe0525732c9efb68a8ff01a41edb84ecd0364c3c8c4988058b55cf7:eyJzZWxlY3RlZExpbmVDb3VudCI6ODYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAwMmQ5YmM4NDZmNzAzZTMwYmQ4ZDJmNzI4ZGY2ZTU1N2Y3ODlkYWYzZjk5ZWU1MWNiZTgwNjNiMzdjY2IwZjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcyMjViMGNjYTIyYTI2YTlmOWQ2MDFhNTZlOWU5ODA2YWZiMjQ3MTI0NzBjMmZkZTdkMDlkNWZiOTE0OThiNmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-21T15:20:50.152Z"
+  }
+}

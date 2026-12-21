@@ -1,0 +1,256 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:6509338c1fa60e3522ab50a7c92683bc24957a8a2809036047bfdf730984d6d3",
+  "claims": [
+    {
+      "id": "claim_076917ef5e7f49d187a76ca662e9dc54",
+      "statement": "`Theme` provides four required design-token composition locals for semantic palettes, named colors, dimensions, and typography, and provides them to its content along with a `LocalDensity` override; reading a token local without the theme provider fails.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/theme/Theme.kt#L25-L44",
+          "version": "repo-lines-v1:sha256:8dbf5a84a455ecf6f9d8b57aab3ac620a303e9393692973065586f6cfddc005c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkMzI4OTFjYmRlYmE5N2IyY2IwNzNjMjIwODQ5NjQ3NDkyY2MwYzBkN2Y3MTdmNTkzYjNmMzE4NTM5Njg4MDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2MDU1NDBiZTYzMzdlNmVjMDM5NDVkYTNhMjQ1NTk4Yzk5ZjI1MjM2MTQzYTIyN2Q4ZGM5NDMzNmU4ZmFhMmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg5MjdjNWUzNTQxN2RlMWE3Mjc5ZjhlZmFlYWY3OTgwNTEzOGJkYTlhMDM0YjQxNDM0ZmNiMjdjNjQwZmZhMDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc0Mjg4NzEzMjA2MTZjNThhYjBjOWEzZDQwNjZjNjNjYmE1MWY0NGMxOTc1ZGIyM2M4OTMyNDYxNzdkYWRjNzgifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/theme/Theme.kt#L78-L87",
+          "version": "repo-lines-v1:sha256:45dbae19949b20ac42b44f4c6990eccf3e90b8c46c02db8ce020ea0f4c21b004:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRmMjIxOTU0YmFiYjJkMGVlYzhkYmQzODQ0NzViODk2NDhjZDFiYmU5ZDI5MzBhMzA0YTAwYmViZDMyNjU0OWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBmMDcyMGM2MTk5ZGUxODFkMzE4OTkzZTYxNzNlYjIzZDFmZTJkMzExNjU0Y2I0ODUxN2M5NGU4MzJmOTJhOTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVhNzQ5NWFkYzZiMTBiOTZlMjA3YWQ1YTE4ZDRmYzg3YWQxN2IwYjM2NzM1NmE3MGI3NmM5MzM0MTNjOWYyM2YifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5aefb4eb68db47bf9c3acd87b0e0b499",
+      "statement": "`Theme` combines Compose system dark-mode state with system contrast to choose default, medium, or high light/dark palettes: contrast below `0.5f` is default, at least `0.5f` is medium, and at least `1.0f` is high; system contrast is `0f` below API 34, while API 34+ registers a contrast listener and removes it when the effect is disposed.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/theme/Theme.kt#L46-L49",
+          "version": "repo-lines-v1:sha256:0f1eced2c8a99a245f1f38b27ba3733cb47ad92a140bc9e1b847d7be534f3ec3:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWE2NjZkNDc0ZGM1ZTU1N2YwNGQ3YWQyZGNkNWMyYTc3NzNmZDkzN2Q1MzdjN2JhNTRjNTEzOTgxYWMyMDg4OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmQ5YjM1MjJmNTYxMzlmZWRiYzM1YjQ1MTUxNmYwNjcyOTJjY2NkOGI1ZjA2Nzk4MjZhODFmN2FhYTU5ZmU2NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDE4NjFlZGZhYWEwNjdkMDM0YWIyNWRmYTE0MmZmNWMzOTZkNzcwNDg5ZjEzMGJjZjYyNDRkYzg0MmVmOGExZSJ9"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/theme/Theme.kt#L90-L135",
+          "version": "repo-lines-v1:sha256:f24c5c0c117cce41ffd366ee4648d2dbb5b6d0e6a718a3f6a069945f880a652a:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiMjNjODQ5YzNkOGUyNGVjMWU2YjM0MzYxNTAwM2E3Y2FmNWUzNjUyNjRkYWQwNzg0MjYwMzg2NzM0MzBlNzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVlZTBjZWZkYTJiZTY2OWNkY2U0NDdlNTM3OTM2YzgyNTJiN2M4ZTNmZDAwZTQ4ODQwYmU2NTRjMGY0OThkNTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_715114d230d54b3c91931fff7c7189eb",
+      "statement": "`Theme` remembers dimensions and named colors without changing keys, keys the palette to dark-mode and contrast, keys typography to contrast, and supplies a density preserving ambient display density while forcing font scale to `1f`.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/theme/Theme.kt#L50-L77",
+          "version": "repo-lines-v1:sha256:6929a281a5fd622174a1d662ad2d284fec37cbfb19af53e8c76d678ca4040d86:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjViZWMzZTc5NzhiZDhiZDU5OWZiOWQ3Mjc4MzZjZjFkNGU3MTViYmZjMzNjOTExZmMzNjRlOTQxMjllN2Q5OWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImExYTNjYmZjYmE3ZGRiYjZkMDNlY2EwNmU0ZGM1NTYzZmUwMDFiZDJiYTFiM2UxYzY4YzNiYmM3YjRiYWI0MGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMwZTZkNzc0M2QzZTE1NDRjZTIwNzg0YjFiMmMzNDVkNDFlMTNlZDY3ZWY5YjVhNGE1N2IxYTQ1Yzg3NTdmOWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ4M2QyYWZlYTA0ZWM1NjI4M2E5YTliY2YwMzM1NWIyYmM1YjBiZGY2N2JjN2Q5YmIwOTNjOGVhZGIxMjZiMDUifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/theme/Theme.kt#L78-L85",
+          "version": "repo-lines-v1:sha256:6af52800d7d966d63cbfddb31fd0e686564f0be08c8008683850a746fdb84acd:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGYyMjE5NTRiYWJiMmQwZWVjOGRiZDM4NDQ3NWI4OTY0OGNkMWJiZTlkMjkzMGEzMDRhMDBiZWJkMzI2NTQ5ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMThiZjc3N2JlMDJiYzk4MmVhMDQ4OWNmYzlkZGNhYTY1NzU3NDMyMTk2NzM5ZjY4YzMwNTM3MTBjODRkYmI3MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGYwNzIwYzYxOTlkZTE4MWQzMTg5OTNlNjE3M2ViMjNkMWZlMmQzMTE2NTRjYjQ4NTE3Yzk0ZTgzMmY5MmE5MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2RlMTY1YzdiMThkNDAzZjc3ODI3ZGZhMTNhMzU5ZWU3OGU3YjM4OTU1ZGUwOTEzZjUwNTg2MzI1OTJhMDhiZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_815d281a198d48a5b42bfa959a6f3e8f",
+      "statement": "The semantic palette contract separates background, border, and content roles and keeps those roles available across light and dark default, medium, and high contrast variants; concrete role colors vary by appearance and contrast.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/theme/palette/ColorsPalette.kt#L12-L69",
+          "version": "repo-lines-v1:sha256:30fe38996cc6fd891b9d4f780ef4b070fd9e105817da8de672d657677a8fa793:eyJzZWxlY3RlZExpbmVDb3VudCI6NTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwOWQ1NTkzYjJkOTI5YTMwNjE0MjlhZjNjMDZjZDY3MDMxNDNkOTdkMDQ5ZDEwZWI1NmFlNWFmZDViZjkxZTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFjZmE0ZWE3MGVmNjFlMWM4ZGNiZWY2OTYyZGQ0M2UzNmY1MWM3OTUwN2I4ZTkwNzBhMDg0ZDRhMDVjMWVlNTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/theme/palette/background/DarkBackgroundPalette.kt#L12-L65",
+          "version": "repo-lines-v1:sha256:34e65b09d76ae5e6e64f21b3d0910d947c07c0842f9fe1322ee4500104b3e2fb:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhNmFjMThjN2VhNmI5N2U2ODBhMzExNzYxYTQzMjBlZDZhZDY5YjUzY2M5NTgxYTgyNjg2OThmZWZkYTdjYWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE3NzE0MWZiZDYyMmYzZjQ5MTFkY2FiZWQ2MmNmOWY4NjZmODM3OTMxNTAzNDQ0YjMwMGUzNmMwMWUxMWY3N2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/theme/palette/background/LightBackgroundPalette.kt#L12-L65",
+          "version": "repo-lines-v1:sha256:e053360edded4f268f6e52979387ed3baf6cbca10f32f610f3c62f12545dd4c4:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhNmFjMThjN2VhNmI5N2U2ODBhMzExNzYxYTQzMjBlZDZhZDY5YjUzY2M5NTgxYTgyNjg2OThmZWZkYTdjYWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxMGIzNmFhNzRhNTliY2Y0YTg4MTg1ODM3ZjY1OGFmYWYzNjQ2ZWZmMmJiMTZjMzkyOGQwZTkzMzVlOTQ1ZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE3NzE0MWZiZDYyMmYzZjQ5MTFkY2FiZWQ2MmNmOWY4NjZmODM3OTMxNTAzNDQ0YjMwMGUzNmMwMWUxMWY3N2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/theme/palette/background/base/BaseBackgroundPalette.kt#L7-L18",
+          "version": "repo-lines-v1:sha256:aba1c1e73f6844447f3630f351d964528e1eb7f02bdcdd456a7e0ae285cf1e67:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ1ZWFjZjkzMDBlOWVmYWE2NzJlZTE4MDY3YWQyNzRlMDZlODQ2NDE4MjNmOGVlMmNlYzA0N2UxZTdjOGZhZjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxMGIzNmFhNzRhNTliY2Y0YTg4MTg1ODM3ZjY1OGFmYWYzNjQ2ZWZmMmJiMTZjMzkyOGQwZTkzMzVlOTQ1ZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFjMzMyMzdhMmM4ZGEyNTljYTkwYmM2YjA0NjAwNGUxOGNhOWNmM2Y0ZmEzYjM3NWUzY2I4NTAzYWMyYjBlMjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/theme/palette/border/DarkBorderPalette.kt#L12-L48",
+          "version": "repo-lines-v1:sha256:ceb27614f81148b35f08e6a1586c1ac5dfff3b8bece0bf605a56f47f59adf911:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5MmY2NDhhMmUzMjI3YTlkZGE5NWQ3ZGEzNTg2YTgyMzIzMDYyNTI3NzM0NjVhNjE2ZDgyZTU0NmQ3ODA0ZWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxMGIzNmFhNzRhNTliY2Y0YTg4MTg1ODM3ZjY1OGFmYWYzNjQ2ZWZmMmJiMTZjMzkyOGQwZTkzMzVlOTQ1ZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJhY2FkOTM0NTdjYWNmOTFjNzY5YzIyYjRlYmY3ZTVlNDhhNzVlZmJhZDQyMDE1ODMwMjk3MTU4MTBkZDdhM2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/theme/palette/border/LightBorderPalette.kt#L12-L48",
+          "version": "repo-lines-v1:sha256:502d59a247341284380aa5a6d88fc9791df847b89a5df124a02f22f6673b91ec:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI4YmQ5NzM4ZGU4YmJiOTc0NTlhMmNhMzhkMmYwMzRmNGFlMmY1YmNmZTAzZTlmYmViZGZhYjI0YjNiYzczMDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxMGIzNmFhNzRhNTliY2Y0YTg4MTg1ODM3ZjY1OGFmYWYzNjQ2ZWZmMmJiMTZjMzkyOGQwZTkzMzVlOTQ1ZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJhY2FkOTM0NTdjYWNmOTFjNzY5YzIyYjRlYmY3ZTVlNDhhNzVlZmJhZDQyMDE1ODMwMjk3MTU4MTBkZDdhM2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/theme/palette/border/base/BaseBorderPalette.kt#L7-L14",
+          "version": "repo-lines-v1:sha256:18efcce43570cee75da36e3ed3784ad19d493eda509aa3dbfd27879f2401235d:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWUzZmI0Zjc0NjNkNWQxOWRlNWFiNzg3YzUwNzQ3NTllYzMxOTdjMWMxZTA1YmUyZmIwMGNjYzQ3NWM1MWVlMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDEwYjM2YWE3NGE1OWJjZjRhODgxODU4MzdmNjU4YWZhZjM2NDZlZmYyYmIxNmMzOTI4ZDBlOTMzNWU5NDVkMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWMzMzIzN2EyYzhkYTI1OWNhOTBiYzZiMDQ2MDA0ZTE4Y2E5Y2YzZjRmYTNiMzc1ZTNjYjg1MDNhYzJiMGUyNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/theme/palette/content/DarkContentPalette.kt#L12-L66",
+          "version": "repo-lines-v1:sha256:2e20e8dd4460d8df8d2de4de9b4acd2d2dd3d162d6bb85c6d4fb05ddd8a3b77c:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxMGIzNmFhNzRhNTliY2Y0YTg4MTg1ODM3ZjY1OGFmYWYzNjQ2ZWZmMmJiMTZjMzkyOGQwZTkzMzVlOTQ1ZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMzYWM3ZWZmNjNhOGNmNGIyMTc2NDI3MjRkMDNkM2YyMzk3YzJjYTZlNDRiNmExZGEwZjIzMmM0NDgyYjA1ODciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/theme/palette/content/LightContentPalette.kt#L12-L66",
+          "version": "repo-lines-v1:sha256:893499e45b9e2b704931a9a1dce68dd9ef60f17a85bceb2b0b882bc3196de517:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxMGIzNmFhNzRhNTliY2Y0YTg4MTg1ODM3ZjY1OGFmYWYzNjQ2ZWZmMmJiMTZjMzkyOGQwZTkzMzVlOTQ1ZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMzYWM3ZWZmNjNhOGNmNGIyMTc2NDI3MjRkMDNkM2YyMzk3YzJjYTZlNDRiNmExZGEwZjIzMmM0NDgyYjA1ODciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/theme/palette/content/base/BaseContentPalette.kt#L7-L18",
+          "version": "repo-lines-v1:sha256:5d49a0822c62f69062b8b24ae8c970e7b68e7dbfe46ab6078baafa52a69640ee:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE0ZDk4MzgzMjY5MTk3ZWM5NmU2NzA5M2VmMTYxMDgwMjZlZmJiYmEzN2JkNDkxMjY5NzQxOTBiYzk0MzZjYmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFjMzMyMzdhMmM4ZGEyNTljYTkwYmM2YjA0NjAwNGUxOGNhOWNmM2Y0ZmEzYjM3NWUzY2I4NTAzYWMyYjBlMjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4862c36cc921476da1007a015c45d9a5",
+      "statement": "`LocalColors` exposes named blue, gray, green, orange, red, turquoise, and yellow color families plus black and white separately from the semantic `ColorsPalette` roles.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/theme/colors/Colors.kt#L12-L24",
+          "version": "repo-lines-v1:sha256:969a3ee2f15260f31228e7ff4390c02edc385dde77729e4bc124ea1ee1be2821:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhZmJhMDUyN2MzOTUzYzRiNmUwZTViNTczOWJhODM2MTJmODA1M2JjZGM5NDY2NzMwMTkzY2QxZDU5MGI0MDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY3ZDMzMmMxZGFmMTkxM2Y5NzY4ZWIzZmMwNzhmOWE4ZmI3ODZlZDk3ZmMxNTc4ZTE2ZTM0YWZiYTRhMGQ5ODgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/theme/palette/ColorsPalette.kt#L12-L18",
+          "version": "repo-lines-v1:sha256:c322f1cc871aa0706f904ad33c092366bda3016fea32fecc754e2fa832a858c8:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjA5ZDU1OTNiMmQ5MjlhMzA2MTQyOWFmM2MwNmNkNjcwMzE0M2Q5N2QwNDlkMTBlYjU2YWU1YWZkNWJmOTFlMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODY0OGFhNDA0OWNmNTJiNTQ4MThjMjU4N2E0ODVkMjBmMDAwYjlhMWVmNWJiNzI5YWQ4MTJmM2QwYjAwYjhlMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWNmYTRlYTcwZWY2MWUxYzhkY2JlZjY5NjJkZDQzZTM2ZjUxYzc5NTA3YjhlOTA3MGEwODRkNGEwNWMxZWU1NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWNlZDQ1Y2UxN2I2NjFkNTY4ZTZjM2FmZmMwZWNmNmUzMzExNTczNDkzYTZkZWQ2MWQxMTIxMjQ5ZGRjZDY4NyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_238c4d5530de4cb69b9c8d46f731271c",
+      "statement": "`Dimensions` groups `dp`, `sp`, and `em` tokens: `dp` covers border, radius, space, and target sizes; its values are 0/1/2/3/8 dp, 4/8/16 dp, 0/2/4/8/12/14/16/24/32/48/64/80/96 dp, and 24/40/48/56 dp respectively. The `sp` groups define body 14/16/18, display 32/40/48, label 12/14/16, and title 20/24/28 sp; `em` line-height multipliers are 1.2, 1.4, and 1.5.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/theme/dimensions/Dimensions.kt#L8-L13",
+          "version": "repo-lines-v1:sha256:addf74901694fd9761fa7ae729074c402bfae14404d1caa32901f468598d09ea:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWE2YWMxOGM3ZWE2Yjk3ZTY4MGEzMTE3NjFhNDMyMGVkNmFkNjliNTNjYzk1ODFhODI2ODY5OGZlZmRhN2NhZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmFmYmEwNTI3YzM5NTNjNGI2ZTBlNWI1NzM5YmE4MzYxMmY4MDUzYmNkYzk0NjY3MzAxOTNjZDFkNTkwYjQwOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTdiOWEzOTIyZTBmYjllZGZhOWRhODYyZDUxYTU1OWI5N2ExYWNlZTJmODM0N2NkOTI0MzdkMjNiNzQ0Y2JhNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/theme/dimensions/dp/DpDimensions.kt#L7-L14",
+          "version": "repo-lines-v1:sha256:ac2b683c7721aa308df89093a7134cb37dfc1313ff3be1d3fffe5c91e98e8177:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjNkMTY0NzhmM2VmZDM0MDM2MTdkOTFhN2MzNGZkNTExZWFmOGEyMjliMDJjODViOGRlYzJjNzc4ZGZhY2VhMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTUyMWIwOWQyODYwOWNmMmFkZmJjZGJhNGYwODJiMDY1YjYyOWFiZmYyMWVjNGFiZjcyMDA5MDE3ZGFlOGIxZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjJiMDQ0YmEwMTY2YmYyZjBiYjA2YmU4OGFkMTVhZWIyNGZkM2FjYTdlZDExZDg4MDUzMTc1MWYyODExYzdkNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmFmYmEwNTI3YzM5NTNjNGI2ZTBlNWI1NzM5YmE4MzYxMmY4MDUzYmNkYzk0NjY3MzAxOTNjZDFkNTkwYjQwOCJ9"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/theme/dimensions/dp/border/BorderDimensions.kt#L5-L10",
+          "version": "repo-lines-v1:sha256:025ccc24664327bd0c08cf3621a5f5aca155233dddcc7713a7dddf8c3a7d68af:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTYxZjFhZDU1ZWRlOGYzN2VkNmE3YWJkMmJmZjhkODFlNDc4ZmNmNTJmNzYzNDMxYzQwMzYyMzBkNWIzZWI5NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmRiNjQ1YTQ2MDc0ZjMxZmJiNjZiZGZlOTA0NWIzY2IwNTdiMzllM2RjNzc1MWJkNWQ0YmFiNzk1N2MxMDU5YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzJhZmUzZTliMTFjMjNlZmE3YjYxMDAxMDhhOWM3NWY2ZGEyN2JmNmVhNWUxNmIxYzkxMjhjZDdlY2EyYzYxZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/theme/dimensions/dp/radius/RadiusDimensions.kt#L5-L8",
+          "version": "repo-lines-v1:sha256:43ae629e69907a419816ef4d4432868760e757db1c98f77bbaf798893cf202a8:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDljZThjMmFkODVkMzViZmNhY2M2NWQ4M2JmY2Y0YmE0NWM5N2FiMmU3NzQzOGI2ZTIzMTM1YzU5ODkxMTBjNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjRlODg0MWNiYzQ2ZTAwYjNlMzY5ZmU3ZTlmODgwYWVjNmFkM2ZkNTU2ZGMxNDk4MWZkODFjZDU4ZjUwNDkwMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzJhZmUzZTliMTFjMjNlZmE3YjYxMDAxMDhhOWM3NWY2ZGEyN2JmNmVhNWUxNmIxYzkxMjhjZDdlY2EyYzYxZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/theme/dimensions/dp/space/SpaceDimensions.kt#L5-L18",
+          "version": "repo-lines-v1:sha256:12104c971dbfa44390a88a448127c52bff92d0d268e943ea4ab0cf1e6ef53979:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYxYzIxZGUwYTM4M2U2N2FmZWNkNzU5MTI2ZTQ3NGIzYTgzOTk5OTUzODgzMmQ1NzNmYTQ0YmU1YmNiM2M3ZjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4ZjkyMTU4ZTI3MzQ2N2RiMzE1NWY2MDFhZjVlMmU1YjBhYjliMWJmMjAyNTAyMTJjZjIwZjlhNTYyZjA4MDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMyYWZlM2U5YjExYzIzZWZhN2I2MTAwMTA4YTljNzVmNmRhMjdiZjZlYTVlMTZiMWM5MTI4Y2Q3ZWNhMmM2MWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/theme/dimensions/dp/target/TargetDimensions.kt#L5-L9",
+          "version": "repo-lines-v1:sha256:c56facc95571f646fc282f56c6f1de3320145e27ce0454713f5be41cca70b660:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGRkODkxOWE2MzY1NDc0ZGJjODgyMzI0Y2FiZmUzMGYzOGU3MGYyZjVmMzk3NDZlMTUwNmI4OTk2YjhlM2EzMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDc1NzUxODc4ZTVlN2EyNDlkNTY4MTg0YzkyYTRlZWU4ZTI1ZDJlM2VkODhjMzc1OGI4ZDUxZGQxMDI3MzEyYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzJhZmUzZTliMTFjMjNlZmE3YjYxMDAxMDhhOWM3NWY2ZGEyN2JmNmVhNWUxNmIxYzkxMjhjZDdlY2EyYzYxZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/theme/dimensions/em/EmDimensions.kt#L7-L11",
+          "version": "repo-lines-v1:sha256:13f93a6d9474c6112ab55d98dd54f2a527febbbf4b7a721c2f88687578b3bf39:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWE2YWMxOGM3ZWE2Yjk3ZTY4MGEzMTE3NjFhNDMyMGVkNmFkNjliNTNjYzk1ODFhODI2ODY5OGZlZmRhN2NhZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTY0NzJmMDRlZDNmMDI1MGRmYzY0MGVmNTMyNGFkNTA3YmY4ZmM0N2Y3OTU5MTJmMDU3NGQwNzlkNjNkNjczMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWU4N2Y0MjhlNDViZGVjOTcyOGM5MmQ5OTdlYjg3Njc5OWU4NDZjYmIxM2RjYWMwZmM0NDNhODZiMGMwZGIzMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmFmYmEwNTI3YzM5NTNjNGI2ZTBlNWI1NzM5YmE4MzYxMmY4MDUzYmNkYzk0NjY3MzAxOTNjZDFkNTkwYjQwOCJ9"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/theme/dimensions/sp/SpDimensions.kt#L7-L14",
+          "version": "repo-lines-v1:sha256:e556895c741999e015348e9cd9f2aaa41542cbb49b3fbd337c996ab353ed080e:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGJiMDBlMjA0OTAzNmE0ZDI4NWUyNmViZWI1MDAyOTU1NDM5NzVmNjg0YjAzMjk5OTkwYzBkYTY0Nzc2OWJkMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmZkMjNmN2M5Zjc0NmVmYzEyNGQyMWY0OGU0MzkwMWM0NzE1ZmI2YjBkNWRlZThiZWE2MWNhNzBiNzA0NTY1MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmQ4NDhmNDM0N2EwMmYwMTYxZGM0YmRlYzk0NDlmODA2NWM2MWVhYTI1OGQwYzI0ZTEzN2VhNmYzMmUyN2Y3YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmFmYmEwNTI3YzM5NTNjNGI2ZTBlNWI1NzM5YmE4MzYxMmY4MDUzYmNkYzk0NjY3MzAxOTNjZDFkNTkwYjQwOCJ9"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/theme/dimensions/sp/body/BodyDimensions.kt#L5-L8",
+          "version": "repo-lines-v1:sha256:4738b5c78878b6877ff060232608e823914d18ce4e9055277d8e60bf4a1ed7d3:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2E3ZWNlMDdkZjM4OTE0MzZiNzg3ZmRjYTM1NGUyOTIyOTdhZjRiMDc1NjdkNmFiOGMyZmVhYmU3Y2EwNzQyMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOThkN2YzYjNhMThjZTg4YzA0MmNhMDNmNGEwMDM1NTFiOWUzZTJlYTIwZjVjYjEzN2QwMzM4ZThiYzBlZDNlNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjIzZjBkMTgwZjAyNGIwNmEzYjA3Y2VjN2QwZDZiYTQ3NTM2YjdjZTZlYjJhODIxYmZlMzE0MDAwOGNkODUyZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/theme/dimensions/sp/display/DisplayDimensions.kt#L5-L8",
+          "version": "repo-lines-v1:sha256:6e9f806e28b78fc6ae2057ca15d288153e2977d1091af80f56feb1e5df7cea31:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTYxOTllZjFjMDkyODQ4ZTAxNzc4MTJmNGJmNDcwZjQ3YjJlYWQyMDg4NTlhNTgwNzgxZjZlMmE3MTM5ZDg1YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2ExMjE5MDgyOTE1NzYyMjc4MDFiMDdhNGJkNWY2YTAyN2NkZGIzMTY2Mzk5ZjhkZGM1M2JkYTM4NzgwN2U2MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjIzZjBkMTgwZjAyNGIwNmEzYjA3Y2VjN2QwZDZiYTQ3NTM2YjdjZTZlYjJhODIxYmZlMzE0MDAwOGNkODUyZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/theme/dimensions/sp/label/LabelDimensions.kt#L5-L8",
+          "version": "repo-lines-v1:sha256:7c924dfa4f645b2f5ab48860d3f5bb939f75b40d186c196f7e615d5e9fa8c612:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2VjMjYwZTE2YWFiYTA3YjFlYzE0OTA0NDBmODEyYTVjNjE5MDRhYjNkMjUyMjdmYzExODQ4NDA1OWY1ZDEzNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTI2ZjQxNmYxZmQwZTcwY2E3NzdhZTY5MWI4ZGFjMDVlMDBjZGE0MGE2ZTIxZDY3NjcxMjU3NmJhMmZhNDc3ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjIzZjBkMTgwZjAyNGIwNmEzYjA3Y2VjN2QwZDZiYTQ3NTM2YjdjZTZlYjJhODIxYmZlMzE0MDAwOGNkODUyZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/theme/dimensions/sp/title/TitleDimensions.kt#L5-L10",
+          "version": "repo-lines-v1:sha256:2cf77cedd77dd3c84d9d654780a16d7050e76acbb4bd53acb84c865833432357:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzY1ZTZmMDI3ZGU1ZDNhNTI0NTRkNTE0ZjRhMTBjOTE1NWY2YTY5MzQ2YTgyZmYwYmEwZjZmN2JkMTJkMWU4MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWI4NDI3MDUzYzQ0MGM2MTJiMWM3YWJiNDk0NGEyZmVkNDEwZWM4N2E0NDAzMzlmYzMwNDY1NTJjZmFiNjFiZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_a37f3f1ca03b4cff8002f029a7c52c44",
+      "statement": "`Typographies` groups body, display, label, and title styles built from `sp`/`em` tokens and contrast. Body, display, and label weights and letter spacing switch at contrast `1.0f`; title weights progress from semi-bold below `0.5f` to bold at `0.5f` and extra-bold at `1.0f`; the base style computes line height from font size and the selected `em` multiplier.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/theme/dimensions/em/EmDimensions.kt#L7-L11",
+          "version": "repo-lines-v1:sha256:13f93a6d9474c6112ab55d98dd54f2a527febbbf4b7a721c2f88687578b3bf39:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWE2YWMxOGM3ZWE2Yjk3ZTY4MGEzMTE3NjFhNDMyMGVkNmFkNjliNTNjYzk1ODFhODI2ODY5OGZlZmRhN2NhZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTY0NzJmMDRlZDNmMDI1MGRmYzY0MGVmNTMyNGFkNTA3YmY4ZmM0N2Y3OTU5MTJmMDU3NGQwNzlkNjNkNjczMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWU4N2Y0MjhlNDViZGVjOTcyOGM5MmQ5OTdlYjg3Njc5OWU4NDZjYmIxM2RjYWMwZmM0NDNhODZiMGMwZGIzMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmFmYmEwNTI3YzM5NTNjNGI2ZTBlNWI1NzM5YmE4MzYxMmY4MDUzYmNkYzk0NjY3MzAxOTNjZDFkNTkwYjQwOCJ9"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/theme/typographies/Typographies.kt#L12-L40",
+          "version": "repo-lines-v1:sha256:37dd0f6fdc88632a11e433c214c94cf6e08829a8432ff84173ff6d71d54ae34e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlNjRjNjBlZDFjMTE4NWIyNTE2MDBhYmVhOGQ3MDEwN2Q5ZTFlMzVhMmU4ZjI0NDI1ZTI4YjYxYmU0MTA5YTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIwZTBlNzMyNjcyMjIxYjU3MTA1MTc4N2VmNWMxOTQwYjZmOTdmNDVhYTM2MjhlY2RlZDUwN2M4NWE2ZjI2MzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/theme/typographies/base/BaseTypography.kt#L43-L60",
+          "version": "repo-lines-v1:sha256:4bedd4381e5dd0bc8ab25078d97ccb960d10eb7e1f5b3679c3611de22f45bcd0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMxMTczYzViN2I3OWIyZjljZmJjYzQ5YWRiNDRkOTE2YWEwZjQ1M2NjMjk3NDBmZWQwNzE3NzExMGYzMjc0NTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/theme/typographies/body/BodyTypographies.kt#L12-L54",
+          "version": "repo-lines-v1:sha256:8bb3af47d67044bca63280a6c65701d236f5c2b9c224ca482cbac44179e67c6b:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImViMWZiMWJiZDM5M2M2NDZlYzNmOWU0NWE1Mjc3MTgzZTlmOGE0YTQyZDhiMjdhNzRiOTVmMjBkZTQ0ZTVlYTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhiODUzMGI2Yzg4MjZiMTVmOWQ5NDRmYTlmMmEwZTBkYmZhMGI1ZWU5OWZhZjAzOTEyYmEwNzYxMmNhNzNiZDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/theme/typographies/display/DisplayTypographies.kt#L12-L55",
+          "version": "repo-lines-v1:sha256:bb900eaeb02415ffed16848eccfba1261b9e18267ee522a7988719a083171854:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImViMWZiMWJiZDM5M2M2NDZlYzNmOWU0NWE1Mjc3MTgzZTlmOGE0YTQyZDhiMjdhNzRiOTVmMjBkZTQ0ZTVlYTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRkMjYzMDQzZTRhNmQxMzMwOWI3MGRmYzg0OGQ5Y2IyOGJiNjM3YTkxMzMxYjcyNjUzZjM5ZTJiMDE1ZmMyZjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/theme/typographies/label/LabelTypographies.kt#L12-L55",
+          "version": "repo-lines-v1:sha256:1bf0c434a3453b5a04c0e559c6099c8d922257dbcf550dfb8b0c9ba71b8a0013:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImViMWZiMWJiZDM5M2M2NDZlYzNmOWU0NWE1Mjc3MTgzZTlmOGE0YTQyZDhiMjdhNzRiOTVmMjBkZTQ0ZTVlYTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM4ZDdiYWU0YjQ3Yjk2YTE5OGFjZTM0YTM4YzY2OGY3YzcwMDkzODU4ZGM5NWVjYmZjMDk0N2VhM2ZlNGI1NzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/theme/typographies/title/TitleTypographies.kt#L12-L55",
+          "version": "repo-lines-v1:sha256:0d59bc624b407a9d0a8b8ea723bbffe2ffee292802845380969c61a2f58b93bc:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImViMWZiMWJiZDM5M2M2NDZlYzNmOWU0NWE1Mjc3MTgzZTlmOGE0YTQyZDhiMjdhNzRiOTVmMjBkZTQ0ZTVlYTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJhZmUzYmMzNmU5NmIzZjZmMDQ3MGM3YTQ3ZTgwZmVhZTEwMTFjNmViYTY2YTY3MzM1MGZjODQ0ODkyZmFkMjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_34e4f6d4786d4f5a91aefbbe762de767",
+      "statement": "The Compose typography base builds an Inter `FontFamily` mapping regular, medium, semi-bold, bold, extra-bold, and black weights to corresponding Android font resources; the XML resources declare the Google Play services font provider, preload configuration lists the six weights, and provider certificate arrays are supplied for development and production.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/theme/typographies/base/BaseTypography.kt#L25-L60",
+          "version": "repo-lines-v1:sha256:25b29d4cbeb146a29094fb2c5b93214ae78634423c1e16a5f33d296638c09894:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk0MzNkMGVhOWVjZjJmMzljOWE1MDQwNzM5NWVlNDExNzJmZTY4MmM5Yzg4NWEzNTA4Zjc1YmRlZTE1MWVmZmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVlN2Y5NDZlYmNkOGI5ZjViNTRiMWVkNjVhY2JhMmFjZWNmYjdlODQyNzRlYzc2YjM1NzAwM2Q1ZWM1NGYwMmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/res/font/inter.xml#L1-L7",
+          "version": "repo-lines-v1:sha256:3652bbac963fc0d6a8c7802c4e4f24d5bd9579c01b42269dc55f156e4ae74c4b:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDM4ZGZiMDkwZDdiMTkxODI2Njk5MDhhODkxMTg2MzY4ZDRhZjViMDE5YTllNzE2OGU0YzA4YzkyODI3YjU0ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGE1OWU2OGFhOGZkNGYzZmUwOTc0YTJmZmQyNjk4Y2ZjMWU3Y2U4ODk4N2U3ZGZkNzRjN2FhMDNiN2I4Y2QzNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/res/font/inter_black.xml#L1-L7",
+          "version": "repo-lines-v1:sha256:22ca519785e5244ab4662b48b702382ce93802c646c0488c84e6f60794eb4432:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDM4ZGZiMDkwZDdiMTkxODI2Njk5MDhhODkxMTg2MzY4ZDRhZjViMDE5YTllNzE2OGU0YzA4YzkyODI3YjU0ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGE1OWU2OGFhOGZkNGYzZmUwOTc0YTJmZmQyNjk4Y2ZjMWU3Y2U4ODk4N2U3ZGZkNzRjN2FhMDNiN2I4Y2QzNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/res/font/inter_bold.xml#L1-L7",
+          "version": "repo-lines-v1:sha256:7215c66330cbd73307a43d4b29cb3c907667e5b13b462777d4d938dff05607a4:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDM4ZGZiMDkwZDdiMTkxODI2Njk5MDhhODkxMTg2MzY4ZDRhZjViMDE5YTllNzE2OGU0YzA4YzkyODI3YjU0ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGE1OWU2OGFhOGZkNGYzZmUwOTc0YTJmZmQyNjk4Y2ZjMWU3Y2U4ODk4N2U3ZGZkNzRjN2FhMDNiN2I4Y2QzNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/res/font/inter_extrabold.xml#L1-L7",
+          "version": "repo-lines-v1:sha256:93d9ee41c1d9b8873b9cd7eed010971b3c004612cf3ba6b8c399234ff81e1a13:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDM4ZGZiMDkwZDdiMTkxODI2Njk5MDhhODkxMTg2MzY4ZDRhZjViMDE5YTllNzE2OGU0YzA4YzkyODI3YjU0ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGE1OWU2OGFhOGZkNGYzZmUwOTc0YTJmZmQyNjk4Y2ZjMWU3Y2U4ODk4N2U3ZGZkNzRjN2FhMDNiN2I4Y2QzNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/res/font/inter_medium.xml#L1-L7",
+          "version": "repo-lines-v1:sha256:6c6566b23f8e2eef3ebf0ce291c3c288c98192266888782ab62cb250aec135ab:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDM4ZGZiMDkwZDdiMTkxODI2Njk5MDhhODkxMTg2MzY4ZDRhZjViMDE5YTllNzE2OGU0YzA4YzkyODI3YjU0ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGE1OWU2OGFhOGZkNGYzZmUwOTc0YTJmZmQyNjk4Y2ZjMWU3Y2U4ODk4N2U3ZGZkNzRjN2FhMDNiN2I4Y2QzNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/res/font/inter_semibold.xml#L1-L7",
+          "version": "repo-lines-v1:sha256:7b4642956a7a9d36cfcc3f6cb5208ee9a24fc7ffb6057e7a1f9bfd3d24a2d3b1:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDM4ZGZiMDkwZDdiMTkxODI2Njk5MDhhODkxMTg2MzY4ZDRhZjViMDE5YTllNzE2OGU0YzA4YzkyODI3YjU0ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGE1OWU2OGFhOGZkNGYzZmUwOTc0YTJmZmQyNjk4Y2ZjMWU3Y2U4ODk4N2U3ZGZkNzRjN2FhMDNiN2I4Y2QzNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/res/values/font_certs.xml#L3-L17",
+          "version": "repo-lines-v1:sha256:6ac8765a62afc41df0cc7852e9535d149273b95ef53dadf520a8cbf365ba794a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyYTI4NjEyOTNmNjBjMjFiOGNjM2I0ZmMyN2UyYWFjZTViYWJiZDNiMDBlYjYzMWM1ODdlNGZjMmNlNTVmMTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2OGE5Yzg4M2JmMjNiOTkzNzhjODNmMTUxZTUzOTMzZjkwOTc3ODcxYjE0ODdjYTIwNzIzOTU4OWQ2ODhiM2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoyLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFhNjhhOWU2ZGI4YWVlNTQ5MTE4ODU3Yjg1N2EzMGY2OGNhMzFkOTU1YjdiNWRlOWNiYjFiZDZjY2JjMDc4MmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/res/values/preloaded_fonts.xml#L1-L10",
+          "version": "repo-lines-v1:sha256:b877483cdea071d9cfe1c46ec267a271f32d4a985064806d29a31d49ad060f33:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzOGRmYjA5MGQ3YjE5MTgyNjY5OTA4YTg5MTE4NjM2OGQ0YWY1YjAxOWE5ZTcxNjhlNGMwOGM5MjgyN2I1NGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2NjAyMTAyMzlkNzk0NjUzYTFlYWZhZjIyMzI5MTg3ODZhMTdjYWM4ZTBjMzIwN2RlZTllZThlYzlmZmE2MDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY2OGE5Yzg4M2JmMjNiOTkzNzhjODNmMTUxZTUzOTMzZjkwOTc3ODcxYjE0ODdjYTIwNzIzOTU4OWQ2ODhiM2EifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2500a0781fb643c18878584a2c6e05f2",
+      "statement": "The block-button implementation consumes the theme locals rather than resolving appearance itself: its style derives color roles and border widths from `LocalPalette` and `LocalDimensions` for enabled and interaction states, while its size model uses dimensions and typography for built-in sizes or supplied values for a custom size.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/button/block/model/BlockButtonSize.kt#L31-L102",
+          "version": "repo-lines-v1:sha256:25628c319d2530231a4d76d6b56d7eefadbc4d8f7b61e2f468d015b5ec44965c:eyJzZWxlY3RlZExpbmVDb3VudCI6NzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJlOGQ5NzlhM2JiNjU4M2YyOWJhYmZlZmJlNGM4YjUwMGMxMDcxOWJjOTc4ODgwNzYyMTlhYWY3NTUzZDAzOGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA4NzBkMjg4MzM0ZjgzMzY5MDkwZGYxMDAzMWViZTY1NmVkNzIzZDY1MGRkNWVkZWNkNWM4N2EzMzY2OTNlZGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/button/block/model/BlockButtonStyle.kt#L26-L179",
+          "version": "repo-lines-v1:sha256:a3c66d8fc8a5ea97806add853497448575623c8d8acdf2c4951d776a6217b999:eyJzZWxlY3RlZExpbmVDb3VudCI6MTU0LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJmNWY4YzBhZDMwMjAyMTY4MTZlNTZjMzcwMTZhMTA3NjNjZjdiNDEzYjg1MjZiOGMzYTljNjlkN2M5NzM5ODI2IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJmMjdjMDRmNWUzNmU2YmE0YjNlOGRkNDNiMDRlNzJjMGQ3YWYyN2EwZGRmN2Q5ODZjZjc5OTAxNDBiYzE4N2NmIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-21T15:20:50.152Z"
+  }
+}

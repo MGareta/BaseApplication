@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:dcdb8177a4bcda61603eb5672004358dd5c065dce0d12f19a463f74b1320d618",
+  "claims": [
+    {
+      "id": "claim_726f4b10ea394e65b118747d668640da",
+      "statement": "The supported production integration initializes ActivityProvider from CoreApp.onCreate, while the shared data test fixture initializes it separately using the injected application Context cast to Application.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/testFixtures/java/com/core/data/BaseTest.kt#L44-L52",
+          "version": "repo-lines-v1:sha256:b351b48dd7515a0b7f91719732923a5f24d922ef34b4734e454fa556b52ea8a0:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTNkMWZhMmI0NjNkODdlZTE0NzE2MGJmMGI5YWNiZjNmZDlhNzUwYWI0NTU1MDNiYTEyMzAyOTFhNDEzYmIzYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDI2N2U2NTM5YzdhMjQ3OTE1YjdkMjgzOWM4MGYyNjJjNTdhZTdhMmUxZWZiMjQxMGVmMmQ0NmMzMDAwNzM0NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTFiMjY2Mjg1MWVmOTVhODRlOGRkMjI2YWE0MWNlNGI2YjBiODBkMjc3Njc5OGY0MzA0MjIzYTVhODE0N2JhNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2M4Yzc4ZmZkN2NiMTc3NTdjMTc2NjBjZjU4ZjAyODlkZDc3YzdiZTMzNzk3OTc5NTFlOGJjMTg0MTE4YjdhNiJ9"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/CoreApp.kt#L6-L11",
+          "version": "repo-lines-v1:sha256:0cfb6a76ed90685a418639b27ad472089a368fd6e1bcfe21ebb4a20887b86ed9:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWJhYTNmYzUxYzA3MWY1M2Q3YmFlOTY3ZTA1Y2RkOTg2ZmU4NTIzYjNiZTk0YTRjYjA0ZjYwNzg3NDcwY2U5OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTk0MDAxZWQ0OGM2MTVjZjI0ZmFjN2ZjN2FjZTE2ODAwNzgxYTkwNWU3MGVlNWU4ODMyMjljOTg4ZmFiYThjYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_852304896cf84cdd9f36545fc9ac31e8",
+      "statement": "ActivityProvider stores the Application as its application context and registers lifecycle callbacks; it tracks FragmentActivity instances via WeakReference, updating the reference on creation, start, and resume rather than retaining arbitrary Activity instances.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/utils/ActivityProvider.kt#L17-L21",
+          "version": "repo-lines-v1:sha256:bde04ba5e3fc391f50920f22db764747a45a78ea77d9de4b1dde475c99e354c4:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDVjY2Q1NzhlYTZiNzcxMTc4ZjllMDg0Y2RmMjgxOGVhNmI1Zjk3NTM0NmJiZDQ5YzgxYWVmZmM0OGYzYTUwNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzBjMWYxODhmMTQyZWQ3YTgyNDY4MGIyMDcxNzJjNTUxOWJjNjE0YTQ4ZmRhN2NmMTY3ZWRiOGRkZjc5OTU2YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWRlZjJlZTE0Y2JmMjQ4NDFiOGQ1NjRhMzEzMjJlYzJhNmVhZjg3ZGE0N2MyNjBlNzc4YTBiYTBjN2VmNjQzYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWE2NTBkNzI5ZjFkNzM2MDgzNjIwYTNiMjNjNjI1YThiNTRhZjMyMzIxZjc4ZDY5YzJlODlhN2JmMTFmMTc5NiJ9"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/utils/ActivityProvider.kt#L38-L64",
+          "version": "repo-lines-v1:sha256:1fe62956fe2c803ea31b800a6579b1600c47d4de290e055d7da61a3ebe13fc49:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1ZGEzYzFjYzJkNTE2ZjlhOGIwZDM1OTczZWNmZjliZTk0MWQyMTQ4Njc0ZGRlNzA0MTQwZmE4OTRlNzUwZTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUxNDU4NDA3NDAzMjY5NjI4ODBjOTFmYzUyMTY1Njc5YzE5ZTBlYjYzYmI3NzkxYThhNjhlZmNhNGIyMzQyMDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIyN2QxZThmMDAzMThkYjIyNDQ3NGM0Yzc4ZWE5OWE2NmZhNzQ1YmM0ZWEyNjJhM2U0YmI3NmJjM2FkZmNkOTgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e6df0e6485d244d2a6d55e27d2a225ab",
+      "statement": "currentActivity is a synchronous nullable lookup that rejects activities below Lifecycle.State.INITIALIZED; activityFlow suppresses duplicate references, drops cleared weak references, and filters emitted activities by the same lifecycle threshold. The destroy callback does not emit a null value or clear the provider's reference.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/utils/ActivityProvider.kt#L26-L36",
+          "version": "repo-lines-v1:sha256:ec5b3c33362aa2f6318fb2e31c7c486f98e1cb3e225bdfab9078f2067bb74f9d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2Yzc4OTdhNWQ0MzcwMGJmOGQ3OGQ0YTliOTI0ODI3ZjI4MDllMjY5YjY5MjU5MGE3NzU4MDI4NDM1YTZjOTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRiMzI3MGUzMWRmMzljNDNkMzAxZDEwYmExMjVkODIzZjEzZjg2OTk5NTgwODgwYjg3OTg0MWJhNTJiMDBmMjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5ZWEyODQ5MDc5ZTY3Zjk1YzZiMjJmZjkzY2U5NGZjNDRlNTIyZThlMDhkZWZiZjFmMjQxYTNiYmMyYWYwYTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ4OGVjNTkyNjMzOTdhNWE1YjY2NDM0YzgxZGM2MTAxZmYyYTAzYzNhNjk0ZTFmM2VkMGYzMTQxMDY3YjgzMTQifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/utils/ActivityProvider.kt#L84-L89",
+          "version": "repo-lines-v1:sha256:ad02a7f1586f906769004d24cc2bb85578dc582584501e5430602bbc1a676ca5:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDViZDhlODQ3YmVhNGUxYzY2MTM4NzIxOWI0NTNjMGE4NmEyMmY4NDQ1YzdjOTIwMjE0NTY5ODk4N2U0MGYxMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmYyMmVjMjAwYTRiMmY2N2RlOWJjMDIyMTI1NGI0MzQwZjlmYzMyYWU0YmZmMzRlMWZkY2MwNzkwYWQzYzM0OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_f32d628f1b414611a7259496df6100c6",
+      "statement": "ActivityResultManagerImpl.requestResult returns null when currentActivity is unavailable at request entry; otherwise it registers against an activityFlow emission, launches a fresh contract request, and registers without relaunching when a matching saved request is being resumed.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/activityResult/manager/ActivityResultManagerImpl.kt#L28-L60",
+          "version": "repo-lines-v1:sha256:9992cc4468fdc56ad44ea316613293c442a5a9599ff3bd646cd4727d94c14e7d:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlNjdiMjMwMmExMDZmM2MzMTVjODhhZTM4YWI0Y2RiMWQ2ZTQ1YjAwNmZlMjk1N2Y2NDVkMGQ0OThhZDNjNmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiZjU1NGViYTg2ZmQyMjEzNmZiNzI5ZWUxNjYyNzcyMmI1YmE1ZDgwMTU2OGQ4NmRjNGJjN2UzMzI3YjBlMDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg0ZTM4YzJlNTViZWNhYzE3OTNkMzg1N2RhN2E3ZTk3Zjc2ZDI2NGQxMzhjYWEwMzNkZDI1NzhmZWQ3NmZkMzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJmNWRmZTMxMTI5MmViYmZlNzNlNmJiM2YxNmM3MzU1MjZkMDYzYmNjNTQ5YzY0MzQ1MTU0YjAzNjk0N2E4NDYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0f598afc7d7d45b494357ee3c464ac61",
+      "statement": "PermissionManagerImpl checks permission state with ActivityProvider.applicationContext, delegates permission requests through IActivityResultManager, and uses a nullable currentActivity lookup for rationale checks after denial; when no lifecycle-valid activity is available, no rationale check is performed.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/activityResult/manager/ActivityResultManagerImpl.kt#L28-L60",
+          "version": "repo-lines-v1:sha256:9992cc4468fdc56ad44ea316613293c442a5a9599ff3bd646cd4727d94c14e7d:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlNjdiMjMwMmExMDZmM2MzMTVjODhhZTM4YWI0Y2RiMWQ2ZTQ1YjAwNmZlMjk1N2Y2NDVkMGQ0OThhZDNjNmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiZjU1NGViYTg2ZmQyMjEzNmZiNzI5ZWUxNjYyNzcyMmI1YmE1ZDgwMTU2OGQ4NmRjNGJjN2UzMzI3YjBlMDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg0ZTM4YzJlNTViZWNhYzE3OTNkMzg1N2RhN2E3ZTk3Zjc2ZDI2NGQxMzhjYWEwMzNkZDI1NzhmZWQ3NmZkMzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJmNWRmZTMxMTI5MmViYmZlNzNlNmJiM2YxNmM3MzU1MjZkMDYzYmNjNTQ5YzY0MzQ1MTU0YjAzNjk0N2E4NDYifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/activityResult/utils/Extensions.kt#L11-L26",
+          "version": "repo-lines-v1:sha256:0b36300765d603b8f757b507d871fa9888696a39dc36a76041a076f637058b1e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc5Yjk2OWQwNTgxMTBlYjEyM2E1NmY1Y2NlZDA4OTRmMDRhOTQ0YmM4ZDBjOTk1MjQ5NmRmYjI0NjM1YjFjZmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxNjdkYTA1OTZmOGMzMDEwNGZlY2Q0NGQ0Zjc2ZDQ4ZDUxNjU2MGE3YTgxMDA4ZjVkOTY4NWI0ODM1MjAxZGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUyNTYwYTQxZGE3NGYyMDMyZTk3YTA1MDU2ZTY5ZDhhNDMyNjE5ZmM0ODI0NDA0MjQ4ZDZlYzk4YzQ0ODkzNjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJjZDU2YTUyNmQ2ODE5MDk5YTU0NTg0NzA4NGY2OGE4MGJjNTUxMWI3MmJkYmUzYmQ3YjEyMTMwZjI5Y2ZmZWQifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/permission/manager/PermissionManagerImpl.kt#L18-L47",
+          "version": "repo-lines-v1:sha256:65c9e2209b3ad5b3fccdc8731bbccd81888676ce185ff187d56a023222c90cfe:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY0OWVjNzdmZDU2YjE5YTExM2I3NGNlNTk2ODFhZGU4NDAwZDEwODRmNTkwOTI1NjFmYTJhNGNiYWYyYjRlZTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ2Y2VmZGViODM2MGRmMmZlYzFhY2U5MzNlZjlhMDBlMmZhOTZiZGQzNjdiOTA5NjE2OWNiYTFmMzRmYjZiZTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlhNmI3ZGI5MGU0ZTI4NTVhOGFjOTMwNjI1NzZiOWEyMTMwZGRiOWZiMDUwMjI0YjZiYTE0OGRjYTg2MzliMjIifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/permission/manager/PermissionManagerImpl.kt#L54-L80",
+          "version": "repo-lines-v1:sha256:10d663b3a62e4242ff770f15cb5b32638ecb73b4e0111d1a278d2185a689944c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBiY2Q4OTE3Njk0MWRmNmVhMDI2NGRiZWRmNjdhYjFlNTA5YjJhNmVmMjBkNWM1MDgyYjA0NzM4YjQ1MTEwMzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ4MmVkZTBmODRlMjU5NDQzY2Q2MmMzZjFiYTA0ZTgwNjA5ZDMzMDAyMTQ4ZGNiNWUwNTQ0NmZlNjdiMDg4YjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/utils/ActivityProvider.kt#L33-L36",
+          "version": "repo-lines-v1:sha256:dc6ef1ebc25ee918d47b09bdafcb7d108839a78fc10f39746af3fe4c97a2a0c6:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmIxYzkzOWJiMWRmNDgzOGFlZmNjMGVjMWY5OTc0ZDc4MzVjYWVhZjk0YTk4ZWIwNzBjZjM0NWU3MTUxMzM3OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGIzMjcwZTMxZGYzOWM0M2QzMDFkMTBiYTEyNWQ4MjNmMTNmODY5OTk1ODA4ODBiODc5ODQxYmE1MmIwMGYyMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODJlM2M2NGQ3ZjY1NzM0ZDllNjIwZmFhMDY1ODQ4Yzg5MTlkZjJlMmI5OTA3ZWQyYTE1YTVlZjAxOWI0MTIyOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDg4ZWM1OTI2MzM5N2E1YTViNjY0MzRjODFkYzYxMDFmZjJhMDNjM2E2OTRlMWYzZWQwZjMxNDEwNjdiODMxNCJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-21T15:20:50.152Z"
+  }
+}

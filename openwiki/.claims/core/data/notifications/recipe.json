@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:2a18fdf36fff8c430a99ccef81d9939981f243baa607470f8347c13bc4317848",
+  "claims": [
+    {
+      "id": "claim_40e9a4aaf2394c02b197a102c1a72e43",
+      "statement": "The data module declares `android.permission.POST_NOTIFICATIONS`; `enableDeviceNotifications()` requests that permission through the permission manager and returns the resulting `PermissionStatus` inside `ApiResult.Success`.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/AndroidManifest.xml#L10-L10",
+          "version": "repo-lines-v1:sha256:8164ef7aff9df970a1384377f87ab7d2872adc51d9ff1184b530693c34bae44c:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODE2NGVmN2FmZjlkZjk3MGExMzg0Mzc3Zjg3YWI3ZDI4NzJhZGM1MWQ5ZmYxMTg0YjUzMDY5M2MzNGJhZTQ0YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODE2NGVmN2FmZjlkZjk3MGExMzg0Mzc3Zjg3YWI3ZDI4NzJhZGM1MWQ5ZmYxMTg0YjUzMDY5M2MzNGJhZTQ0YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjE3MmU3N2NjMzExMDYwNTVhM2FkNWI2MmFmYzdjYjU4MTA3NWUxOTE1ZmE1MDM0ZTczMGEyZDBhNjgyNzQzMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2M2ODY2Y2FmYTQ1ZWY4ZDg3ZTIyYTcwYWE5ZmU5MjQ0ZjAxZWY4NzEyYjg5M2RmOTFiZDI1NDBjMjNkYzU2NiJ9"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/notifications/manager/NotificationsManagerImpl.kt#L20-L26",
+          "version": "repo-lines-v1:sha256:9c12e35918a0b1cdfd160ce6a5abbbce645561aab86efaa82cd124baafe08a98:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGRhMDQyMTM5YTAxYThjNDBmYjViNzg3MzIxM2MwZDgyZGZlODZlNTg2Njk1OWFjNTM2ZjczNDYzNmM5YmFkNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTkwOWE1M2E2MThkMDI4ZTFkMzAwMGMwYTdhYmNlZWNiZTVmYjM3ZjRlNTExZWZlNDY2NDNmYWQ2ZTY2ODcyZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjY3NmU2ZmI5Y2Y2ZmQxNmZjY2E5MGMyMmM4YTg1MzcwNWVkNmYzMTRhNDE4YmVmNjA3OWU4YTFjZTUyMjY2MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjdlMzA1ZmFkNDc2NDE1YTVmZWQxMGFmMWQ4OGI2N2E4ZjVjM2NmNjVjMzFjZmRlNjA2ODdhZjhlYTkyYmM1MSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c877fb16680540978ebfd580bd5732ef",
+      "statement": "`enableDeviceNotifications()` is annotated `@RequiresApi(Build.VERSION_CODES.TIRAMISU)`, so callers should invoke it only behind an API 33-or-later check, not as a platform-safe call below that API.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/notifications/manager/NotificationsManagerImpl.kt#L18-L19",
+          "version": "repo-lines-v1:sha256:26b51d670a3d867271201cbc1308b4889450901ebf2a6d020e871722c67a3703:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjI1ZDg1ODE3MWM4NDQ4NWJiZjUyMTcxYTBmZTQ5ZGNkOTVkYWQ3YzA4ZWJiNzdhMWI3ODc1MTE3MWI3MDBkYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGNjNWVjNmFmNGE3YTE2NmY3ZjhmNWFmOTllNGE4Mjg0Yjk1NDU4YTY1NDVlNzFlOTFlMzIxMzg2MTdiZWU5NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmFmYzJjY2Q0OTVkMTliMTE1Zjk1NmRkYzYxMzE0NWZiOTYwYzFlNzk2MjU1NzUzYmViZTEyNmIzOWE1YzUwMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDJjMjBiOTJhNmI5MTYxNmU5NDQ1NzUxMDViOGE1MGYyNzFhNTA3Yjg3ZTBjMzM1OGVkNjI1YWIzYzNiNWI2ZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_b2dbd22c133c455cb5aa33f9e96cda60",
+      "statement": "The request result is a permission outcome, not a grant guarantee: `PermissionStatus` can be `Granted`, `Denied`, or `ShowRationale`, and the permission manager maps request results to those states before the notifications manager wraps them in `ApiResult.Success`.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/notifications/manager/NotificationsManagerImpl.kt#L20-L26",
+          "version": "repo-lines-v1:sha256:9c12e35918a0b1cdfd160ce6a5abbbce645561aab86efaa82cd124baafe08a98:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGRhMDQyMTM5YTAxYThjNDBmYjViNzg3MzIxM2MwZDgyZGZlODZlNTg2Njk1OWFjNTM2ZjczNDYzNmM5YmFkNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTkwOWE1M2E2MThkMDI4ZTFkMzAwMGMwYTdhYmNlZWNiZTVmYjM3ZjRlNTExZWZlNDY2NDNmYWQ2ZTY2ODcyZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjY3NmU2ZmI5Y2Y2ZmQxNmZjY2E5MGMyMmM4YTg1MzcwNWVkNmYzMTRhNDE4YmVmNjA3OWU4YTFjZTUyMjY2MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjdlMzA1ZmFkNDc2NDE1YTVmZWQxMGFmMWQ4OGI2N2E4ZjVjM2NmNjVjMzFjZmRlNjA2ODdhZjhlYTkyYmM1MSJ9"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/permission/manager/PermissionManagerImpl.kt#L28-L48",
+          "version": "repo-lines-v1:sha256:5dd0a540bf0b7ce2c442b3e704a86017d0b7d884d63007f6fed7ad0822bd44c2:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJhN2E3YmZjNGFmZDRhM2I5ODdkN2NmMTIwZWRiYzY0ODlkNWExZTM2NzZlZjk5YzliNDcyOTliODU3NDExNDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ3NGZiYjQ5ZjFkOGJjMzE3ODExYmU1MmQxMzQyZTE2OGY0MzI0OGExODZkYjRlYTI3YzM5MjRjZTE0NzUzYzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQwOWRjNWQxZDM0N2I1YjM5Mzc0YzRhODk1ZDUyOTBiMjMwZWY3NTNiY2JiNDczYmI2NGYwMWY4YWIxZTEwZTYifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/permission/model/PermissionStatus.kt#L3-L8",
+          "version": "repo-lines-v1:sha256:da695fe8277e5a1576cdebaea23c3e2321833c51182321b68f6f035849a570a8:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGEyNTIxOTU5YTFiNWYxN2RhNGJkOTE5ZjVkYzM0M2JlNWZiYzA3ZDJmZDgwOGI5MGU4ZTI1ZjU0ZjNiMzI3NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTNmZDc2MzNjZmZiOWQ5NzhkZTU4MTVmMDY0NDNjZjQ2OTVhZjUwZDYwNTk3MGFjNzliNGFmNWIzZWExZWQ0NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjIsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjEwOTNlZjVjMjk5YzIzYmI1NDdmODc1ZjZjYjE1ZTNjZjc5MDFhMzg3Mzk0NGRlMTI2MGY1ZDU4NWM0N2JiMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_cf70556bbbf341bf8125f8ba0027a8e1",
+      "statement": "`areDeviceNotificationsEnabled()` checks `POST_NOTIFICATIONS` through the permission manager on API 33 and later, but returns `true` without a permission check on earlier Android versions; both branches return the Boolean inside `ApiResult.Success`.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/notifications/manager/NotificationsManagerImpl.kt#L29-L41",
+          "version": "repo-lines-v1:sha256:d77b80a6eb629240bffd58e80b35eab10fe929a35e2ebf062c7a0f37f739009a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE3ODczMWNlYmJkNDBhMmI1YzdmNGRkNDhmMjZmM2Y4ZDNmYTkzNmY3YThjOGM4ODZkMzZkOGQyNDg2OWY5NzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZmMGQ3NTk1MGRmMGZmOWEzZWU5NjYzOWRjYzhmZjVlYWVkYjQwZDY4MmJlYTkyNjIyYjUyMGRkODg3ZDkzZTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI0MzczMTczMDc4Njk5ZTVlYWFhN2I4Y2YwMWM3NzVjODQwZjE4MWY3ZDZlMWU0ZWRmODNkZjg0NzliYWVlNmQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_40cced3acc1e4bc89b1c4c6f31cfabf3",
+      "statement": "`erasedNotificationFromStatusBar(id)` treats `id` as an active notification tag, finds the first matching active entry, and cancels it with that tag and the entry's numeric notification ID; it does nothing when no active tag matches.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/notifications/manager/NotificationsManagerImpl.kt#L43-L59",
+          "version": "repo-lines-v1:sha256:70e840fa8acecadd8d61b1bde637267a7e1dc7b5e456fc6de19f55dc5d9e89af:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxNzVjMGI0Y2U0YTU2MjA5YzIzYzUxNjAxNTIxNGM3NDJjZWUwYzUzOTc5ZTg0ZTQ1NTcyMmUxYmQxMjBkMDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZmMGQ3NTk1MGRmMGZmOWEzZWU5NjYzOWRjYzhmZjVlYWVkYjQwZDY4MmJlYTkyNjIyYjUyMGRkODg3ZDkzZTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-21T15:20:50.152Z"
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:4266b4886a42b37f4c323ee7bd3a6f8d5687b08750e2184f94774bbb99bc5869",
+  "claims": [
+    {
+      "id": "claim_49cf97cb5ae5415ea3727a886d63674b",
+      "statement": "IPermissionManager separates a synchronous current-permission check from suspend request operations: a single request returns one PermissionStatus, while a multi-request returns a map keyed by permission string.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/permission/manager/IPermissionManager.kt#L5-L18",
+          "version": "repo-lines-v1:sha256:c9931b6c3f605d9eb4ea1c4b84caf5e1f1bcda6d1094233a265bec472ba55ba4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJjOWMyNzgxYzZkMDhjNjI1OWRiOTRkZDRhY2UxZGUxYzE2NzQ0NWMwYjNkNmMzNjA3MjFhNTYyNDQyYWI1MzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImViMmU3YmIxZDJlODM5YWI1NDE0ZGVmN2ZjNGFmZWRiMGJlYjQwNjQ5NjI0NTkyZjRkOGZhYTZjZWQwNDJmMjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_577aec67758e4266ace2b8709ee3cd8f",
+      "statement": "PermissionStatus has three outcomes: Granted, Denied, and ShowRationale.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/permission/model/PermissionStatus.kt#L3-L9",
+          "version": "repo-lines-v1:sha256:1184bc1f9e7270d5ab5180dc6b765e97c097de08ce5de2ead1b4ef5ccb04a775:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGEyNTIxOTU5YTFiNWYxN2RhNGJkOTE5ZjVkYzM0M2JlNWZiYzA3ZDJmZDgwOGI5MGU4ZTI1ZjU0ZjNiMzI3NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjIsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjEwOTNlZjVjMjk5YzIzYmI1NDdmODc1ZjZjYjE1ZTNjZjc5MDFhMzg3Mzk0NGRlMTI2MGY1ZDU4NWM0N2JiMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_41e05c3692f541ac93d57e5aee7499c6",
+      "statement": "hasPermission checks the current permission state through ActivityCompat.checkSelfPermission using ActivityProvider.applicationContext; it does not initiate a permission request.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/permission/manager/PermissionManagerImpl.kt#L17-L22",
+          "version": "repo-lines-v1:sha256:261c5f6b7e21526519a4d0143984c50470048232bb693531db80df0a0b390a52:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODEwZDY2NzZjNmZiMjczNTViM2YwMWY3NThiYjYzNDZhYzMxZGFlZmJmNWE4ODNjNGUxMDhhNmM4Njc5NzEwMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjQxZjkzNTdlZjQ3NjQxZjIxZTUzZjI3MGIwMTU0NGFiMmM3MjhhZjRjNzRkZWZiNjI2YzkxNTIwY2JhMGZkMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmFiNzdhNzlmYzNkMGRlZWI4M2E5MjI5N2ZiNWIwZDFlZjEwMWIxM2NlOTFlM2M0YTQ4MTlhYjBjOGZlNjYwZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDA1NWM1OWI2M2Y5NzE3ZjQyNzg3YmE4MDU5Nzc3M2RiYTJhYzZkNmQ1ODA5ZTQ2ZjRmOTNiZGQ4NGI4OWEzNiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_250eacb1f95c43949b37228ce6720c86",
+      "statement": "A single permission request maps success to Granted; after an unsuccessful result, it returns ShowRationale only when the current activity reports that a rationale should be shown, and otherwise returns Denied.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/activityResult/utils/Extensions.kt#L11-L17",
+          "version": "repo-lines-v1:sha256:ab291e2f77c2416304720ad6c3c73885669bc5e0efdab793ea9ecc4a609527e9:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzliOTY5ZDA1ODExMGViMTIzYTU2ZjVjY2VkMDg5NGYwNGE5NDRiYzhkMGM5OTUyNDk2ZGZiMjQ2MzViMWNmZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTI1NjBhNDFkYTc0ZjIwMzJlOTdhMDUwNTZlNjlkOGE0MzI2MTlmYzQ4MjQ0MDQyNDhkNmVjOThjNDQ4OTM2OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDg3OTQyYWMyYWQxYzFlNTU3NjY5YzgxOWE1NDY0ZTZlYWJiYWI5NzUyOWE0ZDRlY2FhZjQzOWRhZDBhNzYxZiJ9"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/permission/manager/PermissionManagerImpl.kt#L24-L48",
+          "version": "repo-lines-v1:sha256:c8b99ff801233a01e94d3f4c06c46fa48d509159098f7b9b2229533f85e021da:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMyMDc0NzYwYTljODAyMzM0OWYzYjdmOTI0ZjU1YWExZTcwZTlhMWEzNDM4NDU3MzIyYmU3N2QxOWEzNGNhYTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkxODBhNTNlMGQxZGRiOTBkN2EyMjUwZWEzOTc2MmI0ZmRjM2NiNmQzODNmMmIwNjhhYWQzYjE1ODAxNzRjNWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQwOWRjNWQxZDM0N2I1YjM5Mzc0YzRhODk1ZDUyOTBiMjMwZWY3NTNiY2JiNDczYmI2NGYwMWY4YWIxZTEwZTYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3bde72fcebe848d39e881b6478e72a4a",
+      "statement": "For a non-null multi-permission result, PermissionManagerImpl creates a status for each requested permission: true values become Granted, while false or absent values use the rationale check and become ShowRationale only when the current activity reports it; otherwise they become Denied.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/permission/manager/PermissionManagerImpl.kt#L50-L70",
+          "version": "repo-lines-v1:sha256:ed8e926f1eca607f46388078c5b81289a004162cfa8ca67248399f5582adae58:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3MjQ0YjRhZTIwMWExMmU3NWU4ZDlkZWI5YmVlOTAwZDNhMmI0NGRlZTg4OGQwYzg4NWIxNDMyMjdiNjQwZDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjNjQ3OWNjMjMwNDQwZmQ0MWU4MjI0MjE4Njc5Njk4NTU5ZDI4OTNiZDY3YjQzODBhZmFiODExYjM4YTU1YWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5OWJkZWZlZWFjYTYzNDBlMDI5MGRjODZlODg5Yzg5ZDVlMTg5YWE1YmE0NGI1ODViM2I3MDczNGY0YTYyZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk0NWVkYzQzZjZiMTJmOTVlMWRiZDg1MTFhM2NjMzk3ZTQzMTM0NzFjMWQ1NzA3N2E1ZjJmMTA0ZTZjMjc3ODUifQ"
+        },
+        {
+          "resource": "repo://core/data/src/test/java/com/core/data/permission/PermissionManagerTest.kt#L141-L220",
+          "version": "repo-lines-v1:sha256:a3b5f39d3cf9c7b2ca5dfb02b93244468ac4aec6dd31f5daadd29b1c97d1dbb8:eyJzZWxlY3RlZExpbmVDb3VudCI6ODAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxZDcxMjVjYTkyNmUwNWNlOWMzNDE5MTViZGI4ZTljN2Q2ZWIxNGRiYWE2YjI5N2Y1MWYzM2VmZjZmNjI2YzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjZjA5ZWIwYzU3NDRmYjk3MzMxYjk4ZmYzZmJmMDVhNjAyYmEzZjdmNjdlNWRhNWJlOTA5NTAzM2Y2MjU4MjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEwOWNiODZhZTBmOTkwYzk0OWFjOWNlYTY4MzYyMmJjYmE5MjQyY2M3OWU4NmViYTk1ZGRiMTg5N2M5YjcxODAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZjZWE5MDliNzMwNWYzZDRjOWQ5MmY3ZDRmMjcyMDZkMDkxZDY0NTFlZGM4YTY4YzczODE3Y2Y2MWEyMTc5OTkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_357c3f7399cf4eaabb3be188afec416e",
+      "statement": "The lower-level multi-permission helper preserves a nullable result map, and ActivityResultManagerImpl returns null when there is no current activity from which to calculate a result key.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/activityResult/manager/ActivityResultManagerImpl.kt#L26-L29",
+          "version": "repo-lines-v1:sha256:f1bbd09d412a4b0884f04a54e055360200e3ab5bb71191896f01635d74aa6913:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2M5MmY2NGFiNDFiMDlkNGI4NjMzZTg3NTg5MWQxNTk5ZmM0MWNiY2EzODkxYTFiODgxMzhjNGQ3NmNjZTdiMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzBkODIyZTRjYzI4NzJiZTBkOTEzMWIzN2MyOTBiNGI1MDU2YjYzM2RkODc4ODllMDZjMmQ2Y2Y2ODIyMGI0YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWZhYjQ2ODJhMDA4MjJlZWE1Y2Y4ODNjZjVjNTBlZGRiNDUxNjAxNWZhZWVlNjNhMzY4MThjYjUzNDg4MjBiMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzUxODc1Y2U4Njg4YTA3MTAyYjE1NGNmZTIxZTJlMTY4Njg1ODI2NGMwYzU1ZTRhMWRlYjBkMWU2NWJjNDljOSJ9"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/activityResult/utils/Extensions.kt#L19-L25",
+          "version": "repo-lines-v1:sha256:b9c24b5d82d644c45f15cfd856c9d1c346b083400f1c7421da00c25bbfd9e84f:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzk2YzU5ODA2OWRlMTcwZmE4YjlhMWI2NjVjYWM3NGQxNWEzZTU2ODllNDg1MjBmNjZhNDc5ODQwYmVjOTdjOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDJlOTdkNGY1NTBlZDZjNWVjY2VhM2RmMTg3MWE3ZmQ1NzhhMmIzZTIyODQ4ZThjZWM3NTYwYmI0Njg1MmM0MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTkzOGQ3ZmVjN2IxNjAxMTJjNmUwNDk4OWY5Nzc2ZmI3YjlmYzVmMmQyYjEwZDFhMjA4YTQ0YTZhMWJmNDJkOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODNjZGQ5M2NhYWU3NmM5NzJhMzI3MDU3MTVlYzI2Y2NmZWRhZDI3NDZhNGRjYjk2MTFlYzU1YjllZGE0MGQ0NyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_cdb3d7596d1144ceabdaca7ecaad7eeb",
+      "statement": "When the lower-level multi-permission result is null, the public permission manager still returns a map by checking each requested permission's current grant; each is mapped to Granted or Denied without a rationale state.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/permission/manager/PermissionManagerImpl.kt#L50-L79",
+          "version": "repo-lines-v1:sha256:709e353947c31c7f1a8f0da66027be323c84efa730fd4c9b65033240cf58aaf4:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3MjQ0YjRhZTIwMWExMmU3NWU4ZDlkZWI5YmVlOTAwZDNhMmI0NGRlZTg4OGQwYzg4NWIxNDMyMjdiNjQwZDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5OWJkZWZlZWFjYTYzNDBlMDI5MGRjODZlODg5Yzg5ZDVlMTg5YWE1YmE0NGI1ODViM2I3MDczNGY0YTYyZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://core/data/src/test/java/com/core/data/permission/PermissionManagerTest.kt#L220-L252",
+          "version": "repo-lines-v1:sha256:13dca97284e5118daf270d8613dbd1ac1a9f8209a9a95ef8482ec48a08bff052:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjZjA5ZWIwYzU3NDRmYjk3MzMxYjk4ZmYzZmJmMDVhNjAyYmEzZjdmNjdlNWRhNWJlOTA5NTAzM2Y2MjU4MjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5OWJkZWZlZWFjYTYzNDBlMDI5MGRjODZlODg5Yzg5ZDVlMTg5YWE1YmE0NGI1ODViM2I3MDczNGY0YTYyZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-21T15:20:50.152Z"
+  }
+}

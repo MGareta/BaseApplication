@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:031488652209ca932b8fbcf6ec45a64b1aff4ae16915db7547313cee73a3ca5c",
+  "claims": [
+    {
+      "id": "claim_ddad7561d6db47afaad3e09d90d91199",
+      "statement": "NonLazyGridComponent arranges itemCount into rows of equally weighted cells, invokes indexed content only for valid positions, and leaves trailing cells empty; its column arithmetic has no validation, so callers should provide a positive column count. The checkbox and chip consumers follow the indexed-collection pattern by using selectable-list size, callback-index lookup, and presentation-dimension spacing.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/form/fields/multiselect/checkbox/MultiCheckboxComponent.kt#L83-L95",
+          "version": "repo-lines-v1:sha256:ac5bd7fc545c9c5f33867e8c5137d46235a1cfa9a06544bf7dffd8310e6b20b5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzZmIyYjgwYmY4ZWFiZDY2MjczOTU2ZTZhMGQ4MTgwMzk2NThiZmUxNDdjYTJmZjUyM2JhMzhmNjExNDYwZjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5NjdhMGY1MTU4OTQyYjljNDgxNGMzYmNkNzhlZjA0ODE3ODIyOTM3YmQ5YWU0MTZhZjg4YTkxNDQ2Y2IwNzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5OWJkZWZlZWFjYTYzNDBlMDI5MGRjODZlODg5Yzg5ZDVlMTg5YWE1YmE0NGI1ODViM2I3MDczNGY0YTYyZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY4Y2Y2ZWVjMjc1YjI1YmJlYzI0Nzk0YWIwNTZmMGE4MzhkYWE4MWYzYjlhMTYxZmVhMjlhMjE5YmUyZDM4ZDAifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/form/fields/multiselect/chip/MultiChipComponent.kt#L83-L95",
+          "version": "repo-lines-v1:sha256:ac5bd7fc545c9c5f33867e8c5137d46235a1cfa9a06544bf7dffd8310e6b20b5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzZmIyYjgwYmY4ZWFiZDY2MjczOTU2ZTZhMGQ4MTgwMzk2NThiZmUxNDdjYTJmZjUyM2JhMzhmNjExNDYwZjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5NjdhMGY1MTU4OTQyYjljNDgxNGMzYmNkNzhlZjA0ODE3ODIyOTM3YmQ5YWU0MTZhZjg4YTkxNDQ2Y2IwNzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5OWJkZWZlZWFjYTYzNDBlMDI5MGRjODZlODg5Yzg5ZDVlMTg5YWE1YmE0NGI1ODViM2I3MDczNGY0YTYyZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY4Y2Y2ZWVjMjc1YjI1YmJlYzI0Nzk0YWIwNTZmMGE4MzhkYWE4MWYzYjlhMTYxZmVhMjlhMjE5YmUyZDM4ZDAifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/list/NonLazyGridComponent.kt#L20-L64",
+          "version": "repo-lines-v1:sha256:10f369893e9aa5bcd3c803a650c7901e47d2f5c64fd52679a4878d8f3bc91d8e:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlMGRmNzA3NzU3MmMwNGU2MzE0NWI2NmUzNjk1Yjg3OWExZmM5NDBjM2UzZTcyMGJkYzBiNWY1NDAzOTA0NzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzNGM1NDNhZDI3YzMzODFhNTAzMjMxOTk2Y2Y2MjIyNjVkMWQzOTMzMzUxMGEyZGEzZjFjZDBjMTBhZTdmMDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZjYWU2YTA5ODliNTU1YzYwZWZjZGIwNDQ4OTM5OGJhNjVmZTAwODRhZTM2NmIwMGNhOTQzMjlmZjAyNmU0ZmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFjZDU2NWExZjFlMTkzMWQwMDJlNWJjMzdkZDdjODk0ZjMyMDY2NDhiNDY3MmNjNjBkMThhN2FlOGM2Yzk0NDkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_318145fdba364eb98d7b4f03656796a2",
+      "statement": "NonLazyGridComponent exposes collection accessibility metadata by marking the Column as a selectable group and reporting row and column counts; each valid cell also reports its row and column position.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/list/NonLazyGridComponent.kt#L26-L31",
+          "version": "repo-lines-v1:sha256:52725e7260f183d45f841928117c9cdeef39098d7e21d102d6536aae27786556:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWE3NGQxMjhhZTk0YmQ0ZTIzZGFlZjJiOWE3OTNjNjVlNTQzNzZhN2MxZTVkZjUzYWM3MjE1NWI4ZWExZTllYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTNkYWFhZTA5ZjY0MzY4ZWIwNmJiNjdjNzY3NjAwZjVlZjkxNzc1ZDk4YWFiZTI0ODkzYTc1OTRiYmZmZTAxNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODFhZDBlMDliZDljYjM2NTJmMDAxZjU0ZDVmOGE3NWIwOWQ4NGJkNWI5YWZhZmMxY2UxOGRkNjFkYWEwYTE5MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTIyNWQ4M2ZmNWIxN2FhOTRiYzBhYmE5ODllOTE1OTE4Nzk4MWE3MDAxN2NlNDRjMWNiNWVlMjU0OTRiOTg1MSJ9"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/list/NonLazyGridComponent.kt#L58-L76",
+          "version": "repo-lines-v1:sha256:a316bfc6bfeb78a2fc390c0d29bf6ace49316f22208a0ee9e08f1099f8259956:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2OGMwZDFmYzI3OGUxMDVjMGY3YmFmNzVjNTBkOGU4YWQ1OTViODVlNjZjM2Q0NTdiZDFmYjJhNTE5YmUxNzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM1YjQ5ZWY5OGFiMDQzMzI0YmFlZTM3YmE1ODQzM2JlY2FiMzIyNjZlNTIzZTE1OWFmZmFjZGUyZjFmYmRlMTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg0MWFmMGNiODJjMjBjZTQ5YjcwMDQ2NzExYWFiNzczYWI4YTk2OGZiMjZmMTliYzA0ZDRmMzAzMTE3NTFkNDgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f090f56fe20d48b58796cec857b545af",
+      "statement": "withUseCaseScopePaging builds a Pager using the supplied pageSize, forwards the requested key to its load block, and maps successful PagingResponse data to a page whose previous key is the requested key and whose next key is calculated from pageId; NoContent produces an empty page with no next key. The next-key calculator defaults to identity, refresh keys are null, and the returned flow is cached in useCaseCoroutineScope. PagingResponse contains a nullable pageId and a list of items.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/coroutines/CoroutinesUseCaseRunner.kt#L119-L121",
+          "version": "repo-lines-v1:sha256:860a64a536417b2f5d2439701684a05d8ec2544bcaddb52cd571efd022b9a273:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDA5M2RjZTAyZmEzZTVjMGI4YzFjODZhYzY3ZTg3NjNlM2EyNDlhYWFkMDFmOWE4ZWRlMmQ2NzI3MTUwYmQ3OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTI3ZDFhNTE4ZDhiMjYwMjZhYWY5NDQyNDI5ZmE5NDhkZDViZWRjZjczOWNiODBhOGYyMWFhYWI3MjUzNjYxMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/coroutines/CoroutinesUseCaseRunner.kt#L66-L93",
+          "version": "repo-lines-v1:sha256:fd03555accebea0ee7d068164e7487b4645cf4e744cedd5a921f72cc443cd0ae:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmM2VmM2ZjNmVkMDVjMGE2OWMxYTliODMyMGI3ZWQ0ZjRhNGFiNjQyNGZkNzQ0YWUyNWY3OGNjNjk1OTAzM2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2MDM0ZTRiMjAwMDA1Y2U2NzNjOGY5MGRkYzg4NzFiN2VlNjhjN2QxYWFmMjE1YzI3MzQ1MzFmMWIwYjU0NjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdjZTE2ODcyYmNmMzdkZDllZTk0NGE0Nzg5NTFmYWI5YjZhMGViNGI4NjBlNjRlM2Q3NzIyMjdlODdlYzY0ZjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQzNTZiNDUxODkxYmE5OWUyNWE0NTMwZDViMjYxYmQyNzZjZTZiZTc0NjU0MjgwMjgyYzJjMGY5OGVlZTViNTUifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/coroutines/CoroutinesUseCaseRunner.kt#L94-L109",
+          "version": "repo-lines-v1:sha256:94f62c331f6d675e264a9b7f381cf2914751fcd73ce42dc12d770b9fc7ed08ae:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMyYjdlOGJjZjZlNTkxY2I2N2Y3YmVlZTllYzAyNGFiYjA4YjY2ZWU1ZTVlYzYyN2VhNjdlZDY5YzIzODVlM2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRiYmRjYTliYjdlZmE4Y2IxNGUyNzc5NGM2MjhhNjIzMzY2YTAxOWZmYTg4ODhhZGQwOTIzNDMxOWEwY2YwMTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFiMTgxNWE5YmMxMTViN2I5Yzc0ZTQ4ZDYzMGExNDE1ZTNjYzg2MWU1MmNlMWM4NzQ0ZDRjODc3YjVhODBkZTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJmOWQwNDI5MTMyYzBjNTFlMTAwODgxYzcyM2ZiYzI2NjA2ZDQ3YzY4M2RlNDE1NGY2YjAyMDQ3NTgxMWQyNGYifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/list/model/PagingResponse.kt#L3-L3",
+          "version": "repo-lines-v1:sha256:7900bf371ca2a621a7d1b27663e87aa2c8d72ee9742bb366febea953f94b5a0a:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzkwMGJmMzcxY2EyYTYyMWE3ZDFiMjc2NjNlODdhYTJjOGQ3MmVlOTc0MmJiMzY2ZmViZWE5NTNmOTRiNWEwYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzkwMGJmMzcxY2EyYTYyMWE3ZDFiMjc2NjNlODdhYTJjOGQ3MmVlOTc0MmJiMzY2ZmViZWE5NTNmOTRiNWEwYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjIsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTI1MWVjMTY2NDAzYzM2NDM4OGY3ZjViODM3ZDdjOTIxNmM4NjAyOWNiODNiODJlYWIwOGNkMGVlYTY4ZWM4OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_55be9e1377e64b4fb4e89683ab5a4e1c",
+      "statement": "For ApiResult.Error and ApiResult.Exception, the paging source invokes the corresponding optional callback and returns LoadResult.Error with a new generic Exception; an Exception thrown during load processing is caught and retained as the paging error.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/coroutines/CoroutinesUseCaseRunner.kt#L110-L118",
+          "version": "repo-lines-v1:sha256:3fcd0fb281a22578fd420f1c2e6fac70ccc8c9fe5ac0f41dc9cb9968ca92a263:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTBiMzE1ZmU4NmY1ZWM5MGRkYzVjNWRiYTI4YmJmNjYzNTk2OThmNWYyOTg3MjRhYWVmYzUyYzhjYjViY2Y2YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGM2NDc5Y2MyMzA0NDBmZDQxZTgyMjQyMTg2Nzk2OTg1NTlkMjg5M2JkNjdiNDM4MGFmYWI4MTFiMzhhNTVhYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzdmN2JkZTIyZmM5N2IwZmEyOWNlMGM4N2NmYTlhMmE2MjdiZmZlNzc5MTU2ZTYxMTIyMzJlMjJkMzQ5MjU5ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODYwYTY0YTUzNjQxN2IyZjVkMjQzOTcwMTY4NGEwNWQ4ZWMyNTQ0YmNhZGRiNTJjZDU3MWVmZDAyMmI5YTI3MyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_cdb090851dec4f8d8ad065ec0ba1cb00",
+      "statement": "The active grid and paging producer are not a direct renderer pair: NonLazyGridComponent takes an item count and indexed composable callback, while withUseCaseScopePaging returns Flow<PagingData<ITEM>>; PagingComponent.kt is entirely commented out and therefore is not an active paging renderer.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/coroutines/CoroutinesUseCaseRunner.kt#L70-L78",
+          "version": "repo-lines-v1:sha256:7003f0850d70ed9a89de0c9d790f15c830b2c583539e47c93df29e3d91971621:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWUwMDE5MTY5YjI0Yzg4Zjg1NDk1YTYxZjI4YzMxYjBmZTZlMGE5OTdkMjAyNTE4N2ZkZjFjZGM5M2IwNGJlNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzljYjA3MWYyNDBiYmQ0NWYzNWUxODdmODM5ZDgwYWZlNjUwMTcyZTQwOWZmY2ZmMjc4Yjc5N2JiYmE0MDIzNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWViYWM1YjI2YzlhMmNmZmU2Yzg4ZTdhNmExZDExNjM3MjMxMTIxZDdlN2Q5OTkzMGE5NGY3OWExMWQ5ZjNiMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzViNmMxNzFiMjg2MTNhODhkMTc5Yzc0ZmM0N2FmYWQ2MTYxOTc1MzNmMWI1MTJlNDliMTg3OTc1ZGQxZjA0YyJ9"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/list/NonLazyGridComponent.kt#L20-L26",
+          "version": "repo-lines-v1:sha256:e1c7dfe466a42235f7129f8e1fa74f028c78c96dbd17929a5ee993cd605443b3:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmUwZGY3MDc3NTcyYzA0ZTYzMTQ1YjY2ZTM2OTViODc5YTFmYzk0MGMzZTNlNzIwYmRjMGI1ZjU0MDM5MDQ3OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWE3NGQxMjhhZTk0YmQ0ZTIzZGFlZjJiOWE3OTNjNjVlNTQzNzZhN2MxZTVkZjUzYWM3MjE1NWI4ZWExZTllYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmNhZTZhMDk4OWI1NTVjNjBlZmNkYjA0NDg5Mzk4YmE2NWZlMDA4NGFlMzY2YjAwY2E5NDMyOWZmMDI2ZTRmYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODI5MjE1MmNiOGY0M2IzN2I1M2ZiMmE2MzExMDIxM2ZjOGZjMzE2ZTUwZmY5M2JiOGE5MzE2ZmRiYzJlNTljYSJ9"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/list/PagingComponent.kt#L1-L76",
+          "version": "repo-lines-v1:sha256:0ee520cafc90da603e0f601c3a50249a459b74bc6318acd9828c7d50a7a77c80:eyJzZWxlY3RlZExpbmVDb3VudCI6NzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc3MDQ1YWQyMDE2YjYzNWY0MzhlM2IwMGNjOWI5MmEzMTIzMmY0NWFmOWQ4YzEyNzk0ZGJiZWQwMmIxM2Y3ODEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcyMjViMGNjYTIyYTI2YTlmOWQ2MDFhNTZlOWU5ODA2YWZiMjQ3MTI0NzBjMmZkZTdkMDlkNWZiOTE0OThiNmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-21T15:20:50.152Z"
+  }
+}

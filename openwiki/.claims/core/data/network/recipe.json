@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:9ae67d5ca6d77d4da603b9ae8b48e207b9e433d2ff174bfd049a0f8cc1d9fcb6",
+  "claims": [
+    {
+      "id": "claim_1dd0eb36a61b4b41b288e7414abdc6a3",
+      "statement": "RetrofitBuilder builds a service from either Environment.apiUrl or an explicit URL. With no custom interceptors it retains the injected OkHttp client; with interceptors it appends them to a client cloned from that baseline and uses the clone for the service.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/network/di/builder/RetrofitBuilder.kt#L14-L59",
+          "version": "repo-lines-v1:sha256:abe0a3050e975b7b34b69af734983ad99e689fca926630f150c86b46d7621fc3:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRhY2U1MmMzYmUyNjUzZDJmZDExZDQ5N2E4MzRhNmY0M2Q4NjhhN2E0NzE5OTIzZDYyOGM3MGZmYjY2MmZiMWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE2ZGY4ODI3NmZhZDVkNmEyZjkxM2UyYzEzZmU2MDhmNGUzNjBiYTUzZTdiNmI0MDI0MGZiYjhkMDllMzA2MGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/network/di/factory/RetrofitFactory.kt#L1-L9",
+          "version": "repo-lines-v1:sha256:b222d3ef2e0dee2fcf6e16e7024c1378c8a9f9041ed1aef44753d5beed0036ec:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzNlYzNmZjZmNzc1YjcwNjg4ZTY5ZTA2OTBjNzI3NzIzOTE5NzQxNDIxMTM5MjM5MTVjNmY0Y2Q1ODkyZDI2NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmYyODdhOThjMWVmNWM3NDNlNWNmMTAyMjYwZDIyYzkxMGU1NDA4Y2ZiYTM3MmQ1MGU3NmM0OWQwMGVjYjAzNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        },
+        {
+          "resource": "repo://core/data/src/test/java/com/core/data/network/NetworkTest.kt#L133-L205",
+          "version": "repo-lines-v1:sha256:19113a82da5a3a870cd7ac2d30f44b94915d43bef87d0418e04b751ecf4b0427:eyJzZWxlY3RlZExpbmVDb3VudCI6NzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMwZjQxMDMxZWVmZGQwMmQxOTVlMmIxMDMwNTcwMGFhODM4NmJmOWQxNzA0ZTBjN2Y1NTkyZjkyMGE4NjE3MDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJlYWU3ZDlhZWFkMzdhZWM0Mzg1ODQ3MjZhNWQyYWRjY2U4Y2NmODFlNWVlMzRjZjczZDFmYTY5Y2JmZThhNmEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4b7eba4e7e454328af666513f75002d0",
+      "statement": "NetworkModule provides a singleton OkHttp client configured with BODY-level HTTP logging and 30-second connect, read, and write timeouts, and a shared Retrofit builder that uses that client with the custom result-call adapter and JSON converter.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/network/di/NetworkModule.kt#L24-L91",
+          "version": "repo-lines-v1:sha256:bcb758405b6002004da96490d0a344c7017432a7e4f5cc4678453b9d8576ddad:eyJzZWxlY3RlZExpbmVDb3VudCI6NjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkODRkZThhMjIwMTc5OTA0YTAyNzY4YzU5NDZhODQyNThmYjE1MTFiODUzZmNjMjIxMjFjYzRkNTMzODg4MjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNiZWQ2ZGQyODU1ZTU3MjFjYTNjMWUwNzBhN2I2ZDJjMWQ3MGI0Nzg5Mjk0ZDQzNTIyYjRjMDcwYzFiZTM1ZjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://core/data/src/test/java/com/core/data/network/NetworkTest.kt#L52-L131",
+          "version": "repo-lines-v1:sha256:970196f05c81536b34064519a074d465ee5962ef1ab65f69f033d46543190a29:eyJzZWxlY3RlZExpbmVDb3VudCI6ODAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwOGU2ZTQxNDBhMjFmM2NiNTFiNzEyNjM2YTE3YTI4ZmIwY2E4YTA2YWVhMzkxNGMzMDMzZDllYTc5NjdlMmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY0NjE5ZDFkNTA1OTk4ZmU4ZGFjYzNjNzUzOTlkMzVlZjIxOTVjNzYzNjIwOTQ4NDFiOTZhNDBjOTUwMzRiNzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU4ZWFmM2UxZGIyODRmNmE2ZmQ0ZTA2NmFlMmZiNjU0YWU2OGZkZmNmM2U3ZTRkY2E0YzJkZDIxNGE0OWI5ZDAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b72e2ce2a15d44f18f873b1c78190f60",
+      "statement": "safeApiCall maps successful responses with non-null bodies to Success, successful responses without bodies to NoContent, unsuccessful responses to Error with the status and optional error-body text, and thrown Throwables to Exception.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/network/model/ApiResult.kt#L1-L19",
+          "version": "repo-lines-v1:sha256:ded5d4c2332d2809cbe106f7d9266e80fd58962caee169920baedc39b0750bc2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRiOWRkZGQ0N2Q2MGFkY2U0OGM5ZmYwMDdmNTJkYTJlYmEyZDBlY2M5YmVlMDBiMGI0YjUxMGQzZTYxMmI0OGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/network/utils/SafeApiCall.kt#L6-L28",
+          "version": "repo-lines-v1:sha256:5e1238a623ac85e64097b7ba6fd88b3bc4ff26f3856a8f2d0b58bb9356c86f92:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFlOGIzODAyNjZmMjM1NTk1ZTVjNThhOTdmNmIwOTZmYjRiOWI4YzYyYmVlYWM1OTRkMjY5YjFjNGY1NDJjZmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg3NDU4Y2MwZDdkMDJlMjBiNWFlNzk1OWQ4ZGNlMTliOGE5YTliNjg2YTA2ZjIxMmE1N2E5N2JmZWNmMWQ2N2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_648cdf4dcd1748029f854734a9a12804",
+      "statement": "ApiResult callbacks run only for their matching outcome and return the original result; map transforms Success while preserving the other variants and converts thrown transform errors to Exception; getOrNull, getOrElse, and getOrThrow route every non-Success outcome through fallback behavior.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/network/utils/Extensions.kt#L9-L81",
+          "version": "repo-lines-v1:sha256:d077c4d09e0f78b996296ddb20e0aad1623e6d6867b450bfccc6519407b3b7c8:eyJzZWxlY3RlZExpbmVDb3VudCI6NzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1ZTk3NTZhN2JjNDhiYTU5MjYyNDdmZmQ4YWU3OGJiZmJmNTcwYTQxNjczMDlhMDQxMjIyYzNmYzUxZjU0NmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzZjI1ZjYxMDEzMmZiYTljM2Y3ODc3NmE0NzcxZDI2ZmZhOGE0YzVhYjg4ZmUyYjViNmZjZjVlY2ViYWMxY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAxYTFjNzU5ODEwODM4YjYyNTY4ZTY5N2QxNTQ3Y2Y4OTU0M2IwNGMwYWRkMTI4M2RhZDg5MjM2ZWMzM2NiZjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a80af8e171a640d1a4c3466d9864c1d1",
+      "statement": "The custom Retrofit call-adapter factory handles Call<ApiResult<T>> by extracting T as the response type and does not claim other return shapes such as an ordinary Call.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/network/adapter/NetworkResultCallAdapterFactory.kt#L10-L33",
+          "version": "repo-lines-v1:sha256:0abb68977c110d6a1d269a75df3dece44dc522e110425269fd9a8afb1d0c7f3b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdiNzA2ZTQ0YjMxMzc0YzdlZGFlNTZlYTg5MDMxNzVlODAzZDY4MDJlNWE4NDAzNzM1OGY0NzkyYWNiMzU2YjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM4NTE0NjAxODc0Y2VlZTMxNGI2YzIxNDEwOTBmNDEyY2RlZjQ5YjBhNDk1ZjFkMDEwNGRhMDFlN2E0ODQyMTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://core/data/src/test/java/com/core/data/network/NetworkTest.kt#L291-L329",
+          "version": "repo-lines-v1:sha256:801ba160833619b6a0aa716ea90e5209c49dcd9eab443235c32cec055a683854:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc3NWQyMzA2NTQ5OWIzYTJkNzQ3N2MzNTdmYjAxMGZiOGZiYmY4MjgxNzUzZDI3ZTkzNmQwNTI2ZjBiNzQ5M2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlOTU0MmYwMTExODUzODVhNmNhZjRiYzAzOTJiMzhmYTE3NDk3NmFjOTcwMDk4MzI2M2E5NjA2ZWQxZDQ4YTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI1ZTFhM2NhYzA0MzhkN2JkMzllMTRlNDc0NmNlNjRjZjUwNzVjZGYxMjk0Y2ZhZTdjZDgxZTU5OGNkM2MyODEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBkNTIyNDhmYmU1MDUzY2UxOTNiZTViZjMzNDFkMjk1Y2UzNGFmNDE3MjA0MGMwZmMwYThjMDk5Mjk0Yjc5ODgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0148e103d7d54aab9878ff68d302c6b9",
+      "statement": "NetworkResultCall converts asynchronous HTTP responses and callback transport failures into Retrofit-success responses containing ApiResult values, delegates call metadata and lifecycle operations to its wrapped call, and does not implement synchronous execute().",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/network/adapter/NetworkResultCall.kt#L11-L58",
+          "version": "repo-lines-v1:sha256:206b49ec08ec7aff12d5539932acc3f7bccb060443b02f96e1df0654881d39f5:eyJzZWxlY3RlZExpbmVDb3VudCI6NDgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2ODRjNTY3OWI0ZjY0ODczMzI1NTIzYTljZWVlNTcxY2I5Yjk1MTU3YWI1NTE4ZTI3ZDFhNTUzODUyMzllMzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlmNDhlOGE4ODRjODcwZjBmMDgyMjY2ZDA5YWY1ZGQ1ZDQ3MmM5ZDBjOWZiYTE2OWZhMDdjMGVmYWFkMjQwZjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://core/data/src/test/java/com/core/data/network/NetworkTest.kt#L291-L357",
+          "version": "repo-lines-v1:sha256:a57dfed49772fb459799aad9afe5b58e6a0354608aee253ecca169a0e42eb236:eyJzZWxlY3RlZExpbmVDb3VudCI6NjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc3NWQyMzA2NTQ5OWIzYTJkNzQ3N2MzNTdmYjAxMGZiOGZiYmY4MjgxNzUzZDI3ZTkzNmQwNTI2ZjBiNzQ5M2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI1ZTFhM2NhYzA0MzhkN2JkMzllMTRlNDc0NmNlNjRjZjUwNzVjZGYxMjk0Y2ZhZTdjZDgxZTU5OGNkM2MyODEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4b587de954fe4d35a02ac102d0143d57",
+      "statement": "TLS policy is selected when the singleton OkHttp client is configured from IEnvironmentManager.environment, while RetrofitBuilder's Environment parameter selects only the API URL. Non-production setup disables certificate and hostname validation; the current production trust inputs include an empty certificate map and empty hostname whitelist.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/network/di/NetworkModule.kt#L45-L68",
+          "version": "repo-lines-v1:sha256:b68fa64631cb411c02e032d90b1c27a584c1c7b4d9f3c044e8f92f8d70c72d62:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEwMDNjZDk4OWM2YjgzOTZiZGFhMTNjNTMxNDA3NDFiZjQ3NDcxMmRjZDI4ZThlM2IxNmI4ODQyNmRjMDk4MTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk4OTVkOWEyYWVkYjk4NWUxYmZjZDcyODJhOGRjNjMyMjQyNzc3NjM5ZTJmZjhjZmJkOTI5YTI2ZjY2NTJkNzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA4ZDFmYTU5ODkyNDBiYzcyMTY5ZmNhOGFiMDQ0MzAwZGIzNmQzMTc5MzY4NmVhMWU4MmUwZjkyYjJiZGYwY2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdkNjRmNzQ3NDU5NWVjZTQ0YTRlMzIwYzc2OThkYzJkNzhhNmIzODk4ODY4NDM1OGU3NDQ2NTlmYmM4YmEyMDQifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/network/di/builder/RetrofitBuilder.kt#L14-L30",
+          "version": "repo-lines-v1:sha256:6586fa7b57918c14b29efaeb450f4fd55f7ae0f1b719329710b3aa1a4bf56529:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRhY2U1MmMzYmUyNjUzZDJmZDExZDQ5N2E4MzRhNmY0M2Q4NjhhN2E0NzE5OTIzZDYyOGM3MGZmYjY2MmZiMWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZlM2RiYThiNzBjYjQ0ZTQyNTkyNjU5ZjMyODRhOWUwYjczNmQ4NDFmZjVjNWI5NWM1ZTZlOGIyZTYxNGVhZmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE2ZGY4ODI3NmZhZDVkNmEyZjkxM2UyYzEzZmU2MDhmNGUzNjBiYTUzZTdiNmI0MDI0MGZiYjhkMDllMzA2MGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdjMmNiZTBlMmY0OWZjOTY3MTU2NzczN2QzNTE1NzQ0OTVlOTVmMGJlNmIxY2E1OGM5NjNkYTYwNDRhY2Q3MzAifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/network/ssl/NetworkTrustManager.kt#L14-L79",
+          "version": "repo-lines-v1:sha256:e749ba6265c5301eeb22dad5bd2c67601679e3a5e0e9f6497a60c199ec432d68:eyJzZWxlY3RlZExpbmVDb3VudCI6NjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFhYTFmZDk3MTJjMjFmMzYxMmUzNmUxZTBlYzA0OWEyZmM3YTBjMDA0ZTEzMzRlYTY2YzdiNTQ5MGNjYTk5ZTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ5YzBlZDI2MmQ4MWQwODRkOGU1MDAxMTQzNDgyYTI4YWQ4NDJkNWJiODM3MzBhMGY3NWZhZjQ1ZWY5NTg4YTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/network/ssl/SSLPinning.kt#L12-L66",
+          "version": "repo-lines-v1:sha256:02e97986833c0ab78ef39bba453f87808dc63b997b6448e319ea3e4df50d9752:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZiMmUxNDQxNTgxNjc4OGMwMjUwMzE0MWNkMmVmNjE1ZGU1N2EyZmQ1NzM3MDQ1YmUzODFmZTlmNDcxZDM2OWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI4MWEwMmVhNzZhODIzYTRjYWEzNTg5NmQzNDdhZDUwYWUwNDAxODcwNDU5OTFkMDlmNWQzNmMwNGYxZGJlN2MiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFhY2Q1ZmY2MGRhZmVmMzk0YmZjMjZhY2JhMThmNGEwNTAxYmZjZWE0MGMxOTZmYjlhODEzZjY1MmQxZTMxZjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-21T15:20:50.152Z"
+  }
+}

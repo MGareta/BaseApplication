@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:6ab12d365e3ff3cb4c2bf2198f6def8433912e6e3b616ab1c98745159201393a",
+  "claims": [
+    {
+      "id": "claim_1d421e6164f84cc3af9f28a18249f6fb",
+      "statement": "TopNavBarComponent requires a title, defaults actions to an empty list of composable slots, and independently defaults onNavigateBack and onNavigateClose to null; each built-in navigation control is composed only when its corresponding callback is non-null.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/topnavbar/TopNavBarComponent.kt#L30-L36",
+          "version": "repo-lines-v1:sha256:367fbe8dc0058cdf24f77127fb25e2fb6a144c8c5ebffb44f73ec0e7482c90dd:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWY0NjdjYzhkMWY5NmNmOTQyZWQ0ZjFlNGRiOGUyNTc0ZmNmNWZkMjY1YjZiMWU1Zjg0NTA1MmI4NjFjZTE4NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2YxNjNmNzc4NmM0MmNhODg5MjcwZjc1M2E3ODA2MjY0MjZjMDNmOTczYTA1YWRlYWVkZDRmYTRkMjcwZjBkNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTEyMDhhNjdmZGJmNWQ2YWUwYzJkZDIyZWU3ZmMxYTFkMmJlYTAzNWZmOWUyMDczYjE0Zjc5OWU3MWM1ODFiZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTBkNzZjMzE0MTdmMjA0ZjE4ZjNjNjM5YWUxNThhMDc2NzNmYmNkMWIzZjI5Zjc4MGRhMzExM2U2ZTJlMTdjNyJ9"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/topnavbar/TopNavBarComponent.kt#L49-L51",
+          "version": "repo-lines-v1:sha256:1946182e9429341a47c5a335ede767e434df001b78508fe18d1250ab06da6405:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjVlNTI4NjRiNTEzY2NkZTJjZWViZGNiNGUxMDc0MTFlMWI2Mjc1NjQ5MzEzMzFiOGRkOTkyOWFmM2NiNjE2OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzg0N2E1NTA1YjdjMjA2NWQ4MTZlNGFhYzU5ZWYwZWEzOWZiMzM5Zjk0ZTZlNjkxMmI5MzEyYzRmMTM2OTUzOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTU0YTE5MWMzMjg1ODIwMTM2OWJiOGRlNzU4MmMwNjJlYTA4ZGNiZDYzMDc1OTBlZjFlOTU1Mzk1NDNkMzZiOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGM2NjgyZmYzMzEwOTI2OTAwZGZlZTU4MjZjNjI0ZThlODc2MGIzMmI1YzFlYWU3YzA0YjlkZmNhMWMyMmIyMiJ9"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/topnavbar/TopNavBarComponent.kt#L74-L76",
+          "version": "repo-lines-v1:sha256:c8aa1b67f6b80dd47b24862129ab12f506f5101fa93aaf56e288c017170d6d79:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGNhMDc2MzUwZjQ0Yzg1ZjEyYWVhOWRiODRlOGI0ZDE4YzRkYjkwODlmNTdkYWZkYjhmNTgxZTBhNzZjYTk2YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTdkY2VkM2MxMmZkYTIyMTBiZTQ1OGNlZDJlMzI0MTEwNzA3ZWYwNTc3OTYwNzA0YjFkMWY0MmM4MGU1M2U1NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTk0NjE4MmU5NDI5MzQxYTQ3YzVhMzM1ZWRlNzY3ZTQzNGRmMDAxYjc4NTA4ZmUxOGQxMjUwYWIwNmRhNjQwNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGVhMTIyOTExYmNiMTg3MTk4NTBmNWUzZjM3N2NjNTNmOWMyZWVjMmNlZWYwNTNkM2U0YTYzOTIxNjI4YmZhZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_71101efd6ce940e5a379ae1225cd1fad",
+      "statement": "A supplied back or close callback is attached to its respective enabled, small, tertiary icon button with the built-in icon and accessibility description; IconButtonComponent invokes its onClick handler when enabled.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/button/icon/IconButtonComponent.kt#L25-L34",
+          "version": "repo-lines-v1:sha256:b91593f402d00670f179bbe87226284e29f43638ca0bd94f9566c4de607d9474:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ1OGYyNWUzMzkzOTYxMTE1OGJmZGZhNzg0YzVkNjViMjg3NWY3YmY3NmM0MDk3ODIyMmNlY2U2ZTk5OGU2ZDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiMDA0NmMwNzExMDdlYjdhMTBlMmIxYzU1NzU0NDUxMGJjZTYzNmJiMDI3ZjcyOGJjYjJiNDg0OTAyZTExZGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJhN2E3N2JiNGY3M2Q3YzQwNjhlMmJiM2JjNWZlMmJjMTY0OTBmMWFhOGE2OGRmYzJmYjEzYmFjMTUyMmIzY2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE0ZjU5ZjQwNzA4N2ZhZTI5OTUxMjc0NjFkMTM1ZTA1ZTFhMDcwODQzMDVjOWE4N2ZlYWJmMGE4OTg2OWEwODUifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/button/icon/IconButtonComponent.kt#L60-L64",
+          "version": "repo-lines-v1:sha256:e20abb20557b7355478d9fb207f9ca35dc5f05876004b481069bfcb9a6374f44:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODkyZDI0Y2Y4OTQ4ZTgzOGMyODZjOWZmZWE0ZDY4ODI0YWJlODkzMDAzNjYyZGQ2NDQwYmRjMjUwMzJiNjIyMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDA5M2RjZTAyZmEzZTVjMGI4YzFjODZhYzY3ZTg3NjNlM2EyNDlhYWFkMDFmOWE4ZWRlMmQ2NzI3MTUwYmQ3OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjNkMmYxZmM5ODNiMjA2ZDcwYjlhNDVmMzcwYTQ4MjY2NzgyZmQwZjc1M2M0NTJhMmRlMWQzNWZkZDE1OTA2NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzJhNjlmYzYyNDM5ZGIxN2FlMjJjOGExYWMwMGFlYjJjNTU5MDE4NzJiMDYzN2EwOWM2ODY5ZWY0NGJhYjFmZSJ9"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/topnavbar/TopNavBarComponent.kt#L50-L65",
+          "version": "repo-lines-v1:sha256:0a89e1dda9a29a074ed4137af6b992f7ccc91233276dd9da61051736a795b62f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc1ZjIyOTM4NGYxZTQxZDhkNmUwZjgwMjhiMTk1ZDc1MTEwNDZiYTA1OTA1NTNmOWVkNzJmMzhhN2M1NTEwMDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJjM2I0ZGYyYWEyYTRkMmJkZTNmY2QwYTEzODFiMzNjMTRiYTc1ZDRiYzBhMzc5OTYzOGNlMjkzMGVmZTdkMTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk1ZGIxZDg3OGU1NDQyMjdkNGQxNzY3ZmE5ZjFiMGRhMTlkN2ZkMDZkODBjMjQ5YjE1ZmIyZmFkODEzYzAzYWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjViOGRkM2NmM2VkZjhlOGY1NTA3NDkxOTZhYWIwNmY2OWQ5MzkwNzVlMjhmZTUxNTUyMmY2NWE1YTRmMWRlNTQifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/topnavbar/TopNavBarComponent.kt#L74-L93",
+          "version": "repo-lines-v1:sha256:e530bda39946ca5cbec8c5fc44f43f6557a48dd674039ae95a0b96e3d497e2ab:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjYTA3NjM1MGY0NGM4NWYxMmFlYTlkYjg0ZThiNGQxOGM0ZGI5MDg5ZjU3ZGFmZGI4ZjU4MWUwYTc2Y2E5NmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0ZTc0M2I5NGQ1OWMzM2YwMjZjOTcyY2UzZDNmYzQ5MmNjMTVkYWMxZDA5YjA2MzE5YjQxZDg3Yzk5OTdhZGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5NDYxODJlOTQyOTM0MWE0N2M1YTMzNWVkZTc2N2U0MzRkZjAwMWI3ODUwOGZlMThkMTI1MGFiMDZkYTY0MDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc2OTMxNDJiMTFkYzBhMDdhNzhmMzIyY2FhZmM4NTU4NzI2MzBkNDAxOWI5YjFmZjVjMGI0NDk1N2EwNjk4OTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ac12c0a5ba5b468289227f53e1ddf94d",
+      "statement": "TopNavBarComponent invokes custom composable action slots in list order before conditionally composing the close control.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/topnavbar/TopNavBarComponent.kt#L69-L94",
+          "version": "repo-lines-v1:sha256:9eb5041275e6bfebe43237e484f875942fa1d54e50a4489ff4592674eecf92da:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkNWI3MmI5ODdjNGM4OGNmM2MyMGY4M2Q4MTAwMDIzYWYyYTg5NDUxZmM0ZmQ3M2E4NDA2Y2Y3YjdkYmJlNTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJlOGQ5NzlhM2JiNjU4M2YyOWJhYmZlZmJlNGM4YjUwMGMxMDcxOWJjOTc4ODgwNzYyMTlhYWY3NTUzZDAzOGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjViOGRkM2NmM2VkZjhlOGY1NTA3NDkxOTZhYWIwNmY2OWQ5MzkwNzVlMjhmZTUxNTUyMmY2NWE1YTRmMWRlNTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjViYTczZjU0MTY1NzVkOGZkZTFmNjkzMzUxZWUzZjVkZmZiNTJiNDQzMjBmM2Q5YjViNDZiMWM0MmI1MjcxZGQifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-21T15:20:50.152Z"
+  }
+}

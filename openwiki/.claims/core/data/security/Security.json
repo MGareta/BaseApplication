@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:ac02e442849ca5b3fb6d5f37febb8d5d9868d1ceb25d122403e8094fa860e5ba",
+  "claims": [
+    {
+      "id": "claim_3f104cf118044dfb96a8ad3976fdf188",
+      "statement": "`SecurityModule` binds RSA and AES to singleton `ICryptographyType` map entries and provides a singleton `ISecurityManager` over that map. `SecurityManagerImpl` selects the implementation by `CipherType`, dispatches to the overload selected by whether the nullable key argument is present, and returns the implementation's `ApiResult` unchanged.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/security/cryptography/ICryptographyType.kt#L5-L24",
+          "version": "repo-lines-v1:sha256:34d8c15fdecbeb726b4bb53c03baa6fc35fca05ccc96d5a02b7aafa727229c38:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1ZWZmZGE5ZjhmM2U0ZTZkODQxMmI5ZGY3ZjZlN2FlYTgxZDM4ZWY2MWEyM2JlYjY5ZjQzZjY3NmI5ZWIxYWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRmMTIyMTc2MjRkOTUwNzllNzUzNjk0M2M5NjYwNzFlYTA5ZTA4YTJmNmE2Yjg2YmMwZDYzY2U4YzUzODJjZjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/security/di/SecurityModule.kt#L17-L38",
+          "version": "repo-lines-v1:sha256:419d908325b19009220af1715e5aea69c70916b30d49429a1c1c1a62bc2e61c7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc3OGFjYjFmZTE5YmQ2NDJlZTQwMGYxNjY5NzM3ZmMwNWM0ZmVmYzFjZWM2MjNhMWY1MzQ2NDMwZDQ0ODU2MDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIwZTY4MTQzM2I0MzQ2NWRlOTk5YmFhYjgzNTE4OTNmYWNiZTc4YzY5NTUzMmE4OGY1NzU3ZTYyOWUxOTZiZTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/security/manager/SecurityManagerImpl.kt#L7-L59",
+          "version": "repo-lines-v1:sha256:e875c8a8578dd018b66055648fc822160158a0a1b2d9ddacb00ffa5baf9d9c7f:eyJzZWxlY3RlZExpbmVDb3VudCI6NTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBhOTQ3NTIwNzE4N2UzMWM3NGI3N2MwMDIzYmQ2ZDEyZDE2NjRlODFkMWZkN2Y5NmE0OTU5ZGMyOWI2ZTY1YTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg5N2Q5MThkMTFlNjI5ZTU0MWE5YTdjMDVhZTkwYTQzMGQ4NTY1NGQ0NWNjYjVjOTc4MjdjN2IwMWNjMTkwN2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/security/model/CipherType.kt#L1-L6",
+          "version": "repo-lines-v1:sha256:e7be381d45d2add7904c10bcf3e247460e85dcc1178e0431509bdb15feb5be31:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTRkODFlNDE3ZGY0MjVmYjM1NTJhYzkyN2IxMDZjN2Y4ZDE1MzMwYTE4MjllMDI1ZmRjN2EyNTZjMDY1NGQ5ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_f01e1fa4fe304b75a5582666234e02ad",
+      "statement": "The AES implementation has a supplied-string path that uses the string's UTF-8 bytes as both AES key material and GCM IV, and a keyless path backed by an AES secret key in Android Keystore under alias `alias`. The keyless path prefixes the generated IV to Base64 ciphertext and extracts it for decryption; its key is generated for AES/GCM/NoPadding with user authentication disabled and randomized encryption required.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/security/cryptography/aes/CryptographyAesType.kt#L14-L30",
+          "version": "repo-lines-v1:sha256:a26be0e65fdd0befe37e854c7d3098ca478331f838bd3efa20f70cf9b246d71c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiNzI5YmVlN2UzZDAwNWViMDQxNTc3OTk4OWRkMDc1ZjQ3MjAyYmIwNzE5ZmRlYzY4ZjhiNzlkMGFlOWQ2M2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlNmIyZTYzMGI0YWU4Y2ZjZDRmMWFiZWNjNjFlNDYwMGEwZjQxMjYxMWQ4ZmI3M2M3MmU3ZTQwZGQ2MmE5NGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE2N2RjZWY1NjcwMGI5ZTJiMTkzNGFiZjYxOGM5MTNhZjcwZGYyNzJhMTA2MzZlMWQ1MmYxZTM1MTY0N2JiNDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk5ZWVjOGZjZTQ1YTdmYzczYzM0MTg3MjZmMzZjOTI5YmM2ZTFlZGZkYWUxYTZhMjE3Y2RjOGMzYTdlMTBjMjAifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/security/cryptography/aes/CryptographyAesType.kt#L34-L88",
+          "version": "repo-lines-v1:sha256:cba9ce675ffc239409b6c7b5339d28897598deb800ff9e12d3ccdcd8ed24f4c8:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ0YzU3Yzc0M2M4ZThlZTA3ZDA2ZDQ4MmQ2MTU2ZDhiODA1MjE1N2ZkNDIwODYyNmI0NDkwYzBmYTBmMDhlZGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU3YTc1NjgyOWM4MmQwOTEwNDIzMWUzZmM3NjA0ZDY1ZDkyNDQ1ZjQyYjY5Y2YwZmFmYzYwMzQ4NmJkMzczYzEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5ZWVjOGZjZTQ1YTdmYzczYzM0MTg3MjZmMzZjOTI5YmM2ZTFlZGZkYWUxYTZhMjE3Y2RjOGMzYTdlMTBjMjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNmNGZkZDFkNDYwZmE2Njc2MTgzMzk0Yzg3ZGFkMjc5MTNjMGU3YzUwMjgwZWFlMjNhZTliOTZhZDIwNjQyNGMifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/security/cryptography/aes/CryptographyAesType.kt#L90-L149",
+          "version": "repo-lines-v1:sha256:62ef70e417f3d171c7fbf40ce2b5274b97c042728634c79027ef739a1623bd28:eyJzZWxlY3RlZExpbmVDb3VudCI6NjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNkN2NmZjg1NDQwZWE5YzIyNjM0NTEzMDVlY2U1YTU0YWNhZWUzY2NkNmM4YzNlYjc1Y2ViYzVjNjIxODk2NjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg5NDdlZTMzYWY5YmNmYzg2NTFlN2E4OWJiZGIwZTc0YWE0M2UxYjU3ZTBhYTViYTNhMGE2YzQ3NmMwMjgwOWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f5dffa89e51b48a5a472a9a92e13ecd8",
+      "statement": "The RSA implementation uses RSA OAEP with SHA-256 and MGF1 configured with SHA-1. Its supplied-key path decodes Base64 X.509 public-key material for encryption and Base64 PKCS#8 private-key material for decryption; its keyless path uses an RSA key pair held or generated in Android Keystore under alias `alias`, with user authentication disabled and randomized encryption required.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/security/cryptography/rsa/CryptographyRsaType.kt#L114-L190",
+          "version": "repo-lines-v1:sha256:de85babee836d018c6d7e48744824811055bf00bec0e27003a7e4cfe5128fe9c:eyJzZWxlY3RlZExpbmVDb3VudCI6NzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUwMDRmMTAzYTJlOGJiYmFlZTE1MmYyOGE2MzJhYzMzY2UzOTVjZGU0ODk5YWU0YjViODExZDRmMjYyODczM2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/security/cryptography/rsa/CryptographyRsaType.kt#L14-L31",
+          "version": "repo-lines-v1:sha256:76f575b48c6662b29eec6eeb9c2b721b898875fe51e5ec4a3f7652870526c823:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2ZWY2NjM3Y2QwY2ViMjFiNGU3Zjg5MTUzZTgzZmFjNDI5MjY1M2Y2NTVmNzk3YzI3NzhkYmRkNGQyZGFkNTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxMGQ0OTE0YjlkMzJiNzhjYWNiNGYzMDlhYjdlMTM0NDYyZjYwZTFkNzM5OTgxNjg2NWZiYTUyNjUzYjNmM2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZjM2MyMWJlODQ5ZDNkNDhmN2RmMDNkYWQ4ZGZkYTUxOTQyMzY2YzFiMTEzZGE1ZDE2ZDgyMWM2MjBkNjAyNDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjljODhmNDBiZTU5YThhMmNlYWMwMjgyYjIwODJkMTdjN2I4NThjYzM1ZTBmZmUwYzVjNjYwNGRjMjU3MzZkMWIifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/security/cryptography/rsa/CryptographyRsaType.kt#L33-L112",
+          "version": "repo-lines-v1:sha256:3c9151c9d94dc5a635d6b1ee766265e65dee4cd85326d76b218e3da61a17177d:eyJzZWxlY3RlZExpbmVDb3VudCI6ODAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgyOTk1NzM0ZTkxZDc5YmJmOTA0NTY3MWI4Y2Q1NGE1Yzc1NWNjYmJkMjNlMzA5Zjk5NjJhYTNlOTRiN2EyMWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc4NTMyODBmNDFiYzFkYzE1NDVmZTIxNzQzZmUwZTljZjNlYWQyODM3YzYzYmQ2NWY4NzEwNzQ3ZjAzYTExZmMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_85c9726e98ca46cdb58c6dd0de37dd8f",
+      "statement": "A missing cipher-map entry is returned by `SecurityManagerImpl` as `ApiResult.Exception` with a `NoSuchElementException`; otherwise the manager forwards the implementation result. AES and RSA methods construct `ApiResult.Success` on completion but do not catch key-decoding, cipher, or Base64 failures, so such failures may be thrown instead of returned as `ApiResult` values.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/network/model/ApiResult.kt#L1-L19",
+          "version": "repo-lines-v1:sha256:ded5d4c2332d2809cbe106f7d9266e80fd58962caee169920baedc39b0750bc2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRiOWRkZGQ0N2Q2MGFkY2U0OGM5ZmYwMDdmNTJkYTJlYmEyZDBlY2M5YmVlMDBiMGI0YjUxMGQzZTYxMmI0OGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/security/cryptography/aes/CryptographyAesType.kt#L34-L108",
+          "version": "repo-lines-v1:sha256:a5da9ec6974fa62d4db7479d54889cda95fb135d26b3000f54a0f5c019377657:eyJzZWxlY3RlZExpbmVDb3VudCI6NzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ0YzU3Yzc0M2M4ZThlZTA3ZDA2ZDQ4MmQ2MTU2ZDhiODA1MjE1N2ZkNDIwODYyNmI0NDkwYzBmYTBmMDhlZGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIyMzgxMzdiOTJlMzU2MzkxZTA4NzA3M2E3MmNlNWQyZjU1MWNjYTE5NDRkZjQ0YTdkMGIwOTJlNGJhMzZlMzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5ZWVjOGZjZTQ1YTdmYzczYzM0MTg3MjZmMzZjOTI5YmM2ZTFlZGZkYWUxYTZhMjE3Y2RjOGMzYTdlMTBjMjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBkZjFiODE2MTE3Y2I2YTVlYTRkMjJiZTM1NzJjNmI4MzU3NGYzNDI3NjMwMDk4ZWQwZDljN2I5ZTYwMjBkN2YifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/security/cryptography/rsa/CryptographyRsaType.kt#L33-L112",
+          "version": "repo-lines-v1:sha256:3c9151c9d94dc5a635d6b1ee766265e65dee4cd85326d76b218e3da61a17177d:eyJzZWxlY3RlZExpbmVDb3VudCI6ODAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgyOTk1NzM0ZTkxZDc5YmJmOTA0NTY3MWI4Y2Q1NGE1Yzc1NWNjYmJkMjNlMzA5Zjk5NjJhYTNlOTRiN2EyMWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc4NTMyODBmNDFiYzFkYzE1NDVmZTIxNzQzZmUwZTljZjNlYWQyODM3YzYzYmQ2NWY4NzEwNzQ3ZjAzYTExZmMifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/security/manager/SecurityManagerImpl.kt#L12-L57",
+          "version": "repo-lines-v1:sha256:4eb1ceac714bf3d3b1865e07d4b2cf33485accad68513e15fb85ac41f540803a:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJkZTE1ODAwZjY4YzY0OGQ3OWQxMWM1ZGQ0MTNhNWZlMTk4YzhiODM0ODg5Y2I4YzZjNTY1NzdmOThjN2VmNGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVjOTk4ZmYwNGJjMzAzMjMxMzlhNjdkZWNhNDUzNDMxOGFjYzFhZmRiN2NhZmU2MzcwNjg4MmM5MTI3ZTlhYjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg0NjEzYmE0ZThiYmE2Mjc0YmJjYzUxMDNjODUxMzk3MTcxN2M5NGNkOWQ3YTE4NTk5YTBlNGI2MmVhNzc1MDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI0YTM2NWE5MGVjMTFlOTA0MzI3NTJjZjkzNzZlYzVlZDM2YjgwYmE1ZThlNjg1NGZjZjk4OTcwZDMwNDQ0NjkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8d230ff5ed8943ad9408597c7aa2714a",
+      "statement": "The disk cache injects `ISecurityManager` and uses AES with a null key to encrypt serialized values, serialized cache entries, and preference keys, then decrypts preference keys and cached content on reads and deletes. Its `getOrNull` calls turn returned non-`Success` results into null, but do not catch exceptions thrown by the security implementation.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/cache/di/CacheModule.kt#L44-L60",
+          "version": "repo-lines-v1:sha256:b8481d1699d06781ae2ca29fc8cd71e184f7b3ffe8ba4cc1efbe7ba134a1b996:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlYzcxOTg1MmFmOGMzODM1MWI5MWMxNDIyYWY0YzUzN2JhZTgyNmVjYWFlNzk5OTczNTNkMGQ2YjUzOWI5NGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImViNjA0YzRiZTdiNGMzNGEyYzQxNmI2OTFiMGI2OWM4MjU5NWQ5ODQ4ZDRjMDA5MGFjZmQ1ZGNmZjQ2MjYxYTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNmNzhlZGIxZjNlN2JjMWE0MTAzNTJiZTJkMmI1Y2NkNjA1MTYzMThhN2IzMmVkZDg1ZWEzOWFmY2NjNjcxMWQifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/cache/scopes/disk/CacheDiskScope.kt#L31-L78",
+          "version": "repo-lines-v1:sha256:9b2e19da2a108da363a6db013ad92007b1dcde72c610ae2c71435790a9c9bff1:eyJzZWxlY3RlZExpbmVDb3VudCI6NDgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1OWUyNDgzNjllMmRlNDE3M2M4MDRhYzIxMmM2YWFjMzIxMGM5YmZhMjcwZTM4YWFlZGE0Yjk4MjYzZDBkMjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJiNmZlYWI3ZTM1ZTViMjUyOTFhY2M4MjIzZDk0OTVjNTM4NDgxMjVlODk0NWU2NzA0OTk4MTA4OTkxY2RkNjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMzZTM2YjU4ZmI5NjQ4YmJkYzlhZjFlZmRmNThmZGVkYWUyODM0YjNhOTkwNWE2Mzg1MmRkYjhkM2U3YTFjNWEifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/cache/scopes/disk/CacheDiskScope.kt#L84-L160",
+          "version": "repo-lines-v1:sha256:da04ab294873d6ba4e9459c0d9eb9e7a68655996167c9060d23c3a914333f84e:eyJzZWxlY3RlZExpbmVDb3VudCI6NzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjNjQ3OWNjMjMwNDQwZmQ0MWU4MjI0MjE4Njc5Njk4NTU5ZDI4OTNiZDY3YjQzODBhZmFiODExYjM4YTU1YWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzOTlhOWE5MzRiYjk0YjFkMzcxMTY0ODYwYTE3ZGFiMGY1MGNkYjA2NDU5MmI1NDdlNjZmZjI2NTU0OGMyYjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRhM2FiYmRjYjg1NjY0MmMxZDUwNmFkNDVjNjYyN2MwMDFjMjJmODMxMWFiODMyYTFiMzZkZjkwYmIyNjBmY2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc1OWRjMDE1MWIyZTE0OWI0ZDFkM2ZiNTkwZWZhNGVkY2QxNGExMTRjNzUyZjRmZmNhN2I1MDE0MjRhNGY0YjYifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/network/utils/Extensions.kt#L64-L81",
+          "version": "repo-lines-v1:sha256:8bd53654c591173a0536102966d654d438daba0cb92ecdc34a2f034706c96fa6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzZjI1ZjYxMDEzMmZiYTljM2Y3ODc3NmE0NzcxZDI2ZmZhOGE0YzVhYjg4ZmUyYjViNmZjZjVlY2ViYWMxY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMyN2Y3MjE5MjhiOWNmMTYzZDNjZDcxYTgxZDE4YzEzYmM1MGI3NjFmMDBjNmYzMDM1YTA1YWZhZDgwYzFjMGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-21T15:20:50.152Z"
+  }
+}

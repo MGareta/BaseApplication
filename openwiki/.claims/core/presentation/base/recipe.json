@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:398855285ff4ab4c77e1353e1c6fd4b368ae9def4f96880254f873b0bc0ed696",
+  "claims": [
+    {
+      "id": "claim_03cb384c67a04b75ad83288b27279bcd",
+      "statement": "`IBaseContract` separates `ViewState`, `ViewEvent`, and `ViewEffect` as marker roles, and `BaseViewModel` constrains three distinct generic parameters to those respective roles.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/base/viewmodel/BaseViewModel.kt#L15-L21",
+          "version": "repo-lines-v1:sha256:456c31c009bd9ef780f4479395430b43abd42b936d9cd33e1eb2227abc634db6:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDJjMTgwMDMwNDI2YjQzZDAwMGNiODU2YzhkOGE0MDNiNGFlNjAyZDgzYzE4ODllNjA0ODA5MTZiMzg4Mzg2ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTQzNTllZDk2YjVjNmIwN2FhN2MxYTM3ZmZhNzU3MzcxYjBiZDYwODQ2MjY0MjQ2ZDUzNGY4NGFiOGUyZWY0NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzBjOTkwNzBjMjI2MjZiNzFlM2FlZjY0OGNhMDRkZDIzZjM4MGUwNGY3NWI4N2U3NzJmOWEzNjQ0OGJkY2FlNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmEwMjJmMjUxOTFhNGI1YTY5ZTE5OTE2Y2QzMzE3MWI2YzVlNTRkNTAyYTc3OGNmNjdmNmNhODA2OWRmNTY4YiJ9"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/base/viewmodel/IBaseContract.kt#L3-L9",
+          "version": "repo-lines-v1:sha256:48b4d79cc51139e8aa21e81bc7ff461d84ac6606b3d93f4598e67c29da0750d3:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTFiOTkxOWM3ZTZlZjVlYzY0NWJjYjJiNDEwNjQ3NDAxZGQyMDQxZDk3N2Q3OGIxYTk1NTA5NGZmZjM4NTIxMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjIsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjMzZDU3NTBkMzg5MTM4NDg2YjAyODA1MzQ3OWIwZjU0ZWFiZTk0MTY1Y2E1MTZkMGI4M2ZmZmI0ZjA3ZjQ4NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_362b20521a4c45ca939198129127d48a",
+      "statement": "`BaseViewModel` seeds its mutable state flow from `setInitialState()`, exposes it as a read-only `StateFlow`, and updates it through a protected reducer applied with `MutableStateFlow.update`.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/base/viewmodel/BaseViewModel.kt#L24-L27",
+          "version": "repo-lines-v1:sha256:aba347e44ea427c54b0938628bb052df4caf4c18661c649c32ed53158db5141a:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTJmZTdiNTIzZTIxYjQzZTI0NGJjNjAzZTQ0NmM2NzhhYmZmM2RkZWNjMGE5N2Q1NjhiODMyMzZmOWY3MDI2NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTMwZTAzZDhiN2Y5ODA3MTlkZjllNTg3Njk3NDg0MDEwYzRjNDU3NDZiNGIxZDEzYWJlMDQ0MWY4YzhhOWIzMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmEyZWU3M2Y0YzI0NDI2NGFmNDM2MDAyYmViN2JlMTcyZjg2NjI4N2E5YjJhZmUwMGQ2MGU1NDYyMGU2N2VjMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzI4Yjg0NDg0MzVkNzlmYTJiZDBjMDBmOTY4Njk0ZDE1MDE1YThhZGYyNTc1YTM2ZTdjZWI3MjA1N2ZkYzZhMyJ9"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/base/viewmodel/BaseViewModel.kt#L52-L54",
+          "version": "repo-lines-v1:sha256:a1278656846aa3300292b4a20553b02a97ec90127c47644b9f308ddbfed674c8:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ1ZGE2OTJkNjU0OTliYzY3NGVmMTRlNmE4YjU1NWNjNjBlMmQ5NWU4ZDFhMGY1ZGEzZWExMTZmMDA0ZjVmNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTk5YmRlZmVlYWNhNjM0MGUwMjkwZGM4NmU4ODljODlkNWUxODlhYTViYTQ0YjU4NWIzYjcwNzM0ZjRhNjJkOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWJiNWRlZjYzY2JkYWZlYjA0OGQ0Y2VmYmNlOWI2YzEzZDIwNGM5MzNjZTc0Mzc3ZDI3NjYxNDE0OTI1OWE2ZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c76e54b3e5b1461baa055821431fa792",
+      "statement": "`BaseViewModel` collects its internal event `MutableSharedFlow` in `viewModelScope` and forwards events to `handleUiEvents`; protected `setEvent` launches the emission in that same scope.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/base/viewmodel/BaseViewModel.kt#L29-L46",
+          "version": "repo-lines-v1:sha256:a099bb751b281a5c72fcea104dcf319264f00b90957b8c0fa86f1f97c411018b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjllZTk4OTE5YzM5ODA2NTFjMjJhMmFiNDEyNzRhMzU4MWQwMGFkOWFmMzNhNDljMTJhMjJlNWRkMzk0ZWE1MTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUzYTM1YzdlMWU0ODNmNjU3OTdlOWQ2ZDQ0MGFlYmUwMTMxOWU4NWM3NzE5OGFmYjFkZjg5NDNmOGI4OTExMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhmMDE2N2MxZjI5YTZmYTM5ZDAxOTEyOGYxZDk4ZjEzMWJmMTUwZmU2YjdiYWJiNDliYTY1NWViYTkzMzE3MDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxZmIyY2Q0NzFjNGY1ZGJmOTc2Njg2OWE0YTAwNGEwYTkwNDk3NmExNTkyY2QxOGIzNWM3OTYwNmFiZDg0MjAifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/base/viewmodel/BaseViewModel.kt#L56-L58",
+          "version": "repo-lines-v1:sha256:fc88b3882cee9065f3e034c3d04decbe80f50e15de95a2579b5d0fe20277f9d8:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWYwMTBjMmZjZDk3ZDgzM2ZlNjljYTBhYmVkZWMyMzU0ODNmNTJmODc3MTJhNWQzNTI4NzlhOWMwNThhNGVlZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjMzZjU5ODcxMzhkNDliMzA0NDU1ZTkwNzE1ZmZiNTFkZTE4MDU4MzI2ZWNhZDA0ODMwNGNkMDAwNjIzNDExYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjg4Njg3MGFkMjBlMzViMDRmNWYzZTE5M2M5YzE2YTBlYTk3NWY5MzcxYTE5OWQ3NGU3NTk3ZGVjNzRjNDFhOSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_2e4f132b643a497bb9219a18d6db0f96",
+      "statement": "`BaseViewModel` exposes effects as a flow over a `Channel.CONFLATED`; `setEffect` builds an effect and launches a send, so the channel can replace an undelivered pending effect with a newer one.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/base/viewmodel/BaseViewModel.kt#L31-L32",
+          "version": "repo-lines-v1:sha256:df7d891bae40e63ec0f13ca0a6027f53474d10572d6f474d6ee26ab60aa80848:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDNkOTNhNjI0MmQyMzI0OWI4ZWNhNTJkZmMwMTZiY2RjYmVjNzhjNTczNDExZjQ0Zjc2YjYwMDlkNmJmMTIyZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODVmNjVhMzE1OTliZjAxMDFmZWRiOTAzNTk2MjlmMjYzOWJlZTAxOWUxMjE1YzhjOTE2ZTMzZGRhN2VmNTc5YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzI4Yjg0NDg0MzVkNzlmYTJiZDBjMDBmOTY4Njk0ZDE1MDE1YThhZGYyNTc1YTM2ZTdjZWI3MjA1N2ZkYzZhMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2RkMWY2M2IyMWQ4OWU1ODE0MmI5NWUxNzljN2ViZGQ0MWU0YjZjMDg4ODViMzllMjhmNDYwZmE2YTkzOTdlYSJ9"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/base/viewmodel/BaseViewModel.kt#L60-L63",
+          "version": "repo-lines-v1:sha256:7436ebf872804093dcb5ace86ee158ec6ff58b2ac9c031786f0eec8e0abe5853:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzI3M2Y3MTJmYWIwZWJjODA4NmNkMTI3YTQ0MWU3ZmEwN2ZmODVjODljMGY1ZGE4ZjgyZmY1M2RhOWQwMDRkOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGI0N2FhZWQxY2ZjMWVjOTkxZWRlNjY2OWZhM2M1ZmQ3ZjRlNDhlNjM5MTk0YmM0Njg1ZWY4OGY5NGY2YzMwMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_6318b66f3ffa48d0b1e5e607b0f1fa73",
+      "statement": "`UiResult` models four distinct outcomes: `Success(data)`, `Error(message)`, `Loading`, and `NoContent`.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/base/model/UiResult.kt#L3-L11",
+          "version": "repo-lines-v1:sha256:87f020efe0b63b3a221eecd3afa5198d76313addabf1c1cbf7a9699603df2cac:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODVkMDc1YTQ2NjM1NWFiZmE2MjUyOGZlOGZlOTQxZDExM2VkZGI5Y2I3YWUzNzFjOGUwMzI4OWJiYjE5ZDg2OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjIsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmM5YjkzZTM1ZWJlNGNlYWMxZjMyNzgzNzRhMzI5MTRiZmIwYWRkMTVhNzBmOTRlZDBiNmUwOTBkMDgxZmRjNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_005c6f7327a74e95b857de600cf69c61",
+      "statement": "`BaseViewModel` fixes `CoroutinesUseCaseRunner.useCaseCoroutineScope` to `viewModelScope`; `withUseCaseScope` launches its suspend blocks in that scope and supports loading, error, and completion callbacks.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/base/viewmodel/BaseViewModel.kt#L21-L22",
+          "version": "repo-lines-v1:sha256:d494845168fbf8d5b8d1e6e4ad6f4a46777d4499343a8c78343e6e10d1b1be3a:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTQzNTllZDk2YjVjNmIwN2FhN2MxYTM3ZmZhNzU3MzcxYjBiZDYwODQ2MjY0MjQ2ZDUzNGY4NGFiOGUyZWY0NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzViODFlZjFjOWNkNDdlOTJjMDFjYWMxZWQ4NTM5ZjdkYTZmMzA3ZmQ1MzY1ZTgxODdmNzQwNjEwMGJkZWY4NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDk5OTk5ZjI3YzZjNGUyM2U2YTE4MWM2MTgxNTA0OTJiMDdiMDQ3NjNiZjBiOTUwNmVjNDZhZDYzYWIyZGFhMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2I3MGRlNTI2ZGUxZGRmYTYzOWU1ZmZlOTMyMDRjY2ViMDNjMGIyNTU2NzY2OGVlZTlhNWE0ODM3MDRkMGJmMiJ9"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/coroutines/CoroutinesUseCaseRunner.kt#L24-L43",
+          "version": "repo-lines-v1:sha256:eca5d40aa920b74045faa069567ca4d56e4b2877a9a662e1a7c27fe8091a5c01:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc3MTk3NmZmZGViNDQwZWVmZmM5OWU5NTk5MTI1ZmEzN2U3NjEwN2MzNTI4Y2EzZTU2Nzk1MTExMmE0OGIzYmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFmYzQ2NWEwMGQyNWIzYWE1NTA4ZTQ3MjNkZTdiNDgzZmM1ZjQ5NzNhNzc5NWYyMDBkMjA5MDkzYjVhNzVmNDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU3NzFmNDdlMmExODkxY2JmOTllNGZhYTA3OGM1OTQwYzAxMGIyYWI1NGU3MWVhNGI0NWRiNzgwMmFmNjAzNDgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_65da63e81c7f497da6c2caeaac8feaf2",
+      "statement": "`withUseCaseScopeLazily` returns a `StateFlow<UiResult<T>>` started with `SharingStarted.WhileSubscribed()`, maps API success and no-content results itself, and delegates API error and exception conversion to caller-provided mappings.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/network/model/ApiResult.kt#L3-L18",
+          "version": "repo-lines-v1:sha256:47eeb2c023237da6b3f94587f74cf7043cbcaac5cd0a6c2ca50f3518456fe76b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMzZGM1NzhiYWZkNjkwNDQ0Mzk2YzBiZjgwYjZhOTFkODk0NTI1YjE4M2Y0NDVlMDI4NmJhMDQ3ZWViNmRmN2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE1YWM4YWYzODZlNDY5NTNhNWRkOWEzMDllMjFiMDE0Nzg1MDA4YjUxNjI5MjNkNDIzYjMzNzRjMTA3YjVjM2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoyLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMzNDU3NDE3MDRlNDY1NjA3MjlmNTc4YjAyZDcxYzYzOGM3MzBkMzQ2YmM3NzdlNzAyY2ZlNWJhNTdhYmVjOGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/base/model/UiResult.kt#L3-L11",
+          "version": "repo-lines-v1:sha256:87f020efe0b63b3a221eecd3afa5198d76313addabf1c1cbf7a9699603df2cac:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODVkMDc1YTQ2NjM1NWFiZmE2MjUyOGZlOGZlOTQxZDExM2VkZGI5Y2I3YWUzNzFjOGUwMzI4OWJiYjE5ZDg2OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjIsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmM5YjkzZTM1ZWJlNGNlYWMxZjMyNzgzNzRhMzI5MTRiZmIwYWRkMTVhNzBmOTRlZDBiNmUwOTBkMDgxZmRjNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/coroutines/CoroutinesUseCaseRunner.kt#L46-L65",
+          "version": "repo-lines-v1:sha256:bc35d3eccc41be743feffb79cb558f1c1020196ced7dec097ea4c85eb63385d7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2NWZlYTdkYzI1MzI2NzQ5YTlkZWZkNTc2NDIyZjk2YmRjOWQ1YjY4OTM4ZmFiYTA4ZTJmYWYwZmMzY2M3YmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5OWJkZWZlZWFjYTYzNDBlMDI5MGRjODZlODg5Yzg5ZDVlMTg5YWE1YmE0NGI1ODViM2I3MDczNGY0YTYyZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2MTM3NWU1NTExYWFkNjA3OGQ5ZWViMTdkMzU0MWNkZTU1YTUxNTAxNDViMGQxZWUxYjQ0NTY3ZDc0NmYyYTgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2cbdf9f12a5e4d5f84023f38fe43afce",
+      "statement": "Navigation 2 `BaseFlow` resolves the graph back-stack entry and constructs a Hilt-aware `ViewModelProvider` using the graph's `ViewModelStore` and factory, plus creation extras from the local owner or `CreationExtras.Empty`.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/base/screen/BaseFlow.kt#L25-L41",
+          "version": "repo-lines-v1:sha256:35e4000ed5049c3753a5230fe4b7595963bb9c5a8d24963d9def3d686137572f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY4MDYwNmY4NWFmMjBhOWQ4OWRkMzBiN2QzNzY1ZGFiYTk4MWY5M2U2M2YyMmNjOWMwYzgwN2UyOTY1ZWQ3MDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFlNjFhYTBhOWNkNzZjY2FiNTZlZTkwNzYyYzMwNGE0MWQxZGZhYzU0ZTg3MTY2MGMyYmVhM2IwOGJkMmE1ZjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjllYWRjNTJkZTFhYzc2ZDJiMjgzY2E4NGZmMTAxZWIxYjhlNjY5Yzg3YjFhOGQ4MGNhYjViMzdlYTYwODZhZTgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d09485612823495cab1ac158ee552b70",
+      "statement": "`BaseFlow` checks the graph store under `viewModelClass.simpleName`; it calls `loadInitData()` only in the branch that obtains a new ViewModel, while an existing stored ViewModel is reused without that call.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/base/screen/BaseFlow.kt#L43-L51",
+          "version": "repo-lines-v1:sha256:68118f48884deea32156e3dde80b8e2ed2668faebb5a0190810b9fcaf9c20889:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjRmOWQwODBiYjk1MDE3YTBiZDFkODQ3NjkyZDQ0YmRiYzFiNTA0OTVkMzJlMzYxYzBlNTZmN2Y1NjU3NDI5OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDgxYWU1MTZjYmI4NWUwNjQwMGUyNTM3YWRkZTRkODJlZmU3Njk4ZWJkYjEzMGU2MjM3YmRlOWY1MzYyNzI1YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDVhYzVmZjEyODYwNTZmZTQ3ODZlNjdiYzU5ZDY1YTc2ZTliZDliZTJlZWUxMmI1M2I1YzM3Y2Q1OGE3Y2M0NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_9fae398d5208473a9f57f7f77c394735",
+      "statement": "The Navigation 2 `BaseFlow` graph-scoped ViewModel provider and Navigation 3 `BaseActivity` host are distinct responsibilities: the activity uses `NavDisplay`, the injected graph manager's back stack, and the injected graph factory to register destinations.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/base/activity/BaseActivity.kt#L108-L150",
+          "version": "repo-lines-v1:sha256:ab6d5e8ba382e8ae8b755aaa4485289443e3230cc846c1483c1c2ca1bb73fadd:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg3NDFlNzIyY2YyNmZhZjJlYjAxZTAyNGUyM2QzNTAwOWI0YjM2ODcwYzdhM2Y2NWY3ZGJmY2UxM2ZlMzc4ZDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmMDc1MzUxZTA1NDNjMzBlODExMTVjMmE1YTg5NGE3NGI4ZTYzYzFjZTJlYjI2NmNjNWEzMTAzMmI1Mjg5YTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjliNGU0NTA3NWJkMzkwZDY4ZjczYjBlMWZlMTBjNGFjMGMwNWNiZGJlZWIwOTExZWVlNGEyNzQyNThlYzgwN2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM5ZWUyOTRjODg5MGE2OWViZjE3NTUzMTcwZGY4OGJlN2Y5ZDI4OGNiNDcyOTA1MzkzNTliZDE0MmIyYzEzYzIifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/base/activity/BaseActivity.kt#L52-L65",
+          "version": "repo-lines-v1:sha256:0d7f9989da188e87306a934051c669d76379e78cd075caaec1b9aab8d2af2e8c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkxNDE4ZDI3ZWJlODUzY2VkNzlhMmI2YTQzODEyOTAxNjRmYzhiNzVjNThjNzY0YzhhYmM3NmU0ZTYwNTA4NzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBmNDZlMDMwNjRkZDNiNzg0N2I4MTk3MWU1ZDI2MDZmNGM2MjIwNjdmNmIzZmU1OTNiMTlkOTcwMzhjNjdmMzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQzNTg1OTllY2NhZDg5NDdlYTA1M2M5M2YyMGFlNWNlMmU2MmQ0OGZmYTc2MGJhZTIyOTM4NGQ3M2E4NjhjMDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRiMWU1ZjIyMTkwZjY4MmExNDg4NmE1OTFhZmIzYWJjYjVhNzNhN2ZjNzM4NTJkMWQxNWRiMTA3N2E1ZWI1NzYifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/base/screen/BaseFlow.kt#L11-L25",
+          "version": "repo-lines-v1:sha256:2a1fba5cea21c705b6453ccc664e7a049d5859e7c0edb7e6d934ec8933f99367:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhMTI4ZTc2ZDdmZTk3NmI4ODQ1ZDMzNDQyMGZhYTkyNGMzNGM2YzAwNjZiYWE5MjQ2Zjk5NjNhMWVjMDk4MzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY4MDYwNmY4NWFmMjBhOWQ4OWRkMzBiN2QzNzY1ZGFiYTk4MWY5M2U2M2YyMmNjOWMwYzgwN2UyOTY1ZWQ3MDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdjOWY0MTU1OTJiODFlMzUwMGJjOTRjNTkyOTFmOTgxYmNiNjAwNTE3MTRmY2FlYmRjZjY5ZDM3NDVhMTg5YTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYzOTU4MzgyMTdiOTNiMmZiNTU3ZGE1MTdkZjBhNWY5Zjc5YWMzMzc0MzlhMzdkYWFjYzc2M2U4MDdhNjY4OTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a3090e7a22ce44989a4d482f77657ab9",
+      "statement": "`BaseActivity` collects session commands in a `LaunchedEffect` using `distinctUntilChanged()` and `collectLatest`; warnings invoke the required warning callback, timeouts invoke the overridable handler whose default invalidates the session, and user interaction restarts the timeout.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/base/activity/BaseActivity.kt#L173-L186",
+          "version": "repo-lines-v1:sha256:c0514246c11e4c989fe2b03fc0287840763b2a59b710c5be7e0c7133cc69344c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0N2M0NTYxMzNmYjFmMjBkNWZlNWU4NWVlNmVmZWU1ZmE4NjkyN2ViMmZkNWY4YTlhNWY4ZDllNmNiOTg4ZWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5OWJkZWZlZWFjYTYzNDBlMDI5MGRjODZlODg5Yzg5ZDVlMTg5YWE1YmE0NGI1ODViM2I3MDczNGY0YTYyZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM3OTRkMDJhODEyMTk0NGQxNzZkMjY1ZTliYjljYzU5ZjZhYjg5MGJjYWRmOGFlZmRlYmRiYmI0ZjJlYTg0NDQifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/base/activity/BaseActivity.kt#L85-L97",
+          "version": "repo-lines-v1:sha256:f9fddcfa16cc9fff019c413ef65eb584eca099040feac9c2b84e9975bb4fca10:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4ZDNhNTgyMmM3YmM4NzIwMTkyYjY0NjAzYzZlNWQ1YTUwNTdkY2JiMWJhMjdhNWJlYzFkNTE1ZjRkNDNkMzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkyZDg3MTc4MDMwNWQ3NDc1MTAzMzViNjU2ZmJmZThiOWEwZmI5OTgzNjhhNTYzNzhkOGUyNDM4MTg3OGNiNTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE2ZTllZGYzZDQ5NmVjMDg2MzUzMTY2NTE5OGFmZmE3MWEzMjA2OThiM2ZhZjEzZmMwMzFiYjk5ZGEzZDI4MzUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_dff3f4aeac4346fe9792b91d2fcaf22e",
+      "statement": "`BaseActivity` displays bottom navigation for a current `INavigationGraphBottomNavBar`, but its `onTabSelected` callback is empty and does not implement tab navigation.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/base/activity/BaseActivity.kt#L152-L168",
+          "version": "repo-lines-v1:sha256:aae65b2aa7e20bd4323930e9cadac71f9f32eedccb6d19f7afb3695c91cc410e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdiMzE1NzU4NmE4OTY2OGEwNTE4ZDJlY2JiYWZhNzJhYjM2ZjE2YTdmMjY4OWRlMzJmOTg5YTQ0MGZiMjg4NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjNjQ3OWNjMjMwNDQwZmQ0MWU4MjI0MjE4Njc5Njk4NTU5ZDI4OTNiZDY3YjQzODBhZmFiODExYjM4YTU1YWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ0NmFlZTU1ZjFlMzJiMDExNWVkM2IyNGRhODViNjlkYzNlNDQxZWU5M2UyMmU1NjAxODk0YzVhMDYyMTIzZDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJmM2UzN2Y2NzljZDY2NzAyYjcxZjNmOThkN2IyYjYyZTAwMGEzM2FkYjQ4OTE1NDdjNjZhOTJkNDEyNGIxNzkifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-21T15:20:50.152Z"
+  }
+}

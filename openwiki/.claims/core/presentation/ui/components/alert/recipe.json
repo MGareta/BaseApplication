@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:fce2bd5a46163599ae7f25a5e2c7cfa1de262fbad02be834919575f4366163cd",
+  "claims": [
+    {
+      "id": "claim_313f57c6ce944e778cf061d53a970b55",
+      "statement": "AlertComponent resolves alertStyleType separately from the family dispatch: TopTrigger renders as a top-aligned dialog, Message as an inline row, and Modal as a bottom-aligned dialog.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/alert/AlertComponent.kt#L208-L239",
+          "version": "repo-lines-v1:sha256:745aba35cd52f85192a1d78c944e8f3cc04d896f65bd0ec9391deda4d62eca4e:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYzZTdkMzU5ZTA3MWIwZmI1NDljNzhlZmNiNTdmZGUwZmZkMzJmZmE3MmQ1NzRlMGJiYWI3ZjVkYTE5OTkwMGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVmNWE1MTc1NzljNjAzZjNjNWZmOGIwNGI2M2VlMWRjNWNjM2E3Y2I2ODZhODUxNGI0MzdmNGZlZGI1NjM4MDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBiZTg1ODRkMTMyYThmOGQ2M2FlMDk4OGIyM2VlOGFkMTk4NWY4MjZiYjkzMWJjOTY4YTJlODMzZTFkYTI2ZjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc4ZTE0MDhhOTQ5OThmZGQ4Nzg1NjlmZTU1OTllNGJjYjgxNmE0MjJjOTZlODc3ODg3MjdhNzdlMjU5OGY4ZWYifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/alert/AlertComponent.kt#L308-L337",
+          "version": "repo-lines-v1:sha256:7def9ebe8ae3391ef59b824fe22f1d9307ede4a01a2e230bae94f8779b8852ae:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFiNDVmNzcxNTc5ZDRhNGVhZmExODA4Zjc4YmNiNWRiNmMzMThiMGJmN2Q4YzI5YjMwOWYzMDgwMmI2M2JlNzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhZDZjOGVhYTg1M2RmYjcwNzIwNTFhNWY1OTYyOWJiNzZmMDJkMTMzMDQyZjY0MTQzNDNmYTAxOWFiOGU2ZDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBiZTg1ODRkMTMyYThmOGQ2M2FlMDk4OGIyM2VlOGFkMTk4NWY4MjZiYjkzMWJjOTY4YTJlODMzZTFkYTI2ZjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE2ZTI3NjI1MzEwNDFjNTllNTMyZTM3NzI5NzQ2ZGQ4ZTU0ZDVhZmJmNTY0MzVlYWExMDJiZTkwM2U4MzRlZjIifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/alert/AlertComponent.kt#L47-L84",
+          "version": "repo-lines-v1:sha256:0010399464f928739419303d00cd01a9ecacd99e1c8d884cb2b1aadc29d410e9:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxNWQ1YWQzYjY2NmViYjU3NTFmMWU4OGU2NzViMTk0MTUxMGZlN2ExNWU1NTE3ODlkMGJiYzVjMDYyZDA0OTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkyYTAxZTY0NDcwNjQwOGI2OTQ4MGU5MjJiMDc1ODQwNjBhMDJlYWNlYWE2MGIyY2M2ZWQyNjg0Yjk2NjIyNWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBiZTg1ODRkMTMyYThmOGQ2M2FlMDk4OGIyM2VlOGFkMTk4NWY4MjZiYjkzMWJjOTY4YTJlODMzZTFkYTI2ZjEifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/alert/AlertComponent.kt#L88-L118",
+          "version": "repo-lines-v1:sha256:1d535d717c731e404b507dca847be022f97612411caf2cc782b0d5ee68aa74ca:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA3YWFmNGY5MDQ0N2I4NzJjOGFlMTg3MjNkZWVjYTI5ZWIxNzgyMDM5MzYyMDhlZTVlMmQ0YzVkYzhiNmU4MzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQwMDEwNWUwYTY4NTIxYzNkMzMyNjE1MzkwZTg1OWUzOWNmMjQxMjc0YTdkNzgxZDE5NmEzYWRhMDdiMTBmZDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBiZTg1ODRkMTMyYThmOGQ2M2FlMDk4OGIyM2VlOGFkMTk4NWY4MjZiYjkzMWJjOTY4YTJlODMzZTFkYTI2ZjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjllMWZlYTlmYTZhYzMxZTMxNTZlOGJjNzg5NzFlMWNlZTU5YTlmZWFmMzM2OGU5Yzc2YTk3ZWQ1N2Q1NDIzY2MifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6df38e06dc0948f4bae54c429b29defa",
+      "statement": "AlertStyleType.Warning, Info, Success, and Error use their matching low-emphasis background and semantic foreground palette tokens, while all four currently use borderPalette.error for the border.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/alert/model/AlertStyle.kt#L10-L56",
+          "version": "repo-lines-v1:sha256:f9cdaf1f27585c1036bc07aa832bcb565051605b8b6827494ff349a469b6b760:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImViMGE4NWM3ODhmMGY1ZGFlZGQ1Y2I5NGVkNjRmYmRhNjkxMzQ3ZTk4OTk5Mjc1NTdkMmM2M2QyM2VhOWQ0NjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRlNjRhZTNkOWIwZTRiYTg0MGRlZGUwY2ZkZGEwNjYxMTllNjVkNTYyMjU4ZDFhN2RlMzEzMjRhOWM1YmZiODEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f53d3222e40b4513a680eb7818a8edf7",
+      "statement": "Every alert family requires a title and accepts nullable text and content; Message additionally accepts an optional trailing composable, which is rendered after its title/text and content column.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/alert/AlertComponent.kt#L208-L306",
+          "version": "repo-lines-v1:sha256:81b51e43be0d40ecf8db3a5309dd12b34ca538eac99ebb51236c4c240893f7af:eyJzZWxlY3RlZExpbmVDb3VudCI6OTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYzZTdkMzU5ZTA3MWIwZmI1NDljNzhlZmNiNTdmZGUwZmZkMzJmZmE3MmQ1NzRlMGJiYWI3ZjVkYTE5OTkwMGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBiZTg1ODRkMTMyYThmOGQ2M2FlMDk4OGIyM2VlOGFkMTk4NWY4MjZiYjkzMWJjOTY4YTJlODMzZTFkYTI2ZjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYyYWU1NTc2YTg0ZTE1YTAwMzBkZTZlZTk0M2EzMzQ4OWNiMmIzOGRjOGI4OTlhMTEwNWJlYTE5NTQ2Nzg5NjIifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/alert/AlertComponent.kt#L47-L84",
+          "version": "repo-lines-v1:sha256:0010399464f928739419303d00cd01a9ecacd99e1c8d884cb2b1aadc29d410e9:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxNWQ1YWQzYjY2NmViYjU3NTFmMWU4OGU2NzViMTk0MTUxMGZlN2ExNWU1NTE3ODlkMGJiYzVjMDYyZDA0OTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkyYTAxZTY0NDcwNjQwOGI2OTQ4MGU5MjJiMDc1ODQwNjBhMDJlYWNlYWE2MGIyY2M2ZWQyNjg0Yjk2NjIyNWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBiZTg1ODRkMTMyYThmOGQ2M2FlMDk4OGIyM2VlOGFkMTk4NWY4MjZiYjkzMWJjOTY4YTJlODMzZTFkYTI2ZjEifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/alert/model/AlertFamily.kt#L7-L19",
+          "version": "repo-lines-v1:sha256:77cba8e28cb5f9dad9cd2be94ca3319b015bc958dd3a15566a792fd4b46a0f0d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgxMzFiZjcyNDdmZDBhOWVlMDEwZTE1NWIwODM5Y2U4Y2FlODFkMzFjZWEyYWY4ZWEyODdkYjI2ZDkxY2YxNDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhhODQ4ZWJhZGFkNzZjNzM4ZjU4ZmI0MDUzNzYzZDQxY2Q1MmJhNzZiM2NlZmE1MDQxZTBkOWJiOGYyNmI0ZmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a72b70dc8ceb41628dedb3581972994f",
+      "statement": "TopTrigger and Modal route both Dialog.onDismissRequest and their built-in Close button to the supplied onDismiss callback; Message has no built-in dismissal callback, so any inline close control and removal from composition are caller-owned.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/alert/AlertComponent.kt#L208-L306",
+          "version": "repo-lines-v1:sha256:81b51e43be0d40ecf8db3a5309dd12b34ca538eac99ebb51236c4c240893f7af:eyJzZWxlY3RlZExpbmVDb3VudCI6OTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYzZTdkMzU5ZTA3MWIwZmI1NDljNzhlZmNiNTdmZGUwZmZkMzJmZmE3MmQ1NzRlMGJiYWI3ZjVkYTE5OTkwMGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBiZTg1ODRkMTMyYThmOGQ2M2FlMDk4OGIyM2VlOGFkMTk4NWY4MjZiYjkzMWJjOTY4YTJlODMzZTFkYTI2ZjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYyYWU1NTc2YTg0ZTE1YTAwMzBkZTZlZTk0M2EzMzQ4OWNiMmIzOGRjOGI4OTlhMTEwNWJlYTE5NTQ2Nzg5NjIifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/alert/AlertComponent.kt#L308-L437",
+          "version": "repo-lines-v1:sha256:faa669fb30abf071eb1caba7ef231438acd81038435e0ced3b2eb9b54055b708:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMwLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIxYjQ1Zjc3MTU3OWQ0YTRlYWZhMTgwOGY3OGJjYjVkYjZjMzE4YjBiZjdkOGMyOWIzMDlmMzA4MDJiNjNiZTc4IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJlNGU3NDNiOTRkNTljMzNmMDI2Yzk3MmNlM2QzZmM0OTJjYzE1ZGFjMWQwOWIwNjMxOWI0MWQ4N2M5OTk3YWRmIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIwYmU4NTg0ZDEzMmE4ZjhkNjNhZTA5ODhiMjNlZThhZDE5ODVmODI2YmI5MzFiYzk2OGEyZTgzM2UxZGEyNmYxIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJkMjBlODllNjNmYmE0OGZiYzMyMWI5YzUwMWUyZWVjZDMyOWMwN2M0MGJiMmY0ZDE3MDEyYzZhNmNjZWY5ZTAzIn0"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/alert/AlertComponent.kt#L88-L210",
+          "version": "repo-lines-v1:sha256:ad0decf871d252bf2d7ce712619293e4f805710fd2f1e771bd496cb98b011993:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIzLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIwN2FhZjRmOTA0NDdiODcyYzhhZTE4NzIzZGVlY2EyOWViMTc4MjAzOTM2MjA4ZWU1ZTJkNGM1ZGM4YjZlODM4IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI2YmNjNjExMjc2MWY2MzMyMWJlNzkzZjllNzViYjI5YjZhZDY5OTJlYjY3MmNmNzM1YzBkNDNmOGNjMWY5OTU2IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIwYmU4NTg0ZDEzMmE4ZjhkNjNhZTA5ODhiMjNlZThhZDE5ODVmODI2YmI5MzFiYzk2OGEyZTgzM2UxZGEyNmYxIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIxOTI3OTMzMGIxODBjNmU1ZjQ4ZTdiM2M0NDNjMjkzMzZmNzcyNDdkODNlYjk0NTdlM2Y5NDQ5Y2ZhM2I2ZGJlIn0"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/alert/model/AlertFamily.kt#L7-L19",
+          "version": "repo-lines-v1:sha256:77cba8e28cb5f9dad9cd2be94ca3319b015bc958dd3a15566a792fd4b46a0f0d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgxMzFiZjcyNDdmZDBhOWVlMDEwZTE1NWIwODM5Y2U4Y2FlODFkMzFjZWEyYWY4ZWEyODdkYjI2ZDkxY2YxNDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhhODQ4ZWJhZGFkNzZjNzM4ZjU4ZmI0MDUzNzYzZDQxY2Q1MmJhNzZiM2NlZmE1MDQxZTBkOWJiOGYyNmI0ZmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-21T15:20:50.152Z"
+  }
+}

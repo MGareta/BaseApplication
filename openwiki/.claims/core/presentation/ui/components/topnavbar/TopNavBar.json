@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:019a9de145e78c160a154802c99ab1f480b3aa6ea62bea770e4f610d7bfe6ff7",
+  "claims": [
+    {
+      "id": "claim_4039782c0fb64848a3d07a173766afd9",
+      "statement": "TopNavBarComponent renders a centered Material 3 app bar whose title uses the primary content color and body.large typography, while both normal and scrolled containers use the surface background color.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/topnavbar/TopNavBarComponent.kt#L34-L83",
+          "version": "repo-lines-v1:sha256:5c8d8b02742610baa013dae6dbfed0432fb3d8402538218e68191adbb9c20fce:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI5ZmIyNmU0OWMzMmI1NmMwMTEzMTQ3MDQwM2FiOGMyOTgwZTc3MmZhZWJkYjRhYTdhMTdkNWE2ZTFkNTU1ZmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxMDM0ODFjNTdkMGYwZGMwZjc2Y2QyY2M4YjM2MDRjNGU4Mjk2ZGE0MTIyYWRkMTllODE3NDVkYzdlMzMxYTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY0NGEzMzY2NjE4MjExMTFlOWNkN2NiMzE1M2UyOGRhNGJiY2UxMWRhN2Y3MzM3ZWRkODQxNTYzNDZjZjNhZjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcyY2U1MTdjMGYyYTI1NWJiOWU1MDUyNDk2NzExYzBiZWNhOWJkN2NjNTFjOTJjOTExN2RkYTJkN2M5YzU1NWUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_191fe8ade34149d3b83b90686e8dd2f3",
+      "statement": "Back and close actions are independently optional callbacks; when supplied, they render tertiary small icon buttons, and the caller-provided composable actions run in list order before the optional close action.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/topnavbar/TopNavBarComponent.kt#L30-L77",
+          "version": "repo-lines-v1:sha256:7c53984040c7dc12e08b3aec6059e713976598a6f2b43322236e238bb3c8d7c8:eyJzZWxlY3RlZExpbmVDb3VudCI6NDgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmNDY3Y2M4ZDFmOTZjZjk0MmVkNGYxZTRkYjhlMjU3NGZjZjVmZDI2NWI2YjFlNWY4NDUwNTJiODYxY2UxODQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2ODVhODNiMTViMjg5YWI0ZDQxZjM2YmVkM2JmNWU0NDY4Y2Y2YWVhOTgwN2IyM2I1ZDhlNzA2NWE3YzJhMjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkxMjA4YTY3ZmRiZjVkNmFlMGMyZGQyMmVlN2ZjMWExZDJiZWEwMzVmZjllMjA3M2IxNGY3OTllNzFjNTgxYmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE4OTY5YjAwOWU0NDI1MTA0Mjc5ODRhNGY4YmI1MzZlZDYzOTAzZmIyODJiYTRhNWUyM2MyMTVjOTEzZjRlZTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ec5ed0de11c9420dbf23d4756deefe62",
+      "statement": "The built-in back and close buttons are enabled and supply localized content descriptions and callbacks to IconButtonComponent, which places the description on the icon and invokes the callback when enabled.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/button/icon/IconButtonComponent.kt#L23-L74",
+          "version": "repo-lines-v1:sha256:98ccef6f4fe7f470f92457993e13cc68159b51fb13bc24211e9c31a7c21e32bd:eyJzZWxlY3RlZExpbmVDb3VudCI6NTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRhZDgyMzVkODhjODU0MDk0YzRlOTdjYTNkNzMyMTA4NDYyOWRiZGE0ZTVjYzEyODY0MWI5MGJlM2NlMDM0MTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzZDBmNzZjYTJiYzBjMzMxOWIwZWI1N2FkOTM1NzU3ZTU0ZDdhNmEzNWU1NTYwNWU4ZTBlNWViMjhkMmI2OGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMyNmUxNzA0Y2I1ZDA0YzYyMTE3ZjM4MWE1YjFkYzJlODJlMWMxMTJlNTE4NDZkZjYxZjczMDUwMmJkMjFhYzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUxOWNlMTc5OWE0NzhlMmMzZDA0NjRjODg2YjlmNGMzMjdmYzAwM2UyM2M2OTcxNGQyOWQ3YTY2MWI2NjA3ZWEifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/topnavbar/TopNavBarComponent.kt#L42-L79",
+          "version": "repo-lines-v1:sha256:12f56c4370d6f84c1cc6945d0c661391fae5c353f124dad34f5845e16f29157f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1YjJmZGMzYjZlMWI1MzhmZDU2NGY1MWEyOWE5MTBmZDM5YTNmM2NjMzljMWVjMzY0Y2UyYTMwYzA4MDI5NGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc2NDIyNzRjNmFlMDI5MTY5OGI0NDExOTE0MzU4NGM1Y2RmYWM2OWZmNWZiYjRkOTYxMjdmNWVmZmY2NTUxNjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNlZWVkYTg2YWViNGE5OGNhYTkzYzM1OGU0NTZkMzU3MzI3ZGY0ZmNlNmJlZDM1ZTc3YWU1MDc0MTcwYjc1MjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM1MzViNDhkOWUwY2Y5Y2RlMGRlMzZjNzI3NWFkZGRkN2IwOGEyMjBlZjkwNjFlYjc0YjlhYTFkMzQ4ZTM2NDkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f3376beb2c474e51be170d88c3a9f4e7",
+      "statement": "TopNavBarComponent does not accept or forward a scroll behavior; its preview attaches a pinned behavior's nested-scroll connection to the scrolling content but does not pass the behavior to the app bar, so the component alone does not wire a pinned app-bar scroll interaction.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/topnavbar/TopNavBarComponent.kt#L30-L83",
+          "version": "repo-lines-v1:sha256:751e29005e06e62b76f0d2827245707a30643514da373166302c06a3de5e789c:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmNDY3Y2M4ZDFmOTZjZjk0MmVkNGYxZTRkYjhlMjU3NGZjZjVmZDI2NWI2YjFlNWY4NDUwNTJiODYxY2UxODQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxMDM0ODFjNTdkMGYwZGMwZjc2Y2QyY2M4YjM2MDRjNGU4Mjk2ZGE0MTIyYWRkMTllODE3NDVkYzdlMzMxYTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkxMjA4YTY3ZmRiZjVkNmFlMGMyZGQyMmVlN2ZjMWExZDJiZWEwMzVmZjllMjA3M2IxNGY3OTllNzFjNTgxYmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcyY2U1MTdjMGYyYTI1NWJiOWU1MDUyNDk2NzExYzBiZWNhOWJkN2NjNTFjOTJjOTExN2RkYTJkN2M5YzU1NWUifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/topnavbar/TopNavBarComponent.kt#L87-L129",
+          "version": "repo-lines-v1:sha256:9cb839775097c17bce688bf1f7a9d445cb9f4e1568353a0d0d63855fc1f8362f:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIzYjI3MWYxYzA2ZTM0ODFiMDIyM2FlYTY5ZmVkZDgxNTExYmI0YzY4OWRmNmQ3ZjAyMWUyYmUxMGZmOTllOTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcyY2U1MTdjMGYyYTI1NWJiOWU1MDUyNDk2NzExYzBiZWNhOWJkN2NjNTFjOTJjOTExN2RkYTJkN2M5YzU1NWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE5ZTc2MzU1Y2YxMTk5NDgwYzNmOTk4MzZiMTQ4NmM4NDFkODkxZmFhZDkwNGM2MDhlMDkzMDIyZDM3NTdhZWUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_dcafc76d3a4f497ab4555dbf30ee08a5",
+      "statement": "The pinnedScrollBehavior helper returns ToolbarPinnedScrollBehavior, which marks itself pinned and updates toolbar content offset from nested post-scroll events; the separate ToolbarComponent accepts IToolbarScrollBehavior and its preview connects that behavior to the scrolling list.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/toolbar/ToolbarComponent.kt#L49-L64",
+          "version": "repo-lines-v1:sha256:9313e7a9ed74fbe43247442b3305eb57e70bcdd56b154fc7d516b6d1d6312592:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkYWZiYzdjYjM0NWI3ODEzMGYwNzExZTc5MzhmYWQ5NTJhNzRkOGViODY5NmE1MDM5ZjUzYjFkZGYyZjQ0N2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyZjFmMjU0NGJjNjk2M2YxOTY3YTdkMzVhYjMwZGE4Y2YzYjc5NThmMjdkZTBkYmE1NDM0MTViOTE1NzI2MGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUwOTdlZjhlY2UwMzI3YWIzYTg0N2M5M2I3YmJiMzZmY2JhZTUwOTY2ODJlZWNiYjMyNThjM2E2NDIzYzM1OGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE4ZGM2ZDBiODNmZDUyMjBmYjc5ZjcwNjMwNTNiNzcyNGVjOWZmYmI5YjE0MDUwMGJjNWFmNmE5N2M5Y2ZlNDYifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/toolbar/ToolbarComponent.kt#L613-L645",
+          "version": "repo-lines-v1:sha256:96be8e88ef88bae185cae1ceaa17dcb8bef11e63c2ecfdca9c21c654c8108214:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ3OWU0M2NhMTYxYzQyNzcyNWM2OWRlMjVlMTE1MjY0OGVhZGU3ODM3ZmZmNGViMTI5NTkxNDlmYmQyMTNjOWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg3NDFlNzIyY2YyNmZhZjJlYjAxZTAyNGUyM2QzNTAwOWI0YjM2ODcwYzdhM2Y2NWY3ZGJmY2UxM2ZlMzc4ZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ4YjA5ZGFlMTRmNWNiMmFmYWRmMDBhZDY0OWM2OWFhMWQ3MDk1YmMzYzRiYTRhNzVhNjZlYjYxNjMzM2ExYTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFlNjczMDM2ODViOWNhNzM1NjU5Y2Y5ZjgzNWY5MzgxMjYxYTQ2YzNkODEzNDE4MjJiMWEwM2NhOWFmYzIwNTkifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/toolbar/behavior/ToolbarPinnedScrollBehavior.kt#L13-L43",
+          "version": "repo-lines-v1:sha256:4c95a581a93a03ecbebe7599ee378e0dd18cd92004af96e8aac74d78c71e04c2:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiZjQzOTA0MzI0NWRlN2QyYTA0OTEyODc3YzM3ZDdiOTJiNjA5OGZmZDBmYzczMTk3NjQ0MGYxMGIzYWE4YmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJmNzIyZjMxN2Y0NzFiODZmZDUyYmI5MDVhY2QzNGNhYWM5NmY4YTBiNGJkZWZlZTBkNDVmMGEzN2MzMzRmZGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/toolbar/behavior/utils/Utils.kt#L41-L47",
+          "version": "repo-lines-v1:sha256:b6a0fe3767ab7481ac37befe46dd758fbe48c942a10b2a2b81041651c04e70a3:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmFmOTY2NjZlMjRmZTZlNTYwZjY2NGM0MDRlZmRmZTljOWQ4Y2MzMmEyMDFjMWU4MjBhNDI1NDU1OTFkODhkYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTlmZTFiNTRkOTgxOWI0ZTRhMDM5ZGI3MjUxMjZmZjRjYTYyMjNkNmZmNGE3NGJlMWQ0M2Y5OTZlMmYzNmI1YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWNhZGMwZDMyMDNlNzAzMzc0MGFlYjU1OTg2NDYxMDg5ZTIyYTM5MzI2MTAzNWE0NjQ1NzRhMDZlOTdjYmVkNyJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-21T15:20:50.152Z"
+  }
+}

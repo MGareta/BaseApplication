@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:18fe64da92563a4c47aea0d9d6cfea7d683dd877eee2fbbfe9f40da4e7463040",
+  "claims": [
+    {
+      "id": "claim_4e0298f8b56e4c11a71f0d8cabe9d996",
+      "statement": "SessionManagerImpl stores session data in MEMORY_CACHE and changes session state through explicit lifecycle operations: startSession sets Active and caches SessionData(user, token), while invalidateSession cancels the timer, sets Inactive, and deletes the session entry. Tests confirm that a started session can be read successfully and that an invalidated or absent session reads as NoContent.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/session/manager/SessionManagerImpl.kt#L50-L77",
+          "version": "repo-lines-v1:sha256:b48575ffa60bdfec42edcc3c2288096db46c2e39e8c13c57ea0c045d0ac816de:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczNjc1NDAzYWViOTAzYTNiYWE5NTJkNmJjM2MwNDU4ZjlmNTE0OGUyMDU1MWZkOGYyNmExYWQ0YTBjYzIyN2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU2NDA1YjQxNDY1YmRmNjUwYWNiZDkwNzBlMmNiMWEwZTU3NWI4YmU0YTI1N2Q3ZjE5ZDVlMGVmNGU4ZTRmYmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY4Y2MzZGQzZmRjYWIwNTAxYjc0ZGU0YTk1ZjM2Y2M5NTYxMTNjNGJhN2UzNWRmMGFkMDg3NzU2OTkzZTVjYTIifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/session/manager/SessionManagerImpl.kt#L90-L95",
+          "version": "repo-lines-v1:sha256:f5ef2840dfbf676e0e5f782dd1deaa20c65e49c22f4376931b18df887ee5ee53:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTdjYmFhMTQ0OTgzNTBiOTA4ZjU2ODBkYWI3NzZlNDc2OTVjYjZlOWIzNGI0NzI1YTJlOGM5YWJiNDEwMTJlYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTk5YmRlZmVlYWNhNjM0MGUwMjkwZGM4NmU4ODljODlkNWUxODlhYTViYTQ0YjU4NWIzYjcwNzM0ZjRhNjJkOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://core/data/src/test/java/com/core/data/session/SessionManagerTest.kt#L36-L76",
+          "version": "repo-lines-v1:sha256:24c69b55d18ca123867df34bafef7ed598aa7327e68d00307a9e7ca5685058a9:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjNzRkNThlZjg0ZTcxNWY0N2ZmNGI3NzIwYzNjN2NlMWI4YThjOTFlNjgwYzQ1YjUwMjgyM2JlODY5OWMxNjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRmNDQwOGZkMzExNTU5NGI4NWVjOWJhYWY5NmU4ZjI2ZTliYzZjOWE2Nzc5ZDZlMzhiNWUwNWNlNzJiM2FkY2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQxNDRlNWFlYzgzZDQxOTRmY2E3M2RlNTk3OGNkZDZlNDM4ZGZmMThhN2M3ZGUzMmYwMmQwYTFjMmFlMDdlYjcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6bb5c1204885408fa389df3539be6066",
+      "statement": "getCurrentSession() returns ApiResult<SessionData>; ApiResult has Success, Error, Exception, and NoContent variants. Manager tests show Success after starting a session and NoContent when no session is cached or after invalidation, so callers should handle the result rather than assume session data is present.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/network/model/ApiResult.kt#L3-L19",
+          "version": "repo-lines-v1:sha256:5b7015edb7c3f66b333d7bd2a2ce9128ac3a4e49caed4f0df042a9f18e411b1a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMzZGM1NzhiYWZkNjkwNDQ0Mzk2YzBiZjgwYjZhOTFkODk0NTI1YjE4M2Y0NDVlMDI4NmJhMDQ3ZWViNmRmN2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoyLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMzNDU3NDE3MDRlNDY1NjA3MjlmNTc4YjAyZDcxYzYzOGM3MzBkMzQ2YmM3NzdlNzAyY2ZlNWJhNTdhYmVjOGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/session/manager/ISessionManager.kt#L23-L23",
+          "version": "repo-lines-v1:sha256:a85a8262cc3cfe0bd35da3eb71e0ce8285c44282a0554896b5f45535885d3022:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTg1YTgyNjJjYzNjZmUwYmQzNWRhM2ViNzFlMGNlODI4NWM0NDI4MmEwNTU0ODk2YjVmNDU1MzU4ODVkMzAyMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTg1YTgyNjJjYzNjZmUwYmQzNWRhM2ViNzFlMGNlODI4NWM0NDI4MmEwNTU0ODk2YjVmNDU1MzU4ODVkMzAyMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWI0MmVlMmRlNWFjNjM5MGEwY2I1MjM3MGU5N2NlYTRkOWMxMzk3ZDNlNzE0ZGE4NmRkNTkxMmFlMzIzNzUzNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        },
+        {
+          "resource": "repo://core/data/src/test/java/com/core/data/session/SessionManagerTest.kt#L36-L76",
+          "version": "repo-lines-v1:sha256:24c69b55d18ca123867df34bafef7ed598aa7327e68d00307a9e7ca5685058a9:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjNzRkNThlZjg0ZTcxNWY0N2ZmNGI3NzIwYzNjN2NlMWI4YThjOTFlNjgwYzQ1YjUwMjgyM2JlODY5OWMxNjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRmNDQwOGZkMzExNTU5NGI4NWVjOWJhYWY5NmU4ZjI2ZTliYzZjOWE2Nzc5ZDZlMzhiNWUwNWNlNzJiM2FkY2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQxNDRlNWFlYzgzZDQxOTRmY2E3M2RlNTk3OGNkZDZlNDM4ZGZmMThhN2M3ZGUzMmYwMmQwYTFjMmFlMDdlYjcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_aab51ed961b7444294eddfb67d72004d",
+      "statement": "SessionManagerImpl starts a five-second CountDownTimer for a session, sends Warning when the three-second threshold is reached, and sends TimeOut when the timer finishes; these timer callbacks emit commands rather than directly changing sessionState. Tests observe Warning followed by TimeOut.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/session/manager/SessionManagerImpl.kt#L17-L46",
+          "version": "repo-lines-v1:sha256:82e897dbedd959e41cbcb3738befb6cdabaae03ce69eb1861fe8013619b1bb0b:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0ZTVkMDAyNDcyNWI0ODU5NjBjOGM5ZjUyMDcwNWVjNmI0NmFmZGU2OWEyMzk0MzllMjYwNmIwNjhmYzliZTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM4MjNkMjQyOWNiN2FhMjliZDVjODY5ZGJjNTE3MWRlYTk1NzU1NDRmOTMzYzQ0ZDRlNTJjNTM3YjdkNjEwMzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU2NDA1YjQxNDY1YmRmNjUwYWNiZDkwNzBlMmNiMWEwZTU3NWI4YmU0YTI1N2Q3ZjE5ZDVlMGVmNGU4ZTRmYmYifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/session/manager/SessionManagerImpl.kt#L50-L55",
+          "version": "repo-lines-v1:sha256:6869fdf5b8dcf572facdb4360e0ee488307c0f00e4ac2165106b7709f3d0bbb9:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzM2NzU0MDNhZWI5MDNhM2JhYTk1MmQ2YmMzYzA0NThmOWY1MTQ4ZTIwNTUxZmQ4ZjI2YTFhZDRhMGNjMjI3YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGNlZThhZmY5YzE5OWY2ZGFmMDIwZWY2NWVhMzI3MTQ5ZGEyOTVkMjYyNTIxODE4N2EyOGZjODJhZTJjZmM1MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTY0MDViNDE0NjViZGY2NTBhY2JkOTA3MGUyY2IxYTBlNTc1YjhiZTRhMjU3ZDdmMTlkNWUwZWY0ZThlNGZiZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGEwODdlMTlhZDNmYjg0NDkwYzgyMGNlNjczYTY3Mzg1NDA2NDIzYTlmOTg3ODlmNWMyY2M5MjdmZjE0ODc5ZiJ9"
+        },
+        {
+          "resource": "repo://core/data/src/test/java/com/core/data/session/SessionManagerTest.kt#L78-L118",
+          "version": "repo-lines-v1:sha256:bc189dde3279b41458161b5546a6d184e8304da29fac99087c29ae192aea5637:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxYzAxZTQ4N2Y0YWE4MTg4YTJhODNkOThlMTEzOTRlZGQ1YTMxZDFjYTc2YWE1ZmI3OGI2NjBkMjhmM2E0NmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU4ZWFmM2UxZGIyODRmNmE2ZmQ0ZTA2NmFlMmZiNjU0YWU2OGZkZmNmM2U3ZTRkY2E0YzJkZDIxNGE0OWI5ZDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYwNWYyM2FhMTczOWY0NDg5MWEyNGQyMGExOTBlMThhYWE1OWMyYjViMjExODQ0ZjgzM2ZlNTgwYTk5YTFiYWUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c10bd2e0816e4057b651ef5657b22578",
+      "statement": "restartSessionTimeout() is a no-op while the session state is Inactive; while Active it cancels and restarts the countdown. Tests verify that renewal resets the warning and timeout sequence relative to the renewal call.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/session/manager/SessionManagerImpl.kt#L79-L89",
+          "version": "repo-lines-v1:sha256:c3765f4d78c5238d382f72e60570037804df1740a791d1a7984765b33271bcd6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVmYmM3NGUxYjdhOGJhMTNjMDgxNTkwZGJjNzRjYTJmMzA2NDgxYWRhODc4ODFkYjM1NmMyMjZlYjFmMjY2YTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZmMGQ3NTk1MGRmMGZmOWEzZWU5NjYzOWRjYzhmZjVlYWVkYjQwZDY4MmJlYTkyNjIyYjUyMGRkODg3ZDkzZTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFmNDc1NWY4ZTA0YTZlZTg5MDM3NjA4ZTcwN2NmOWU2MTQ3ZDY4NWM3NWIwOTRhZWQ1NDUxODIwNzEwOWQ2ZTcifQ"
+        },
+        {
+          "resource": "repo://core/data/src/test/java/com/core/data/session/SessionManagerTest.kt#L120-L180",
+          "version": "repo-lines-v1:sha256:b264ca708ad0f23ede97d5a8c93c1da1c8aab5831351c99c3d5a144123c5593c:eyJzZWxlY3RlZExpbmVDb3VudCI6NjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ3MWRjMGE0ZWRlZjE3NWMxMTczZTM5MGU3NmM1YWIzZWM5MjAyMmNmNzI4MTY5NjE4ZWVkOTViZjIwMjg0NDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU4ZWFmM2UxZGIyODRmNmE2ZmQ0ZTA2NmFlMmZiNjU0YWU2OGZkZmNmM2U3ZTRkY2E0YzJkZDIxNGE0OWI5ZDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_83cbab843f6a44ad8480d75eb52e062b",
+      "statement": "The commands flow is a receiveAsFlow() view of a conflated channel. Because the channel retains only the latest pending command, an unconsumed Warning can be replaced by a later TimeOut.",
+      "evidence": [
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/session/manager/SessionManagerImpl.kt#L25-L52",
+          "version": "repo-lines-v1:sha256:eb4e5d652527d4716c4b70df4d9bd5fa886c93e998156c5070324fe196bdeb39:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI0MWU0NmY1NDk1NTczYWVmNWRjMmVhMjg1ZTFlNDkxNjRjOTA5MzA2MmIyMzEwYjFjNmY3NGNiZDZkMTMyYTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhlYzBkNTIzYzBmYjk1M2I4MjFmMzQyMmI4ZWJkYWM2NWFhOGZhMWNjNjEyYjNjZTQ2MGZiZDJjZjc5MmU5ZGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU4YzI3YzlmMGMyYjAwYTA4ZDFhMzk2NjkyN2U0OWNmYjc3NDk4NzhlYWRjNDhlNTExZDdjMjc3OWM4YjMyZTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM4MWU2MTVmNTc4NmMxMDY0MjE0NGNjZWIxYzFkZTM2YzUwZDZlMzNiNWNkNWFmNGUwOTUzOWZlYjUxZWQ1NGMifQ"
+        },
+        {
+          "resource": "repo://core/data/src/main/java/com/core/data/session/manager/SessionManagerImpl.kt#L29-L43",
+          "version": "repo-lines-v1:sha256:08956f232bb4916e29a732333e1f1a19d0629a7b0ba67467c0846b00d6fca386:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJjNDYwZmRiZDQxNjc2MTJmMmQwNzIwMDNhMzE2NzI1ZmMwM2E4N2Q1NTcxMjVlMTliMDZmNmVkYzJlOWYwMTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEzMjYwYzJlMTQxOTkzMmRjODVmMGJlZmFmOWIyMTIzYzNhYTkzZWU5YTNmMWFhMWFjYzRmZjU4ZGFjM2Q4NzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBkYzA1MTdiNTIzYzc0MDk4NTg0ZjFiY2Q5Mjg4YzQ1MTlhOGE4OGE5MmViOWRlMTliZmNkZmEzMTcxOTgzZDQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_305502946d7a4a90a14c3337fd0a3df4",
+      "statement": "BaseActivity collects session commands and dispatches Warning to onSessionWarning() and TimeOut to onSessionTimeout(); onUserInteraction() launches restartSessionTimeout() in lifecycleScope, and the default onSessionTimeout() launches invalidateSession(). The warning callback is abstract for concrete activities to implement.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/base/activity/BaseActivity.kt#L173-L188",
+          "version": "repo-lines-v1:sha256:7f810df94aba6cb9f48ad0995383c4e5e351cf12400667aaf6f742256520da7a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0N2M0NTYxMzNmYjFmMjBkNWZlNWU4NWVlNmVmZWU1ZmE4NjkyN2ViMmZkNWY4YTlhNWY4ZDllNmNiOTg4ZWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5OWJkZWZlZWFjYTYzNDBlMDI5MGRjODZlODg5Yzg5ZDVlMTg5YWE1YmE0NGI1ODViM2I3MDczNGY0YTYyZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/base/activity/BaseActivity.kt#L86-L98",
+          "version": "repo-lines-v1:sha256:ab6c9b8e7b4bbbf23772ab84c8663b1617c2f25099ac14bef370e9fd9b3b3fc7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ4YTMzNTI4NjQ3ZDhiN2I1NGQxMDg4ZGU5MDk5MDg1ZTljZGEwYWQ5NTIwMjhhMGM3ZjhjNGM0MGQzOTk5YWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNkZWRlZDMzMDg0M2NkZmIyMzA3M2RlNTYxODhkN2ZhMWQ0MGY1YjYzMmQwMmJkZWRhZTdlZmUwMzJlY2MyYzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQxY2RmZDEwZjhhYjQ1NmE4Y2I3MDA5NmU3NDRlMjA2NmYwNmQ3NDRjOGM1MzhmOGU4MjU0ZDU4MTA4NjViYmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk5MmE2M2M5NTFhODVkNWJmNDBhYzRjY2U3NGY4ZTFiZGFiZDQxODNmZDI2OGU4ZjZmZTQzM2Y2YjI0YzEyNDIifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-21T15:20:50.152Z"
+  }
+}

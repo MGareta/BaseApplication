@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:c9d2a6b379d2f8c0b8102d8fd05cfdf4272ce0f03cebd4382a0d069b1d14c6ed",
+  "claims": [
+    {
+      "id": "claim_8dacf29e795d4ff59d72dc6f4c859b55",
+      "statement": "`BottomSheetComponent` creates and remembers its own Material 3 `SheetState`, exposes no visibility parameter, and passes that state to its optional composable content slot; callers therefore decide whether to compose the component.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/bottomsheet/BottomSheetComponent.kt#L162-L166",
+          "version": "repo-lines-v1:sha256:d3c1abadca51b7b91eb734baeee6ca467a105604535ae14093f2621e35dc7524:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDAwMTA1ZTBhNjg1MjFjM2QzMzI2MTUzOTBlODU5ZTM5Y2YyNDEyNzRhN2Q3ODFkMTk2YTNhZGEwN2IxMGZkNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTY5ZTQwMjQwZGYwYzI2YmMxZmY2Y2I2YzY1ZTU5MDBmYTE5NmNhMGJkYTVkOWU3ODczOTVlOWE1YWRmNzA5OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmExNjcxN2ViNjNmZWIxOWE4NTFiYmVmMjVhZTY1N2ZhYTY2M2QzNzUzNGEyMGVkNmJiMGE1NjkxNDkwMzFhOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjRhMzY1YTkwZWMxMWU5MDQzMjc1MmNmOTM3NmVjNWVkMzZiODBiYTVlOGU2ODU0ZmNmOTg5NzBkMzA0NDQ2OSJ9"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/bottomsheet/BottomSheetComponent.kt#L47-L69",
+          "version": "repo-lines-v1:sha256:4d754f9735734acceccc63f2331d0dd68a76a0cc16c5a8c369dc70908d65e77f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYxZTRjZDUzNjY0OTJjMGIwYzRiNjA1MGEzYTJmNWU3MTIwNGZiYzZhZWE1YzMxOWJjYTM1ZTVmNzNkMTUzOWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkxMjA4YTY3ZmRiZjVkNmFlMGMyZGQyMmVlN2ZjMWExZDJiZWEwMzVmZjllMjA3M2IxNGY3OTllNzFjNTgxYmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc3NGI3ZWIxODI3YjQ2MTEwNjUxYzZmZGMzMTdkYTQ4NGQ2OTIzZWFlYWZjMGYyZTg2NDM1MzEyMjI4NDk1YWQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_87b0173a46724b038bfee154df3ca0b2",
+      "statement": "The component sends `onDismiss` both to `ModalBottomSheet.onDismissRequest` and to confirmation of a proposed transition to `SheetValue.Hidden`; the transition is always accepted, and the built-in close button launches `SheetState.hide()` in a coroutine.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/bottomsheet/BottomSheetComponent.kt#L112-L121",
+          "version": "repo-lines-v1:sha256:298d938037b58ecaf29249633aaf6b9e43a00df7cc5c2f96d675fd6af6c078c7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhYjNjZjliN2MxYzFhZTFiZWUzMjU5MGEwYTRiODIwNWNkOWQxZDk5ZmIzYjY2Y2I3OTc5MmVmOTc5MDQ3MDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5YTZhMWUyNTc3MDc4MjBiMzM5MWRiOWI3MmMwM2YxNmMwZWQwNDU4YmJlODRiYTU5MzBhNDc3ZWI2NTJlOGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBhZTkzMmI0YmY0NTZhZjhlMmY3YjE1YTdjMjkzZWFkMjBmODhlYTYxM2Y5NmVkMDdkNmJhODk4YTNkZjk3N2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE2ZmJiMDAwNzRhZjEyMWMyOGM5YjBjY2M3ZThlM2E0NzRkMmQ0NGI0ZjgyYTU3YzQ5MTQ0MWY4ZjVkZmVlMDEifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/bottomsheet/BottomSheetComponent.kt#L62-L75",
+          "version": "repo-lines-v1:sha256:741507a2fdbac14049c93375e3b0b33fe171075d413c9b1619621e92501da6eb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc2MzQxNTIwZmJkMzg5YzcxYmQ0NWVjNGE2OTZmZWVlMjlkZWE4OWIzYjNiOGJkOWQyNmIwMTc1NWE3MmY4YjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM2ZmQ0MzIxMjFlODNjMmVmNjMxOGM5ZjUzNTUxMGVlZmRhYjlmZWYxZGY5YjEyMzI0NjMzZDY5ZTIyNGQzMGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg1MjA0ZjBmYjE4MzFjNjgxYTg0YTZkZThmMjY2YzEzMThjNzYzYTk3MWJlMjdkZmFlNWY5YWVjNDFlYWM5NTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg3ZDhiNzkzMTlmYTRlYzg1YjAzY2M5YTc3MmRmZDU2YmI4YzEwNGUyMGU1NzJlNWUwMGFlYjNiY2I5OWNmNjAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_173f91deabab43648229f5ddfbe194cb",
+      "statement": "`BottomSheetStyleType` offers Warning, Info, Success, and Error variants, each mapped to a matching palette background, content color, and icon.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/bottomsheet/model/BottomSheetStyle.kt#L12-L21",
+          "version": "repo-lines-v1:sha256:7838eb41e6a34a9bd040d0c561690cc415289503b4dca33431419f6487639be5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIxNDUxZDc5Y2JjNjhlNDM4YTI3NTNkNGZlZTI1ZTlhNTA0ZjZkOGQ5MjVjODIyYTlhMWMzZjJmZWVhNWNkOTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4YmU4ODA1Y2ExNTAwZTUzYWRjN2Y5ODQ2OTA5MWNmYjRkZDZkMzAzMDRiODFkZDdhOGY4ZGY0ODUyYjFjNTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRlNjRhZTNkOWIwZTRiYTg0MGRlZGUwY2ZkZGEwNjYxMTllNjVkNTYyMjU4ZDFhN2RlMzEzMjRhOWM1YmZiODEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEzYWQ4ZDY0ZDZjMjdjNjEwOTA3YTQ3ODI2NTdjMGQzODhjMjNiNDMyMmEzN2E3NGJjZTcxODcxNDg1MzYwY2QifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/bottomsheet/model/BottomSheetStyle.kt#L27-L56",
+          "version": "repo-lines-v1:sha256:12887e1fd7f0ed867ec1c8a8dc8cfe788aea2f667195f86a7b7431af2634d97b:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRhMzlmMDdlMjA5MDU2MzU4ZmU1YTJlYjFhY2E2MjZjYjYwNjE0Yzk2MDI5YTIwZDc1NWMzNmY2OTkzMTU3N2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MDMyZTk2NGQwOTMyMzUxZTVkMTg1MjY5MjgxYjE3MWEzYTA5YjA4YjI4NmU2NjFlYTQ3MDMyM2M4MmViNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI4MDVkOWVkOTcyNjBkMmZiM2ExYjNiYjhlYTMwZjRiODQ3ZjcyYzU1MWY5YmRjMWUxMjIyYjU4MDQ2YWRiOTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI0YTM2NWE5MGVjMTFlOTA0MzI3NTJjZjkzNzZlYzVlZDM2YjgwYmE1ZThlNjg1NGZjZjk4OTcwZDMwNDQ0NjkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_456fb333c7034dc295bbd2cb4db2e51d",
+      "statement": "The styled component renders a close control, an icon/title row, optional body text, and the content slot; it adds horizontal window insets and disables Material 3's default drag handle.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/bottomsheet/BottomSheetComponent.kt#L77-L88",
+          "version": "repo-lines-v1:sha256:f89ccf08ff93073836058e515188ad54c6ff6af66741d8b3c2f9a1312f2ae4cd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiMjIzNTAxNDdmMzk4YWRhYjU4MzhhNWUyMjE4YjI2OTFkOThmZGQwODkzNGE1ZWZjMGMyZGNiMDk4YzgyNGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI5MDEyNzBhODM3ZDZhNWQ2ZmE3OGIzMjM3YWIyNjE4OTRiZDlhNzhiNjY0OGEyY2YyZjA4M2M5YTk4MTJlZTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVkYzNlNmI1NzBhZWY4ZjUyMmU4OWYwZmMzM2I4N2I4NWYzZTViYjA2OTA1Yjc3MDkzODg5ZjQzZTExN2E2MjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU3MzQ3ZWVlNDM2YTE4Njk4MGE2YTRjOGJkMzJlNjQ0Njc5NjMxMGQ1MjZiNWMwMmIyZTkzMDJhNzJkNWFmZWUifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/bottomsheet/BottomSheetComponent.kt#L91-L166",
+          "version": "repo-lines-v1:sha256:1b949616d699cb724941c303fcc69b7accb65a4ba0dc9447f16b425660ba1d0f:eyJzZWxlY3RlZExpbmVDb3VudCI6NzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjNjQ3OWNjMjMwNDQwZmQ0MWU4MjI0MjE4Njc5Njk4NTU5ZDI4OTNiZDY3YjQzODBhZmFiODExYjM4YTU1YWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2OWU0MDI0MGRmMGMyNmJjMWZmNmNiNmM2NWU1OTAwZmExOTZjYTBiZGE1ZDllNzg3Mzk1ZTlhNWFkZjcwOTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU2NzliOWJiOTdmOTM4NzRmZmE4YjdjMmI4MTlkMjVkZmU0MzRhYzQxMDU5MzNjZTc3MjgzMjI1MWQzODA3N2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI0YTM2NWE5MGVjMTFlOTA0MzI3NTJjZjkzNzZlYzVlZDM2YjgwYmE1ZThlNjg1NGZjZjk4OTcwZDMwNDQ0NjkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_72317469b91744b68d7943cc31926f0c",
+      "statement": "Navigation-backed sheets use a separate `BottomSheetHost`/`BottomSheetNavigator` flow: the host renders a navigation destination inside `ModalBottomSheet` and routes dismissal to the navigator to dismiss that back-stack entry.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/navigation/model/utils/navigator/bottomSheet/BottomSheetHost.kt#L145-L166",
+          "version": "repo-lines-v1:sha256:51622a1df6896d71f2d9f978bbf279fbeaa69aa8910dcb4bd71fcc61fa7a72e2:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczZjQ0Y2UwYjI1Y2RmOWE4Zjg1ZGM4OWY0ZmNhZDM2NmYxODJjYTNiZjU2ZGY4NjVjNjBiZjAyZTM0MzMzMDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxOTVlZWYzYWJmZjA5N2U5Y2M1MWNkOWJhZThlNDBjZjNkOTA0OWIwYjAyMzhhYjA3ODAwMzJjYWQyODQyN2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhkZTdlNjdhMWI4ODFjMmZjMTI2YjhmNjkwOGVkMjU4MjJkMWM5ZWMzNjZkMGVkZDFhNmFiOWE4NGIwYzBhNGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU3MWI3NDE0OGFhZjk3NDQzMDlkY2MzMWNhYWNmOWYxY2NmYjUyNzA3NTJmOTU1Y2JhNTNiOWFmMzhjOWMxMDAifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/navigation/model/utils/navigator/bottomSheet/BottomSheetNavigator.kt#L13-L22",
+          "version": "repo-lines-v1:sha256:e8530bd248ed39691840bfd2fed05d1252ab89ba94fc4868a50dc209263815b0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmZDc4NGVlMGQzZmYxMzE0MGJmMDQ2OWRiY2Q2MGRhMDQ2MWYxOTczMjU5NDc3NzczZDNkYmIwMjFhOGFiOTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUzMDYwOWI5ZTk5N2I2MWFiZTkxMzk4YjEzZmZjN2QzNGUxZjM2Njk4Y2U3YmRhYjNmY2ZkZWE0NTg1YzM2MmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJiNWQ1MWU0ODU5ODM0YmQ2MjE0MTk1YTk0ZDc3ZmI5NDAzNTg0OGUyZTk2NTk2ZmVkYzFlZDQwYzE3ZmMxMTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-21T15:20:50.152Z"
+  }
+}

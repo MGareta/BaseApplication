@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:4b867d2e65ce8510da60dba8ffd171b16de7167e28d964d51325e7f93e2a7e37",
+  "claims": [
+    {
+      "id": "claim_00598295423340eab28016221f46a320",
+      "statement": "AmountComponent formats numbers with a locale-specific NumberFormat, uses fractionDigits when provided or the formatter currency's default fraction digits with a fallback of 2, rounds down, applies positivePrefix, and splits at the locale decimal separator.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/amount/AmountComponent.kt#L28-L46",
+          "version": "repo-lines-v1:sha256:b19119e94c93c83fc0f5325c6c622ce506ab93ce4e04c8ffb1e9bf90a2afce40:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI3OWM4NmVlZDI1NWQzMWRkMjgxNjE0OWE2NWE2OTM2NTE5OWE4NjJiMmQxN2JlMjcyYzVmY2JkNzFlYzEyMzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQwMmE4YzAyZWI1NDMzNWQ5YmEyNzQxYmVhYTVmYjA3YzFjYjJmZWM2NTE0YjVhYjhlNTI2OTc0OTIxMzQ1MzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY2Mjk5YzE1NzUwNzA1YTFmOWNhNzRkNzQ0ZWRhNGRkOWVlODhmYjUyOWVkODcyZGRmYTY1YWFkZjM0OWU3NTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE4Y2QzOGI2NjhhODM2NjRhZTNjMmMwNDBiMDdjMmZmYjU0M2JhY2M4M2JjNDZkZGRmMjdjYTU1YjljZmY5ZjkifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/utils/Extensions.kt#L119-L160",
+          "version": "repo-lines-v1:sha256:d431fa7dc8bed5fe0efac43684ae383421986a112b47e0402ca1b4b0ba4465cc:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzNGJlNTM1OTQ2NTBhOWViNDg2YjFlZjAzZDZlOGM0OWY4NWIzN2UxYzJkZDJjZTQ4NjEzNjQzNTk3MzAwM2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYwZWRmMjU5MmE4ZDIyOGY3MDZiYjY1OWY1MDMxYzg2MGM5ZmU1OTU4MThiODFkMTUxN2MyMjUwMTIzNjJlMWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7d993c15766d4c0e901063e9b2e2c708",
+      "statement": "For a null amount, the formatter produces three integer dashes and a locale decimal separator followed by dashes for the configured maximum fraction digits; AmountComponent still appends the currency label.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/amount/AmountComponent.kt#L51-L101",
+          "version": "repo-lines-v1:sha256:39c0b5a0725672ac3b6944a0947100ce0c238aa4d3f75f0cc8e8b1981f5dd089:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBhNDFhN2ZhZjFiZTJhY2FmMTk2MGVmYTllM2YxZWM3OThiNmQzMzljMzM4NDRjZGU2NmRjMTA0N2I4OTljOTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIyNzA0M2JmN2NlMWZmZWZkMDJjY2Y0ZGQxYjhkNjNiNWZkMmU0ZTBjMTkzYWYxZjEyZjA1YWE5ZjUzMmFmZmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE1MmE0YjY0YjI5Y2VlYTQ3YjViZGY0MjMyMWVhMjc4ZjJlNjBlYjJlNGU1MzIyZjE5NjE5ZjJhMGU4ZWU1NTUifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/utils/Extensions.kt#L119-L160",
+          "version": "repo-lines-v1:sha256:d431fa7dc8bed5fe0efac43684ae383421986a112b47e0402ca1b4b0ba4465cc:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzNGJlNTM1OTQ2NTBhOWViNDg2YjFlZjAzZDZlOGM0OWY4NWIzN2UxYzJkZDJjZTQ4NjEzNjQzNTk3MzAwM2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYwZWRmMjU5MmE4ZDIyOGY3MDZiYjY1OWY1MDMxYzg2MGM5ZmU1OTU4MThiODFkMTUxN2MyMjUwMTIzNjJlMWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6342649a30a843e9a7fb4865f7ac7758",
+      "statement": "AmountComponent sets a localized contentDescription only when amount is null, using accessibility_amount_empty, whose default English resource text is “Amount not available”.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/amount/AmountComponent.kt#L51-L60",
+          "version": "repo-lines-v1:sha256:920aca6b36bd9fecc9f1943c7645c830a6de3c097ce5705e02748bf0c5ba3a1c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBhNDFhN2ZhZjFiZTJhY2FmMTk2MGVmYTllM2YxZWM3OThiNmQzMzljMzM4NDRjZGU2NmRjMTA0N2I4OTljOTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQwOTNkY2UwMmZhM2U1YzBiOGMxYzg2YWM2N2U4NzYzZTNhMjQ5YWFhZDAxZjlhOGVkZTJkNjcyNzE1MGJkNzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIyNzA0M2JmN2NlMWZmZWZkMDJjY2Y0ZGQxYjhkNjNiNWZkMmU0ZTBjMTkzYWYxZjEyZjA1YWE5ZjUzMmFmZmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY4NzMwMzJlZWZjODA5NzBjYjM0MjY5MDQ2ZjkwMzQ1MGFkNzc3MTFjN2Q1NWNjNzM1ZDQ1MTAzYTkxNDY5NTUifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/res/values/strings.xml#L16-L16",
+          "version": "repo-lines-v1:sha256:5d26e115e16c717d1e726b4eb3a8f731a83a6f80530a9cb2b08e81e6c5caa9a6:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWQyNmUxMTVlMTZjNzE3ZDFlNzI2YjRlYjNhOGY3MzFhODNhNmY4MDUzMGE5Y2IyYjA4ZTgxZTZjNWNhYTlhNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWQyNmUxMTVlMTZjNzE3ZDFlNzI2YjRlYjNhOGY3MzFhODNhNmY4MDUzMGE5Y2IyYjA4ZTgxZTZjNWNhYTlhNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzQ2Y2U4ZjNlNjZlMTM0ZjhiYzFjNzc2M2NhMzYwZjI4MDM5OGU0Y2E2NTc5ZDI0ZjYxZGJlZTI1NzVhZGNmYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzU3ZTNmZGUwMGVhMDZiYmYwYzc2OTY3ODUxYzM2MDMxYmQ3YmE1ODY0NDFhYjY2Y2RmZjc4MGMwMGNjZjgwNiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_52d2815f83304758bd7e99268f13bd80",
+      "statement": "AmountSizeType presets map integer and decimal styles to theme typography pairs, Custom supplies both TextStyles directly, and the resolved pair is remembered using the size choice and current typographies as keys.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/amount/model/AmountSize.kt#L9-L55",
+          "version": "repo-lines-v1:sha256:992aa0808619fcb63eec05df77544483345e948452c84b3f0b716b76a7e2284d:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0OWMyZjJjODlhOTIxMjk0NDEwMTE5ZmM5YjFjZjRkZTZjZGE4ZDc0YTg2OWZjZjZjNjgyYzZlODA2MDY2NzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc2OTUyY2YzOGRlMjMxNGI4ZDJlODIyOTVkYmFiN2E3Y2M1ZDEwYWFlZGU4ODkzNGM5YWVlYTZhOWQ3MTNkOWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_91cb9667709a4cc396ea31bb5396188a",
+      "statement": "AmountComponent renders the integer and decimal portions with their respective span styles and the primary content color; when fractionDigits is null or zero it appends the currency label to the integer span, and when positive it appends it to the decimal span.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/amount/AmountComponent.kt#L43-L100",
+          "version": "repo-lines-v1:sha256:8af4b11f8596a0c8e71d069f118f4f8919323f5e4a66294462bdff0e7a29fac7:eyJzZWxlY3RlZExpbmVDb3VudCI6NTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBmNzExNTZmMDhkODNiOTJlMmUyYTA2ZjU4N2UxNzRhZDA1ZTNiNWIzNTA5MjBlYzY2ZGM3ZDNjNDgxODRiODciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFiNmYzZmVhYmZmZWU3OGUwNzNmZjM1NjBkM2JmM2ZkZjNhODY1MWNhZjBjYTIzOGQ5YzNiZjFhODIwMTcwZDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUyYTlkZDI5M2JjMWEzNGZjNjNkMGE1Y2FiNGFiZmM0MmE5ZDViNzBkMTE3Y2ZiNDYzZTE3NmUzOTI4MDkxNTYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d8b70604105f4f90b99c1695fcce4efe",
+      "statement": "CurrencyType provides symbol, currency-code, and custom-string variants and is shared by AmountComponent and AmountFieldComponent; the display appends its currency string, while the input field resolves the type to a suffix.",
+      "evidence": [
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/amount/AmountComponent.kt#L28-L38",
+          "version": "repo-lines-v1:sha256:bef42f345968d696ff7d13e57bda8e477332d9668b1896dbc846b851748d30b1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI3OWM4NmVlZDI1NWQzMWRkMjgxNjE0OWE2NWE2OTM2NTE5OWE4NjJiMmQxN2JlMjcyYzVmY2JkNzFlYzEyMzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY2Mjk5YzE1NzUwNzA1YTFmOWNhNzRkNzQ0ZWRhNGRkOWVlODhmYjUyOWVkODcyZGRmYTY1YWFkZjM0OWU3NTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM4NDM2ZTczYWQxNTI4ZmJhMTk0NmJkMzdjMDdjM2RiZThjYWQyZWZhNDU5NzI2ODc2OTkxMmNlM2YyN2I4OTgifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/amount/AmountComponent.kt#L75-L100",
+          "version": "repo-lines-v1:sha256:1e58835ae888825eb03b1804b13e4b4ea494ba6f6f65744c92ab6cfff4b08ab4:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVmZWQwOGRhMjUxZGY2YTcyZDdkMWEwNTFhODkzZmZiNTliZjJiMzcwOWVlYTU0OWQxYmYxMjVkOGU0NTE5N2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM3MWQ2MjI3NDRiZWIwNjRiMDMyYWRjMjA2Mzc2MDQzYWI1ZTg0MGRhZTQyOTdlMTBkMDMxMTg1ZjU0ZjcxOGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUyYTlkZDI5M2JjMWEzNGZjNjNkMGE1Y2FiNGFiZmM0MmE5ZDViNzBkMTE3Y2ZiNDYzZTE3NmUzOTI4MDkxNTYifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/form/fields/input/amount/AmountFieldComponent.kt#L36-L70",
+          "version": "repo-lines-v1:sha256:99415fbd5bde7d1ea323d15b02517da7d95f2969860da694feea28e8c9474e6e:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0MmRiOTNmOTAwYTNjM2I5NGM4MjcyNDVmMDY2MDFiOGYxNmM1NDcyZTg0ZjI1ZWZmMTkxZDJhOWIwZDE3YmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJjODZlN2M5MjE5NjE3MGU5NzJlMjFhM2QyMjQ3ZGEyNTgwYTg3MzFiNDE5OGJkMzc5MjdlMDA3ODRkMTEzODAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE0MjhlNWZlNjVlNWY1MmZlNTE5OTgyYjIyN2QyNDgwZmE0MGQyYzRjMTFlMWZlOWI2NTFmYWQ5Yjg2ODRiMzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ5MmQzZjUwZTczMTQ1YmM5MzhiMmRmN2QzNWNmZDRjODg2MmEzOTQxMzFjMjlkOTcwNTk3MjliNzgyMmNmNmMifQ"
+        },
+        {
+          "resource": "repo://core/presentation/src/main/java/com/core/presentation/ui/components/form/fields/input/amount/model/CurrencyType.kt#L9-L27",
+          "version": "repo-lines-v1:sha256:9a88bf9d4a6cbe94ec4947d50cde2b8db21d7b8efd0afa03be3a557b2153611d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmMTYzZjc3ODZjNDJjYTg4OTI3MGY3NTNhNzgwNjI2NDI2YzAzZjk3M2EwNWFkZWFlZGQ0ZmE0ZDI3MGYwZDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxMGIzNmFhNzRhNTliY2Y0YTg4MTg1ODM3ZjY1OGFmYWYzNjQ2ZWZmMmJiMTZjMzkyOGQwZTkzMzVlOTQ1ZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFlMzJhNGJjNjFhZDkzMWUwMDI4YTlmMjQ1YWJmMmUzZTI0ZWU0YThhZmQyZDYyYzc0ZjYxZWFiZGM0YWY0ZjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-21T15:20:50.152Z"
+  }
+}
