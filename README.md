@@ -147,8 +147,8 @@ Open the project in Android Studio and run the `app` configuration on a device o
 
 - **Type-safe navigation (Navigation 3)**
   - Define a feature graph with `INavigationGraph`.
-  - Declare screen, dialog or bottom-sheet entries with `INavigationGraphEntry`.
-  - Navigate to serializable destinations with `INavigationManager`.
+  - Define screen entries with `INavigationEntry<Destination, ViewModel>` and use `INavigationEntryDialog` or `INavigationEntryBottomSheet` for modal entries.
+  - Navigate with `INavigationGraphManager.goToDestination(...)` and `goBack()`.
   - Entries scoped to a graph share a graph-level ViewModel store.
 - **Jetpack Compose UI toolkit**
   - **Buttons and CTAs**: `BlockCta`, `IconCta` and `LinkCta` in primary, secondary and tertiary styles.
@@ -176,33 +176,24 @@ Every feature is a pair of `data` and `presentation` modules built on the core m
 
    Apply the feature convention plugins in each module's `build.gradle.kts` (`feature.data` and `feature.presentation`). They configure Android, Kotlin, Hilt and the core dependencies for you.
 
-2. **Define a navigation graph** in the `presentation` module by implementing `INavigationGraph`:
+2. **Define destination keys** in the shared `:common:navigation` module at `common/navigation/src/main/java/com/common/navigation/destination/<feature>/<Screen>ScreenNavDestination.kt` (package `com.common.navigation.destination.<feature>`). Use `@Serializable` objects or data classes extending `INavigationDestination()`. The `feature.presentation` plugin adds `implementation(project(":common:navigation"))` to your presentation module; `AppPlugin` adds it to `:app`.
 
    ```kotlin
    @Serializable
-   class <Feature>NavGraph @Inject constructor() : INavigationGraph {
-       override val startingDestination: KClass<out INavigationDestination>
-           get() = <Feature>ScreenNavDestination::class
-       // ...
-   }
+   data object <Feature>ScreenNavDestination : INavigationDestination()
    ```
 
-3. **Define destinations and entries**
-   - Create destinations in the shared `:common:navigation` module at `common/navigation/src/main/java/com/common/navigation/destination/<feature>/<Screen>ScreenNavDestination.kt` (package `com.common.navigation.destination.<feature>`). They are public `@Serializable` objects or data classes extending `INavigationDestination()`. The `feature.presentation` plugin already adds `implementation(project(":common:navigation"))` to your presentation module, so do not declare it yourself (`AppPlugin` adds it to `:app` too).
+3. **Create the ViewModel and Composable screen** in the `presentation` module. Implement the ViewModel by extending `BaseViewModel`, then create a screen that renders its state.
 
-     ```kotlin
-     @Serializable
-     data object <Feature>ScreenNavDestination : INavigationDestination()
-     ```
+4. **Group and register the feature routes**
+   - Define a graph by subclassing `INavigationGraph`. It is a grouping key; it does not declare a `startingDestination` property.
+   - Define each screen entry by extending `INavigationEntry<Destination, ViewModel>` and implementing `Render(params, viewModel)`. Use `INavigationEntryDialog` or `INavigationEntryBottomSheet` for those modal entry types.
+   - Entries receive a lazy `INavigationGraphManager` as `navigator`; call `navigator.get().goToDestination(destination)` to push a route and `navigator.get().goBack()` to pop.
+   - For a concrete hypothetical feature example, see the [Navigation3 recipes](openwiki/core/presentation/navigation3/recipe.md).
 
-     To open another feature's screen, import its `<Screen>ScreenNavDestination` and call `navigator.get().goToDestination(...)`.
-   - Create classes implementing `INavigationGraphScreenEntry` (or the dialog / bottom-sheet variants) for each screen.
+5. **Contribute the graph and entries with Hilt**. The navigation factory receives a graph map and a graph-keyed entry-set map, so contribute each graph and its entries under the same graph class key. The factory joins those maps by key and omits incomplete pairs ([factory implementation](core/presentation/src/main/java/com/core/presentation/navigation3/factory/NavigationGraphFactoryImpl.kt), [Hilt provider](core/presentation/src/main/java/com/core/presentation/navigation3/di/NavigationModule.kt)). The presentation host calls `INavigationGraphFactory.register(scope)` when building the Navigation3 entry provider ([host wiring](core/presentation/src/main/java/com/core/presentation/base/activity/BaseActivity.kt)).
 
-4. **Create the ViewModel and the view**
-   - Implement your ViewModel by extending `BaseViewModel`.
-   - Create the Composable screen that observes the ViewModel state.
-
-5. **Dependency injection**: bind your navigation graphs and entries into the Dagger graph with Hilt, using a Hilt module in the `presentation` module.
+   The factory requires exactly one complete graph/entry registration whose graph extends `INavigationGraphLauncher`. The manager selects the launcher's first entry and requires its destination to be a Kotlin `object`; the public entry collection is a `Set`, so do not assume arbitrary iteration order chooses the intended start route ([launcher contract](core/presentation/src/main/java/com/core/presentation/navigation3/model/graph/type/INavigationGraphLauncher.kt), [initial stack selection](core/presentation/src/main/java/com/core/presentation/navigation3/manager/NavigationGraphManagerImpl.kt)).
 
 6. **Add the feature to `:app`**: declare the presentation module as a dependency in `app/build.gradle.kts`:
 
